@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Jogar Finch.stat · curso de estatística grátis, jogando</title>
+<meta name="description" content="Jogue o Finch.stat: aprenda estatística do zero, de graça, prevendo antes de ver, coletando amostras num mapa simulado, arrastando pontos e investigando relações. Sem instalar nada e sem precisar de conta.">
+<meta name="theme-color" content="#386C59">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/jogar/">
+<link rel="icon" href="../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jogar Finch.stat · curso de estatística grátis">
+<meta property="og:description" content="Estatística do zero, jogando: amostragem, gráficos, média e mediana, correlação e causalidade.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/jogar/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/jogo.css?v=1">
+<link rel="modulepreload" href="../js/jogo/app.js">
+</head>
+<body>
+<a class="pular" href="#app">Pular para o conteúdo / Skip to content</a>
+<svg class="simbolos" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ave-finch" viewBox="88 84 312 262">
+      <g stroke="#263B38" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M296 256L394 318L388 332L374 328L382 342L366 341L288 284Z" fill="#34463F"/>
+        <path d="M214 286l-7 30M238 290l-2 28M199 318c3-3 8-3 12 0M228 320c3-3 8-3 12 0" fill="none" stroke="#6B5440" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M128 150C126 116 150 92 184 90C214 88 236 104 250 124C276 156 300 196 314 238C320 258 318 276 300 286C276 300 236 300 204 288C166 274 140 246 132 210C129 192 128 170 128 150Z" fill="#8EA586"/>
+        <path d="M131 166C134 214 158 258 206 284C238 296 266 296 286 288C252 270 222 236 204 196C190 166 168 150 131 152Z" fill="#CC915A"/>
+        <path d="M150 196q8 6 16 6M160 218q9 7 19 8M176 240q10 7 21 8M196 260q10 5 22 6M150 176q6 4 12 4M214 276q9 4 18 4" fill="none" stroke="#8A5A2B" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M194 168C232 154 278 176 302 214C320 244 324 270 314 286C286 272 252 248 228 224C210 206 196 188 194 168Z" fill="#2F4A42"/>
+        <path d="M212 186C240 182 268 198 284 222" fill="none" stroke="#F7F4EA" stroke-width="7" stroke-linecap="round"/>
+        <path d="M236 216C256 222 274 238 292 258" fill="none" stroke="#F7F4EA" stroke-width="4" stroke-linecap="round"/>
+        <path d="M262 236l40 36M250 246l46 34M276 226l32 32" fill="none" stroke="#6C8279" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M134 134C138 104 162 89 188 89C214 89 236 104 249 125C226 120 200 124 178 132C160 139 146 141 134 134Z" fill="#557D9B"/>
+        <ellipse cx="160" cy="152" rx="24" ry="16" fill="#DDAA78" stroke="none"/>
+        <path d="M133 133L95 146L133 159Z" fill="#9A6A37"/>
+        <path d="M132 146H100" fill="none" stroke-width="1.2"/>
+        <g class="olho-ave"><circle cx="151" cy="132" r="7.5" fill="#263B38" stroke="#F7F4EA" stroke-width="1.4"/><circle cx="153.6" cy="129.4" r="2.2" fill="#fff" stroke="none"/></g>
+      </g>
+    </symbol>
+    <symbol id="retrato-finch" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#DCE7DD" stroke="#386C59" stroke-width="2"/><svg x="8" y="8" width="104" height="104" viewBox="96 80 176 176"><use href="#ave-finch" x="88" y="84" width="312" height="262"/></svg></symbol>
+    <symbol id="retrato-bruma" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#F0DFC8" stroke="#B77A40" stroke-width="2"/><g transform="translate(24 24) scale(1.125)" fill="none" stroke="#85562A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="22" width="40" height="28" rx="3"/><path d="M16 22v-5h32v5M20 17v-4h24v4"/><path d="M26 32h12"/><path d="M12 38h40" opacity=".5"/><circle cx="32" cy="44" r="2.4" fill="#85562A" stroke="none"/></g></symbol>
+    <symbol id="retrato-tilia" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#DCE7DD" stroke="#386C59" stroke-width="2"/><g transform="translate(24 22) scale(1.125)" fill="none" stroke="#2B5646" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 50C16 46 8 34 12 22c4-10 16-10 20-2 4-8 16-8 20 2 4 12-4 24-22 28z"/><path d="M31 50V24M31 34l-9-7M31 40l10-8M31 30l7-5"/><path d="M30 50c-2 4-6 6-10 6"/></g></symbol>
+    <symbol id="retrato-atlas" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#DCE6EE" stroke="#557D9B" stroke-width="2"/><g transform="translate(24 22) scale(1.125)" fill="none" stroke="#3D6381" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M10 16l14-5 16 5 14-5v37l-14 5-16-5-14 5z"/><path d="M24 11v37M40 16v37"/><path d="M14 30c6-4 10 4 16 0s10-6 20-2" stroke-dasharray="3 3"/><path d="M44 34a5 5 0 1 0-10 0c0 4 5 9 5 9s5-5 5-9z" fill="#3D6381" stroke="none"/></g></symbol>
+  </defs>
+</svg>
+<header id="topo" class="topo"></header>
+<main id="app" tabindex="-1">
+  <div class="envelope carregando">
+    <h1>Finch.stat: curso de estatística grátis, jogando</h1>
+    <p>Aprenda estatística do zero investigando as aves da Reserva Avelã: preveja antes de ver, colete amostras, arraste pontos e descubra em quais evidências dá para confiar. Abrindo o caderno de campo…</p>
+    <noscript><p>O jogo precisa de JavaScript ligado. / The game needs JavaScript enabled. <a href="../">Ver a ementa / See the syllabus</a></p></noscript>
+  </div>
+</main>
+<div id="anuncio" class="visualmente-oculto" aria-live="polite"></div>
+<script type="module" src="../js/jogo/app.js"></script>
+</body>
+</html>

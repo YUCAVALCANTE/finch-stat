@@ -1,0 +1,221 @@
+// Finch.stat: regras puras (sem tela), testadas no Node em testes/logica.test.mjs.
+// Estatística descritiva, sorteios reproduzíveis, a Reserva Avelã simulada, metas das bancadas e níveis.
+
+// ---------- sorteio reproduzível ----------
+// mulberry32: a mesma semente gera sempre a mesma sequência (as simulações podem ser refeitas e testadas).
+export function rng(semente = 1) {
+  let a = semente >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+// Normal padrão por Box-Muller
+export function normal(r) {
+  let u = 0, v = 0;
+  while (u === 0) u = r();
+  while (v === 0) v = r();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+export function sortearSem(r, n, k) { // k índices distintos de 0..n-1
+  const idx = [...Array(n).keys()];
+  for (let i = 0; i < k; i++) { const j = i + Math.floor(r() * (n - i)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return idx.slice(0, k);
+}
+
+// ---------- descritivas ----------
+const ord = v => [...v].sort((a, b) => a - b);
+export const soma = v => v.reduce((s, x) => s + x, 0);
+export const media = v => v.length ? soma(v) / v.length : NaN;
+export function mediana(v) {
+  if (!v.length) return NaN;
+  const s = ord(v), m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+// Moda: lista dos valores mais frequentes (vazia se nenhum se repete)
+export function moda(v) {
+  const c = new Map();
+  v.forEach(x => c.set(x, (c.get(x) || 0) + 1));
+  const max = Math.max(0, ...c.values());
+  return max < 2 ? [] : [...c].filter(([, n]) => n === max).map(([x]) => x).sort((a, b) => a - b);
+}
+// Quartis pelo método das metades (o que o jogo ensina): Q1 é a mediana da metade de baixo e Q3 a da metade de cima;
+// com quantidade ímpar, a mediana fica de fora das duas metades.
+export function quartis(v) {
+  const s = ord(v), n = s.length, m = n >> 1;
+  const baixo = s.slice(0, m), cima = s.slice(n % 2 ? m + 1 : m);
+  return { q1: mediana(baixo), q2: mediana(s), q3: mediana(cima) };
+}
+export const amplitude = v => v.length ? Math.max(...v) - Math.min(...v) : NaN;
+export const iqr = v => { const q = quartis(v); return q.q3 - q.q1; };
+// Variância e desvio padrão amostrais (divisor n − 1)
+export function variancia(v) {
+  if (v.length < 2) return 0;
+  const m = media(v);
+  return soma(v.map(x => (x - m) ** 2)) / (v.length - 1);
+}
+export const dp = v => Math.sqrt(variancia(v));
+// Cercas de Tukey: abaixo de Q1 − 1,5·IQR ou acima de Q3 + 1,5·IQR é ponto atípico
+export function cercas(v) {
+  const q = quartis(v), d = 1.5 * (q.q3 - q.q1);
+  return { baixa: q.q1 - d, alta: q.q3 + d };
+}
+export const atipicos = v => { const c = cercas(v); return v.filter(x => x < c.baixa || x > c.alta); };
+
+export function pearson(xs, ys) {
+  const n = xs.length;
+  if (n < 2) return NaN;
+  const mx = media(xs), my = media(ys);
+  let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i < n; i++) { const a = xs[i] - mx, b = ys[i] - my; sxy += a * b; sxx += a * a; syy += b * b; }
+  return sxx && syy ? sxy / Math.sqrt(sxx * syy) : 0;
+}
+// Postos com empates pela média (para Spearman)
+export function postos(v) {
+  const idx = v.map((x, i) => [x, i]).sort((a, b) => a[0] - b[0]);
+  const p = Array(v.length);
+  for (let i = 0; i < idx.length;) {
+    let j = i;
+    while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++;
+    const r = (i + j) / 2 + 1;
+    for (let k = i; k <= j; k++) p[idx[k][1]] = r;
+    i = j + 1;
+  }
+  return p;
+}
+export const spearman = (xs, ys) => pearson(postos(xs), postos(ys));
+
+// Todas as medidas de uma lista, para as metas das bancadas e os painéis
+export function resumo(v) {
+  const q = quartis(v);
+  return { n: v.length, media: media(v), mediana: q.q2, q1: q.q1, q3: q.q3, iqr: q.q3 - q.q1, dp: dp(v),
+    amplitude: amplitude(v), min: Math.min(...v), max: Math.max(...v), 'media-mediana': media(v) - q.q2 };
+}
+
+// Arredonda para exibir (vírgula em PT)
+export function fmt(x, casas = 1, lang = 'pt') {
+  if (x == null || Number.isNaN(x)) return '—';
+  const s = (Math.round(x * 10 ** casas) / 10 ** casas).toFixed(casas).replace(/\.0+$|(\.\d*?)0+$/, '$1');
+  return lang === 'en' ? s : s.replace('.', ',');
+}
+// Lê um número digitado em PT ou EN ("12,5", "12.5", " 3 ")
+export function lerNumero(txt) {
+  const s = String(txt ?? '').trim().replace(/\s/g, '').replace(',', '.');
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+  return Number(s);
+}
+
+// ---------- metas ----------
+// Uma condição: { stat: 'media' | 'mediana' | 'dp' | 'iqr' | 'amplitude' | 'media-mediana' | 'r' | 'rho', op: '>=' | '<=' | '≈', valor, tol }
+export function cumpre(stats, cond) {
+  const x = stats[cond.stat];
+  if (x == null || Number.isNaN(x)) return false;
+  if (cond.op === '>=') return x >= cond.valor - 1e-9;
+  if (cond.op === '<=') return x <= cond.valor + 1e-9;
+  if (cond.op === '≈') return Math.abs(x - cond.valor) <= (cond.tol ?? 0.5) + 1e-9;
+  return false;
+}
+export const cumpreTodas = (stats, conds = []) => conds.every(c => cumpre(stats, c));
+
+// Valor esperado de uma resposta numérica: fixo ({ valor }) ou calculado dos dados ({ stat, valores }).
+export function valorEsperado(resp) {
+  if (resp.valor != null) return resp.valor;
+  const v = resp.valores || [];
+  const r = resumo(v);
+  if (resp.stat in r) return r[resp.stat];
+  if (resp.stat === 'proporcao') return resp.parte / resp.total;
+  return NaN;
+}
+// Confere um número digitado: tolerância absoluta (tol) em torno do esperado
+export function conferirNumero(txt, resp) {
+  const x = lerNumero(txt);
+  if (x == null) return { ok: false, motivo: 'invalido' };
+  const alvo = valorEsperado(resp);
+  const tol = resp.tol ?? 0.05;
+  if (Math.abs(x - alvo) <= tol + 1e-9) return { ok: true, x, alvo };
+  const erro = (resp.erros || []).find(e => Math.abs(x - e.valor) <= (e.tol ?? tol) + 1e-9);
+  return { ok: false, motivo: erro ? 'conhecido' : 'longe', erro, x, alvo };
+}
+
+// ---------- Reserva Avelã (população simulada do mundo 02) ----------
+// Grade de 10 × 10 parcelas. Linhas 0–3: bosque; 4–6: campo; 7–9: lago. A trilha corre pela última linha e sobe pela
+// primeira coluna. Perto da trilha há menos aves (as pessoas espantam), e o bosque tem mais aves que o campo e o lago.
+export const HABITATS = ['bosque', 'campo', 'lago'];
+export const habitatDa = linha => linha <= 3 ? 'bosque' : linha <= 6 ? 'campo' : 'lago';
+export const distTrilha = (linha, col) => Math.min(9 - linha, col);
+export function gerarReserva(semente = 7) {
+  const r = rng(semente);
+  const base = { bosque: 16, campo: 10, lago: 7 };
+  const parcelas = [];
+  for (let linha = 0; linha < 10; linha++) for (let col = 0; col < 10; col++) {
+    const hab = habitatDa(linha), d = distTrilha(linha, col);
+    const espanto = 0.35 + 0.65 * Math.min(1, d / 4);
+    const aves = Math.max(0, Math.round(base[hab] * espanto + normal(r) * 2.2));
+    parcelas.push({ i: parcelas.length, linha, col, hab, d, aves });
+  }
+  return parcelas;
+}
+export const mediaReal = parcelas => media(parcelas.map(p => p.aves));
+
+// Métodos de amostragem: cada um devolve índices das parcelas escolhidas
+export function amostrar(metodo, parcelas, n, r) {
+  if (metodo === 'conveniencia') {
+    // as n mais perto da trilha (empate: a ordem da caminhada, de baixo para cima)
+    return [...parcelas].sort((a, b) => a.d - b.d || b.linha - a.linha || a.col - b.col).slice(0, n).map(p => p.i);
+  }
+  if (metodo === 'estratificada') {
+    // proporcional ao tamanho de cada habitat, sorteando dentro de cada um
+    const grupos = HABITATS.map(h => parcelas.filter(p => p.hab === h));
+    const cotas = grupos.map(g => Math.floor(n * g.length / parcelas.length));
+    let falta = n - soma(cotas);
+    const ordemResto = grupos.map((g, k) => [n * g.length / parcelas.length - cotas[k], k]).sort((a, b) => b[0] - a[0]);
+    for (const [, k] of ordemResto) { if (!falta) break; cotas[k]++; falta--; }
+    return grupos.flatMap((g, k) => sortearSem(r, g.length, cotas[k]).map(j => g[j].i));
+  }
+  return sortearSem(r, parcelas.length, n).map(j => parcelas[j].i); // aleatória simples
+}
+export function estimar(parcelas, idx) { return media(idx.map(i => parcelas[i].aves)); }
+// Repete o mesmo plano muitas vezes: a distribuição das estimativas mostra viés (para onde puxa) e variação (quanto espalha)
+export function repetir(metodo, parcelas, n, vezes, semente) {
+  const r = rng(semente);
+  return Array.from({ length: vezes }, () => estimar(parcelas, amostrar(metodo, parcelas, n, r)));
+}
+
+// ---------- correlação ----------
+// Gera n pontos (x, y) com correlação perto de alvo; devolve também o r de verdade daquela nuvem
+export function nuvem(alvo, n, semente, { mx = 50, sx = 15, my = 50, sy = 15 } = {}) {
+  const r = rng(semente);
+  const pts = Array.from({ length: n }, () => {
+    const a = normal(r), b = normal(r);
+    return { x: mx + sx * a, y: my + sy * (alvo * a + Math.sqrt(Math.max(0, 1 - alvo * alvo)) * b) };
+  });
+  return { pts, r: pearson(pts.map(p => p.x), pts.map(p => p.y)) };
+}
+
+// ---------- calibração das previsões ----------
+// previsoes: lista de { conf: 1 | 2 | 3, certa: bool }. Devolve, por nível de certeza, quantas e quantas certas.
+export function calibracao(previsoes) {
+  const niveis = [1, 2, 3].map(conf => {
+    const l = previsoes.filter(p => p.conf === conf);
+    return { conf, total: l.length, certas: l.filter(p => p.certa).length };
+  });
+  const surpresas = previsoes.filter(p => p.conf === 3 && !p.certa).length;
+  return { niveis, surpresas, total: previsoes.length };
+}
+
+// ---------- nível e XP (como no Sepia.lab e no Mole.sql) ----------
+// 1 Reconhecer: concluiu, mas abriu algum exemplo resolvido; 2 Aplicar: sem exemplo; 3 Transferir: e resolveu a transferência sem exemplo.
+export function nivel(reg, totalEtapas) {
+  if (!reg || !reg.concluida) return 0;
+  const etapas = Object.values(reg.etapas || {});
+  if (etapas.length < totalEtapas) return 0;
+  if (etapas.some(e => e.demo)) return 1;
+  return reg.transf && !reg.transf.demo ? 3 : 2;
+}
+export function xp(reg) {
+  if (!reg) return 0;
+  return Object.keys(reg.etapas || {}).length * 10 + (reg.transf ? 20 : 0);
+}

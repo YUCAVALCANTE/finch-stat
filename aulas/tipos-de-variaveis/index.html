@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Tipos de variáveis em estatística: aula grátis com exercícios · Finch.stat</title>
+<meta name="description" content="Aprenda a diferença entre variável quantitativa (discreta e contínua) e qualitativa (nominal e ordinal), o que é unidade de observação e por que dado ausente não é zero, praticando com fichas de campo.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/tipos-de-variaveis/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tipos de variáveis em estatística: aula grátis com exercícios">
+<meta property="og:description" content="Aprenda a diferença entre variável quantitativa (discreta e contínua) e qualitativa (nominal e ordinal), o que é unidade de observação e por que dado ausente não é zero, praticando com fichas de campo.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/tipos-de-variaveis/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Tipos de variáveis em estatística: aula grátis com exercícios",
+  "description": "Aprenda a diferença entre variável quantitativa (discreta e contínua) e qualitativa (nominal e ordinal), o que é unidade de observação e por que dado ausente não é zero, praticando com fichas de campo.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/tipos-de-variaveis/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Unidade de observação",
+   "Variável",
+   "Quantitativa",
+   "Qualitativa",
+   "Dado ausente"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Tipos de variáveis em estatística",
+    "item": "https://yucavalcante.com/finch-stat/aulas/tipos-de-variaveis/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../jogar/#/licao/fichas-da-bruma">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../#ementa">Mundo 01 · <span lang="en">Field Notes</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 01 · Perguntas, variáveis e dados ausentes</p>
+    <h1>Tipos de variáveis em estatística: aula grátis com exercícios</h1>
+    <p class="lead">Aprenda a diferença entre variável quantitativa (discreta e contínua) e qualitativa (nominal e ordinal), o que é unidade de observação e por que dado ausente não é zero, praticando com fichas de campo.</p>
+    <p><a class="cta" href="../../jogar/#/licao/fichas-da-bruma">Praticar esta aula jogando: “As fichas da Bruma”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Antes de qualquer conta, a estatística pergunta: <strong>de quem</strong> é cada linha e <strong>o que</strong> foi medido em cada coluna?</p>
+      <p>Cada linha da ficha é uma <strong>unidade de observação</strong>: aqui, uma ave capturada e solta. Cada coluna é uma <strong>variável</strong>, algo que muda de uma unidade para outra. Algumas variáveis são quantidades, com as quais faz sentido fazer contas (<strong>quantitativas</strong>). Outras são categorias, rótulos (<strong>qualitativas</strong>). E quando uma medida não foi feita, a célula fica vazia: é um <strong>dado ausente</strong>, e ausente não é zero.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Unidade de observação</dt><dd><p>Quem ou o que fornece cada linha de dados.</p><p class="ex"><span>No dia a dia:</span> Numa lista de chamada, cada aluno.</p><p class="ex"><span>Na reserva:</span> Cada ave anilhada na ficha da Bruma.</p></dd></div>
+        <div class="termo"><dt>Variável</dt><dd><p>Uma característica que muda de uma unidade para outra.</p><p class="ex"><span>No dia a dia:</span> Altura, cor dos olhos, cidade onde nasceu.</p><p class="ex"><span>Na reserva:</span> Massa, espécie, plumagem.</p></dd></div>
+        <div class="termo"><dt>Quantitativa</dt><dd><p>Variável que é uma quantidade. <strong>Discreta</strong> quando se conta (0, 1, 2…); <strong>contínua</strong> quando se mede e pode ter casas decimais.</p><p class="ex"><span>No dia a dia:</span> Irmãos (discreta), altura em cm (contínua).</p><p class="ex"><span>Na reserva:</span> Ovos no ninho (discreta), asa em mm (contínua).</p></dd></div>
+        <div class="termo"><dt>Qualitativa</dt><dd><p>Variável que é uma categoria. <strong>Ordinal</strong> quando as categorias têm uma ordem natural; <strong>nominal</strong> quando não têm.</p><p class="ex"><span>No dia a dia:</span> Tamanho da camiseta P, M, G (ordinal); time do coração (nominal).</p><p class="ex"><span>Na reserva:</span> Plumagem ruim, regular, boa (ordinal); espécie (nominal).</p></dd></div>
+        <div class="termo"><dt>Dado ausente</dt><dd><p>Uma medida que não foi feita ou se perdeu. Fica vazia e <strong>não vale zero</strong>.</p><p class="ex"><span>No dia a dia:</span> Quem pulou uma pergunta da prova não tirou zero naquela pergunta por ter errado: simplesmente não respondeu.</p><p class="ex"><span>Na reserva:</span> A balança quebrou e duas aves ficaram sem pesar.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Uma linha da ficha: <strong>A-1041 · tentilhão · 22 g · asa 78,5 mm · plumagem boa · 4 ovos</strong>. Vamos classificar cada coluna.</p>
+      <ol>
+        <li>A linha inteira fala de <strong>uma ave</strong>: essa é a unidade de observação.</li>
+        <li><strong>Espécie</strong> é um rótulo sem ordem (tentilhão não é “mais” que chapim): qualitativa nominal.</li>
+        <li><strong>Plumagem</strong> é categoria, mas tem ordem (ruim &lt; regular &lt; boa): qualitativa ordinal.</li>
+        <li><strong>Massa</strong> e <strong>asa</strong> são medidas com régua ou balança e podem ter decimais: quantitativas contínuas. <strong>Ovos</strong> se contam: quantitativa discreta.</li>
+        <li>A <strong>anilha</strong> A-1041 só identifica a ave. Mesmo que fosse um número, seria um rótulo: qualitativa nominal.</li>
+      </ol>
+      <p class="conclusao">Teste rápido para números: faz sentido tirar a média? Média de ovos, sim. Média de número de anilha, não. Então anilha é rótulo.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Antes de calcular: o que é cada linha (unidade) e o que cada coluna mede (variável). Conta-se → discreta; mede-se → contínua; rótulo → nominal ou ordinal. Número usado como rótulo não vira média. Ausente não é zero.</p>
+      <ul>
+        <li>Primeira pergunta diante de uma tabela: o que é cada linha? Essa é a unidade de observação.</li>
+        <li>Conta-se → quantitativa discreta. Mede-se → quantitativa contínua. Rótulo com ordem → ordinal; sem ordem → nominal.</li>
+        <li>Dado ausente não é zero. Calcule com o que foi medido e diga quantos faltaram.</li>
+        <li>Número não garante variável quantitativa: estrelas e CEP são categorias.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../jogar/#/licao/fichas-da-bruma">Jogar “As fichas da Bruma”</a> <a class="cta fantasma" href="../../jogar/">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Types of variables in statistics: free lesson with exercises</summary>
+      <div>
+        <p>Learn the difference between quantitative (discrete and continuous) and qualitative (nominal and ordinal) variables, what a unit of observation is and why missing data is not zero, practising with field sheets.</p>
+        <p>Before any calculation, statistics asks: <strong>who</strong> is each row about, and <strong>what</strong> was measured in each column?</p>
+        <p>Each row of the sheet is a <strong>unit of observation</strong>: here, one bird caught and released. Each column is a <strong>variable</strong>, something that changes from one unit to another. Some variables are amounts you can sensibly calculate with (<strong>quantitative</strong>). Others are categories, labels (<strong>qualitative</strong>). And when a measurement wasn&#x27;t taken, the cell is empty: it is <strong>missing data</strong>, and missing is not zero.</p>
+        <p class="regra">Before calculating: what each row is (unit) and what each column measures (variable). Counted → discrete; measured → continuous; label → nominal or ordinal. A number used as a label doesn&#x27;t get averaged. Missing is not zero.</p>
+        <p><a href="../../jogar/?lang=en#/licao/fichas-da-bruma">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li aria-current="page"><span>Mundo 01 · Tipos de variáveis em estatística</span></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+      </ol>
+      <p><a href="../../#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

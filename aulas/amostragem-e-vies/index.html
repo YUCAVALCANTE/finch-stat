@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Amostra aleatória, amostra por conveniência e viés: aula grátis interativa · Finch.stat</title>
+<meta name="description" content="Colete amostras num mapa simulado e veja por que a amostra por conveniência erra sempre para o mesmo lado (viés de seleção) e a aleatória simples não. Aula de estatística grátis.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/amostragem-e-vies/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Amostra aleatória, amostra por conveniência e viés: aula grátis interativa">
+<meta property="og:description" content="Colete amostras num mapa simulado e veja por que a amostra por conveniência erra sempre para o mesmo lado (viés de seleção) e a aleatória simples não. Aula de estatística grátis.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/amostragem-e-vies/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Amostra aleatória, amostra por conveniência e viés: aula grátis interativa",
+  "description": "Colete amostras num mapa simulado e veja por que a amostra por conveniência erra sempre para o mesmo lado (viés de seleção) e a aleatória simples não. Aula de estatística grátis.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/amostragem-e-vies/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Amostra aleatória simples",
+   "Amostra por conveniência",
+   "Viés de seleção",
+   "Estimativa"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Amostra aleatória, amostra por conveniência e viés",
+    "item": "https://yucavalcante.com/finch-stat/aulas/amostragem-e-vies/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../jogar/#/licao/censo-ou-amostra">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../#ementa">Mundo 02 · <span lang="en">Survey</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 02 · Amostragem e viés</p>
+    <h1>Amostra aleatória, amostra por conveniência e viés: aula grátis interativa</h1>
+    <p class="lead">Colete amostras num mapa simulado e veja por que a amostra por conveniência erra sempre para o mesmo lado (viés de seleção) e a aleatória simples não. Aula de estatística grátis.</p>
+    <p><a class="cta" href="../../jogar/#/licao/censo-ou-amostra">Praticar esta aula jogando: “Pela trilha ou por sorteio?”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Contar tudo (<strong>censo</strong>) é caro. Uma <strong>amostra</strong> bem planejada responde quase igual, gastando bem menos. Mas o <strong>jeito de escolher</strong> importa mais que a quantidade.</p>
+      <p>Se escolhemos o que é mais fácil de alcançar (<strong>amostra por conveniência</strong>), as escolhas podem puxar o resultado <strong>sempre para o mesmo lado</strong>: isso é <strong>viés de seleção</strong>. Num <strong>sorteio</strong> (<strong>amostra aleatória simples</strong>), cada parcela tem a mesma chance. O resultado erra um pouco, mas para cima ou para baixo, sem preferência.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Amostra aleatória simples</dt><dd><p>Sorteio em que todo membro da população tem a mesma chance de entrar.</p><p class="ex"><span>No dia a dia:</span> Sortear nomes de um saco com todos os nomes.</p><p class="ex"><span>Na reserva:</span> Sortear 10 das 100 parcelas.</p></dd></div>
+        <div class="termo"><dt>Amostra por conveniência</dt><dd><p>Escolher quem está mais fácil de alcançar.</p><p class="ex"><span>No dia a dia:</span> Entrevistar só quem passa na porta da sua casa.</p><p class="ex"><span>Na reserva:</span> Contar só as parcelas na beira da trilha.</p></dd></div>
+        <div class="termo"><dt>Viés de seleção</dt><dd><p>Erro que puxa sempre para o mesmo lado porque o jeito de escolher favorece um tipo de unidade.</p><p class="ex"><span>No dia a dia:</span> Pesquisa de academia feita só com quem treina todo dia.</p><p class="ex"><span>Na reserva:</span> A trilha espanta as aves, então as parcelas da beira têm menos aves.</p></dd></div>
+        <div class="termo"><dt>Estimativa</dt><dd><p>O valor calculado na amostra para tentar acertar o parâmetro.</p><p class="ex"><span>No dia a dia:</span> Provar uma colherada para estimar o sal da panela inteira.</p><p class="ex"><span>Na reserva:</span> A média de aves nas parcelas contadas.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Num prédio de 200 apartamentos, queremos a média de livros por casa. Duas ideias: perguntar a quem está na biblioteca do prédio, ou sortear 20 apartamentos pela lista do porteiro.</p>
+      <ol>
+        <li>Quem está na biblioteca provavelmente gosta de ler: a média vai sair <strong>alta demais</strong>. Isso não melhora com mais gente da biblioteca.</li>
+        <li>O sorteio dá a mesma chance a quem lê muito e a quem não lê. Às vezes sai um pouco acima, às vezes um pouco abaixo.</li>
+      </ol>
+      <p class="conclusao">Sorteio não garante a amostra perfeita. Garante que os erros não têm lado preferido.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">O jeito de escolher importa mais que a quantidade. Conveniência tende a ter viés (erra sempre para o mesmo lado). Sorteio erra um pouco, para os dois lados. Para comparar planos, repita cada um muitas vezes: viés é para onde a nuvem puxa; variação é o quanto ela espalha.</p>
+      <ul>
+        <li>O que é fácil de alcançar raramente representa o todo.</li>
+        <li>O sorteio erra um pouco, mas sem lado preferido.</li>
+        <li>Viés é errar sempre para o mesmo lado; variação é espalhar. Um plano pode ter pouca variação e muito viés.</li>
+        <li>Amostra que se escolhe sozinha é conveniência: o tamanho não corrige.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../jogar/#/licao/censo-ou-amostra">Jogar “Pela trilha ou por sorteio?”</a> <a class="cta fantasma" href="../../jogar/">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Random sample, convenience sample and bias: free interactive lesson</summary>
+      <div>
+        <p>Collect samples on a simulated map and see why a convenience sample always misses in the same direction (selection bias) while a simple random sample doesn&#x27;t. Free statistics lesson.</p>
+        <p>Counting everything (a <strong>census</strong>) is expensive. A well-planned <strong>sample</strong> answers almost as well for much less. But <strong>how you choose</strong> matters more than how many.</p>
+        <p>If we choose what&#x27;s easiest to reach (a <strong>convenience sample</strong>), the choices can pull the result <strong>always the same way</strong>: that&#x27;s <strong>selection bias</strong>. In a <strong>lottery</strong> (a <strong>simple random sample</strong>), every plot has the same chance. The result misses a little, but up or down, with no preference.</p>
+        <p class="regra">How you choose matters more than how many. Convenience tends to be biased (always misses the same way). A random draw misses a little, both ways. To compare plans, repeat each many times: bias is where the cloud pulls; variation is how much it spreads.</p>
+        <p><a href="../../jogar/?lang=en#/licao/censo-ou-amostra">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li aria-current="page"><span>Mundo 02 · Amostra aleatória, amostra por conveniência e viés</span></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+      </ol>
+      <p><a href="../../#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

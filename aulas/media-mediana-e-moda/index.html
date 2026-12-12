@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Média, mediana e moda: diferença e quando usar cada uma (aula grátis) · Finch.stat</title>
+<meta name="description" content="Arraste pontos e veja ao vivo como um valor atípico puxa a média e quase não mexe na mediana. Aprenda a calcular média, mediana e moda e quando usar cada medida de centro.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/media-mediana-e-moda/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Média, mediana e moda: diferença e quando usar cada uma (aula grátis)">
+<meta property="og:description" content="Arraste pontos e veja ao vivo como um valor atípico puxa a média e quase não mexe na mediana. Aprenda a calcular média, mediana e moda e quando usar cada medida de centro.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/media-mediana-e-moda/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Média, mediana e moda: diferença e quando usar cada uma (aula grátis)",
+  "description": "Arraste pontos e veja ao vivo como um valor atípico puxa a média e quase não mexe na mediana. Aprenda a calcular média, mediana e moda e quando usar cada medida de centro.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/media-mediana-e-moda/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Média",
+   "Mediana",
+   "Moda",
+   "Valor atípico",
+   "Assimetria"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Média, mediana e moda",
+    "item": "https://yucavalcante.com/finch-stat/aulas/media-mediana-e-moda/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../jogar/#/licao/o-centro-que-engana">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../#ementa">Mundo 03 · <span lang="en">Shape</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 03 · Centro, dispersão e boxplots</p>
+    <h1>Média, mediana e moda: diferença e quando usar cada uma (aula grátis)</h1>
+    <p class="lead">Arraste pontos e veja ao vivo como um valor atípico puxa a média e quase não mexe na mediana. Aprenda a calcular média, mediana e moda e quando usar cada medida de centro.</p>
+    <p><a class="cta" href="../../jogar/#/licao/o-centro-que-engana">Praticar esta aula jogando: “O centro que engana”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>A <strong>média</strong> é o ponto de equilíbrio: some tudo e divida pela quantidade. A <strong>mediana</strong> é o valor do meio da lista <strong>ordenada</strong>: metade fica abaixo, metade acima. A <strong>moda</strong> é o valor mais frequente.</p>
+      <p>Com dados simétricos, média e mediana ficam juntas. Quando há valores muito grandes de um lado (<strong>assimetria</strong>, ou um <strong>valor atípico</strong>), a média é puxada para lá e a mediana quase não se mexe.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Média</dt><dd><p>Soma de todos os valores dividida pela quantidade. É o ponto de equilíbrio do gráfico.</p><p class="ex"><span>No dia a dia:</span> Nota final = soma das provas ÷ número de provas.</p><p class="ex"><span>Na reserva:</span> Ovos: 2, 3, 3, 4, 8 → 20 ÷ 5 = 4.</p></dd></div>
+        <div class="termo"><dt>Mediana</dt><dd><p>O valor do meio depois de <strong>ordenar</strong>. Com quantidade par, a média dos dois do meio.</p><p class="ex"><span>No dia a dia:</span> Numa fila por altura, a altura de quem está no meio.</p><p class="ex"><span>Na reserva:</span> 2, 3, <strong>3</strong>, 4, 8 → mediana 3.</p></dd></div>
+        <div class="termo"><dt>Moda</dt><dd><p>O valor que mais aparece. Pode haver mais de uma, ou nenhuma.</p><p class="ex"><span>No dia a dia:</span> O tamanho de sapato mais vendido.</p><p class="ex"><span>Na reserva:</span> 2, <strong>3</strong>, <strong>3</strong>, 4, 8 → moda 3.</p></dd></div>
+        <div class="termo"><dt>Valor atípico</dt><dd><p>Um valor muito distante dos demais. Pode ser erro de anotação ou um caso raro de verdade: investigue antes de apagar.</p><p class="ex"><span>No dia a dia:</span> Um bilionário numa sala de professores.</p><p class="ex"><span>Na reserva:</span> Um ninho coletivo com 15 ovos.</p></dd></div>
+        <div class="termo"><dt>Assimetria</dt><dd><p>Quando os dados se estendem mais para um lado. A média vai junto com a cauda longa.</p><p class="ex"><span>No dia a dia:</span> Salários: muitos ganham pouco, poucos ganham muito.</p><p class="ex"><span>Na reserva:</span> Muitos ninhos com 3 ou 4 ovos e alguns poucos com muitos.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Ovos em 5 ninhos: <strong>2, 3, 3, 4, 8</strong>. Mexa nos pontos à vontade e veja média e mediana se mexerem.</p>
+      <ol>
+        <li>Média: 2 + 3 + 3 + 4 + 8 = 20; 20 ÷ 5 = <strong>4</strong>.</li>
+        <li>Mediana: a lista já está em ordem; o do meio (3º de 5) é <strong>3</strong>.</li>
+        <li>Moda: o 3 aparece duas vezes, então a moda é <strong>3</strong>.</li>
+        <li>O ninho com 8 puxa a média para cima: ela fica maior que a de quase todos os ninhos.</li>
+      </ol>
+      <p class="conclusao">Média e mediana respondem perguntas diferentes. A média reparte o total igualmente; a mediana diz o valor típico do meio.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Média = soma ÷ quantidade (ponto de equilíbrio). Mediana = o do meio, depois de ordenar. Moda = o mais frequente. Valor atípico e assimetria puxam a média; a mediana resiste. Relate as duas e mostre o gráfico.</p>
+      <ul>
+        <li>Um valor extremo puxa a média; a mediana resiste.</li>
+        <li>Dá para mudar muito a média sem mexer na mediana. Por isso, olhe sempre as duas (e o gráfico).</li>
+        <li>Mediana: ordene primeiro, depois pegue o do meio. Valor atípico se investiga; não se apaga só porque atrapalha.</li>
+        <li>Com um valor atípico, a mediana descreve o caso típico; a média pode enganar.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../jogar/#/licao/o-centro-que-engana">Jogar “O centro que engana”</a> <a class="cta fantasma" href="../../jogar/">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Mean, median and mode: the difference and when to use each (free lesson)</summary>
+      <div>
+        <p>Drag points and watch live how an outlier pulls the mean and barely moves the median. Learn to calculate mean, median and mode and when to use each measure of centre.</p>
+        <p>The <strong>mean</strong> is the balance point: add everything and divide by how many. The <strong>median</strong> is the middle value of the <strong>sorted</strong> list: half below, half above. The <strong>mode</strong> is the most frequent value.</p>
+        <p>With symmetric data, mean and median sit together. When there are very large values on one side (<strong>skew</strong>, or an <strong>outlier</strong>), the mean gets pulled that way and the median barely moves.</p>
+        <p class="regra">Mean = sum ÷ count (balance point). Median = the middle one, after sorting. Mode = the most frequent. Outliers and skew pull the mean; the median resists. Report both and show the chart.</p>
+        <p><a href="../../jogar/?lang=en#/licao/o-centro-que-engana">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li aria-current="page"><span>Mundo 03 · Média, mediana e moda</span></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+      </ol>
+      <p><a href="../../#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

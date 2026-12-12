@@ -1,0 +1,737 @@
+{
+ "id": "a-pergunta-certa",
+ "mundo": "01",
+ "quem": "atlas",
+ "titulo": {
+  "pt": "A pergunta certa",
+  "en": "The right question"
+ },
+ "seo": {
+  "slug": "populacao-e-amostra",
+  "titulo": {
+   "pt": "População e amostra, parâmetro e estatística: aula grátis",
+   "en": "Population and sample, parameter and statistic: free lesson"
+  },
+  "descricao": {
+   "pt": "Entenda o que é uma pergunta estatística, a diferença entre população e amostra, parâmetro e estatística, e por que cada amostra dá um resultado um pouco diferente.",
+   "en": "Understand what a statistical question is, the difference between population and sample, parameter and statistic, and why each sample gives a slightly different result."
+  }
+ },
+ "abertura": {
+  "pt": "Atlas, do conselho, chega com uma lista de perguntas para a equipe. Algumas se respondem olhando uma ficha; outras pedem uma investigação inteira. O primeiro trabalho é separar umas das outras e dizer, para cada uma, sobre quem queremos concluir.",
+  "en": "Atlas, from the council, arrives with a list of questions for the team. Some can be answered by looking at one sheet; others need a whole investigation. The first job is to tell them apart and say, for each, who we want to draw conclusions about."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Uma **pergunta estatística** espera respostas que **variam** e precisa de dados para ser respondida. “Quanto pesa a ave A-1041?” tem uma resposta só. “Quanto pesam os tentilhões da reserva?” espera variação: uns pesam mais, outros menos.",
+    "en": "A **statistical question** expects answers that **vary** and needs data to be answered. “How much does bird A-1041 weigh?” has a single answer. “How much do the reserve's finches weigh?” expects variation: some weigh more, some less."
+   },
+   {
+    "pt": "Antes de coletar, declare a **população**: todos sobre quem você quer concluir. Quase nunca dá para observar todos, então observamos uma **amostra**. O número que descreve a população (desconhecido) é um **parâmetro**; o número calculado na amostra é uma **estatística**, e ele muda de amostra para amostra.",
+    "en": "Before collecting, state the **population**: everyone you want to draw conclusions about. You can almost never observe them all, so you observe a **sample**. The number describing the population (unknown) is a **parameter**; the number calculated from the sample is a **statistic**, and it changes from sample to sample."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Pergunta estatística",
+     "en": "Statistical question"
+    },
+    "def": {
+     "pt": "Pergunta que espera respostas variadas e só se responde com dados.",
+     "en": "A question that expects varied answers and can only be answered with data."
+    },
+    "dia": {
+     "pt": "“Quanto tempo os alunos dormem?” (varia de aluno para aluno).",
+     "en": "“How long do students sleep?” (varies from student to student)."
+    },
+    "reserva": {
+     "pt": "“Quantos ovos têm os ninhos do bosque?”",
+     "en": "“How many eggs do woodland nests have?”"
+    }
+   },
+   {
+    "termo": {
+     "pt": "População",
+     "en": "Population"
+    },
+    "def": {
+     "pt": "Todo o grupo sobre o qual queremos concluir.",
+     "en": "The whole group we want to draw conclusions about."
+    },
+    "dia": {
+     "pt": "Todos os eleitores do país.",
+     "en": "All the country's voters."
+    },
+    "reserva": {
+     "pt": "Todos os tentilhões da reserva neste ano.",
+     "en": "All the reserve's finches this year."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Amostra",
+     "en": "Sample"
+    },
+    "def": {
+     "pt": "A parte da população que realmente observamos.",
+     "en": "The part of the population we actually observe."
+    },
+    "dia": {
+     "pt": "As 1.000 pessoas entrevistadas numa pesquisa.",
+     "en": "The 1,000 people interviewed in a poll."
+    },
+    "reserva": {
+     "pt": "As 30 aves que caíram na rede.",
+     "en": "The 30 birds caught in the net."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Censo",
+     "en": "Census"
+    },
+    "def": {
+     "pt": "Observar a população inteira.",
+     "en": "Observing the whole population."
+    },
+    "dia": {
+     "pt": "O recenseamento que visita todas as casas.",
+     "en": "The national census visiting every home."
+    },
+    "reserva": {
+     "pt": "Contar as aves de todas as parcelas.",
+     "en": "Counting the birds in every plot."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Parâmetro e estatística",
+     "en": "Parameter and statistic"
+    },
+    "def": {
+     "pt": "**Parâmetro** é um número da população (fixo, quase sempre desconhecido). **Estatística** é o número calculado na amostra (varia de amostra para amostra).",
+     "en": "A **parameter** is a number about the population (fixed, usually unknown). A **statistic** is the number calculated from the sample (varies from sample to sample)."
+    },
+    "dia": {
+     "pt": "A altura média de todos os brasileiros (parâmetro) e a de 500 medidos (estatística).",
+     "en": "The average height of everyone in the country (parameter) and of 500 measured (statistic)."
+    },
+    "reserva": {
+     "pt": "A massa média de todos os tentilhões e a das 30 aves da rede.",
+     "en": "The average mass of all finches and of the 30 netted birds."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Atlas pergunta: **“As aves do lago estão mais leves este ano?”** Vamos montar a investigação.",
+    "en": "Atlas asks: **“Are the lake birds lighter this year?”** Let's set up the investigation."
+   },
+   "passos": [
+    {
+     "pt": "É estatística? Sim: as massas variam de ave para ave, e precisamos de dados.",
+     "en": "Is it statistical? Yes: masses vary from bird to bird, and we need data."
+    },
+    {
+     "pt": "População: **todas as aves do lago neste ano**. Unidade: uma ave. Variável: massa (g).",
+     "en": "Population: **all lake birds this year**. Unit: one bird. Variable: mass (g)."
+    },
+    {
+     "pt": "Amostra: as 30 aves capturadas na rede em uma semana.",
+     "en": "Sample: the 30 birds caught in the net in one week."
+    },
+    {
+     "pt": "Parâmetro: a massa média de **todas** as aves do lago (não sabemos). Estatística: a massa média das **30** (calculamos).",
+     "en": "Parameter: the average mass of **all** lake birds (unknown). Statistic: the average mass of the **30** (we calculate it)."
+    }
+   ],
+   "conclusao": {
+    "pt": "A estatística é a nossa janela para o parâmetro. Uma janela boa depende de como a amostra foi escolhida (é o assunto do Mundo 02).",
+    "en": "The statistic is our window onto the parameter. A good window depends on how the sample was chosen (that's World 02's topic)."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Qual destas é uma pergunta estatística?",
+    "en": "Which of these is a statistical question?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Que altura tem a torre de observação?",
+      "en": "How tall is the observation tower?"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A torre tem uma altura só. Não há variação.",
+      "en": "The tower has a single height. No variation."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Quantos minutos os visitantes costumam ficar na reserva?",
+      "en": "How many minutes do visitors usually stay at the reserve?"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: cada visitante fica um tempo diferente, e a resposta vem de dados.",
+      "en": "Right: each visitor stays a different time, and the answer comes from data."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Em que ano a reserva foi criada?",
+      "en": "What year was the reserve created?"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É um fato com uma resposta só.",
+      "en": "It's a fact with a single answer."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "Separe a minha lista: quais são **perguntas estatísticas** (esperam variação e pedem dados) e quais se respondem com um único fato?",
+     "en": "Sort my list: which are **statistical questions** (expect variation and need data) and which are answered by a single fact?"
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "A lista do Atlas",
+     "en": "Atlas's list"
+    },
+    "categorias": [
+     {
+      "id": "e",
+      "texto": {
+       "pt": "Estatística",
+       "en": "Statistical"
+      }
+     },
+     {
+      "id": "n",
+      "texto": {
+       "pt": "Não estatística",
+       "en": "Not statistical"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Qual a massa da ave A-1047 hoje?",
+       "en": "What is bird A-1047's mass today?"
+      },
+      "certa": "n",
+      "fb": {
+       "pt": "Uma ave, um dia: é uma medida só.",
+       "en": "One bird, one day: it's a single measurement."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Quanto variam as massas dos tentilhões no inverno?",
+       "en": "How much do finch masses vary in winter?"
+      },
+      "certa": "e",
+      "fb": {
+       "pt": "A própria pergunta fala de variação entre aves.",
+       "en": "The question itself is about variation between birds."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Quantas parcelas tem o mapa da reserva?",
+       "en": "How many plots are on the reserve map?"
+      },
+      "certa": "n",
+      "fb": {
+       "pt": "O mapa tem um número fixo de parcelas: basta contar uma vez.",
+       "en": "The map has a fixed number of plots: you just count once."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os ninhos do bosque costumam ter mais ovos que os do campo?",
+       "en": "Do woodland nests usually have more eggs than meadow nests?"
+      },
+      "certa": "e",
+      "fb": {
+       "pt": "Cada ninho tem uma quantidade; comparar grupos exige dados de muitos ninhos.",
+       "en": "Each nest has its own number; comparing groups needs data from many nests."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Em que horário as aves mais cantam?",
+       "en": "At what time of day do birds sing most?"
+      },
+      "certa": "e",
+      "fb": {
+       "pt": "O canto varia entre aves e dias; só dá para responder observando muitas manhãs e tardes.",
+       "en": "Singing varies between birds and days; you can only answer by observing many mornings and afternoons."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Que dia a reserva abriu ao público?",
+       "en": "What day did the reserve open to the public?"
+      },
+      "certa": "n",
+      "fb": {
+       "pt": "É um fato histórico com uma resposta.",
+       "en": "It's a historical fact with one answer."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte: se eu perguntar para muitas aves (ou muitos dias), as respostas mudam?",
+     "en": "Ask: if I asked many birds (or many days), would the answers differ?"
+    },
+    {
+     "pt": "Uma ave em um dia, ou um fato do mapa, não varia.",
+     "en": "One bird on one day, or a fact about the map, doesn't vary."
+    },
+    {
+     "pt": "Exemplo resolvido: estatísticas → variação das massas, ovos por ninho, horário do canto. Não estatísticas → massa da A-1047, número de parcelas, dia da abertura.",
+     "en": "Worked example: statistical → variation in masses, eggs per nest, singing time. Not statistical → A-1047's mass, number of plots, opening day."
+    }
+   ],
+   "regra": {
+    "pt": "Pergunta estatística espera variação e se responde com dados de muitas unidades.",
+    "en": "A statistical question expects variation and is answered with data from many units."
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "O conselho quer saber **quanto tempo os visitantes passam na reserva em 2026**. Tília entrevistou 30 pessoas na saída, numa terça de março, e a média deu 51 minutos.",
+     "en": "The council wants to know **how long visitors spend at the reserve in 2026**. Tília interviewed 30 people at the exit on a Tuesday in March, and the average was 51 minutes."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual é a **população** desta pergunta?",
+     "en": "What is the **population** for this question?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "As 30 pessoas entrevistadas",
+       "en": "The 30 people interviewed"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Essas são a amostra: quem foi observado. A pergunta é sobre mais gente.",
+       "en": "They're the sample: who was observed. The question is about more people."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Todos os visitantes da reserva em 2026",
+       "en": "All the reserve's visitors in 2026"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. É sobre eles que o conselho quer concluir; as 30 são a amostra.",
+       "en": "Right. That's who the council wants to conclude about; the 30 are the sample."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os visitantes de terça-feira",
+       "en": "Tuesday visitors"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Tília só foi numa terça, mas a pergunta é sobre o ano todo. (E isso já levanta uma dúvida: terça representa o fim de semana?)",
+       "en": "Tília only went on a Tuesday, but the question is about the whole year. (Which already raises a doubt: does Tuesday represent weekends?)"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os moradores da cidade",
+       "en": "The town's residents"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Nem todo morador visita a reserva, e há visitantes de fora.",
+       "en": "Not every resident visits, and some visitors come from elsewhere."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Leia de novo a pergunta do conselho: sobre quem ela fala?",
+     "en": "Reread the council's question: who is it about?"
+    },
+    {
+     "pt": "A população é o grupo inteiro; a amostra é quem foi observado.",
+     "en": "The population is the whole group; the sample is who was observed."
+    },
+    {
+     "pt": "Exemplo resolvido: população = todos os visitantes de 2026; amostra = as 30 pessoas; estatística = 51 minutos.",
+     "en": "Worked example: population = all 2026 visitors; sample = the 30 people; statistic = 51 minutes."
+    }
+   ],
+   "regra": {
+    "pt": "População é sobre quem se quer concluir; amostra é quem foi observado.",
+    "en": "The population is who you want to conclude about; the sample is who was observed."
+   }
+  },
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Voltei mais dois dias e entrevistei outras 30 pessoas em cada um. Mesma reserva, mesmo questionário.",
+     "en": "I went back on two more days and interviewed another 30 people each time. Same reserve, same questionnaire."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "A média de minutos nos outros dois dias vai dar 51 de novo?",
+     "en": "Will the average minutes on the other two days be 51 again?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, exatamente 51",
+      "en": "Yes, exactly 51"
+     },
+     {
+      "pt": "Perto de 51, mas provavelmente diferente",
+      "en": "Close to 51, but probably different"
+     },
+     {
+      "pt": "Muito longe de 51",
+      "en": "Far from 51"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Cada dia pega pessoas diferentes. As médias ficam parecidas, mas não iguais: isso é a **variação amostral**.",
+     "en": "Each day picks different people. The averages are similar but not equal: that's **sampling variation**."
+    }
+   },
+   "bancada": {
+    "tipo": "comparar",
+    "titulo": {
+     "pt": "Três amostras da mesma população",
+     "en": "Three samples from the same population"
+    },
+    "eixo": {
+     "pt": "minutos na reserva",
+     "en": "minutes at the reserve"
+    },
+    "min": 0,
+    "max": 80,
+    "campos": [
+     "media",
+     "mediana",
+     "dp"
+    ],
+    "grupos": [
+     {
+      "rotulo": {
+       "pt": "Dia 1",
+       "en": "Day 1"
+      },
+      "valores": [
+       59,
+       66,
+       37,
+       36,
+       53,
+       72,
+       54,
+       32,
+       38,
+       48,
+       61,
+       48,
+       43,
+       45,
+       51,
+       38,
+       48,
+       52,
+       71,
+       48,
+       62,
+       34,
+       60,
+       51,
+       41,
+       48,
+       61,
+       44,
+       63,
+       69
+      ]
+     },
+     {
+      "rotulo": {
+       "pt": "Dia 2",
+       "en": "Day 2"
+      },
+      "valores": [
+       71,
+       71,
+       31,
+       53,
+       39,
+       61,
+       49,
+       52,
+       55,
+       40,
+       50,
+       39,
+       77,
+       42,
+       49,
+       24,
+       28,
+       37,
+       59,
+       59,
+       52,
+       40,
+       74,
+       34,
+       37,
+       55,
+       35,
+       52,
+       62,
+       48
+      ]
+     },
+     {
+      "rotulo": {
+       "pt": "Dia 3",
+       "en": "Day 3"
+      },
+      "valores": [
+       54,
+       49,
+       39,
+       10,
+       32,
+       48,
+       26,
+       41,
+       51,
+       67,
+       30,
+       41,
+       52,
+       56,
+       29,
+       74,
+       37,
+       64,
+       46,
+       54,
+       72,
+       58,
+       50,
+       35,
+       39,
+       29,
+       76,
+       27,
+       13,
+       71
+      ]
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Por que as três médias diferem, se a população é a mesma?",
+     "en": "Why do the three averages differ if the population is the same?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A Tília errou as contas em algum dia",
+       "en": "Tília made a calculation mistake on one day"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "As contas estão certas (veja a tabela). A diferença vem de outro lugar.",
+       "en": "The calculations are right (see the table). The difference comes from elsewhere."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Cada amostra pega pessoas diferentes, então a estatística varia",
+       "en": "Each sample picks different people, so the statistic varies"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Exatamente. O parâmetro (média de todos os visitantes) é um só; a estatística muda de amostra para amostra.",
+       "en": "Exactly. The parameter (average of all visitors) is one number; the statistic changes from sample to sample."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A população mudou de um dia para o outro",
+       "en": "The population changed from one day to the next"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A pergunta é sobre os visitantes de 2026; a população não muda entre terça e quinta.",
+       "en": "The question is about 2026 visitors; the population doesn't change between Tuesday and Thursday."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "As três listas têm as mesmas pessoas?",
+     "en": "Do the three lists contain the same people?"
+    },
+    {
+     "pt": "Pense no que é fixo (o parâmetro) e no que depende de quem caiu na amostra (a estatística).",
+     "en": "Think about what's fixed (the parameter) and what depends on who ended up in the sample (the statistic)."
+    },
+    {
+     "pt": "Exemplo resolvido: dia 1 deu 51,1; dia 2, 49,2; dia 3, 45,7. Pessoas diferentes → médias diferentes. É variação amostral, não erro.",
+     "en": "Worked example: day 1 gave 51.1; day 2, 49.2; day 3, 45.7. Different people → different averages. It's sampling variation, not a mistake."
+    }
+   ],
+   "regra": {
+    "pt": "A estatística varia de amostra para amostra; o parâmetro fica parado, mas é desconhecido.",
+    "en": "The statistic varies from sample to sample; the parameter stays put but is unknown."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Num caso fora da reserva: a diretora de uma escola quer saber **quanto os alunos da escola gastam por semana na cantina**. Ela perguntou a 25 alunos do 9º ano.",
+    "en": "A case outside the reserve: a school head wants to know **how much the school's students spend per week at the canteen**. She asked 25 Year 9 students."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual frase descreve bem a situação?",
+    "en": "Which sentence describes the situation well?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A população são os 25 alunos, e a média deles responde à pergunta",
+      "en": "The population is the 25 students, and their average answers the question"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Os 25 são a amostra. A pergunta é sobre a escola inteira.",
+      "en": "The 25 are the sample. The question is about the whole school."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A população são todos os alunos da escola; a amostra só do 9º ano pode não representá-los",
+      "en": "The population is all the school's students; a sample from Year 9 only may not represent them"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Alunos mais velhos podem gastar mais (ou menos). Como escolher a amostra é o próximo mundo.",
+      "en": "Right. Older students may spend more (or less). How to choose the sample is the next world."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não é uma pergunta estatística",
+      "en": "It isn't a statistical question"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É sim: cada aluno gasta um valor diferente, e a resposta vem de dados.",
+      "en": "It is: each student spends a different amount, and the answer comes from data."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Sobre quem a diretora quer concluir?",
+    "en": "Who does the head want to conclude about?"
+   },
+   {
+    "pt": "Os alunos do 9º ano são parecidos com os do 6º?",
+    "en": "Are Year 9 students like Year 6 students?"
+   },
+   {
+    "pt": "Exemplo resolvido: população = todos os alunos; amostra = 25 do 9º ano; risco = a amostra não representar as outras turmas.",
+    "en": "Worked example: population = all students; sample = 25 from Year 9; risk = the sample not representing other years."
+   }
+  ],
+  "regra": {
+   "pt": "Declare a população antes de coletar, e pergunte se a amostra se parece com ela.",
+   "en": "State the population before collecting, and ask whether the sample resembles it."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "finch",
+   "pergunta": {
+    "pt": "Uma pesquisa com 1.200 eleitores dá 38% para a candidata A. Esse 38% é…",
+    "en": "A poll of 1,200 voters gives candidate A 38%. That 38% is…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "um parâmetro",
+       "en": "a parameter"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Parâmetro seria a porcentagem entre todos os eleitores, que não conhecemos.",
+       "en": "The parameter would be the percentage among all voters, which we don't know."
+      }
+     },
+     {
+      "texto": {
+       "pt": "uma estatística",
+       "en": "a statistic"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: calculado na amostra de 1.200. Outra amostra daria um número um pouco diferente.",
+       "en": "Right: calculated from the sample of 1,200. Another sample would give a slightly different number."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Pergunta estatística espera variação. Declare a população (sobre quem concluir) e a unidade. A amostra é quem foi observado. Parâmetro é da população e fica parado; estatística é da amostra e varia de uma amostra para outra.",
+  "en": "A statistical question expects variation. State the population (who to conclude about) and the unit. The sample is who was observed. A parameter belongs to the population and stays put; a statistic belongs to the sample and varies from one sample to another."
+ }
+}

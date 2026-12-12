@@ -1,0 +1,69 @@
+{
+ "versao": 1,
+ "mundos": [
+  {
+   "numero": "01",
+   "nome": "Field Notes",
+   "tema": {
+    "pt": "Perguntas, variáveis e dados ausentes",
+    "en": "Questions, variables and missing data"
+   },
+   "resumo": {
+    "pt": "Organizar os registros da reserva: o que é cada linha, o que cada coluna mede e sobre quem queremos concluir.",
+    "en": "Organise the reserve's records: what each row is, what each column measures and who we want to conclude about."
+   },
+   "missoes": [
+    "fichas-da-bruma",
+    "a-pergunta-certa"
+   ]
+  },
+  {
+   "numero": "02",
+   "nome": "Survey",
+   "tema": {
+    "pt": "Amostragem e viés",
+    "en": "Sampling and bias"
+   },
+   "resumo": {
+    "pt": "Planejar um levantamento que represente os habitats, sem confundir quantidade com representatividade.",
+    "en": "Plan a survey that represents the habitats, without confusing quantity with representativeness."
+   },
+   "missoes": [
+    "censo-ou-amostra",
+    "mil-respostas"
+   ]
+  },
+  {
+   "numero": "03",
+   "nome": "Shape",
+   "tema": {
+    "pt": "Centro, dispersão e boxplots",
+    "en": "Centre, spread and boxplots"
+   },
+   "resumo": {
+    "pt": "Comparar distribuições justificando a medida de centro e a de dispersão.",
+    "en": "Compare distributions, justifying the measure of centre and of spread."
+   },
+   "missoes": [
+    "o-centro-que-engana",
+    "duas-estacoes"
+   ]
+  },
+  {
+   "numero": "04",
+   "nome": "Relations",
+   "tema": {
+    "pt": "Associação, correlação e confundimento",
+    "en": "Association, correlation and confounding"
+   },
+   "resumo": {
+    "pt": "Investigar a associação entre chuva e avistamentos sem afirmar causalidade.",
+    "en": "Investigate the association between rain and sightings without claiming causation."
+   },
+   "missoes": [
+    "adivinhe-a-correlacao",
+    "chuva-e-avistamentos"
+   ]
+  }
+ ]
+}

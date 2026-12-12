@@ -1,0 +1,593 @@
+{
+ "id": "censo-ou-amostra",
+ "mundo": "02",
+ "quem": "tilia",
+ "titulo": {
+  "pt": "Pela trilha ou por sorteio?",
+  "en": "By the trail or by lottery?"
+ },
+ "seo": {
+  "slug": "amostragem-e-vies",
+  "titulo": {
+   "pt": "Amostra aleatória, amostra por conveniência e viés: aula grátis interativa",
+   "en": "Random sample, convenience sample and bias: free interactive lesson"
+  },
+  "descricao": {
+   "pt": "Colete amostras num mapa simulado e veja por que a amostra por conveniência erra sempre para o mesmo lado (viés de seleção) e a aleatória simples não. Aula de estatística grátis.",
+   "en": "Collect samples on a simulated map and see why a convenience sample always misses in the same direction (selection bias) while a simple random sample doesn't. Free statistics lesson."
+  }
+ },
+ "abertura": {
+  "pt": "O conselho quer saber **quantas aves vivem, em média, em cada parcela** da reserva. Contar as 100 parcelas leva semanas. Tília propõe contar só algumas, mas como escolher?",
+  "en": "The council wants to know **how many birds live, on average, in each plot** of the reserve. Counting all 100 plots takes weeks. Tília suggests counting just some, but how should they be chosen?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Contar tudo (**censo**) é caro. Uma **amostra** bem planejada responde quase igual, gastando bem menos. Mas o **jeito de escolher** importa mais que a quantidade.",
+    "en": "Counting everything (a **census**) is expensive. A well-planned **sample** answers almost as well for much less. But **how you choose** matters more than how many."
+   },
+   {
+    "pt": "Se escolhemos o que é mais fácil de alcançar (**amostra por conveniência**), as escolhas podem puxar o resultado **sempre para o mesmo lado**: isso é **viés de seleção**. Num **sorteio** (**amostra aleatória simples**), cada parcela tem a mesma chance. O resultado erra um pouco, mas para cima ou para baixo, sem preferência.",
+    "en": "If we choose what's easiest to reach (a **convenience sample**), the choices can pull the result **always the same way**: that's **selection bias**. In a **lottery** (a **simple random sample**), every plot has the same chance. The result misses a little, but up or down, with no preference."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Amostra aleatória simples",
+     "en": "Simple random sample"
+    },
+    "def": {
+     "pt": "Sorteio em que todo membro da população tem a mesma chance de entrar.",
+     "en": "A draw in which every member of the population has the same chance of being picked."
+    },
+    "dia": {
+     "pt": "Sortear nomes de um saco com todos os nomes.",
+     "en": "Drawing names from a bag holding every name."
+    },
+    "reserva": {
+     "pt": "Sortear 10 das 100 parcelas.",
+     "en": "Drawing 10 of the 100 plots at random."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Amostra por conveniência",
+     "en": "Convenience sample"
+    },
+    "def": {
+     "pt": "Escolher quem está mais fácil de alcançar.",
+     "en": "Choosing whoever is easiest to reach."
+    },
+    "dia": {
+     "pt": "Entrevistar só quem passa na porta da sua casa.",
+     "en": "Interviewing only people passing your front door."
+    },
+    "reserva": {
+     "pt": "Contar só as parcelas na beira da trilha.",
+     "en": "Counting only the plots by the trail."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Viés de seleção",
+     "en": "Selection bias"
+    },
+    "def": {
+     "pt": "Erro que puxa sempre para o mesmo lado porque o jeito de escolher favorece um tipo de unidade.",
+     "en": "An error that always pulls the same way because the selection method favours one kind of unit."
+    },
+    "dia": {
+     "pt": "Pesquisa de academia feita só com quem treina todo dia.",
+     "en": "A gym survey done only with people who train daily."
+    },
+    "reserva": {
+     "pt": "A trilha espanta as aves, então as parcelas da beira têm menos aves.",
+     "en": "The trail scares birds away, so plots beside it have fewer birds."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Estimativa",
+     "en": "Estimate"
+    },
+    "def": {
+     "pt": "O valor calculado na amostra para tentar acertar o parâmetro.",
+     "en": "The value calculated from the sample to try to hit the parameter."
+    },
+    "dia": {
+     "pt": "Provar uma colherada para estimar o sal da panela inteira.",
+     "en": "Tasting one spoonful to estimate the salt in the whole pot."
+    },
+    "reserva": {
+     "pt": "A média de aves nas parcelas contadas.",
+     "en": "The average number of birds in the plots counted."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Num prédio de 200 apartamentos, queremos a média de livros por casa. Duas ideias: perguntar a quem está na biblioteca do prédio, ou sortear 20 apartamentos pela lista do porteiro.",
+    "en": "In a building with 200 flats, we want the average number of books per home. Two ideas: ask whoever is in the building's library, or draw 20 flats from the porter's list."
+   },
+   "passos": [
+    {
+     "pt": "Quem está na biblioteca provavelmente gosta de ler: a média vai sair **alta demais**. Isso não melhora com mais gente da biblioteca.",
+     "en": "People in the library probably like reading: the average will come out **too high**. More library people won't fix that."
+    },
+    {
+     "pt": "O sorteio dá a mesma chance a quem lê muito e a quem não lê. Às vezes sai um pouco acima, às vezes um pouco abaixo.",
+     "en": "The draw gives the same chance to heavy readers and non-readers. Sometimes it comes out a bit high, sometimes a bit low."
+    }
+   ],
+   "conclusao": {
+    "pt": "Sorteio não garante a amostra perfeita. Garante que os erros não têm lado preferido.",
+    "en": "A draw doesn't guarantee a perfect sample. It guarantees the errors have no favourite side."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Por que a amostra por conveniência é perigosa?",
+    "en": "Why is a convenience sample risky?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porque é sempre pequena",
+      "en": "Because it's always small"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ela pode ser enorme e continuar torta. O problema é o jeito de escolher.",
+      "en": "It can be huge and still be skewed. The problem is how it's chosen."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque o jeito de escolher pode puxar o resultado sempre para o mesmo lado",
+      "en": "Because the way of choosing can pull the result the same way every time"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: viés de seleção.",
+      "en": "Right: selection bias."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque dá muito trabalho",
+      "en": "Because it's a lot of work"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pelo contrário: ela é escolhida justamente por ser fácil.",
+      "en": "On the contrary: it's chosen precisely because it's easy."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Estou com pressa. Vou contar as aves das **10 parcelas mais perto da trilha**: é onde chego andando. No mapa, a trilha corre pela linha de baixo e sobe pela coluna da esquerda.",
+     "en": "I'm in a hurry. I'll count the birds in the **10 plots closest to the trail**: that's where I can walk to. On the map, the trail runs along the bottom row and up the left column."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "A média de aves nessas 10 parcelas vai ficar…",
+     "en": "The average number of birds in those 10 plots will be…"
+    },
+    "opcoes": [
+     {
+      "pt": "bem abaixo da média real da reserva",
+      "en": "well below the reserve's true average"
+     },
+     {
+      "pt": "perto da média real",
+      "en": "close to the true average"
+     },
+     {
+      "pt": "bem acima da média real",
+      "en": "well above the true average"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "Perto da trilha as pessoas espantam as aves, e a trilha passa pelo lago, o habitat com menos aves. As parcelas fáceis são justamente as mais vazias.",
+     "en": "Near the trail people scare the birds away, and the trail runs past the lake, the habitat with the fewest birds. The easy plots are precisely the emptiest."
+    }
+   },
+   "bancada": {
+    "tipo": "amostragem",
+    "titulo": {
+     "pt": "Mapa da Reserva Avelã",
+     "en": "Hazel Reserve map"
+    },
+    "semente": 7,
+    "n": 10,
+    "metodos": [
+     "conveniencia"
+    ],
+    "instrucao": {
+     "pt": "Use o plano “As 10 mais perto da trilha”, conte as aves e depois faça o censo para comparar com a média real.",
+     "en": "Use the plan “The 10 closest to the trail”, count the birds, then run the census to compare with the true average."
+    },
+    "meta": {
+     "tipo": "revelar",
+     "metodos": [
+      "conveniencia"
+     ]
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Clique no botão do plano da trilha e depois em “Contar as aves”.",
+     "en": "Click the trail plan button and then “Count the birds”."
+    },
+    {
+     "pt": "Por fim, “Fazer o censo” mostra todas as contagens e a média real.",
+     "en": "Finally, “Run the census” shows every count and the true average."
+    },
+    {
+     "pt": "Exemplo resolvido: a amostra da trilha dá 2,5 aves por parcela; o censo mostra 9. A estimativa ficou muito abaixo.",
+     "en": "Worked example: the trail sample gives 2.5 birds per plot; the census shows 9. The estimate came out far too low."
+    }
+   ],
+   "concluir": {
+    "pt": "A amostra da trilha errou feio, e para baixo. Não foi azar: as parcelas fáceis têm menos aves por causa da trilha.",
+    "en": "The trail sample missed badly, and low. It wasn't bad luck: the easy plots have fewer birds because of the trail."
+   },
+   "regra": {
+    "pt": "O que é fácil de alcançar raramente representa o todo.",
+    "en": "What's easy to reach rarely represents the whole."
+   }
+  },
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Agora vamos **sortear** 10 parcelas. Dá mais trabalho para andar, mas cada parcela tem a mesma chance.",
+     "en": "Now let's **draw** 10 plots at random. It's more walking, but every plot has the same chance."
+    }
+   ],
+   "bancada": {
+    "tipo": "amostragem",
+    "titulo": {
+     "pt": "Mapa da Reserva Avelã",
+     "en": "Hazel Reserve map"
+    },
+    "semente": 7,
+    "n": 10,
+    "metodos": [
+     "aleatoria",
+     "conveniencia"
+    ],
+    "instrucao": {
+     "pt": "Sorteie 10 parcelas e conte as aves. Se quiser, sorteie de novo e veja a estimativa mudar. Use o censo para comparar.",
+     "en": "Draw 10 plots and count the birds. If you like, draw again and watch the estimate change. Use the census to compare."
+    },
+    "meta": {
+     "tipo": "revelar",
+     "metodos": [
+      "aleatoria"
+     ]
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que aconteceu com a amostra sorteada?",
+     "en": "What happened with the drawn sample?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Acertou a média real exatamente, como todo sorteio",
+       "en": "It hit the true average exactly, like every draw"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quase nunca acerta em cheio. Sorteie de novo e veja: cada amostra dá um valor.",
+       "en": "It almost never hits exactly. Draw again and see: each sample gives a value."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ficou perto da média real, errando um pouco para um lado ou para o outro",
+       "en": "It landed near the true average, missing a little one way or the other"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O sorteio também erra, mas sem lado preferido, e bem menos que a trilha.",
+       "en": "Right. The draw misses too, but with no favourite side, and much less than the trail."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Errou tanto quanto a da trilha",
+       "en": "It missed as much as the trail one"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Compare os dois erros no painel: o da trilha foi bem maior.",
+       "en": "Compare the two errors in the panel: the trail one was much larger."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Depois de contar e fazer o censo, olhe a linha “Erro da última amostra”.",
+     "en": "After counting and running the census, look at the “Error of last sample” line."
+    },
+    {
+     "pt": "Sorteie mais vezes: o erro muda de tamanho e de sinal?",
+     "en": "Draw a few more times: does the error change size and sign?"
+    },
+    {
+     "pt": "Exemplo resolvido: três sorteios podem dar, por exemplo, 8,1, 10,2 e 8,8, contra a média real de 9. Erram um pouco, para os dois lados.",
+     "en": "Worked example: three draws might give, say, 8.1, 10.2 and 8.8, against a true average of 9. They miss a little, both ways."
+    }
+   ],
+   "regra": {
+    "pt": "O sorteio erra um pouco, mas sem lado preferido.",
+    "en": "A random draw misses a little, but with no favourite side."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Uma amostra só pode ter sorte ou azar. O jeito honesto de comparar planos é **repetir cada plano muitas vezes** e olhar todas as estimativas juntas. A simulação faz isso por nós.",
+     "en": "A single sample can be lucky or unlucky. The honest way to compare plans is to **repeat each plan many times** and look at all the estimates together. The simulation does that for us."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Se repetirmos o plano da trilha 200 vezes, como ficam as 200 médias?",
+     "en": "If we repeat the trail plan 200 times, what will the 200 averages look like?"
+    },
+    "opcoes": [
+     {
+      "pt": "Espalhadas em volta da média real",
+      "en": "Spread around the true average"
+     },
+     {
+      "pt": "Todas iguais, e longe da média real",
+      "en": "All the same, and far from the true average"
+     },
+     {
+      "pt": "Todas iguais à média real",
+      "en": "All equal to the true average"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O plano da trilha escolhe sempre as mesmas 10 parcelas, então dá sempre o mesmo número, e errado. Bem “preciso”, nada exato.",
+     "en": "The trail plan always picks the same 10 plots, so it always gives the same number, and a wrong one. Very “precise”, not at all accurate."
+    }
+   },
+   "bancada": {
+    "tipo": "amostragem",
+    "titulo": {
+     "pt": "Repetir cada plano 200 vezes",
+     "en": "Repeat each plan 200 times"
+    },
+    "semente": 7,
+    "n": 10,
+    "metodos": [
+     "aleatoria",
+     "conveniencia"
+    ],
+    "manual": false,
+    "censo": false,
+    "repetir": [
+     "conveniencia",
+     "aleatoria"
+    ],
+    "vezes": 200,
+    "instrucao": {
+     "pt": "Repita os dois planos e compare onde cai cada nuvem de estimativas em relação à linha tracejada (a média real, que só a simulação sabe).",
+     "en": "Repeat both plans and compare where each cloud of estimates lands relative to the dashed line (the true average, which only the simulation knows)."
+    },
+    "meta": {
+     "tipo": "repetir",
+     "planos": [
+      "conveniencia:10",
+      "aleatoria:10"
+     ]
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que a repetição mostra?",
+     "en": "What does the repetition show?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O sorteio fica centrado na média real, com variação; a trilha dá sempre o mesmo valor, errado",
+       "en": "The draw is centred on the true average, with spread; the trail always gives the same wrong value"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Exatamente: o sorteio tem variação mas não tem viés; a trilha não tem variação mas tem muito viés.",
+       "en": "Exactly: the draw has spread but no bias; the trail has no spread but lots of bias."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os dois planos acertam em média",
+       "en": "Both plans are right on average"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Olhe a coluna “Erro médio”: o da trilha fica muito negativo.",
+       "en": "Look at the “Average error” column: the trail's is strongly negative."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A trilha é melhor porque não varia",
+       "en": "The trail is better because it doesn't vary"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não variar não adianta se o valor está errado. É como um relógio parado: sempre igual, quase sempre errado.",
+       "en": "Not varying doesn't help if the value is wrong. It's like a stopped clock: always the same, almost always wrong."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Clique nos dois botões de repetir e olhe a tabela embaixo do gráfico.",
+     "en": "Click both repeat buttons and look at the table below the chart."
+    },
+    {
+     "pt": "“Erro médio” mostra o viés; “desvio padrão” mostra o quanto espalha.",
+     "en": "“Average error” shows the bias; “standard deviation” shows how much it spreads."
+    },
+    {
+     "pt": "Exemplo resolvido: aleatória → média das estimativas ≈ 9, desvio ≈ 1,6; trilha → sempre 2,5, desvio 0. Viés de −6,5.",
+     "en": "Worked example: random → mean of estimates ≈ 9, deviation ≈ 1.6; trail → always 2.5, deviation 0. Bias of −6.5."
+    }
+   ],
+   "regra": {
+    "pt": "Viés é errar sempre para o mesmo lado; variação é espalhar. Um plano pode ter pouca variação e muito viés.",
+    "en": "Bias is always missing the same way; variation is spreading out. A plan can have little variation and lots of bias."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Uma rádio da cidade perguntou: “A cidade precisa de mais ciclovias?”. **2.000 ouvintes ligaram** e 85% disseram que não. O locutor anunciou: “a cidade não quer ciclovias”.",
+    "en": "A town radio station asked: “Does the town need more cycle lanes?”. **2,000 listeners phoned in** and 85% said no. The presenter announced: “the town doesn't want cycle lanes”."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual a melhor crítica?",
+    "en": "What's the best criticism?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "2.000 é pouca gente para uma cidade",
+      "en": "2,000 is too few people for a town"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "2.000 sorteados seria bastante. O problema é quem escolheu participar.",
+      "en": "2,000 drawn at random would be plenty. The problem is who chose to take part."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Quem liga para a rádio escolheu participar e pode não representar a cidade",
+      "en": "People who phone the radio chose to take part and may not represent the town"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: é uma amostra por conveniência (autosselecionada). Ouvintes daquela rádio, com tempo e vontade de ligar, podem pensar diferente do resto.",
+      "en": "Right: it's a convenience (self-selected) sample. Listeners of that station, with time and the urge to phone, may think differently from everyone else."
+     }
+    },
+    {
+     "texto": {
+      "pt": "85% é tanta gente que o resultado só pode estar certo",
+      "en": "85% is so many people the result must be right"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Uma porcentagem grande numa amostra torta continua torta.",
+      "en": "A large percentage in a skewed sample is still skewed."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Quem decidiu quem entrava na amostra?",
+    "en": "Who decided who got into the sample?"
+   },
+   {
+    "pt": "Compare com a Tília escolhendo as parcelas da trilha.",
+    "en": "Compare with Tília choosing the trail plots."
+   },
+   {
+    "pt": "Exemplo resolvido: as pessoas se escolheram (só ouvintes da rádio, com tempo para ligar). É conveniência; o resultado pode ter viés para qualquer lado.",
+    "en": "Worked example: people selected themselves (only that station's listeners, with time to phone). It's convenience; the result can be biased either way."
+   }
+  ],
+  "regra": {
+   "pt": "Amostra que se escolhe sozinha é conveniência: o tamanho não corrige.",
+   "en": "A self-selected sample is a convenience sample: size doesn't fix it."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "tilia",
+   "pergunta": {
+    "pt": "Para estimar a altura média dos alunos da escola, qual plano evita viés de seleção?",
+    "en": "To estimate the school's average student height, which plan avoids selection bias?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Medir o time de basquete, que está sempre no ginásio",
+       "en": "Measure the basketball team, who are always in the gym"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Jogadores de basquete tendem a ser mais altos: viés para cima.",
+       "en": "Basketball players tend to be taller: upward bias."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sortear 40 alunos da lista de matrícula",
+       "en": "Draw 40 students from the enrolment list"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: todo aluno tem a mesma chance.",
+       "en": "Right: every student has the same chance."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Medir os primeiros 40 que chegarem",
+       "en": "Measure the first 40 to arrive"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quem chega cedo pode ter algo em comum (mora perto, vem de carro…). É conveniência.",
+       "en": "Early arrivers may share something (live nearby, come by car…). It's convenience."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "O jeito de escolher importa mais que a quantidade. Conveniência tende a ter viés (erra sempre para o mesmo lado). Sorteio erra um pouco, para os dois lados. Para comparar planos, repita cada um muitas vezes: viés é para onde a nuvem puxa; variação é o quanto ela espalha.",
+  "en": "How you choose matters more than how many. Convenience tends to be biased (always misses the same way). A random draw misses a little, both ways. To compare plans, repeat each many times: bias is where the cloud pulls; variation is how much it spreads."
+ }
+}

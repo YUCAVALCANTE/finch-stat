@@ -131,6 +131,22 @@ def json_ld():
     return json.dumps(dado, ensure_ascii=False, indent=1)
 
 
+def aulas_html():
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    mundos = json.load(open(os.path.join(raiz, "conteudo", "mundos.json"), encoding="utf-8"))["mundos"]
+    itens = []
+    for m in mundos:
+        for mid in m["missoes"]:
+            seo = json.load(open(os.path.join(raiz, "conteudo", "missoes", mid + ".json"), encoding="utf-8"))["seo"]
+            pt = seo["titulo"]["pt"].split(":")[0]
+            en = seo["titulo"]["en"].split(":")[0]
+            itens.append(f'          <li><span class="aula-no">{m["numero"]}</span> <a href="aulas/{seo["slug"]}/">{T(pt, en)}</a></li>')
+    return ('      <div class="aulas-abertas">\n'
+            f'        <h3>{T("Aulas abertas dos mundos 01 a 04", "Open lessons from worlds 01 to 04")}</h3>\n'
+            f'        <p>{T("Cada aula explica a ideia com exemplos e leva direto para a missão jogável.", "Each lesson explains the idea with examples and takes you straight to the playable mission.")}</p>\n'
+            '        <ul>\n' + "\n".join(itens) + '\n        </ul>\n      </div>')
+
+
 def mundo_html(no, nome, cont, missao, mvp):
     selo = T("MVP", "MVP", "span", "mvp") if mvp else ""
     return f'''          <li class="mundo revela"{' data-mvp' if mvp else ''}>
@@ -168,6 +184,7 @@ def ato_html(k, ato):
 
 def pagina():
     atos = "\n".join(ato_html(k, a) for k, a in enumerate(ATOS))
+    aulas = aulas_html()
     ciclo = "\n".join(f'''        <li class="etapa revela"><span class="etapa-no">{k + 1}</span>{P(n, "h3")}{P(a, "p", "acao")}<p class="retorno">{T("Retorno", "Feedback", "span", "ret-rot")}{P(r, "span", "ret-txt")}</p></li>'''
                       for k, (n, a, r) in enumerate(CICLO))
     missoes = "\n".join(f'''        <article class="missao revela">
@@ -219,7 +236,7 @@ def pagina():
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fontes/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/finch.css">
+<link rel="stylesheet" href="css/finch.css?v=2">
 <script type="application/ld+json">
 {json_ld()}
 </script>
@@ -232,6 +249,7 @@ def pagina():
     <a class="voltar-cf" href="/code-fauna/"><span aria-hidden="true">&lt;</span> Code Fauna<span class="so-leitor" data-pt=" (voltar ao ecossistema)" data-en=" (back to the ecosystem)"> (voltar ao ecossistema)</span></a>
     <a class="marca-topo" href="#inicio"><img src="img/icone.svg" alt="" width="34" height="34"><span>Finch<em>.stat</em></span></a>
     <nav class="menu" aria-label="Seções" data-pt-aria-label="Seções" data-en-aria-label="Sections">
+      <a href="jogar/" data-pt="Jogar" data-en="Play">Jogar</a>
       <a href="#bancada" data-pt="Bancada" data-en="Lab bench">Bancada</a>
       <a href="#ementa" data-pt="Ementa" data-en="Syllabus">Ementa</a>
       <a href="#ciclo" data-pt="Como funciona" data-en="How it works">Como funciona</a>
@@ -255,10 +273,10 @@ def pagina():
         <p class="lema" lang="en">Observe. Question. Infer.</p>
         <p class="lead" data-pt="Na Reserva Avelã, cada investigação começa com uma pergunta e termina numa conclusão que você precisa justificar. Ao lado do tentilhão Finch, você aprende estatística do zero: enxergar a variação, simular o acaso, medir a incerteza e decidir com evidência. Sem programar e sem decorar fórmulas soltas." data-en="At Avelã Reserve, every investigation starts with a question and ends with a conclusion you have to justify. Alongside Finch the finch, you learn statistics from zero: see variation, simulate chance, measure uncertainty and decide with evidence. No coding, no memorizing loose formulas.">Na Reserva Avelã, cada investigação começa com uma pergunta e termina numa conclusão que você precisa justificar. Ao lado do tentilhão Finch, você aprende estatística do zero: enxergar a variação, simular o acaso, medir a incerteza e decidir com evidência. Sem programar e sem decorar fórmulas soltas.</p>
         <div class="heroi-acoes">
-          <a class="cta" href="#ementa"><span data-pt="Ver a ementa" data-en="See the syllabus">Ver a ementa</span> <span aria-hidden="true">↓</span></a>
-          <a class="cta fantasma" href="#bancada"><span data-pt="Experimentar a bancada" data-en="Try the lab bench">Experimentar a bancada</span></a>
+          <a class="cta" href="jogar/"><span data-pt="Jogar os mundos 01 a 04" data-en="Play worlds 01 to 04">Jogar os mundos 01 a 04</span> <span aria-hidden="true">→</span></a>
+          <a class="cta fantasma" href="#ementa"><span data-pt="Ver a ementa" data-en="See the syllabus">Ver a ementa</span> <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="selo"><span class="ponto" aria-hidden="true"></span><span data-pt="Em construção · gratuito, open source, em português e inglês" data-en="In development · free, open source, in Portuguese and English">Em construção · gratuito, open source, em português e inglês</span></p>
+        <p class="selo"><span class="ponto" aria-hidden="true"></span><span data-pt="Mundos 01 a 04 jogáveis · gratuito, open source, em português e inglês" data-en="Worlds 01 to 04 playable · free, open source, in Portuguese and English">Mundos 01 a 04 jogáveis · gratuito, open source, em português e inglês</span></p>
       </div>
       <figure class="heroi-arte">
         {prancha()}
@@ -335,6 +353,7 @@ def pagina():
         <p data-pt="Do caderno de campo ao relatório final. Cada mundo termina com um desafio de transferência num contexto novo, e a revisão espaçada traz os conceitos de volta sem punir ausências. O MVP começa pelos mundos 01 a 04." data-en="From field notebook to final report. Each world ends with a transfer challenge in a new context, and spaced review brings concepts back without punishing absences. The MVP starts with worlds 01 to 04.">Do caderno de campo ao relatório final. Cada mundo termina com um desafio de transferência num contexto novo, e a revisão espaçada traz os conceitos de volta sem punir ausências. O MVP começa pelos mundos 01 a 04.</p>
       </div>
 {atos}
+{aulas}
     </div>
   </section>
 

@@ -1,0 +1,713 @@
+{
+ "id": "duas-estacoes",
+ "mundo": "03",
+ "quem": "bruma",
+ "titulo": {
+  "pt": "Duas estações, a mesma média",
+  "en": "Two seasons, the same mean"
+ },
+ "seo": {
+  "slug": "desvio-padrao-quartis-e-boxplot",
+  "titulo": {
+   "pt": "Desvio padrão, quartis, IQR e boxplot: aula grátis interativa",
+   "en": "Standard deviation, quartiles, IQR and boxplot: free interactive lesson"
+  },
+  "descricao": {
+   "pt": "Aprenda medidas de dispersão (amplitude, quartis, IQR, desvio padrão), desenhe um boxplot à mão, encontre valores atípicos pela regra de 1,5 IQR e compare duas distribuições.",
+   "en": "Learn measures of spread (range, quartiles, IQR, standard deviation), draw a boxplot by hand, find outliers with the 1.5 IQR rule and compare two distributions."
+  }
+ },
+ "abertura": {
+  "pt": "Para decidir onde instalar comedouros, o conselho comparou as massas dos tentilhões no verão e no inverno. “Média de 20 g nas duas estações: nada muda”, concluiu alguém. Bruma pede para ver os dados antes de assinar embaixo.",
+  "en": "To decide where to put feeders, the council compared finch masses in summer and winter. “A 20 g average in both seasons: nothing changes”, someone concluded. Bruma asks to see the data before signing off."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Duas listas podem ter a mesma média e ser muito diferentes. A **dispersão** diz o quanto os valores se afastam do centro.",
+    "en": "Two lists can have the same mean and be very different. **Spread** says how far values stray from the centre."
+   },
+   {
+    "pt": "**Amplitude** = maior − menor. Os **quartis** cortam a lista ordenada em quatro partes: **Q1** (um quarto abaixo), mediana e **Q3** (três quartos abaixo). O **IQR** = Q3 − Q1 mede a largura da metade do meio. O **desvio padrão** é, mais ou menos, a distância típica até a média. O **boxplot** desenha tudo isso: caixa de Q1 a Q3, linha na mediana e bigodes até os valores não atípicos.",
+    "en": "**Range** = largest − smallest. **Quartiles** cut the sorted list into four parts: **Q1** (a quarter below), the median and **Q3** (three quarters below). The **IQR** = Q3 − Q1 measures the width of the middle half. The **standard deviation** is, roughly, the typical distance from the mean. A **boxplot** draws all of this: a box from Q1 to Q3, a line at the median and whiskers out to the non-outlying values."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Dispersão",
+     "en": "Spread"
+    },
+    "def": {
+     "pt": "O quanto os valores se espalham em volta do centro.",
+     "en": "How much values scatter around the centre."
+    },
+    "dia": {
+     "pt": "Dois ônibus com o mesmo horário médio: um sempre pontual, outro às vezes 30 minutos atrasado.",
+     "en": "Two buses with the same average time: one always punctual, the other sometimes 30 minutes late."
+    },
+    "reserva": {
+     "pt": "Massas parecidas no verão, variadas no inverno.",
+     "en": "Similar masses in summer, varied in winter."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Amplitude",
+     "en": "Range"
+    },
+    "def": {
+     "pt": "Maior valor − menor valor. Sente muito um único extremo.",
+     "en": "Largest value − smallest value. Very sensitive to a single extreme."
+    },
+    "dia": {
+     "pt": "Temperatura máxima − mínima do dia.",
+     "en": "The day's maximum − minimum temperature."
+    },
+    "reserva": {
+     "pt": "Verão: 22 − 18 = 4 g.",
+     "en": "Summer: 22 − 18 = 4 g."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Quartis (Q1 e Q3)",
+     "en": "Quartiles (Q1 and Q3)"
+    },
+    "def": {
+     "pt": "Com a lista ordenada: Q1 é a mediana da metade de baixo; Q3, a da metade de cima. Se a quantidade for ímpar, a mediana fica fora das duas metades.",
+     "en": "With the list sorted: Q1 is the median of the lower half; Q3, of the upper half. If the count is odd, the median stays out of both halves."
+    },
+    "dia": {
+     "pt": "Q1 da altura da turma: um quarto dos alunos é mais baixo que isso.",
+     "en": "Class height Q1: a quarter of the students are shorter than that."
+    },
+    "reserva": {
+     "pt": "Asas: Q1 = 73 mm, Q3 = 78 mm.",
+     "en": "Wings: Q1 = 73 mm, Q3 = 78 mm."
+    }
+   },
+   {
+    "termo": {
+     "pt": "IQR (amplitude interquartil)",
+     "en": "IQR (interquartile range)"
+    },
+    "def": {
+     "pt": "Q3 − Q1: a largura da metade do meio dos dados. Resiste a valores atípicos.",
+     "en": "Q3 − Q1: the width of the middle half of the data. Resistant to outliers."
+    },
+    "dia": {
+     "pt": "A faixa de preço onde está a metade “normal” dos imóveis.",
+     "en": "The price band holding the “ordinary” middle half of homes."
+    },
+    "reserva": {
+     "pt": "78 − 73 = 5 mm.",
+     "en": "78 − 73 = 5 mm."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Desvio padrão",
+     "en": "Standard deviation"
+    },
+    "def": {
+     "pt": "Mais ou menos a distância típica dos valores até a média. Usa todos os valores, então sente os extremos.",
+     "en": "Roughly the typical distance of values from the mean. Uses every value, so it feels the extremes."
+    },
+    "dia": {
+     "pt": "Quanto o tempo de entrega costuma fugir do prometido.",
+     "en": "How far delivery time usually strays from the promise."
+    },
+    "reserva": {
+     "pt": "Verão ≈ 1,2 g; inverno ≈ 3,9 g.",
+     "en": "Summer ≈ 1.2 g; winter ≈ 3.9 g."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Boxplot e cercas",
+     "en": "Boxplot and fences"
+    },
+    "def": {
+     "pt": "Caixa de Q1 a Q3 com a mediana dentro. Pontos além de Q1 − 1,5·IQR ou Q3 + 1,5·IQR são marcados como **atípicos**.",
+     "en": "A box from Q1 to Q3 with the median inside. Points beyond Q1 − 1.5·IQR or Q3 + 1.5·IQR are marked as **outliers**."
+    },
+    "dia": {
+     "pt": "Gráfico comum em relatórios de salários por cargo.",
+     "en": "A common chart in pay-by-role reports."
+    },
+    "reserva": {
+     "pt": "Asa de 92 mm passa da cerca de 85,5 mm.",
+     "en": "A 92 mm wing is past the 85.5 mm fence."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Oito massas, já em ordem: **15, 17, 18, 20, 21, 22, 24, 30**.",
+    "en": "Eight masses, already sorted: **15, 17, 18, 20, 21, 22, 24, 30**."
+   },
+   "passos": [
+    {
+     "pt": "Quantidade par (8): a mediana é a média dos dois do meio, (20 + 21) ÷ 2 = **20,5**.",
+     "en": "Even count (8): the median is the average of the two middle ones, (20 + 21) ÷ 2 = **20.5**."
+    },
+    {
+     "pt": "Metade de baixo: 15, 17, 18, 20 → Q1 = (17 + 18) ÷ 2 = **17,5**. Metade de cima: 21, 22, 24, 30 → Q3 = (22 + 24) ÷ 2 = **23**.",
+     "en": "Lower half: 15, 17, 18, 20 → Q1 = (17 + 18) ÷ 2 = **17.5**. Upper half: 21, 22, 24, 30 → Q3 = (22 + 24) ÷ 2 = **23**."
+    },
+    {
+     "pt": "IQR = 23 − 17,5 = **5,5**. Cerca de cima: 23 + 1,5 × 5,5 = 31,25. O 30 fica dentro: não é atípico.",
+     "en": "IQR = 23 − 17.5 = **5.5**. Upper fence: 23 + 1.5 × 5.5 = 31.25. The 30 is inside: not an outlier."
+    },
+    {
+     "pt": "Amplitude = 30 − 15 = 15.",
+     "en": "Range = 30 − 15 = 15."
+    }
+   ],
+   "bancada": {
+    "tipo": "distribuicao",
+    "valores": [
+     15,
+     17,
+     18,
+     20,
+     21,
+     22,
+     24,
+     30
+    ],
+    "min": 10,
+    "max": 40,
+    "eixo": {
+     "pt": "massa (g)",
+     "en": "mass (g)"
+    },
+    "mostrar": [
+     "mediana",
+     "boxplot",
+     "amplitude"
+    ]
+   },
+   "conclusao": {
+    "pt": "Arraste o 30 para além de 32 e veja ele virar um ponto atípico no boxplot, enquanto a caixa nem se mexe.",
+    "en": "Drag the 30 past 32 and watch it become an outlier on the boxplot while the box doesn't budge."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Qual medida de dispersão muda mais se um único valor ficar enorme?",
+    "en": "Which measure of spread changes most if a single value becomes huge?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A amplitude",
+      "en": "The range"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: ela usa justamente o maior valor.",
+      "en": "Right: it uses precisely the largest value."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O IQR",
+      "en": "The IQR"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O IQR só olha a metade do meio; um extremo não entra nela.",
+      "en": "The IQR only looks at the middle half; an extreme doesn't get into it."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "Aqui estão as massas de 9 tentilhões no verão e de 9 no inverno. As duas médias dão 20 g.",
+     "en": "Here are the masses of 9 finches in summer and 9 in winter. Both means are 20 g."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Se as médias são iguais, as duas estações têm massas parecidas?",
+     "en": "If the means are equal, do the two seasons have similar masses?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim: mesma média, mesma distribuição",
+      "en": "Yes: same mean, same distribution"
+     },
+     {
+      "pt": "Não necessariamente: podem se espalhar de jeitos diferentes",
+      "en": "Not necessarily: they can spread out differently"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "A média é só o centro. No inverno, umas aves engordam e outras emagrecem muito, e a média esconde isso.",
+     "en": "The mean is only the centre. In winter some birds fatten up and others lose a lot of weight, and the mean hides that."
+    }
+   },
+   "bancada": {
+    "tipo": "comparar",
+    "titulo": {
+     "pt": "Verão × inverno",
+     "en": "Summer × winter"
+    },
+    "eixo": {
+     "pt": "massa (g)",
+     "en": "mass (g)"
+    },
+    "min": 10,
+    "max": 30,
+    "campos": [
+     "media",
+     "mediana",
+     "amplitude",
+     "iqr",
+     "dp"
+    ],
+    "grupos": [
+     {
+      "rotulo": {
+       "pt": "Verão",
+       "en": "Summer"
+      },
+      "valores": [
+       18,
+       19,
+       19,
+       20,
+       20,
+       20,
+       21,
+       21,
+       22
+      ]
+     },
+     {
+      "rotulo": {
+       "pt": "Inverno",
+       "en": "Winter"
+      },
+      "valores": [
+       14,
+       16,
+       17,
+       19,
+       20,
+       21,
+       23,
+       24,
+       26
+      ]
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Em que estação as massas variam mais?",
+     "en": "In which season do masses vary more?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Verão",
+       "en": "Summer"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "No verão as massas vão de 18 a 22 g: bem juntas.",
+       "en": "In summer masses go from 18 to 22 g: tightly packed."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Inverno",
+       "en": "Winter"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: amplitude, IQR e desvio padrão do inverno são muito maiores. A média igual escondia isso.",
+       "en": "Right: winter's range, IQR and standard deviation are much larger. The equal mean hid that."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Variam igual, porque a média é igual",
+       "en": "They vary equally, because the mean is equal"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Média igual não diz nada sobre o espalhamento. Olhe a tabela.",
+       "en": "An equal mean says nothing about spread. Look at the table."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Olhe o gráfico: qual nuvem de pontos é mais larga?",
+     "en": "Look at the chart: which cloud of points is wider?"
+    },
+    {
+     "pt": "Na tabela, compare amplitude, IQR e desvio padrão.",
+     "en": "In the table, compare range, IQR and standard deviation."
+    },
+    {
+     "pt": "Exemplo resolvido: verão → amplitude 4, desvio ≈ 1,2; inverno → amplitude 12, desvio ≈ 3,9. O inverno varia bem mais.",
+     "en": "Worked example: summer → range 4, deviation ≈ 1.2; winter → range 12, deviation ≈ 3.9. Winter varies much more."
+    }
+   ],
+   "regra": {
+    "pt": "A média não descreve a distribuição inteira: relate sempre um centro e uma dispersão.",
+    "en": "The mean doesn't describe the whole distribution: always report a centre and a spread."
+   }
+  },
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "Agora você desenha o boxplot. Medi a asa de 11 aves do lago. Calcule **Q1, mediana e Q3** e a caixa aparece com os seus valores.",
+     "en": "Now you draw the boxplot. I measured the wings of 11 lake birds. Work out **Q1, the median and Q3** and the box appears with your values."
+    }
+   ],
+   "bancada": {
+    "tipo": "boxplot",
+    "titulo": {
+     "pt": "Boxplot à mão · asa (mm) das aves do lago",
+     "en": "Boxplot by hand · wing (mm) of lake birds"
+    },
+    "valores": [
+     70,
+     72,
+     73,
+     74,
+     75,
+     75,
+     76,
+     77,
+     78,
+     79,
+     92
+    ],
+    "min": 65,
+    "max": 95,
+    "eixo": {
+     "pt": "asa (mm)",
+     "en": "wing (mm)"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "São 11 valores (ímpar): a mediana é o 6º. Ela fica de fora das duas metades.",
+     "en": "There are 11 values (odd): the median is the 6th. It stays out of both halves."
+    },
+    {
+     "pt": "Metade de baixo: os 5 primeiros. Metade de cima: os 5 últimos. Q1 e Q3 são as medianas de cada metade.",
+     "en": "Lower half: the first 5. Upper half: the last 5. Q1 and Q3 are the medians of each half."
+    },
+    {
+     "pt": "Exemplo resolvido: mediana = 75 (6º). Baixo: 70, 72, **73**, 74, 75 → Q1 = 73. Cima: 76, 77, **78**, 79, 92 → Q3 = 78.",
+     "en": "Worked example: median = 75 (6th). Lower: 70, 72, **73**, 74, 75 → Q1 = 73. Upper: 76, 77, **78**, 79, 92 → Q3 = 78."
+    }
+   ],
+   "concluir": {
+    "pt": "A asa de 92 mm passou da cerca de cima (78 + 1,5 × 5 = 85,5) e virou um ponto atípico. Pode ser outra espécie, ou um erro de medida: Bruma vai conferir a ficha.",
+    "en": "The 92 mm wing went past the upper fence (78 + 1.5 × 5 = 85.5) and became an outlier. It could be another species, or a measuring error: Bruma will check the sheet."
+   },
+   "regra": {
+    "pt": "Quartis: ordene, ache a mediana, e depois a mediana de cada metade. Atípico é o que passa de 1,5 IQR além da caixa.",
+    "en": "Quartiles: sort, find the median, then the median of each half. An outlier is anything more than 1.5 IQR beyond the box."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "O IQR e o desvio padrão medem espalhamento, mas reagem de jeitos bem diferentes a um valor extremo. Vamos ver nas massas do verão.",
+     "en": "The IQR and the standard deviation both measure spread, but they react very differently to an extreme value. Let's see with the summer masses."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Se você empurrar **só o maior valor** para bem longe, o que cresce mais?",
+     "en": "If you push **only the largest value** far away, what grows more?"
+    },
+    "opcoes": [
+     {
+      "pt": "O IQR",
+      "en": "The IQR"
+     },
+     {
+      "pt": "O desvio padrão",
+      "en": "The standard deviation"
+     },
+     {
+      "pt": "Nenhum dos dois muda",
+      "en": "Neither changes"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O desvio padrão usa a distância de cada ponto até a média, e o ponto distante pesa muito. O IQR só olha a metade do meio, onde o ponto não está.",
+     "en": "The standard deviation uses every point's distance from the mean, and the distant point weighs a lot. The IQR only looks at the middle half, where that point isn't."
+    }
+   },
+   "bancada": {
+    "tipo": "distribuicao",
+    "titulo": {
+     "pt": "Verão: IQR × desvio padrão",
+     "en": "Summer: IQR × standard deviation"
+    },
+    "valores": [
+     18,
+     19,
+     19,
+     20,
+     20,
+     20,
+     21,
+     21,
+     22
+    ],
+    "min": 10,
+    "max": 40,
+    "eixo": {
+     "pt": "massa (g)",
+     "en": "mass (g)"
+    },
+    "mostrar": [
+     "media",
+     "mediana",
+     "boxplot",
+     "dp"
+    ],
+    "instrucao": {
+     "pt": "Leve o maior valor para a direita até o desvio padrão passar de 4, sem mudar a mediana. Repare no IQR.",
+     "en": "Move the largest value right until the standard deviation passes 4, without changing the median. Watch the IQR."
+    },
+    "meta": {
+     "condicoes": [
+      {
+       "stat": "dp",
+       "op": ">=",
+       "valor": 4
+      },
+      {
+       "stat": "mediana",
+       "op": "≈",
+       "valor": 20,
+       "tol": 0
+      }
+     ]
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Pegue o ponto mais à direita (22) e leve para perto de 35.",
+     "en": "Take the rightmost point (22) and move it to around 35."
+    },
+    {
+     "pt": "Olhe o painel: o desvio padrão sobe a cada passo; o IQR fica parado.",
+     "en": "Watch the panel: the standard deviation rises with every step; the IQR stays put."
+    },
+    {
+     "pt": "Exemplo resolvido: com o 22 em 35, o desvio padrão vai de ≈ 1,2 para ≈ 5,1, e o IQR continua 2 (Q1 = 19, Q3 = 21).",
+     "en": "Worked example: with the 22 at 35, the standard deviation goes from ≈ 1.2 to ≈ 5.1, and the IQR stays 2 (Q1 = 19, Q3 = 21)."
+    }
+   ],
+   "regra": {
+    "pt": "Desvio padrão e amplitude sentem os extremos; IQR e mediana resistem. Com atípicos ou assimetria, prefira mediana e IQR.",
+    "en": "Standard deviation and range feel the extremes; IQR and median resist. With outliers or skew, prefer median and IQR."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Missão de domínio do mundo: duas estações de observação contaram aves em 12 manhãs. O conselho quer instalar o comedouro onde a contagem é **mais previsível de um dia para o outro**.",
+    "en": "This world's mastery mission: two observation stations counted birds on 12 mornings. The council wants to install the feeder where the count is **most predictable from one day to the next**."
+   }
+  ],
+  "bancada": {
+   "tipo": "comparar",
+   "titulo": {
+    "pt": "Estação Norte × Estação Sul",
+    "en": "North station × South station"
+   },
+   "eixo": {
+    "pt": "aves por manhã",
+    "en": "birds per morning"
+   },
+   "min": 0,
+   "max": 45,
+   "campos": [
+    "media",
+    "mediana",
+    "iqr",
+    "dp"
+   ],
+   "grupos": [
+    {
+     "rotulo": {
+      "pt": "Norte",
+      "en": "North"
+     },
+     "valores": [
+      6,
+      9,
+      12,
+      15,
+      18,
+      20,
+      22,
+      25,
+      28,
+      31,
+      34,
+      40
+     ]
+    },
+    {
+     "rotulo": {
+      "pt": "Sul",
+      "en": "South"
+     },
+     "valores": [
+      17,
+      18,
+      19,
+      20,
+      20,
+      21,
+      21,
+      22,
+      22,
+      23,
+      24,
+      25
+     ]
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Onde instalar, e com que justificativa?",
+    "en": "Where should it go, and why?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Norte, porque a maior contagem (40) é lá",
+      "en": "North, because the highest count (40) is there"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Um dia excepcional não torna a contagem previsível; é o contrário.",
+      "en": "One exceptional day doesn't make the count predictable; quite the opposite."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sul: centro parecido, mas IQR e desvio padrão bem menores",
+      "en": "South: similar centre, but much smaller IQR and standard deviation"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. As medianas são iguais (21), e o Sul varia muito menos: é mais previsível. Uma limitação: são só 12 manhãs.",
+      "en": "Right. The medians are equal (21), and the South varies much less: it's more predictable. One limitation: it's only 12 mornings."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Tanto faz: as medianas são iguais",
+      "en": "It doesn't matter: the medians are equal"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Centro igual, dispersão bem diferente. A pergunta é justamente sobre a dispersão.",
+      "en": "Same centre, very different spread. The question is precisely about spread."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "“Previsível de um dia para o outro” fala de centro ou de dispersão?",
+    "en": "Does “predictable from one day to the next” refer to centre or spread?"
+   },
+   {
+    "pt": "Compare IQR e desvio padrão das duas estações.",
+    "en": "Compare the IQR and standard deviation of the two stations."
+   },
+   {
+    "pt": "Exemplo resolvido: medianas iguais (21). Norte: IQR 16, desvio ≈ 10,4. Sul: IQR 3, desvio ≈ 2,4. O Sul é bem mais previsível.",
+    "en": "Worked example: equal medians (21). North: IQR 16, deviation ≈ 10.4. South: IQR 3, deviation ≈ 2.4. The South is much more predictable."
+   }
+  ],
+  "regra": {
+   "pt": "Para comparar grupos, compare centro e dispersão, e diga uma limitação dos dados.",
+   "en": "To compare groups, compare centre and spread, and state one limitation of the data."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bruma",
+   "pergunta": {
+    "pt": "Lista ordenada: 2, 4, 5, 7, 9, 10, 12. Qual é o Q1 (pelo método das metades)?",
+    "en": "Sorted list: 2, 4, 5, 7, 9, 10, 12. What is Q1 (halves method)?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "stat": "q1",
+    "valores": [
+     2,
+     4,
+     5,
+     7,
+     9,
+     10,
+     12
+    ],
+    "tol": 0.01,
+    "erros": [
+     {
+      "valor": 7,
+      "fb": {
+       "pt": "7 é a mediana. Q1 é a mediana da metade de baixo (2, 4, 5).",
+       "en": "7 is the median. Q1 is the median of the lower half (2, 4, 5)."
+      }
+     },
+     {
+      "valor": 4.5,
+      "fb": {
+       "pt": "Com quantidade ímpar, a mediana (7) fica fora das metades: a metade de baixo é 2, 4, 5.",
+       "en": "With an odd count, the median (7) stays out of the halves: the lower half is 2, 4, 5."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Média igual não quer dizer distribuição igual: relate centro e dispersão. Quartis pelas metades; IQR = Q3 − Q1; atípico além de 1,5 IQR da caixa. Desvio padrão e amplitude sentem os extremos; IQR e mediana resistem.",
+  "en": "Equal means don't mean equal distributions: report centre and spread. Quartiles by halves; IQR = Q3 − Q1; outlier beyond 1.5 IQR from the box. Standard deviation and range feel the extremes; IQR and median resist."
+ }
+}

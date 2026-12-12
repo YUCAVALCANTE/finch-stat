@@ -1,0 +1,561 @@
+{
+ "id": "o-centro-que-engana",
+ "mundo": "03",
+ "quem": "finch",
+ "titulo": {
+  "pt": "O centro que engana",
+  "en": "The misleading centre"
+ },
+ "seo": {
+  "slug": "media-mediana-e-moda",
+  "titulo": {
+   "pt": "Média, mediana e moda: diferença e quando usar cada uma (aula grátis)",
+   "en": "Mean, median and mode: the difference and when to use each (free lesson)"
+  },
+  "descricao": {
+   "pt": "Arraste pontos e veja ao vivo como um valor atípico puxa a média e quase não mexe na mediana. Aprenda a calcular média, mediana e moda e quando usar cada medida de centro.",
+   "en": "Drag points and watch live how an outlier pulls the mean and barely moves the median. Learn to calculate mean, median and mode and when to use each measure of centre."
+  }
+ },
+ "abertura": {
+  "pt": "Um relatório antigo diz que os ninhos do campo têm “em média 5 ovos”. Bruma desconfia: ela lembra de quase todos os ninhos com 3 ou 4. Finch sugere olhar não só para um número, mas para a **forma** dos dados.",
+  "en": "An old report says meadow nests have “on average 5 eggs”. Bruma is suspicious: she remembers almost every nest having 3 or 4. Finch suggests looking not just at one number but at the **shape** of the data."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "A **média** é o ponto de equilíbrio: some tudo e divida pela quantidade. A **mediana** é o valor do meio da lista **ordenada**: metade fica abaixo, metade acima. A **moda** é o valor mais frequente.",
+    "en": "The **mean** is the balance point: add everything and divide by how many. The **median** is the middle value of the **sorted** list: half below, half above. The **mode** is the most frequent value."
+   },
+   {
+    "pt": "Com dados simétricos, média e mediana ficam juntas. Quando há valores muito grandes de um lado (**assimetria**, ou um **valor atípico**), a média é puxada para lá e a mediana quase não se mexe.",
+    "en": "With symmetric data, mean and median sit together. When there are very large values on one side (**skew**, or an **outlier**), the mean gets pulled that way and the median barely moves."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Média",
+     "en": "Mean"
+    },
+    "def": {
+     "pt": "Soma de todos os valores dividida pela quantidade. É o ponto de equilíbrio do gráfico.",
+     "en": "The sum of all values divided by how many. It's the balance point of the chart."
+    },
+    "dia": {
+     "pt": "Nota final = soma das provas ÷ número de provas.",
+     "en": "Final grade = sum of tests ÷ number of tests."
+    },
+    "reserva": {
+     "pt": "Ovos: 2, 3, 3, 4, 8 → 20 ÷ 5 = 4.",
+     "en": "Eggs: 2, 3, 3, 4, 8 → 20 ÷ 5 = 4."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Mediana",
+     "en": "Median"
+    },
+    "def": {
+     "pt": "O valor do meio depois de **ordenar**. Com quantidade par, a média dos dois do meio.",
+     "en": "The middle value after **sorting**. With an even count, the average of the two middle ones."
+    },
+    "dia": {
+     "pt": "Numa fila por altura, a altura de quem está no meio.",
+     "en": "In a line sorted by height, the height of whoever is in the middle."
+    },
+    "reserva": {
+     "pt": "2, 3, **3**, 4, 8 → mediana 3.",
+     "en": "2, 3, **3**, 4, 8 → median 3."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Moda",
+     "en": "Mode"
+    },
+    "def": {
+     "pt": "O valor que mais aparece. Pode haver mais de uma, ou nenhuma.",
+     "en": "The value that appears most. There can be more than one, or none."
+    },
+    "dia": {
+     "pt": "O tamanho de sapato mais vendido.",
+     "en": "The best-selling shoe size."
+    },
+    "reserva": {
+     "pt": "2, **3**, **3**, 4, 8 → moda 3.",
+     "en": "2, **3**, **3**, 4, 8 → mode 3."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Valor atípico",
+     "en": "Outlier"
+    },
+    "def": {
+     "pt": "Um valor muito distante dos demais. Pode ser erro de anotação ou um caso raro de verdade: investigue antes de apagar.",
+     "en": "A value far from the rest. It may be a recording error or a genuinely rare case: investigate before deleting."
+    },
+    "dia": {
+     "pt": "Um bilionário numa sala de professores.",
+     "en": "A billionaire in a staff room."
+    },
+    "reserva": {
+     "pt": "Um ninho coletivo com 15 ovos.",
+     "en": "A communal nest with 15 eggs."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Assimetria",
+     "en": "Skew"
+    },
+    "def": {
+     "pt": "Quando os dados se estendem mais para um lado. A média vai junto com a cauda longa.",
+     "en": "When data stretch out more to one side. The mean follows the long tail."
+    },
+    "dia": {
+     "pt": "Salários: muitos ganham pouco, poucos ganham muito.",
+     "en": "Salaries: many earn little, a few earn a lot."
+    },
+    "reserva": {
+     "pt": "Muitos ninhos com 3 ou 4 ovos e alguns poucos com muitos.",
+     "en": "Many nests with 3 or 4 eggs and a few with many."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Ovos em 5 ninhos: **2, 3, 3, 4, 8**. Mexa nos pontos à vontade e veja média e mediana se mexerem.",
+    "en": "Eggs in 5 nests: **2, 3, 3, 4, 8**. Move the points around and watch the mean and median move."
+   },
+   "passos": [
+    {
+     "pt": "Média: 2 + 3 + 3 + 4 + 8 = 20; 20 ÷ 5 = **4**.",
+     "en": "Mean: 2 + 3 + 3 + 4 + 8 = 20; 20 ÷ 5 = **4**."
+    },
+    {
+     "pt": "Mediana: a lista já está em ordem; o do meio (3º de 5) é **3**.",
+     "en": "Median: the list is already sorted; the middle one (3rd of 5) is **3**."
+    },
+    {
+     "pt": "Moda: o 3 aparece duas vezes, então a moda é **3**.",
+     "en": "Mode: 3 appears twice, so the mode is **3**."
+    },
+    {
+     "pt": "O ninho com 8 puxa a média para cima: ela fica maior que a de quase todos os ninhos.",
+     "en": "The nest with 8 pulls the mean up: it ends up higher than almost every nest."
+    }
+   ],
+   "bancada": {
+    "tipo": "distribuicao",
+    "valores": [
+     2,
+     3,
+     3,
+     4,
+     8
+    ],
+    "min": 0,
+    "max": 12,
+    "eixo": {
+     "pt": "ovos no ninho",
+     "en": "eggs in nest"
+    },
+    "mostrar": [
+     "media",
+     "mediana",
+     "moda"
+    ]
+   },
+   "conclusao": {
+    "pt": "Média e mediana respondem perguntas diferentes. A média reparte o total igualmente; a mediana diz o valor típico do meio.",
+    "en": "Mean and median answer different questions. The mean shares the total out equally; the median gives the typical middle value."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Numa empresa, 9 pessoas ganham R$ 3 mil e o dono ganha R$ 100 mil. Que medida descreve melhor o salário típico?",
+    "en": "At a company, 9 people earn 3,000 and the owner earns 100,000. Which measure best describes the typical salary?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A média (R$ 12,7 mil)",
+      "en": "The mean (12,700)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ninguém além do dono ganha perto disso: a média foi puxada pelo salário atípico.",
+      "en": "No one but the owner earns anything like that: the mean was pulled by the outlier."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A mediana (R$ 3 mil)",
+      "en": "The median (3,000)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a mediana resiste ao valor extremo.",
+      "en": "Right: the median resists the extreme value."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "Estes são os 10 ninhos do campo. Média e mediana estão juntas, em 4 ovos. Mas eu soube de um **ninho coletivo raro, com 15 ovos**, que ficou de fora da ficha.",
+     "en": "These are the 10 meadow nests. Mean and median sit together at 4 eggs. But I've heard of a **rare communal nest with 15 eggs** that was left off the sheet."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Se um dos ninhos virar o de 15 ovos, qual medida se mexe mais?",
+     "en": "If one of the nests becomes the 15-egg one, which measure moves more?"
+    },
+    "opcoes": [
+     {
+      "pt": "A média",
+      "en": "The mean"
+     },
+     {
+      "pt": "A mediana",
+      "en": "The median"
+     },
+     {
+      "pt": "As duas se mexem igual",
+      "en": "Both move equally"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "A média usa o valor de cada ponto, então 15 entra inteiro na soma. A mediana só olha a posição do meio, e o meio continua sendo um ninho de 4.",
+     "en": "The mean uses every point's value, so 15 goes into the sum in full. The median only looks at the middle position, and the middle is still a 4-egg nest."
+    }
+   },
+   "bancada": {
+    "tipo": "distribuicao",
+    "titulo": {
+     "pt": "Ninhos do campo",
+     "en": "Meadow nests"
+    },
+    "valores": [
+     2,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     6
+    ],
+    "min": 0,
+    "max": 16,
+    "eixo": {
+     "pt": "ovos no ninho",
+     "en": "eggs in nest"
+    },
+    "mostrar": [
+     "media",
+     "mediana"
+    ],
+    "instrucao": {
+     "pt": "Arraste um dos ninhos até 15 e observe quem se mexe.",
+     "en": "Drag one of the nests to 15 and see what moves."
+    },
+    "meta": {
+     "condicoes": [
+      {
+       "stat": "media-mediana",
+       "op": ">=",
+       "valor": 1
+      }
+     ]
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Pegue qualquer ponto e leve até a direita, perto de 15.",
+     "en": "Take any point and move it right, near 15."
+    },
+    {
+     "pt": "Pelo teclado: Tab até um ponto, depois End leva ao máximo ou as setas andam de 1 em 1.",
+     "en": "With the keyboard: Tab to a point, then End jumps to the maximum or the arrows step by 1."
+    },
+    {
+     "pt": "Exemplo resolvido: trocando um 4 por 15, a soma vai de 40 para 51 e a média de 4 para 5,1. A mediana continua 4.",
+     "en": "Worked example: swapping a 4 for 15, the sum goes from 40 to 51 and the mean from 4 to 5.1. The median stays 4."
+    }
+   ],
+   "concluir": {
+    "pt": "Agora você sabe de onde pode ter vindo o “em média 5 ovos” do relatório antigo: um ou dois ninhos raros puxando a média.",
+    "en": "Now you know where the old report's “on average 5 eggs” may have come from: one or two rare nests pulling the mean."
+   },
+   "regra": {
+    "pt": "Um valor extremo puxa a média; a mediana resiste.",
+    "en": "An extreme value pulls the mean; the median resists."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Um desafio para sentir a diferença nas mãos: **monte um conjunto de ninhos em que a mediana seja 4 e a média seja pelo menos 6**.",
+     "en": "A challenge to feel the difference: **build a set of nests where the median is 4 and the mean is at least 6**."
+    }
+   ],
+   "bancada": {
+    "tipo": "distribuicao",
+    "titulo": {
+     "pt": "Desafio: mediana 4, média 6 ou mais",
+     "en": "Challenge: median 4, mean 6 or more"
+    },
+    "valores": [
+     2,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     6
+    ],
+    "min": 0,
+    "max": 16,
+    "eixo": {
+     "pt": "ovos no ninho",
+     "en": "eggs in nest"
+    },
+    "mostrar": [
+     "media",
+     "mediana"
+    ],
+    "meta": {
+     "condicoes": [
+      {
+       "stat": "mediana",
+       "op": "≈",
+       "valor": 4,
+       "tol": 0
+      },
+      {
+       "stat": "media",
+       "op": ">=",
+       "valor": 6
+      }
+     ]
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "A mediana depende só dos pontos do meio. Quais pontos você pode mexer sem mudar o meio?",
+     "en": "The median depends only on the middle points. Which points can you move without changing the middle?"
+    },
+    {
+     "pt": "Os maiores valores podem ir para a direita à vontade: o meio continua 4.",
+     "en": "The largest values can move right as far as you like: the middle stays 4."
+    },
+    {
+     "pt": "Exemplo resolvido: leve os ninhos de 5, 5 e 6 para 14, 14 e 16. Soma = 2+3+3+4+4+4+4+14+14+16 = 68; média 6,8; mediana 4.",
+     "en": "Worked example: move the 5, 5 and 6 nests to 14, 14 and 16. Sum = 2+3+3+4+4+4+4+14+14+16 = 68; mean 6.8; median 4."
+    }
+   ],
+   "regra": {
+    "pt": "Dá para mudar muito a média sem mexer na mediana. Por isso, olhe sempre as duas (e o gráfico).",
+    "en": "You can change the mean a lot without moving the median. So always look at both (and the chart)."
+   }
+  },
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "Pesei 7 tentilhões novos (em gramas): **18, 21, 19, 35, 20, 22, 19**. O de 35 g eu anotei duas vezes para ter certeza: é uma ave enorme mesmo.",
+     "en": "I weighed 7 new finches (in grams): **18, 21, 19, 35, 20, 22, 19**. I wrote down the 35 g one twice to be sure: it really is a huge bird."
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "stat": "mediana",
+    "valores": [
+     18,
+     21,
+     19,
+     35,
+     20,
+     22,
+     19
+    ],
+    "tol": 0.01,
+    "unidade": {
+     "pt": "g",
+     "en": "g"
+    },
+    "casas": 1,
+    "pergunta": {
+     "pt": "Qual é a **mediana** das massas?",
+     "en": "What is the **median** mass?"
+    },
+    "erros": [
+     {
+      "valor": 22,
+      "fb": {
+       "pt": "22 é a média (154 ÷ 7). A mediana é o valor do meio da lista ordenada.",
+       "en": "22 is the mean (154 ÷ 7). The median is the middle value of the sorted list."
+      }
+     },
+     {
+      "valor": 35,
+      "fb": {
+       "pt": "35 está no meio da lista como foi anotada, mas antes é preciso **ordenar** os valores.",
+       "en": "35 is in the middle of the list as written, but you must **sort** the values first."
+      }
+     },
+     {
+      "valor": 19,
+      "fb": {
+       "pt": "19 é a moda (aparece duas vezes). A mediana é o do meio depois de ordenar.",
+       "en": "19 is the mode (it appears twice). The median is the middle one after sorting."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro coloque os 7 valores em ordem crescente.",
+     "en": "First put the 7 values in increasing order."
+    },
+    {
+     "pt": "Com 7 valores, o do meio é o 4º.",
+     "en": "With 7 values, the middle one is the 4th."
+    },
+    {
+     "pt": "Exemplo resolvido: 18, 19, 19, **20**, 21, 22, 35 → mediana 20 g. (A média, 22 g, foi puxada pelo de 35.)",
+     "en": "Worked example: 18, 19, 19, **20**, 21, 22, 35 → median 20 g. (The mean, 22 g, was pulled up by the 35.)"
+    }
+   ],
+   "concluir": {
+    "pt": "O valor de 35 g não é erro: Bruma conferiu. Então ele fica nos dados, e a mediana descreve melhor a ave típica.",
+    "en": "The 35 g value isn't a mistake: Bruma checked. So it stays in the data, and the median describes the typical bird better."
+   },
+   "regra": {
+    "pt": "Mediana: ordene primeiro, depois pegue o do meio. Valor atípico se investiga; não se apaga só porque atrapalha.",
+    "en": "Median: sort first, then take the middle one. Outliers get investigated, not deleted just because they're inconvenient."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Num posto de saúde, os tempos de espera de 7 pacientes foram (em minutos): **5, 7, 6, 8, 6, 45, 7**. Um cartaz na entrada diz: “espera média de 12 minutos”.",
+    "en": "At a health clinic, 7 patients' waiting times were (in minutes): **5, 7, 6, 8, 6, 45, 7**. A sign at the entrance says: “average wait 12 minutes”."
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "stat": "mediana",
+   "valores": [
+    5,
+    7,
+    6,
+    8,
+    6,
+    45,
+    7
+   ],
+   "tol": 0.01,
+   "unidade": {
+    "pt": "minutos",
+    "en": "minutes"
+   },
+   "casas": 1,
+   "pergunta": {
+    "pt": "Que valor descreve melhor a espera **típica** de um paciente? Escreva a medida que você escolheria.",
+    "en": "What value best describes a patient's **typical** wait? Write the measure you'd choose."
+   },
+   "erros": [
+    {
+     "valor": 12,
+     "fb": {
+      "pt": "12 é a média, puxada pelo paciente que esperou 45 minutos. Quase ninguém esperou perto de 12.",
+      "en": "12 is the mean, pulled up by the patient who waited 45 minutes. Almost nobody waited anything like 12."
+     }
+    },
+    {
+     "valor": 8,
+     "fb": {
+      "pt": "8 é o 4º valor da lista como foi anotada. Ordene antes.",
+      "en": "8 is the 4th value of the list as written. Sort it first."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Há um valor muito diferente dos outros. Que medida resiste a ele?",
+    "en": "There's one value very different from the others. Which measure resists it?"
+   },
+   {
+    "pt": "Ordene os 7 tempos e pegue o do meio.",
+    "en": "Sort the 7 times and take the middle one."
+   },
+   {
+    "pt": "Exemplo resolvido: 5, 6, 6, **7**, 7, 8, 45 → mediana 7 minutos. O cartaz usa a média (12), que nenhum paciente típico vive.",
+    "en": "Worked example: 5, 6, 6, **7**, 7, 8, 45 → median 7 minutes. The sign uses the mean (12), which no typical patient experiences."
+   }
+  ],
+  "regra": {
+   "pt": "Com um valor atípico, a mediana descreve o caso típico; a média pode enganar.",
+   "en": "With an outlier, the median describes the typical case; the mean can mislead."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "finch",
+   "pergunta": {
+    "pt": "Notas de 5 alunos: 6, 7, 7, 8, 2. Qual é a média?",
+    "en": "Five students' marks: 6, 7, 7, 8, 2. What is the mean?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "stat": "media",
+    "valores": [
+     6,
+     7,
+     7,
+     8,
+     2
+    ],
+    "tol": 0.01,
+    "erros": [
+     {
+      "valor": 7,
+      "fb": {
+       "pt": "7 é a mediana e a moda. A média é a soma ÷ 5.",
+       "en": "7 is the median and the mode. The mean is the sum ÷ 5."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Média = soma ÷ quantidade (ponto de equilíbrio). Mediana = o do meio, depois de ordenar. Moda = o mais frequente. Valor atípico e assimetria puxam a média; a mediana resiste. Relate as duas e mostre o gráfico.",
+  "en": "Mean = sum ÷ count (balance point). Median = the middle one, after sorting. Mode = the most frequent. Outliers and skew pull the mean; the median resists. Report both and show the chart."
+ }
+}

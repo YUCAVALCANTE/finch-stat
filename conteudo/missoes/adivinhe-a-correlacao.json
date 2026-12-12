@@ -1,0 +1,862 @@
+{
+ "id": "adivinhe-a-correlacao",
+ "mundo": "04",
+ "quem": "tilia",
+ "titulo": {
+  "pt": "Adivinhe a correlação",
+  "en": "Guess the correlation"
+ },
+ "seo": {
+  "slug": "correlacao-e-grafico-de-dispersao",
+  "titulo": {
+   "pt": "Correlação de Pearson e gráfico de dispersão: aula grátis com jogo",
+   "en": "Pearson correlation and scatter plots: free lesson with a game"
+  },
+  "descricao": {
+   "pt": "Treine o olho adivinhando o r de nuvens de pontos, veja um único ponto mudar a correlação, compare Pearson com Spearman e entenda por que r perto de zero não quer dizer “sem relação”.",
+   "en": "Train your eye by guessing the r of point clouds, watch a single point change the correlation, compare Pearson with Spearman and see why r near zero doesn't mean “no relationship”."
+  }
+ },
+ "abertura": {
+  "pt": "Tília mediu asa e massa de dezenas de aves e quer saber se as duas medidas andam juntas. Antes de calcular qualquer coisa, Finch propõe um treino: **olhar uma nuvem de pontos e estimar o quanto ela se alinha**.",
+  "en": "Tília measured wing and mass on dozens of birds and wants to know if the two go together. Before calculating anything, Finch suggests some practice: **look at a cloud of points and estimate how aligned it is**."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Num **gráfico de dispersão**, cada ponto é uma unidade com duas medidas (x e y). Se os pontos sobem para a direita, a associação é **positiva**; se descem, **negativa**.",
+    "en": "In a **scatter plot**, each point is a unit with two measurements (x and y). If points rise to the right, the association is **positive**; if they fall, **negative**."
+   },
+   {
+    "pt": "A **correlação r de Pearson** vai de −1 a +1 e mede o quanto os pontos se alinham numa **reta**: perto de ±1, bem alinhados; perto de 0, sem tendência reta. Dois cuidados: **um único ponto distante pode mudar r muito**, e **r perto de 0 não quer dizer “sem relação”**, porque a relação pode ser curva.",
+    "en": "**Pearson's correlation r** goes from −1 to +1 and measures how closely points line up along a **straight line**: near ±1, tightly aligned; near 0, no straight-line trend. Two cautions: **a single distant point can change r a lot**, and **r near 0 doesn't mean “no relationship”**, because the relationship may be curved."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Gráfico de dispersão",
+     "en": "Scatter plot"
+    },
+    "def": {
+     "pt": "Cada ponto mostra duas medidas da mesma unidade: uma no eixo x, outra no y.",
+     "en": "Each point shows two measurements of the same unit: one on the x axis, one on the y."
+    },
+    "dia": {
+     "pt": "Altura × peso de cada pessoa da turma.",
+     "en": "Height × weight of each person in the class."
+    },
+    "reserva": {
+     "pt": "Asa × massa de cada ave.",
+     "en": "Wing × mass of each bird."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Associação positiva e negativa",
+     "en": "Positive and negative association"
+    },
+    "def": {
+     "pt": "Positiva: quando uma cresce, a outra tende a crescer. Negativa: quando uma cresce, a outra tende a cair.",
+     "en": "Positive: as one grows, the other tends to grow. Negative: as one grows, the other tends to fall."
+    },
+    "dia": {
+     "pt": "Horas de estudo × nota (positiva); idade do carro × preço (negativa).",
+     "en": "Study hours × grade (positive); car age × price (negative)."
+    },
+    "reserva": {
+     "pt": "Asa × massa (positiva).",
+     "en": "Wing × mass (positive)."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Correlação r de Pearson",
+     "en": "Pearson's correlation r"
+    },
+    "def": {
+     "pt": "Número de −1 a +1 que mede o alinhamento dos pontos numa reta. O sinal dá a direção; o tamanho, a força.",
+     "en": "A number from −1 to +1 measuring how closely points line up along a straight line. The sign gives direction; the size, strength."
+    },
+    "dia": {
+     "pt": "r = 0,9 entre altura de pais e filhos seria um alinhamento forte.",
+     "en": "r = 0.9 between parents' and children's heights would be strong alignment."
+    },
+    "reserva": {
+     "pt": "r ≈ 0,98 entre asa e massa nesta amostra.",
+     "en": "r ≈ 0.98 between wing and mass in this sample."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Correlação de Spearman (ρ)",
+     "en": "Spearman's correlation (ρ)"
+    },
+    "def": {
+     "pt": "Mesma ideia, mas usando a **ordem** dos valores (postos) em vez dos valores. Resiste melhor a pontos extremos e capta relações que só sobem ou só descem, mesmo curvas.",
+     "en": "Same idea, but using the **ranks** of the values instead of the values. It resists extreme points better and captures relationships that only rise or only fall, even curved ones."
+    },
+    "dia": {
+     "pt": "Comparar a ordem de chegada numa corrida com a ordem de treino.",
+     "en": "Comparing finishing order in a race with training order."
+    },
+    "reserva": {
+     "pt": "Ordenar aves por asa e por massa e comparar as ordens.",
+     "en": "Rank birds by wing and by mass and compare the rankings."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Relação não linear",
+     "en": "Non-linear relationship"
+    },
+    "def": {
+     "pt": "Relação que segue uma curva, não uma reta. O r pode dar perto de zero mesmo com relação forte.",
+     "en": "A relationship that follows a curve, not a line. r can be near zero even with a strong relationship."
+    },
+    "dia": {
+     "pt": "Rendimento × ansiedade: pouca e muita atrapalham, média ajuda.",
+     "en": "Performance × anxiety: too little and too much hurt, a moderate amount helps."
+    },
+    "reserva": {
+     "pt": "Canto × temperatura: pouco no frio, muito em dias amenos, pouco no calor.",
+     "en": "Singing × temperature: little in the cold, a lot on mild days, little in the heat."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma nuvem com asa (x) e massa (y) de 15 aves. Mova o ponto laranja e veja r mudar.",
+    "en": "A cloud with wing (x) and mass (y) of 15 birds. Move the orange point and watch r change."
+   },
+   "passos": [
+    {
+     "pt": "Os pontos sobem da esquerda para a direita: associação **positiva**.",
+     "en": "Points rise from left to right: **positive** association."
+    },
+    {
+     "pt": "Eles ficam bem perto de uma reta: correlação **forte**, r perto de +1.",
+     "en": "They stay very close to a line: **strong** correlation, r near +1."
+    },
+    {
+     "pt": "Se a nuvem fosse uma bola sem direção, r ficaria perto de 0. Se descesse, r seria negativo.",
+     "en": "If the cloud were a ball with no direction, r would be near 0. If it fell, r would be negative."
+    }
+   ],
+   "bancada": {
+    "tipo": "arrastar",
+    "pontos": [
+     [
+      8,
+      9
+     ],
+     [
+      13,
+      22
+     ],
+     [
+      18,
+      29
+     ],
+     [
+      23,
+      26
+     ],
+     [
+      28,
+      27
+     ],
+     [
+      33,
+      37
+     ],
+     [
+      38,
+      45
+     ],
+     [
+      43,
+      52
+     ],
+     [
+      48,
+      45
+     ],
+     [
+      53,
+      49
+     ],
+     [
+      58,
+      64
+     ],
+     [
+      63,
+      67
+     ],
+     [
+      68,
+      77
+     ],
+     [
+      73,
+      79
+     ],
+     [
+      82,
+      84
+     ]
+    ],
+    "movel": 14,
+    "xr": [
+     0,
+     100
+    ],
+    "yr": [
+     0,
+     100
+    ],
+    "eixoX": {
+     "pt": "asa (escala do caderno)",
+     "en": "wing (notebook scale)"
+    },
+    "eixoY": {
+     "pt": "massa (escala do caderno)",
+     "en": "mass (notebook scale)"
+    },
+    "mostrar": [
+     "r",
+     "tendencia"
+    ],
+    "passo": 1
+   },
+   "conclusao": {
+    "pt": "r resume o alinhamento num número, mas o gráfico vem sempre antes: é nele que se vê curva, grupos e pontos estranhos.",
+    "en": "r sums up alignment in one number, but the chart always comes first: that's where you see curves, groups and odd points."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "r = −0,9 significa…",
+    "en": "r = −0.9 means…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Associação fraca",
+      "en": "A weak association"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O tamanho (0,9) é grande: a associação é forte. O sinal só diz a direção.",
+      "en": "The size (0.9) is large: the association is strong. The sign only gives direction."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Associação forte e negativa: quando x cresce, y tende a cair",
+      "en": "A strong negative association: as x grows, y tends to fall"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso.",
+      "en": "Right."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Que não há relação",
+      "en": "That there's no relationship"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem relação linear seria r perto de 0.",
+      "en": "No linear relationship would be r near 0."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Treino de olho: para cada nuvem, deslize o seu palpite de r e confira. **Acerte 3 nuvens com erro de até 0,2.** Errar faz parte: o retorno diz se você superestimou ou subestimou.",
+     "en": "Eye training: for each cloud, slide your guess for r and check. **Get 3 clouds within 0.2.** Missing is part of it: the feedback tells you whether you over- or underestimated."
+    }
+   ],
+   "bancada": {
+    "tipo": "correlacao",
+    "titulo": {
+     "pt": "Adivinhe o r",
+     "en": "Guess the r"
+    },
+    "tol": 0.2,
+    "meta": {
+     "acertos": 3
+    },
+    "eixoX": {
+     "pt": "medida x",
+     "en": "measure x"
+    },
+    "eixoY": {
+     "pt": "medida y",
+     "en": "measure y"
+    },
+    "rodadas": [
+     {
+      "alvo": 0.85,
+      "n": 40,
+      "semente": 11
+     },
+     {
+      "alvo": -0.6,
+      "n": 40,
+      "semente": 12
+     },
+     {
+      "alvo": 0.1,
+      "n": 40,
+      "semente": 13
+     },
+     {
+      "alvo": -0.9,
+      "n": 40,
+      "semente": 14
+     },
+     {
+      "alvo": 0.45,
+      "n": 40,
+      "semente": 15
+     },
+     {
+      "alvo": 0.95,
+      "n": 40,
+      "semente": 16
+     },
+     {
+      "alvo": -0.3,
+      "n": 40,
+      "semente": 17
+     },
+     {
+      "alvo": 0.7,
+      "n": 40,
+      "semente": 18
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro o sinal: os pontos sobem ou descem para a direita?",
+     "en": "Sign first: do the points rise or fall to the right?"
+    },
+    {
+     "pt": "Depois a força: imagine uma reta no meio da nuvem. Os pontos ficam colados nela (perto de 1) ou espalhados (perto de 0)?",
+     "en": "Then strength: imagine a line through the middle of the cloud. Do the points hug it (near 1) or scatter (near 0)?"
+    },
+    {
+     "pt": "Exemplo resolvido: nuvem estreita subindo → 0,8 a 0,95; bola sem direção → perto de 0; faixa larga descendo → −0,4 a −0,6.",
+     "en": "Worked example: narrow rising cloud → 0.8 to 0.95; directionless ball → near 0; wide falling band → −0.4 to −0.6."
+    }
+   ],
+   "regra": {
+    "pt": "Sinal de r = direção; tamanho de r = o quanto os pontos se alinham numa reta.",
+    "en": "Sign of r = direction; size of r = how closely points line up on a line."
+   }
+  },
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Estas são 15 aves com asa e massa bem alinhadas (r ≈ 0,98). A última ave, em laranja, tem uma ficha suspeita: pode ter sido anotada errada.",
+     "en": "These are 15 birds with wing and mass closely aligned (r ≈ 0.98). The last bird, in orange, has a suspicious record: it may have been written down wrong."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Um único ponto entre 15 consegue derrubar o r para menos de 0,5?",
+     "en": "Can a single point out of 15 drag r below 0.5?"
+    },
+    "opcoes": [
+     {
+      "pt": "Não: é só um ponto entre 15",
+      "en": "No: it's just one point out of 15"
+     },
+     {
+      "pt": "Sim: um ponto distante pode mudar muito o r",
+      "en": "Yes: a distant point can change r a lot"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O r de Pearson usa as distâncias até as médias, e um ponto bem longe tem distâncias enormes. Ele sozinho pode puxar a reta e mudar o r.",
+     "en": "Pearson's r uses distances from the means, and a far-off point has huge distances. On its own it can tilt the line and change r."
+    }
+   },
+   "bancada": {
+    "tipo": "arrastar",
+    "titulo": {
+     "pt": "Um ponto contra quatorze",
+     "en": "One point against fourteen"
+    },
+    "pontos": [
+     [
+      8,
+      9
+     ],
+     [
+      13,
+      22
+     ],
+     [
+      18,
+      29
+     ],
+     [
+      23,
+      26
+     ],
+     [
+      28,
+      27
+     ],
+     [
+      33,
+      37
+     ],
+     [
+      38,
+      45
+     ],
+     [
+      43,
+      52
+     ],
+     [
+      48,
+      45
+     ],
+     [
+      53,
+      49
+     ],
+     [
+      58,
+      64
+     ],
+     [
+      63,
+      67
+     ],
+     [
+      68,
+      77
+     ],
+     [
+      73,
+      79
+     ],
+     [
+      82,
+      84
+     ]
+    ],
+    "movel": 14,
+    "xr": [
+     0,
+     100
+    ],
+    "yr": [
+     0,
+     100
+    ],
+    "passo": 1,
+    "eixoX": {
+     "pt": "asa (escala do caderno)",
+     "en": "wing (notebook scale)"
+    },
+    "eixoY": {
+     "pt": "massa (escala do caderno)",
+     "en": "mass (notebook scale)"
+    },
+    "mostrar": [
+     "r",
+     "rho",
+     "tendencia"
+    ],
+    "instrucao": {
+     "pt": "Leve o ponto laranja para longe da nuvem até o r de Pearson ficar abaixo de 0,5. Compare com o ρ de Spearman.",
+     "en": "Move the orange point away from the cloud until Pearson's r drops below 0.5. Compare with Spearman's ρ."
+    },
+    "meta": {
+     "condicoes": [
+      {
+       "stat": "r",
+       "op": "<=",
+       "valor": 0.5
+      }
+     ]
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Onde um ponto atrapalharia mais a reta: perto do centro ou num canto?",
+     "en": "Where would a point disrupt the line most: near the centre or in a corner?"
+    },
+    {
+     "pt": "Tente o canto de baixo à direita (asa grande, massa pequena).",
+     "en": "Try the bottom-right corner (big wing, small mass)."
+    },
+    {
+     "pt": "Exemplo resolvido: com o ponto em (98; 2), r cai de 0,98 para cerca de 0,41, enquanto ρ cai menos (cerca de 0,6).",
+     "en": "Worked example: with the point at (98; 2), r drops from 0.98 to about 0.41, while ρ drops less (about 0.6)."
+    }
+   ],
+   "concluir": {
+    "pt": "Um erro de anotação basta para esconder uma relação forte (ou inventar uma). Antes de relatar r, olhe o gráfico e confira os pontos estranhos.",
+    "en": "One recording error is enough to hide a strong relationship (or invent one). Before reporting r, look at the chart and check the odd points."
+   },
+   "regra": {
+    "pt": "Um único ponto pode mudar muito o r de Pearson. O ρ de Spearman, que usa a ordem, resiste mais.",
+    "en": "A single point can change Pearson's r a lot. Spearman's ρ, which uses ranks, resists more."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Bruma anotou quanto as aves cantam conforme a temperatura da manhã. Elas cantam **pouco no frio, muito em dias amenos e pouco no calor forte**.",
+     "en": "Bruma noted how much birds sing depending on the morning temperature. They sing **little in the cold, a lot on mild days and little in strong heat**."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Qual deve ser o r de Pearson entre temperatura e canto?",
+     "en": "What should Pearson's r between temperature and singing be?"
+    },
+    "opcoes": [
+     {
+      "pt": "Perto de +0,9",
+      "en": "Near +0.9"
+     },
+     {
+      "pt": "Perto de 0",
+      "en": "Near 0"
+     },
+     {
+      "pt": "Perto de −0,9",
+      "en": "Near −0.9"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "A relação sobe e depois desce. Uma reta não descreve isso: a metade que sobe e a que desce se anulam, e o r fica perto de zero.",
+     "en": "The relationship rises and then falls. A straight line can't describe it: the rising half and the falling half cancel out, and r ends up near zero."
+    }
+   },
+   "bancada": {
+    "tipo": "pontos",
+    "titulo": {
+     "pt": "Canto × temperatura",
+     "en": "Singing × temperature"
+    },
+    "pontos": [
+     [
+      2.0,
+      0
+     ],
+     [
+      3.3,
+      0
+     ],
+     [
+      4.6,
+      4
+     ],
+     [
+      5.9,
+      2
+     ],
+     [
+      7.2,
+      16
+     ],
+     [
+      8.5,
+      15
+     ],
+     [
+      9.8,
+      30
+     ],
+     [
+      11.1,
+      32
+     ],
+     [
+      12.4,
+      39
+     ],
+     [
+      13.7,
+      36
+     ],
+     [
+      15.0,
+      40
+     ],
+     [
+      16.3,
+      39
+     ],
+     [
+      17.6,
+      38
+     ],
+     [
+      18.9,
+      40
+     ],
+     [
+      20.2,
+      34
+     ],
+     [
+      21.5,
+      34
+     ],
+     [
+      22.8,
+      34
+     ],
+     [
+      24.1,
+      28
+     ],
+     [
+      25.4,
+      21
+     ],
+     [
+      26.7,
+      23
+     ],
+     [
+      28.0,
+      10
+     ],
+     [
+      29.3,
+      0
+     ],
+     [
+      30.6,
+      0
+     ],
+     [
+      31.9,
+      0
+     ]
+    ],
+    "xr": [
+     0,
+     34
+    ],
+    "yr": [
+     0,
+     45
+    ],
+    "tendencia": true,
+    "eixoX": {
+     "pt": "temperatura da manhã (°C)",
+     "en": "morning temperature (°C)"
+    },
+    "eixoY": {
+     "pt": "minutos de canto",
+     "en": "minutes of singing"
+    },
+    "descricao": {
+     "pt": "24 manhãs. Os pontos formam um arco: começam baixos no frio, sobem até cerca de 40 minutos entre 12 e 19 °C e voltam a zero acima de 29 °C. r ≈ 0,04.",
+     "en": "24 mornings. The points form an arch: low in the cold, rising to about 40 minutes between 12 and 19 °C, back to zero above 29 °C. r ≈ 0.04."
+    }
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O r deu quase zero. Isso quer dizer que temperatura e canto não têm relação?",
+     "en": "r came out almost zero. Does that mean temperature and singing are unrelated?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Sim: r perto de zero é ausência de relação",
+       "en": "Yes: r near zero means no relationship"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Olhe o gráfico: a relação é fortíssima, só que em arco.",
+       "en": "Look at the chart: the relationship is very strong, just arch-shaped."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não: a relação é curva, e r só mede a parte em linha reta",
+       "en": "No: the relationship is curved, and r only measures the straight-line part"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Exatamente. Sem correlação linear não quer dizer sem relação.",
+       "en": "Exactly. No linear correlation doesn't mean no relationship."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Compare a reta tracejada com o desenho dos pontos.",
+     "en": "Compare the dashed line with the shape of the points."
+    },
+    {
+     "pt": "O r mede o alinhamento numa reta. Os pontos formam uma reta?",
+     "en": "r measures alignment on a line. Do the points form a line?"
+    },
+    {
+     "pt": "Exemplo resolvido: os pontos formam um arco perfeito; a reta que melhor os atravessa é quase horizontal, então r ≈ 0. Relação existe, mas não é linear.",
+     "en": "Worked example: the points form a clear arch; the line that best crosses them is almost horizontal, so r ≈ 0. A relationship exists, but it isn't linear."
+    }
+   ],
+   "regra": {
+    "pt": "Sem correlação linear não quer dizer sem relação: olhe o gráfico antes do número.",
+    "en": "No linear correlation doesn't mean no relationship: look at the chart before the number."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Numa turma, horas de estudo × nota de 20 alunos tem r = 0,75. Um aluno novo entra nos dados com **0 horas de estudo e nota 10** (ele já sabia o conteúdo). Com ele, r cai para 0,35.",
+    "en": "In a class, study hours × grade for 20 students has r = 0.75. A new student enters the data with **0 study hours and a grade of 10** (they already knew the material). With them, r drops to 0.35."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Como relatar?",
+    "en": "How should it be reported?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Estudar ajuda pouco, já que r caiu para 0,35",
+      "en": "Studying barely helps, since r dropped to 0.35"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Um único ponto mudou o r. Concluir algo geral a partir disso é exatamente a armadilha.",
+      "en": "A single point changed r. Drawing a general conclusion from that is exactly the trap."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Mostrar o gráfico, explicar o ponto atípico e informar r com e sem ele (ou o ρ de Spearman)",
+      "en": "Show the chart, explain the outlier and report r with and without it (or Spearman's ρ)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Transparência: o leitor vê a relação e o caso especial.",
+      "en": "Right. Transparency: the reader sees the relationship and the special case."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Apagar o aluno sem avisar, porque ele atrapalha",
+      "en": "Delete the student without saying, because they get in the way"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ele é um dado verdadeiro. Apagar sem dizer esconde informação.",
+      "en": "They're real data. Deleting without saying hides information."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "O aluno novo é erro de anotação ou um caso real?",
+    "en": "Is the new student a recording error or a real case?"
+   },
+   {
+    "pt": "Lembre do ponto laranja: um só pode mudar muito o r.",
+    "en": "Remember the orange point: one alone can change r a lot."
+   },
+   {
+    "pt": "Exemplo resolvido: o caso é real, então fica. Relate: “r = 0,75 sem o aluno que já sabia o conteúdo; 0,35 com ele”, junto com o gráfico.",
+    "en": "Worked example: the case is real, so it stays. Report: “r = 0.75 without the student who already knew the material; 0.35 with them”, alongside the chart."
+   }
+  ],
+  "regra": {
+   "pt": "Ponto atípico real fica nos dados: mostre o gráfico e relate o resultado com e sem ele.",
+   "en": "A genuine outlier stays in the data: show the chart and report the result with and without it."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "tilia",
+   "pergunta": {
+    "pt": "Uma nuvem desce da esquerda para a direita, com os pontos bem colados numa reta. Qual valor de r combina?",
+    "en": "A cloud falls from left to right, with points hugging a line. Which r fits?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "r ≈ −0,95",
+       "en": "r ≈ −0.95"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: negativo (desce) e forte (colado na reta).",
+       "en": "Right: negative (falling) and strong (hugging the line)."
+      }
+     },
+     {
+      "texto": {
+       "pt": "r ≈ 0,95",
+       "en": "r ≈ 0.95"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A força está certa, mas desce: o sinal é negativo.",
+       "en": "The strength is right, but it falls: the sign is negative."
+      }
+     },
+     {
+      "texto": {
+       "pt": "r ≈ −0,2",
+       "en": "r ≈ −0.2"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "−0,2 seria uma nuvem bem espalhada.",
+       "en": "−0.2 would be a very scattered cloud."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Gráfico primeiro, número depois. r vai de −1 a +1: o sinal dá a direção, o tamanho dá o alinhamento numa reta. Um ponto pode mudar muito o r (o ρ de Spearman resiste mais). r perto de 0 não é ausência de relação: pode ser curva.",
+  "en": "Chart first, number second. r goes from −1 to +1: the sign gives direction, the size gives straight-line alignment. One point can change r a lot (Spearman's ρ resists more). r near 0 isn't absence of a relationship: it may be curved."
+ }
+}

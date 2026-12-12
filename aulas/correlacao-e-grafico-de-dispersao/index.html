@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Correlação de Pearson e gráfico de dispersão: aula grátis com jogo · Finch.stat</title>
+<meta name="description" content="Treine o olho adivinhando o r de nuvens de pontos, veja um único ponto mudar a correlação, compare Pearson com Spearman e entenda por que r perto de zero não quer dizer “sem relação”.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/correlacao-e-grafico-de-dispersao/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Correlação de Pearson e gráfico de dispersão: aula grátis com jogo">
+<meta property="og:description" content="Treine o olho adivinhando o r de nuvens de pontos, veja um único ponto mudar a correlação, compare Pearson com Spearman e entenda por que r perto de zero não quer dizer “sem relação”.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/correlacao-e-grafico-de-dispersao/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Correlação de Pearson e gráfico de dispersão: aula grátis com jogo",
+  "description": "Treine o olho adivinhando o r de nuvens de pontos, veja um único ponto mudar a correlação, compare Pearson com Spearman e entenda por que r perto de zero não quer dizer “sem relação”.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/correlacao-e-grafico-de-dispersao/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Gráfico de dispersão",
+   "Associação positiva e negativa",
+   "Correlação r de Pearson",
+   "Correlação de Spearman (ρ)",
+   "Relação não linear"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Correlação de Pearson e gráfico de dispersão",
+    "item": "https://yucavalcante.com/finch-stat/aulas/correlacao-e-grafico-de-dispersao/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../jogar/#/licao/adivinhe-a-correlacao">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../#ementa">Mundo 04 · <span lang="en">Relations</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 04 · Associação, correlação e confundimento</p>
+    <h1>Correlação de Pearson e gráfico de dispersão: aula grátis com jogo</h1>
+    <p class="lead">Treine o olho adivinhando o r de nuvens de pontos, veja um único ponto mudar a correlação, compare Pearson com Spearman e entenda por que r perto de zero não quer dizer “sem relação”.</p>
+    <p><a class="cta" href="../../jogar/#/licao/adivinhe-a-correlacao">Praticar esta aula jogando: “Adivinhe a correlação”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Num <strong>gráfico de dispersão</strong>, cada ponto é uma unidade com duas medidas (x e y). Se os pontos sobem para a direita, a associação é <strong>positiva</strong>; se descem, <strong>negativa</strong>.</p>
+      <p>A <strong>correlação r de Pearson</strong> vai de −1 a +1 e mede o quanto os pontos se alinham numa <strong>reta</strong>: perto de ±1, bem alinhados; perto de 0, sem tendência reta. Dois cuidados: <strong>um único ponto distante pode mudar r muito</strong>, e <strong>r perto de 0 não quer dizer “sem relação”</strong>, porque a relação pode ser curva.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Gráfico de dispersão</dt><dd><p>Cada ponto mostra duas medidas da mesma unidade: uma no eixo x, outra no y.</p><p class="ex"><span>No dia a dia:</span> Altura × peso de cada pessoa da turma.</p><p class="ex"><span>Na reserva:</span> Asa × massa de cada ave.</p></dd></div>
+        <div class="termo"><dt>Associação positiva e negativa</dt><dd><p>Positiva: quando uma cresce, a outra tende a crescer. Negativa: quando uma cresce, a outra tende a cair.</p><p class="ex"><span>No dia a dia:</span> Horas de estudo × nota (positiva); idade do carro × preço (negativa).</p><p class="ex"><span>Na reserva:</span> Asa × massa (positiva).</p></dd></div>
+        <div class="termo"><dt>Correlação r de Pearson</dt><dd><p>Número de −1 a +1 que mede o alinhamento dos pontos numa reta. O sinal dá a direção; o tamanho, a força.</p><p class="ex"><span>No dia a dia:</span> r = 0,9 entre altura de pais e filhos seria um alinhamento forte.</p><p class="ex"><span>Na reserva:</span> r ≈ 0,98 entre asa e massa nesta amostra.</p></dd></div>
+        <div class="termo"><dt>Correlação de Spearman (ρ)</dt><dd><p>Mesma ideia, mas usando a <strong>ordem</strong> dos valores (postos) em vez dos valores. Resiste melhor a pontos extremos e capta relações que só sobem ou só descem, mesmo curvas.</p><p class="ex"><span>No dia a dia:</span> Comparar a ordem de chegada numa corrida com a ordem de treino.</p><p class="ex"><span>Na reserva:</span> Ordenar aves por asa e por massa e comparar as ordens.</p></dd></div>
+        <div class="termo"><dt>Relação não linear</dt><dd><p>Relação que segue uma curva, não uma reta. O r pode dar perto de zero mesmo com relação forte.</p><p class="ex"><span>No dia a dia:</span> Rendimento × ansiedade: pouca e muita atrapalham, média ajuda.</p><p class="ex"><span>Na reserva:</span> Canto × temperatura: pouco no frio, muito em dias amenos, pouco no calor.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Uma nuvem com asa (x) e massa (y) de 15 aves. Mova o ponto laranja e veja r mudar.</p>
+      <ol>
+        <li>Os pontos sobem da esquerda para a direita: associação <strong>positiva</strong>.</li>
+        <li>Eles ficam bem perto de uma reta: correlação <strong>forte</strong>, r perto de +1.</li>
+        <li>Se a nuvem fosse uma bola sem direção, r ficaria perto de 0. Se descesse, r seria negativo.</li>
+      </ol>
+      <p class="conclusao">r resume o alinhamento num número, mas o gráfico vem sempre antes: é nele que se vê curva, grupos e pontos estranhos.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Gráfico primeiro, número depois. r vai de −1 a +1: o sinal dá a direção, o tamanho dá o alinhamento numa reta. Um ponto pode mudar muito o r (o ρ de Spearman resiste mais). r perto de 0 não é ausência de relação: pode ser curva.</p>
+      <ul>
+        <li>Sinal de r = direção; tamanho de r = o quanto os pontos se alinham numa reta.</li>
+        <li>Um único ponto pode mudar muito o r de Pearson. O ρ de Spearman, que usa a ordem, resiste mais.</li>
+        <li>Sem correlação linear não quer dizer sem relação: olhe o gráfico antes do número.</li>
+        <li>Ponto atípico real fica nos dados: mostre o gráfico e relate o resultado com e sem ele.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../jogar/#/licao/adivinhe-a-correlacao">Jogar “Adivinhe a correlação”</a> <a class="cta fantasma" href="../../jogar/">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Pearson correlation and scatter plots: free lesson with a game</summary>
+      <div>
+        <p>Train your eye by guessing the r of point clouds, watch a single point change the correlation, compare Pearson with Spearman and see why r near zero doesn&#x27;t mean “no relationship”.</p>
+        <p>In a <strong>scatter plot</strong>, each point is a unit with two measurements (x and y). If points rise to the right, the association is <strong>positive</strong>; if they fall, <strong>negative</strong>.</p>
+        <p><strong>Pearson&#x27;s correlation r</strong> goes from −1 to +1 and measures how closely points line up along a <strong>straight line</strong>: near ±1, tightly aligned; near 0, no straight-line trend. Two cautions: <strong>a single distant point can change r a lot</strong>, and <strong>r near 0 doesn&#x27;t mean “no relationship”</strong>, because the relationship may be curved.</p>
+        <p class="regra">Chart first, number second. r goes from −1 to +1: the sign gives direction, the size gives straight-line alignment. One point can change r a lot (Spearman&#x27;s ρ resists more). r near 0 isn&#x27;t absence of a relationship: it may be curved.</p>
+        <p><a href="../../jogar/?lang=en#/licao/adivinhe-a-correlacao">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li aria-current="page"><span>Mundo 04 · Correlação de Pearson e gráfico de dispersão</span></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+      </ol>
+      <p><a href="../../#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

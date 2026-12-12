@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Correlação não é causalidade: tabela de contingência e variável de confusão (aula grátis) · Finch.stat</title>
+<meta name="description" content="Leia tabelas de contingência com frequências condicionais, descubra uma variável de confusão separando os dados por grupo e aprenda o que seria preciso para afirmar causa.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/correlacao-nao-e-causalidade/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Correlação não é causalidade: tabela de contingência e variável de confusão (aula grátis)">
+<meta property="og:description" content="Leia tabelas de contingência com frequências condicionais, descubra uma variável de confusão separando os dados por grupo e aprenda o que seria preciso para afirmar causa.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/correlacao-nao-e-causalidade/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Correlação não é causalidade: tabela de contingência e variável de confusão (aula grátis)",
+  "description": "Leia tabelas de contingência com frequências condicionais, descubra uma variável de confusão separando os dados por grupo e aprenda o que seria preciso para afirmar causa.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/correlacao-nao-e-causalidade/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Tabela de contingência",
+   "Frequência condicional",
+   "Associação",
+   "Variável de confusão",
+   "Causalidade"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Correlação não é causalidade",
+    "item": "https://yucavalcante.com/finch-stat/aulas/correlacao-nao-e-causalidade/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../jogar/#/licao/chuva-e-avistamentos">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../#ementa">Mundo 04 · <span lang="en">Relations</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 04 · Associação, correlação e confundimento</p>
+    <h1>Correlação não é causalidade: tabela de contingência e variável de confusão (aula grátis)</h1>
+    <p class="lead">Leia tabelas de contingência com frequências condicionais, descubra uma variável de confusão separando os dados por grupo e aprenda o que seria preciso para afirmar causa.</p>
+    <p><a class="cta" href="../../jogar/#/licao/chuva-e-avistamentos">Praticar esta aula jogando: “Chuva e avistamentos”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Para duas variáveis qualitativas, usamos uma <strong>tabela de contingência</strong>: as contagens de cada combinação. Para comparar grupos de tamanhos diferentes, olhe a <strong>frequência condicional</strong>: a porcentagem <strong>dentro de cada linha</strong>.</p>
+      <p>E lembre: <strong>associação não é causa</strong>. Uma <strong>variável de confusão</strong> mexe nas duas ao mesmo tempo e cria uma associação que não é efeito de uma sobre a outra. Separar os dados pela variável suspeita é um jeito de desconfiar com método.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Tabela de contingência</dt><dd><p>Tabela que cruza duas variáveis qualitativas e mostra quantas unidades caem em cada combinação.</p><p class="ex"><span>No dia a dia:</span> Fumante (sim/não) × teve tosse (sim/não).</p><p class="ex"><span>Na reserva:</span> Manhã com chuva (sim/não) × avistou tentilhão (sim/não).</p></dd></div>
+        <div class="termo"><dt>Frequência condicional</dt><dd><p>A porcentagem dentro de um grupo: “das manhãs com chuva, quantas % tiveram avistamento?”.</p><p class="ex"><span>No dia a dia:</span> De 200 mulheres, 30% preferem chá; de 50 homens, 40%.</p><p class="ex"><span>Na reserva:</span> 18 de 30 manhãs chuvosas = 60%.</p></dd></div>
+        <div class="termo"><dt>Associação</dt><dd><p>Quando conhecer uma variável ajuda a prever a outra. Pode ou não haver causa por trás.</p><p class="ex"><span>No dia a dia:</span> Venda de guarda-chuvas e de capas de chuva sobem juntas.</p><p class="ex"><span>Na reserva:</span> Semanas mais chuvosas tiveram mais avistamentos.</p></dd></div>
+        <div class="termo"><dt>Variável de confusão</dt><dd><p>Uma terceira variável que influencia as duas que estamos olhando e cria (ou esconde) uma associação.</p><p class="ex"><span>No dia a dia:</span> Sorvete × afogamentos: o verão aumenta os dois.</p><p class="ex"><span>Na reserva:</span> A estação do ano: na primavera chove mais e as aves estão em reprodução.</p></dd></div>
+        <div class="termo"><dt>Causalidade</dt><dd><p>Quando mudar uma variável muda a outra. Para afirmar, é preciso comparar situações parecidas em tudo menos na causa (de preferência num experimento).</p><p class="ex"><span>No dia a dia:</span> Testar um remédio sorteando quem recebe remédio ou placebo.</p><p class="ex"><span>Na reserva:</span> Comparar semanas da mesma estação, com e sem chuva.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Nas cidades de praia, as semanas com mais <strong>venda de sorvete</strong> também têm mais <strong>afogamentos</strong>. Sorvete causa afogamento?</p>
+      <ol>
+        <li>A associação é real: os dois sobem juntos.</li>
+        <li>Mas há uma terceira variável: o <strong>calor</strong>. Calor → mais sorvete; calor → mais gente no mar → mais afogamentos.</li>
+        <li>Comparando só semanas com a mesma temperatura, a associação some. O calor era a variável de confusão.</li>
+      </ol>
+      <p class="conclusao">Diante de “X está associado a Y”, pergunte: o que poderia mexer nos dois ao mesmo tempo?</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Grupos de tamanhos diferentes: compare porcentagens dentro de cada grupo. Associação não é causa: procure a variável de confusão e separe os dados por ela. Para falar em causa, compare situações parecidas em tudo menos na causa (de preferência sorteando); sem isso, diga “associado a”.</p>
+      <ul>
+        <li>Grupos de tamanhos diferentes se comparam pela porcentagem dentro de cada grupo, não pela contagem.</li>
+        <li>Antes de falar em causa, procure a variável de confusão: separe os dados por ela e veja se a associação se mantém.</li>
+        <li>Para falar em causa: comparar situações parecidas em tudo menos na causa (de preferência sorteando). Sem isso, diga “associado a”.</li>
+        <li>Grupos que não eram comparáveis antes não provam efeito depois. Procure a variável de confusão.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../jogar/#/licao/chuva-e-avistamentos">Jogar “Chuva e avistamentos”</a> <a class="cta fantasma" href="../../jogar/">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Correlation is not causation: contingency tables and confounding variables (free lesson)</summary>
+      <div>
+        <p>Read contingency tables with conditional frequencies, uncover a confounding variable by splitting data into groups and learn what it would take to claim causation.</p>
+        <p>For two qualitative variables, we use a <strong>contingency table</strong>: the counts for each combination. To compare groups of different sizes, look at the <strong>conditional frequency</strong>: the percentage <strong>within each row</strong>.</p>
+        <p>And remember: <strong>association is not causation</strong>. A <strong>confounding variable</strong> moves both at once and creates an association that isn&#x27;t one causing the other. Splitting the data by the suspect variable is a methodical way to be suspicious.</p>
+        <p class="regra">Groups of different sizes: compare percentages within each group. Association isn&#x27;t causation: look for the confounder and split the data by it. To talk about cause, compare situations alike in all but the cause (preferably randomised); without that, say “associated with”.</p>
+        <p><a href="../../jogar/?lang=en#/licao/chuva-e-avistamentos">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li aria-current="page"><span>Mundo 04 · Correlação não é causalidade</span></li>
+      </ol>
+      <p><a href="../../#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>
