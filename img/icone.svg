@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<!-- Ícone do Finch.stat: tentilhão sobre ramo, no medalhão verde-floresta. CC BY-NC-SA 4.0 -->
+<symbol id="i" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="31" fill="#386C59"/>
+<circle cx="32" cy="32" r="27.5" fill="none" stroke="#F7F4EA" stroke-opacity=".35" stroke-width="1"/>
+<path d="M9 47c12-3 30-3 46-6" fill="none" stroke="#B77A40" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M38 36l11 8-1.5 2.6-11-6z" fill="#263B38"/>
+<path d="M17 28c0-8 6-14 14-14 7 0 12 4 15 10 3 6 4 12 1 16-4 5-13 6-20 3-6-3-10-8-10-15z" fill="#8FA889"/>
+<path d="M18 31c1 6 5 11 12 13 6 1 11 0 14-3-5-1-10-4-14-8-3-3-7-4-12-2z" fill="#D49A62"/>
+<path d="M18 25c1-6 6-11 13-11 6 0 11 3 14 8-5-1-10 0-15 2-5 2-9 2-12 1z" fill="#557D9B"/>
+<path d="M28 27c6-3 13-1 17 5 2 4 3 8 2 10-5-2-10-5-14-9-2-2-4-4-5-6z" fill="#263B38"/>
+<path d="M31 29c4 0 8 2 11 6" fill="none" stroke="#F7F4EA" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M18.5 25.5l-8 3 8 3z" fill="#8A5A2B"/>
+<circle cx="23" cy="25" r="2.1" fill="#263B38"/><circle cx="23.7" cy="24.3" r=".7" fill="#F7F4EA"/>
+<path d="M29 43.5l-1 4M34 44l0 4" stroke="#5B4A3A" stroke-width="1.6" stroke-linecap="round"/>
+</symbol>
+<use href="#i" width="64" height="64"/>
+</svg>
