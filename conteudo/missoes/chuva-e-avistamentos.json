@@ -1,0 +1,827 @@
+{
+ "id": "chuva-e-avistamentos",
+ "mundo": "04",
+ "quem": "atlas",
+ "titulo": {
+  "pt": "Chuva e avistamentos",
+  "en": "Rain and sightings"
+ },
+ "seo": {
+  "slug": "correlacao-nao-e-causalidade",
+  "titulo": {
+   "pt": "Correlação não é causalidade: tabela de contingência e variável de confusão (aula grátis)",
+   "en": "Correlation is not causation: contingency tables and confounding variables (free lesson)"
+  },
+  "descricao": {
+   "pt": "Leia tabelas de contingência com frequências condicionais, descubra uma variável de confusão separando os dados por grupo e aprenda o que seria preciso para afirmar causa.",
+   "en": "Read contingency tables with conditional frequencies, uncover a confounding variable by splitting data into groups and learn what it would take to claim causation."
+  }
+ },
+ "abertura": {
+  "pt": "Missão de domínio do Mundo 04. Atlas tem uma manchete pronta para o boletim do conselho: **“A chuva atrai os tentilhões”**. Antes de publicar, ele pede que você investigue os registros. Sem afirmar mais do que os dados permitem.",
+  "en": "World 04's mastery mission. Atlas has a headline ready for the council newsletter: **“Rain attracts finches”**. Before publishing, he asks you to investigate the records. Without claiming more than the data allow."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Para duas variáveis qualitativas, usamos uma **tabela de contingência**: as contagens de cada combinação. Para comparar grupos de tamanhos diferentes, olhe a **frequência condicional**: a porcentagem **dentro de cada linha**.",
+    "en": "For two qualitative variables, we use a **contingency table**: the counts for each combination. To compare groups of different sizes, look at the **conditional frequency**: the percentage **within each row**."
+   },
+   {
+    "pt": "E lembre: **associação não é causa**. Uma **variável de confusão** mexe nas duas ao mesmo tempo e cria uma associação que não é efeito de uma sobre a outra. Separar os dados pela variável suspeita é um jeito de desconfiar com método.",
+    "en": "And remember: **association is not causation**. A **confounding variable** moves both at once and creates an association that isn't one causing the other. Splitting the data by the suspect variable is a methodical way to be suspicious."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Tabela de contingência",
+     "en": "Contingency table"
+    },
+    "def": {
+     "pt": "Tabela que cruza duas variáveis qualitativas e mostra quantas unidades caem em cada combinação.",
+     "en": "A table crossing two qualitative variables and showing how many units fall in each combination."
+    },
+    "dia": {
+     "pt": "Fumante (sim/não) × teve tosse (sim/não).",
+     "en": "Smoker (yes/no) × had a cough (yes/no)."
+    },
+    "reserva": {
+     "pt": "Manhã com chuva (sim/não) × avistou tentilhão (sim/não).",
+     "en": "Rainy morning (yes/no) × saw a finch (yes/no)."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Frequência condicional",
+     "en": "Conditional frequency"
+    },
+    "def": {
+     "pt": "A porcentagem dentro de um grupo: “das manhãs com chuva, quantas % tiveram avistamento?”.",
+     "en": "The percentage within a group: “of the rainy mornings, what % had a sighting?”."
+    },
+    "dia": {
+     "pt": "De 200 mulheres, 30% preferem chá; de 50 homens, 40%.",
+     "en": "Of 200 women, 30% prefer tea; of 50 men, 40%."
+    },
+    "reserva": {
+     "pt": "18 de 30 manhãs chuvosas = 60%.",
+     "en": "18 of 30 rainy mornings = 60%."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Associação",
+     "en": "Association"
+    },
+    "def": {
+     "pt": "Quando conhecer uma variável ajuda a prever a outra. Pode ou não haver causa por trás.",
+     "en": "When knowing one variable helps predict the other. There may or may not be a cause behind it."
+    },
+    "dia": {
+     "pt": "Venda de guarda-chuvas e de capas de chuva sobem juntas.",
+     "en": "Umbrella and raincoat sales rise together."
+    },
+    "reserva": {
+     "pt": "Semanas mais chuvosas tiveram mais avistamentos.",
+     "en": "Rainier weeks had more sightings."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Variável de confusão",
+     "en": "Confounding variable"
+    },
+    "def": {
+     "pt": "Uma terceira variável que influencia as duas que estamos olhando e cria (ou esconde) uma associação.",
+     "en": "A third variable that influences the two we're looking at and creates (or hides) an association."
+    },
+    "dia": {
+     "pt": "Sorvete × afogamentos: o verão aumenta os dois.",
+     "en": "Ice cream × drownings: summer increases both."
+    },
+    "reserva": {
+     "pt": "A estação do ano: na primavera chove mais e as aves estão em reprodução.",
+     "en": "The season: in spring it rains more and birds are breeding."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Causalidade",
+     "en": "Causation"
+    },
+    "def": {
+     "pt": "Quando mudar uma variável muda a outra. Para afirmar, é preciso comparar situações parecidas em tudo menos na causa (de preferência num experimento).",
+     "en": "When changing one variable changes the other. To claim it, you need to compare situations alike in everything but the cause (preferably in an experiment)."
+    },
+    "dia": {
+     "pt": "Testar um remédio sorteando quem recebe remédio ou placebo.",
+     "en": "Testing a drug by randomly assigning drug or placebo."
+    },
+    "reserva": {
+     "pt": "Comparar semanas da mesma estação, com e sem chuva.",
+     "en": "Comparing weeks in the same season, with and without rain."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Nas cidades de praia, as semanas com mais **venda de sorvete** também têm mais **afogamentos**. Sorvete causa afogamento?",
+    "en": "In beach towns, weeks with more **ice cream sales** also have more **drownings**. Does ice cream cause drowning?"
+   },
+   "passos": [
+    {
+     "pt": "A associação é real: os dois sobem juntos.",
+     "en": "The association is real: both rise together."
+    },
+    {
+     "pt": "Mas há uma terceira variável: o **calor**. Calor → mais sorvete; calor → mais gente no mar → mais afogamentos.",
+     "en": "But there's a third variable: **heat**. Heat → more ice cream; heat → more people in the sea → more drownings."
+    },
+    {
+     "pt": "Comparando só semanas com a mesma temperatura, a associação some. O calor era a variável de confusão.",
+     "en": "Comparing only weeks with the same temperature, the association disappears. Heat was the confounding variable."
+    }
+   ],
+   "conclusao": {
+    "pt": "Diante de “X está associado a Y”, pergunte: o que poderia mexer nos dois ao mesmo tempo?",
+    "en": "Faced with “X is associated with Y”, ask: what could be moving both at once?"
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Cidades com mais bombeiros têm mais incêndios. Então os bombeiros causam incêndios?",
+    "en": "Towns with more firefighters have more fires. So do firefighters cause fires?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim, a associação prova",
+      "en": "Yes, the association proves it"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Associação sozinha não prova causa.",
+      "en": "Association alone doesn't prove causation."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não: o tamanho da cidade aumenta as duas coisas",
+      "en": "No: the size of the town increases both"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: cidade maior → mais prédios para pegar fogo e mais bombeiros. Variável de confusão.",
+      "en": "Right: bigger town → more buildings to catch fire and more firefighters. A confounding variable."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "Separei 130 manhãs de registros: 30 com chuva e 100 sem chuva. Em cada uma, anotamos se alguém avistou um tentilhão.",
+     "en": "I pulled 130 mornings of records: 30 rainy and 100 dry. For each, we noted whether anyone saw a finch."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Houve 35 manhãs secas com avistamento e só 18 chuvosas. Dá para concluir que se avista mais sem chuva?",
+     "en": "There were 35 dry mornings with a sighting and only 18 rainy ones. Can we conclude sightings are more common without rain?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim: 35 é mais que 18",
+      "en": "Yes: 35 is more than 18"
+     },
+     {
+      "pt": "Não: os grupos têm tamanhos diferentes, é preciso olhar as porcentagens",
+      "en": "No: the groups are different sizes, we need to look at percentages"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Houve muito mais manhãs secas (100) que chuvosas (30). Contagens de grupos de tamanhos diferentes não se comparam direto.",
+     "en": "There were many more dry mornings (100) than rainy ones (30). Counts from groups of different sizes can't be compared directly."
+    }
+   },
+   "bancada": {
+    "tipo": "contingencia",
+    "titulo": {
+     "pt": "Manhãs × avistamentos",
+     "en": "Mornings × sightings"
+    },
+    "legenda": {
+     "pt": "Manhãs de registro",
+     "en": "Recorded mornings"
+    },
+    "linhas": [
+     {
+      "pt": "Com chuva",
+      "en": "Rainy"
+     },
+     {
+      "pt": "Sem chuva",
+      "en": "Dry"
+     }
+    ],
+    "colunas": [
+     {
+      "pt": "Avistou",
+      "en": "Sighting"
+     },
+     {
+      "pt": "Não avistou",
+      "en": "No sighting"
+     }
+    ],
+    "contagens": [
+     [
+      18,
+      12
+     ],
+     [
+      35,
+      65
+     ]
+    ],
+    "meta": {
+     "tipo": "percentual"
+    },
+    "instrucao": {
+     "pt": "Troque as contagens pelas porcentagens dentro de cada linha.",
+     "en": "Switch the counts to percentages within each row."
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Olhando as porcentagens, em que manhãs a **proporção** de avistamentos foi maior?",
+     "en": "Looking at the percentages, which mornings had the larger **proportion** of sightings?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Nas manhãs com chuva (60%)",
+       "en": "Rainy mornings (60%)"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: 18 de 30 = 60%, contra 35 de 100 = 35%. Há associação entre chuva e avistamento. Mas associação não é causa…",
+       "en": "Right: 18 of 30 = 60%, against 35 of 100 = 35%. There's an association between rain and sightings. But association isn't causation…"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nas manhãs sem chuva (35%)",
+       "en": "Dry mornings (35%)"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "35% é menor que 60%. A contagem maior (35) enganou porque o grupo era maior.",
+       "en": "35% is less than 60%. The bigger count (35) misled because the group was bigger."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Iguais",
+       "en": "Equal"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Compare 60% e 35%.",
+       "en": "Compare 60% and 35%."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Clique em “Mostrar % de cada linha”.",
+     "en": "Click “Show % within each row”."
+    },
+    {
+     "pt": "Compare a porcentagem de “Avistou” nas duas linhas.",
+     "en": "Compare the “Sighting” percentage in the two rows."
+    },
+    {
+     "pt": "Exemplo resolvido: com chuva, 18 ÷ 30 = 60%; sem chuva, 35 ÷ 100 = 35%. Proporção maior com chuva.",
+     "en": "Worked example: rainy, 18 ÷ 30 = 60%; dry, 35 ÷ 100 = 35%. Larger proportion when rainy."
+    }
+   ],
+   "regra": {
+    "pt": "Grupos de tamanhos diferentes se comparam pela porcentagem dentro de cada grupo, não pela contagem.",
+    "en": "Groups of different sizes are compared by the percentage within each group, not by the count."
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "Viu? Também nas 28 semanas do ano: **quanto mais chuva, mais avistamentos** (r ≈ 0,76). Posso publicar “a chuva atrai os tentilhões”?",
+     "en": "See? Across the year's 28 weeks too: **the more rain, the more sightings** (r ≈ 0.76). Can I publish “rain attracts finches”?"
+    },
+    {
+     "pt": "Tília lembra que a primavera é chuvosa **e** é a época de reprodução, quando as aves ficam mais ativas e cantam mais.",
+     "en": "Tília points out that spring is rainy **and** it's breeding season, when birds are more active and sing more."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Se separarmos as semanas por estação (inverno e primavera), a relação chuva × avistamentos vai…",
+     "en": "If we split the weeks by season (winter and spring), the rain × sightings relationship will…"
+    },
+    "opcoes": [
+     {
+      "pt": "continuar forte dentro de cada estação",
+      "en": "stay strong within each season"
+     },
+     {
+      "pt": "ficar fraca, ou até se inverter, dentro de cada estação",
+      "en": "become weak, or even reverse, within each season"
+     },
+     {
+      "pt": "ficar ainda mais forte",
+      "en": "become even stronger"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Se a estação explica tanto a chuva quanto as aves, dentro de uma mesma estação a chuva quase não ajuda a prever avistamentos.",
+     "en": "If the season explains both rain and birds, within a single season rain barely helps predict sightings."
+    }
+   },
+   "bancada": {
+    "tipo": "grupos",
+    "titulo": {
+     "pt": "Semanas do ano",
+     "en": "Weeks of the year"
+    },
+    "pontos": [
+     [
+      12,
+      18,
+      0
+     ],
+     [
+      22,
+      11,
+      0
+     ],
+     [
+      16,
+      18,
+      0
+     ],
+     [
+      20,
+      19,
+      0
+     ],
+     [
+      23,
+      10,
+      0
+     ],
+     [
+      24,
+      9,
+      0
+     ],
+     [
+      31,
+      16,
+      0
+     ],
+     [
+      13,
+      17,
+      0
+     ],
+     [
+      12,
+      12,
+      0
+     ],
+     [
+      27,
+      16,
+      0
+     ],
+     [
+      22,
+      17,
+      0
+     ],
+     [
+      20,
+      15,
+      0
+     ],
+     [
+      25,
+      11,
+      0
+     ],
+     [
+      12,
+      19,
+      0
+     ],
+     [
+      47,
+      41,
+      1
+     ],
+     [
+      71,
+      34,
+      1
+     ],
+     [
+      38,
+      38,
+      1
+     ],
+     [
+      42,
+      30,
+      1
+     ],
+     [
+      75,
+      28,
+      1
+     ],
+     [
+      57,
+      40,
+      1
+     ],
+     [
+      39,
+      41,
+      1
+     ],
+     [
+      55,
+      35,
+      1
+     ],
+     [
+      76,
+      39,
+      1
+     ],
+     [
+      62,
+      39,
+      1
+     ],
+     [
+      65,
+      34,
+      1
+     ],
+     [
+      74,
+      35,
+      1
+     ],
+     [
+      46,
+      42,
+      1
+     ],
+     [
+      61,
+      29,
+      1
+     ]
+    ],
+    "grupos": [
+     {
+      "pt": "inverno",
+      "en": "winter"
+     },
+     {
+      "pt": "primavera",
+      "en": "spring"
+     }
+    ],
+    "xr": [
+     0,
+     85
+    ],
+    "yr": [
+     0,
+     45
+    ],
+    "eixoX": {
+     "pt": "chuva na semana (mm)",
+     "en": "rain in the week (mm)"
+    },
+    "eixoY": {
+     "pt": "avistamentos na semana",
+     "en": "sightings in the week"
+    },
+    "botao": {
+     "pt": "Separar por estação",
+     "en": "Split by season"
+    },
+    "instrucao": {
+     "pt": "Separe as semanas por estação e compare o r de cada grupo com o r de todos juntos.",
+     "en": "Split the weeks by season and compare each group's r with the r for all together."
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual a explicação mais provável para a associação?",
+     "en": "What's the most likely explanation for the association?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A chuva atrai os tentilhões",
+       "en": "Rain attracts finches"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Dentro de cada estação, mais chuva não traz mais aves (o r fica até negativo).",
+       "en": "Within each season, more rain doesn't bring more birds (r even turns negative)."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A estação mexe nas duas: a primavera tem mais chuva e é a época de reprodução",
+       "en": "The season moves both: spring has more rain and is breeding season"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a estação é a variável de confusão. Juntando as estações, aparece uma associação que não é efeito da chuva.",
+       "en": "Right: the season is the confounding variable. Pooling the seasons produces an association that isn't an effect of rain."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os tentilhões trazem a chuva",
+       "en": "Finches bring the rain"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Inverter a seta não resolve: a terceira variável explica melhor.",
+       "en": "Reversing the arrow doesn't help: the third variable explains it better."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Clique em “Separar por estação” e olhe as cores e as retas de cada grupo.",
+     "en": "Click “Split by season” and look at the colours and each group's line."
+    },
+    {
+     "pt": "Compare o r de todos juntos com o r só do inverno e só da primavera.",
+     "en": "Compare the r for all together with the r for winter only and spring only."
+    },
+    {
+     "pt": "Exemplo resolvido: juntos, r ≈ 0,76; só inverno, r ≈ −0,37; só primavera, r ≈ −0,38. A associação vinha da diferença entre as estações.",
+     "en": "Worked example: together, r ≈ 0.76; winter only, r ≈ −0.37; spring only, r ≈ −0.38. The association came from the difference between seasons."
+    }
+   ],
+   "regra": {
+    "pt": "Antes de falar em causa, procure a variável de confusão: separe os dados por ela e veja se a associação se mantém.",
+    "en": "Before talking about cause, look for the confounder: split the data by it and see whether the association holds."
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "Tudo bem, não publico a manchete. Mas e se eu quisesse mesmo saber se a chuva **causa** mais avistamentos?",
+     "en": "All right, I won't publish the headline. But what if I really wanted to know whether rain **causes** more sightings?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que seria preciso?",
+     "en": "What would it take?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Uma correlação ainda maior",
+       "en": "An even bigger correlation"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Correlação maior continua sendo associação. A estação pode estar por trás de qualquer valor de r.",
+       "en": "A bigger correlation is still association. The season could be behind any value of r."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Comparar semanas parecidas em tudo menos na chuva (mesma estação, mesmo horário, mesmos locais), e mesmo assim falar com cautela",
+       "en": "Compare weeks alike in everything but rain (same season, same time, same places), and still speak cautiously"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Como não dá para sortear a chuva, o melhor é comparar situações parecidas e dizer as limitações.",
+       "en": "Right. Since you can't randomise rain, the best is to compare similar situations and state the limitations."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Juntar mais anos de dados do mesmo jeito",
+       "en": "Pool more years of data the same way"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Mais dados do mesmo jeito repetem a mesma confusão entre estação e chuva.",
+       "en": "More data the same way repeats the same tangle of season and rain."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O problema foi a estação misturada com a chuva. Como separar uma da outra?",
+     "en": "The problem was season mixed up with rain. How do you separate them?"
+    },
+    {
+     "pt": "Num experimento de verdade, sortearíamos quem recebe a “causa”. Dá para sortear a chuva?",
+     "en": "In a real experiment, we'd randomly assign who gets the “cause”. Can you randomise rain?"
+    },
+    {
+     "pt": "Exemplo resolvido: comparar só semanas de primavera, nos mesmos locais e horários, com e sem chuva. Se ainda houver diferença, a evidência fica mais forte (mas outras variáveis podem existir).",
+     "en": "Worked example: compare only spring weeks, in the same places and times, with and without rain. If a difference remains, the evidence gets stronger (but other variables may exist)."
+    }
+   ],
+   "regra": {
+    "pt": "Para falar em causa: comparar situações parecidas em tudo menos na causa (de preferência sorteando). Sem isso, diga “associado a”.",
+    "en": "To talk about cause: compare situations alike in all but the cause (preferably randomised). Without that, say “associated with”."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Num hospital, os pacientes que tomaram o remédio X tiveram **mais complicações** que os que não tomaram. Um médico lembra que o remédio X costuma ser dado aos casos **mais graves**.",
+    "en": "At a hospital, patients who took drug X had **more complications** than those who didn't. A doctor points out that drug X is usually given to the **most serious** cases."
+   }
+  ],
+  "dados": {
+   "legenda": {
+    "pt": "Pacientes (dados ilustrativos)",
+    "en": "Patients (illustrative data)"
+   },
+   "colunas": [
+    {
+     "pt": "grupo",
+     "en": "group"
+    },
+    {
+     "pt": "pacientes",
+     "en": "patients"
+    },
+    {
+     "pt": "com complicação",
+     "en": "with complication"
+    },
+    {
+     "pt": "% com complicação",
+     "en": "% with complication"
+    }
+   ],
+   "linhas": [
+    [
+     {
+      "pt": "tomou X",
+      "en": "took X"
+     },
+     80,
+     24,
+     "30%"
+    ],
+    [
+     {
+      "pt": "não tomou",
+      "en": "didn't take"
+     },
+     120,
+     18,
+     "15%"
+    ]
+   ]
+  },
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual a conclusão mais responsável?",
+    "en": "What's the most responsible conclusion?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O remédio X causa complicações: 30% contra 15%",
+      "en": "Drug X causes complications: 30% against 15%"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A diferença existe, mas os grupos não são comparáveis: quem toma X já estava mais grave.",
+      "en": "The difference exists, but the groups aren't comparable: those taking X were already more serious."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A gravidade pode ser a variável de confusão; é preciso comparar pacientes de gravidade parecida (ou fazer um estudo com sorteio)",
+      "en": "Severity may be the confounder; you need to compare patients of similar severity (or run a randomised study)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Gravidade → mais remédio X e gravidade → mais complicações.",
+      "en": "Right. Severity → more drug X and severity → more complications."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O remédio X protege, porque os graves sobreviveram",
+      "en": "Drug X protects, because the serious cases survived"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Os dados não dizem isso. Sem comparar gravidades parecidas, não dá para afirmar efeito em nenhuma direção.",
+      "en": "The data don't say that. Without comparing similar severities, you can't claim an effect either way."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Os dois grupos eram parecidos antes de tomar (ou não) o remédio?",
+    "en": "Were the two groups alike before taking (or not taking) the drug?"
+   },
+   {
+    "pt": "Que terceira variável mexeria no remédio e nas complicações ao mesmo tempo?",
+    "en": "Which third variable would move both the drug and complications at once?"
+   },
+   {
+    "pt": "Exemplo resolvido: graves recebem mais X e têm mais complicações. Comparando só pacientes de gravidade parecida, a diferença pode sumir. Conclusão: associação, não causa (ainda).",
+    "en": "Worked example: serious cases get more X and have more complications. Comparing only patients of similar severity, the difference may vanish. Conclusion: association, not causation (yet)."
+   }
+  ],
+  "regra": {
+   "pt": "Grupos que não eram comparáveis antes não provam efeito depois. Procure a variável de confusão.",
+   "en": "Groups that weren't comparable before don't prove an effect afterwards. Look for the confounder."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "atlas",
+   "pergunta": {
+    "pt": "De 40 alunos que tomam café da manhã, 30 passaram (75%). De 10 que não tomam, 6 passaram (60%). Qual a comparação correta?",
+    "en": "Of 40 students who eat breakfast, 30 passed (75%). Of 10 who don't, 6 passed (60%). What's the right comparison?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "30 contra 6: café da manhã quintuplica a aprovação",
+       "en": "30 against 6: breakfast quintuples passing"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Os grupos têm tamanhos diferentes; compare porcentagens. E mesmo assim seria associação.",
+       "en": "The groups are different sizes; compare percentages. And even then it'd be association."
+      }
+     },
+     {
+      "texto": {
+       "pt": "75% contra 60%: há associação, mas não dá para dizer que o café causa a aprovação",
+       "en": "75% against 60%: there's an association, but you can't say breakfast causes passing"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: frequência condicional, e cuidado com causa (rotina da família pode mexer nas duas).",
+       "en": "Right: conditional frequency, and caution about cause (family routine could move both)."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Grupos de tamanhos diferentes: compare porcentagens dentro de cada grupo. Associação não é causa: procure a variável de confusão e separe os dados por ela. Para falar em causa, compare situações parecidas em tudo menos na causa (de preferência sorteando); sem isso, diga “associado a”.",
+  "en": "Groups of different sizes: compare percentages within each group. Association isn't causation: look for the confounder and split the data by it. To talk about cause, compare situations alike in all but the cause (preferably randomised); without that, say “associated with”."
+ }
+}

@@ -3,7 +3,7 @@
 **Observe. Question. Infer.**
 Jogo educacional gratuito e open source da [Code Fauna](https://yucavalcante.com/code-fauna/): estatística do zero, em português e inglês.
 
-Página: **https://yucavalcante.com/finch-stat/** (em construção: por enquanto, a ementa)
+Página: **https://yucavalcante.com/finch-stat/** · Jogo: **https://yucavalcante.com/finch-stat/jogar/** (mundos 01 a 04)
 
 ## O jogo
 
@@ -17,6 +17,18 @@ Na Reserva Avelã, um conselho científico precisa decidir como proteger bosques
 | IV · Advise | 13 Regression, 14 Experiment Design, 15 Bayes, 16 Evidence |
 
 Cada investigação segue seis etapas: perguntar, coletar, explorar, inferir, comunicar e revisar. O MVP cobre os mundos 01 a 04, com diário de campo, mapa da reserva e bancada de gráficos. Não exige programação: só a aritmética da escola.
+
+## Como se joga (mundos 01 a 04)
+
+São 8 missões, duas por mundo. Cada uma tem três etapas e um caso novo no fim (transferência):
+
+1. **Lição curta** antes da missão: a ideia, os termos com exemplo do dia a dia e um exemplo resolvido.
+2. **Previsão com grau de certeza** (chute, acho, tenho certeza) antes de cada experimento. Errar com certeza não tira ponto: a surpresa é o que fixa a ideia, e o Diário de campo mostra a sua calibração.
+3. **Bancada**: um experimento com meta, não um formulário. São 11 tipos (classificar fichas, amostrar parcelas no mapa e repetir o plano 200 vezes, arrastar pontos de uma distribuição, desenhar o boxplot à mão, adivinhar a correlação, mover um ponto atípico, separar grupos, tabela de contingência e outros).
+4. **Pistas em degraus**: a última é um exemplo resolvido. Nada de vidas nem cronômetro.
+5. **Regra do diário** ao fim de cada etapa e revisão espaçada (Leitner) nos dias seguintes.
+
+Os dados da reserva são simulados e isso é dito na tela. Login (Google ou GitHub) é opcional: guarda o progresso na nuvem e libera o certificado com código de validação ao concluir as 8 missões.
 
 A referência oficial é o GDD conceitual v1.0, no [hub da Code Fauna](https://github.com/YUCAVALCANTE/code-fauna/tree/main/docs/gdd).
 
@@ -34,16 +46,26 @@ img/                       ícone, glifos dos mundos e emblemas (SVG), PNGs e im
 fontes/                    Newsreader, Atkinson Hyperlegible e IBM Plex Mono (SIL OFL, servidas localmente)
 testes/e2e.js              testes no Chromium: conteúdo, bancada, idioma, acessibilidade, celular, 404
 docs/github/               ruleset sugerido para proteger a main
+jogar/index.html           o jogo (rotas #/mapa, #/licao/<id>, #/missao/<id>, #/diario, #/revisao, #/certificado)
+js/jogo/                   motor, bancadas, lógica estatística, estado, revisão, conquistas, conta, métricas, certificado
+css/jogo.css               visual do jogo
+ferramentas/gerar_missoes.py   FONTE das 8 missões (PT/EN); gera conteudo/mundos.json e conteudo/missoes/*.json
+ferramentas/gerar_aulas.py     gera as páginas de aula aulas/<slug>/ (SEO) a partir das missões
+supabase/esquema.sql       tabela progresso_stat, certificado FST e métricas 'stat' (rodar no SQL Editor)
+testes/jogo.mjs            joga as 8 missões de ponta a ponta no Chromium (com axe, se instalado)
 ```
 
-Sem cookies, sem rastreamento e sem chamadas externas. As animações param sozinhas com "reduzir movimento" do sistema, e o botão de pausa no topo vale para qualquer pessoa. A bancada tem alternativa em tabela e descreve cada amostra em texto.
+Sem cookies e sem rastreamento. A página da ementa não faz chamadas externas; o jogo só fala com o Supabase da Code Fauna quando a pessoa entra na conta ou para métricas anônimas de uso (nunca o que ela digita). As animações param sozinhas com "reduzir movimento" do sistema, e o botão de pausa no topo vale para qualquer pessoa. A bancada tem alternativa em tabela e descreve cada amostra em texto.
 
 ## Rodar localmente
 
 ```
+python3 ferramentas/gerar_missoes.py               # depois de mudar as missões
+python3 ferramentas/gerar_aulas.py                 # páginas de aula (e lista de URLs para o sitemap)
 python3 ferramentas/gerar_pagina.py                # depois de mudar ferramentas/conteudo.py
 python3 -m http.server 8000                        # abra http://localhost:8000/
 node testes/e2e.js http://localhost:8000/          # precisa do Playwright
+node testes/jogo.mjs http://localhost:8000/        # o jogo inteiro (npm i --no-save axe-core@4 para o axe)
 node ferramentas/gerar_imagens.js http://localhost:8000/   # regenera PNGs e imagem de compartilhamento
 ```
 

@@ -367,3 +367,11 @@ html.parado { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Aulas abertas (mundos jogáveis) */
+.aulas-abertas { margin-top: 48px; padding: 28px; border: 1.5px solid var(--verde); border-radius: 18px; background: rgba(56,108,89,.05); }
+.aulas-abertas h3 { margin: 0 0 6px; }
+.aulas-abertas p { margin: 0 0 16px; }
+.aulas-abertas ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 24px; }
+.aulas-abertas li { display: flex; gap: 10px; align-items: baseline; }
+.aulas-abertas .aula-no { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--verde); }

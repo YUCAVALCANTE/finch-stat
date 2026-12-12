@@ -1,0 +1,566 @@
+{
+ "id": "mil-respostas",
+ "mundo": "02",
+ "quem": "atlas",
+ "titulo": {
+  "pt": "Mil respostas tortas",
+  "en": "A thousand skewed answers"
+ },
+ "seo": {
+  "slug": "tamanho-da-amostra-e-amostra-estratificada",
+  "titulo": {
+   "pt": "Tamanho da amostra, amostra estratificada e viés de não resposta: aula grátis",
+   "en": "Sample size, stratified sampling and non-response bias: free lesson"
+  },
+  "descricao": {
+   "pt": "Veja numa simulação por que amostra maior reduz a variação mas não corrige o viés, como a amostra estratificada deixa a estimativa mais estável e o que é viés de não resposta.",
+   "en": "See in a simulation why a bigger sample reduces variation but doesn't fix bias, how stratified sampling makes the estimate more stable, and what non-response bias is."
+  }
+ },
+ "abertura": {
+  "pt": "Atlas tem uma ideia: “Se a amostra da trilha errou, é só contar **mais** parcelas da trilha!”. Tília não tem tanta certeza. Vamos testar com a simulação antes de gastar semanas em campo.",
+  "en": "Atlas has an idea: “If the trail sample was wrong, just count **more** trail plots!”. Tília isn't so sure. Let's test it in the simulation before spending weeks in the field."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Amostra maior diminui a **variação** das estimativas, mas **não corrige o viés**. Mil respostas tortas continuam tortas.",
+    "en": "A bigger sample reduces the **variation** of the estimates, but **doesn't fix bias**. A thousand skewed answers are still skewed."
+   },
+   {
+    "pt": "Quando a população tem grupos bem diferentes (bosque, campo, lago), sortear **dentro de cada grupo**, na proporção certa, garante que nenhum fique de fora: é a **amostra estratificada**, e a estimativa fica mais estável. E cuidado com quem não responde: se quem não responde é diferente de quem responde, aparece o **viés de não resposta**.",
+    "en": "When the population has very different groups (woodland, meadow, lake), drawing **within each group**, in the right proportion, makes sure none is left out: that's a **stratified sample**, and the estimate becomes more stable. And watch out for people who don't respond: if non-responders differ from responders, you get **non-response bias**."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Tamanho da amostra (n)",
+     "en": "Sample size (n)"
+    },
+    "def": {
+     "pt": "Quantas unidades a amostra tem.",
+     "en": "How many units the sample has."
+    },
+    "dia": {
+     "pt": "Uma pesquisa com 1.000 entrevistados tem n = 1.000.",
+     "en": "A poll of 1,000 people has n = 1,000."
+    },
+    "reserva": {
+     "pt": "Contar 25 parcelas: n = 25.",
+     "en": "Counting 25 plots: n = 25."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Variação amostral",
+     "en": "Sampling variation"
+    },
+    "def": {
+     "pt": "O quanto as estimativas mudam de uma amostra para outra do mesmo plano.",
+     "en": "How much estimates change from one sample to another of the same plan."
+    },
+    "dia": {
+     "pt": "Provar a sopa em colheradas diferentes dá impressões um pouco diferentes.",
+     "en": "Tasting soup from different spoonfuls gives slightly different impressions."
+    },
+    "reserva": {
+     "pt": "Cada sorteio de 10 parcelas dá uma média.",
+     "en": "Each draw of 10 plots gives an average."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Amostra estratificada",
+     "en": "Stratified sample"
+    },
+    "def": {
+     "pt": "Dividir a população em grupos parecidos por dentro (**estratos**) e sortear em cada um, na proporção do tamanho.",
+     "en": "Splitting the population into internally similar groups (**strata**) and drawing from each, in proportion to size."
+    },
+    "dia": {
+     "pt": "Pesquisa escolar que sorteia alunos de cada série.",
+     "en": "A school survey drawing students from every year group."
+    },
+    "reserva": {
+     "pt": "Sortear 4 parcelas do bosque, 3 do campo e 3 do lago.",
+     "en": "Drawing 4 woodland, 3 meadow and 3 lake plots."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Viés de não resposta",
+     "en": "Non-response bias"
+    },
+    "def": {
+     "pt": "Quando quem não responde é diferente de quem responde, e a amostra que sobra fica torta.",
+     "en": "When non-responders differ from responders and the sample that's left is skewed."
+    },
+    "dia": {
+     "pt": "Pesquisa sobre excesso de trabalho: quem está sobrecarregado não tem tempo de responder.",
+     "en": "A survey on overwork: overworked people have no time to answer."
+    },
+    "reserva": {
+     "pt": "Parcelas alagadas que a equipe não consegue visitar.",
+     "en": "Flooded plots the team can't reach."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Um restaurante quer saber a nota média dos clientes. Deixa um QR code na mesa: 900 respostas, média 4,8 de 5.",
+    "en": "A restaurant wants its customers' average rating. It leaves a QR code on the table: 900 responses, average 4.8 out of 5."
+   },
+   "passos": [
+    {
+     "pt": "900 é bastante, então a variação é pequena: outra semana daria perto de 4,8.",
+     "en": "900 is a lot, so variation is small: another week would give about 4.8."
+    },
+    {
+     "pt": "Mas quem responde? Quem gostou muito tende a responder mais. Quem saiu irritado foi embora sem escanear.",
+     "en": "But who responds? Delighted customers tend to answer more. Annoyed ones left without scanning."
+    },
+    {
+     "pt": "Então o 4,8 é estável **e** viesado para cima. Mais respostas do mesmo jeito só deixam o erro mais “firme”.",
+     "en": "So 4.8 is stable **and** biased upward. More responses the same way just make the error more “solid”."
+    }
+   ],
+   "conclusao": {
+    "pt": "Tamanho cuida da variação. Quem cuida do viés é o jeito de escolher (e de conseguir respostas).",
+    "en": "Size takes care of variation. What takes care of bias is how you choose (and how you get responses)."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Uma pesquisa online teve 50 mil respostas. Isso garante que ela representa o país?",
+    "en": "An online survey got 50,000 responses. Does that guarantee it represents the country?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim, 50 mil é muita gente",
+      "en": "Yes, 50,000 is a lot of people"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Muitas respostas reduzem a variação, mas quem respondeu se escolheu sozinho.",
+      "en": "Many responses reduce variation, but the respondents selected themselves."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não: depende de como as pessoas chegaram à amostra",
+      "en": "No: it depends on how people got into the sample"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Tamanho não corrige viés.",
+      "en": "Right. Size doesn't fix bias."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Primeiro, só sorteios. Vamos comparar amostras de **5 parcelas** com amostras de **25 parcelas**, 200 vezes cada.",
+     "en": "First, random draws only. Let's compare samples of **5 plots** with samples of **25 plots**, 200 times each."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Ao passar de n = 5 para n = 25, o que acontece com as 200 médias?",
+     "en": "Going from n = 5 to n = 25, what happens to the 200 averages?"
+    },
+    "opcoes": [
+     {
+      "pt": "Ficam mais espalhadas",
+      "en": "They spread out more"
+     },
+     {
+      "pt": "Ficam menos espalhadas, em volta do mesmo centro",
+      "en": "They spread out less, around the same centre"
+     },
+     {
+      "pt": "O centro muda de lugar",
+      "en": "The centre moves"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Com mais parcelas, sorte e azar se compensam mais dentro de cada amostra. O centro continua na média real (o sorteio não tem viés); o que encolhe é a variação.",
+     "en": "With more plots, luck and bad luck cancel out more within each sample. The centre stays on the true average (the draw has no bias); what shrinks is the variation."
+    }
+   },
+   "bancada": {
+    "tipo": "amostragem",
+    "titulo": {
+     "pt": "Tamanho da amostra",
+     "en": "Sample size"
+    },
+    "semente": 7,
+    "ns": [
+     5,
+     25
+    ],
+    "metodos": [
+     "aleatoria"
+    ],
+    "manual": false,
+    "censo": false,
+    "repetir": [
+     "aleatoria"
+    ],
+    "vezes": 200,
+    "instrucao": {
+     "pt": "Com n = 5, repita o sorteio 200 vezes. Depois troque para n = 25 e repita de novo.",
+     "en": "With n = 5, repeat the draw 200 times. Then switch to n = 25 and repeat again."
+    },
+    "meta": {
+     "tipo": "repetir",
+     "planos": [
+      "aleatoria:5",
+      "aleatoria:25"
+     ]
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Use os botões “n = 5” e “n = 25” acima dos planos.",
+     "en": "Use the “n = 5” and “n = 25” buttons above the plans."
+    },
+    {
+     "pt": "Compare a coluna “desvio padrão” das duas linhas.",
+     "en": "Compare the “standard deviation” column of the two rows."
+    },
+    {
+     "pt": "Exemplo resolvido: n = 5 → desvio ≈ 2,4; n = 25 → desvio ≈ 1. Mesmo centro (≈ 9), muito menos espalhamento.",
+     "en": "Worked example: n = 5 → deviation ≈ 2.4; n = 25 → deviation ≈ 1. Same centre (≈ 9), much less spread."
+    }
+   ],
+   "concluir": {
+    "pt": "A variação encolheu, mas não na mesma proporção: cinco vezes mais parcelas deixaram o espalhamento com menos da metade. Para cortar pela metade, é preciso mais ou menos o quádruplo de dados.",
+    "en": "The variation shrank, but not in the same proportion: five times more plots cut the spread to less than half. To halve it, you need roughly four times the data."
+   },
+   "regra": {
+    "pt": "Amostra maior → estimativas menos espalhadas. Para cortar o espalhamento pela metade, cerca de 4 vezes mais dados.",
+    "en": "Bigger sample → less spread-out estimates. To halve the spread, about 4 times the data."
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "Então está resolvido! Em vez de 10 parcelas da trilha, contamos **40 parcelas da trilha**.",
+     "en": "Then it's settled! Instead of 10 trail plots, we count **40 trail plots**."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com 40 parcelas da trilha, a estimativa chega na média real?",
+     "en": "With 40 trail plots, does the estimate reach the true average?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, com 40 o viés some",
+      "en": "Yes, with 40 the bias disappears"
+     },
+     {
+      "pt": "Melhora um pouco, mas continua bem abaixo",
+      "en": "It improves a bit but stays well below"
+     },
+     {
+      "pt": "Piora",
+      "en": "It gets worse"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "As 40 parcelas mais perto da trilha ainda são as mais espantadas e ainda pegam muito lago. O plano continua torto; só fica um pouco menos torto porque entram parcelas um pouco mais longe.",
+     "en": "The 40 plots closest to the trail are still the most disturbed and still include lots of lake. The plan is still skewed; just a bit less so because some slightly farther plots get in."
+    }
+   },
+   "bancada": {
+    "tipo": "amostragem",
+    "titulo": {
+     "pt": "Mais do mesmo plano",
+     "en": "More of the same plan"
+    },
+    "semente": 7,
+    "ns": [
+     10,
+     40
+    ],
+    "metodos": [
+     "conveniencia"
+    ],
+    "manual": false,
+    "censo": false,
+    "repetir": [
+     "conveniencia",
+     "aleatoria"
+    ],
+    "vezes": 200,
+    "instrucao": {
+     "pt": "Repita o plano da trilha com n = 10 e com n = 40. Se quiser, compare com o sorteio de 10.",
+     "en": "Repeat the trail plan with n = 10 and with n = 40. If you like, compare with a random draw of 10."
+    },
+    "meta": {
+     "tipo": "repetir",
+     "planos": [
+      "conveniencia:10",
+      "conveniencia:40"
+     ]
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Troque o tamanho com os botões “n = 10” e “n = 40” e repita o plano da trilha nos dois.",
+     "en": "Switch the size with the “n = 10” and “n = 40” buttons and repeat the trail plan for both."
+    },
+    {
+     "pt": "Olhe a coluna “Erro médio (viés)”.",
+     "en": "Look at the “Average error (bias)” column."
+    },
+    {
+     "pt": "Exemplo resolvido: trilha n = 10 → 2,5; n = 40 → cerca de 4,6. Média real 9. Ainda muito abaixo, mesmo quadruplicando o esforço.",
+     "en": "Worked example: trail n = 10 → 2.5; n = 40 → about 4.6. True average 9. Still well below, even after quadrupling the effort."
+    }
+   ],
+   "regra": {
+    "pt": "Mais do mesmo plano torto não conserta o viés. Só um jeito melhor de escolher conserta.",
+    "en": "More of the same skewed plan doesn't fix bias. Only a better way of choosing does."
+   }
+  },
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Os três habitats são muito diferentes: o bosque tem bem mais aves que o lago. E se, em vez de sortear 10 parcelas quaisquer, sortearmos **dentro de cada habitat, na proporção do tamanho** (4 do bosque, 3 do campo, 3 do lago)?",
+     "en": "The three habitats are very different: the woodland has many more birds than the lake. What if, instead of drawing any 10 plots, we draw **within each habitat, in proportion to its size** (4 woodland, 3 meadow, 3 lake)?"
+    }
+   ],
+   "bancada": {
+    "tipo": "amostragem",
+    "titulo": {
+     "pt": "Sorteio simples × estratificado",
+     "en": "Simple × stratified draw"
+    },
+    "semente": 7,
+    "n": 10,
+    "metodos": [
+     "aleatoria",
+     "estratificada"
+    ],
+    "manual": false,
+    "censo": false,
+    "repetir": [
+     "aleatoria",
+     "estratificada"
+    ],
+    "vezes": 200,
+    "instrucao": {
+     "pt": "Repita os dois planos 200 vezes, com o mesmo n = 10, e compare as duas nuvens.",
+     "en": "Repeat both plans 200 times, with the same n = 10, and compare the two clouds."
+    },
+    "meta": {
+     "tipo": "repetir",
+     "planos": [
+      "aleatoria:10",
+      "estratificada:10"
+     ]
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que a estratificação mudou?",
+     "en": "What did stratification change?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Continuou centrada na média real e passou a espalhar menos",
+       "en": "It stayed centred on the true average and spread out less"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Nenhuma amostra fica sem bosque ou só com lago por azar; a estimativa fica mais estável com o mesmo esforço.",
+       "en": "Right. No sample ends up with no woodland, or only lake, by bad luck; the estimate is more stable for the same effort."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Criou um viés, porque não é um sorteio de verdade",
+       "en": "It created bias because it isn't a real draw"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ela é sorteio, só que dentro de cada habitat, na proporção certa. Veja o erro médio: perto de zero.",
+       "en": "It is a draw, just within each habitat, in the right proportion. Look at the average error: close to zero."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não mudou nada",
+       "en": "It changed nothing"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Compare os desvios padrão das duas linhas.",
+       "en": "Compare the standard deviations of the two rows."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Repita os dois planos e compare as colunas da tabela.",
+     "en": "Repeat both plans and compare the table columns."
+    },
+    {
+     "pt": "Erro médio: os dois perto de zero? Desvio padrão: qual é menor?",
+     "en": "Average error: are both near zero? Standard deviation: which is smaller?"
+    },
+    {
+     "pt": "Exemplo resolvido: simples → desvio ≈ 1,6; estratificada → desvio ≈ 1. As duas sem viés; a estratificada espalha menos.",
+     "en": "Worked example: simple → deviation ≈ 1.6; stratified → deviation ≈ 1. Both unbiased; the stratified one spreads less."
+    }
+   ],
+   "regra": {
+    "pt": "Se a população tem grupos bem diferentes, sortear dentro de cada grupo, na proporção, dá estimativas mais estáveis.",
+    "en": "If the population has very different groups, drawing within each group, in proportion, gives more stable estimates."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Uma escola manda por e-mail um questionário sobre bullying a todas as famílias. **30% respondem**, e quase todas as respostas vêm de famílias de alunos que nunca tiveram problema. O relatório diz: “bullying é raro na escola”.",
+    "en": "A school emails a bullying questionnaire to every family. **30% respond**, and almost all responses come from families of students who never had a problem. The report says: “bullying is rare at the school”."
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual o principal risco desse relatório?",
+    "en": "What's the main risk in this report?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Viés de não resposta: quem viveu o problema pode ser justamente quem não respondeu",
+      "en": "Non-response bias: those who experienced the problem may be exactly who didn't answer"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. A amostra foi para todos, mas quem respondeu é diferente de quem não respondeu.",
+      "en": "Right. The survey went to everyone, but responders differ from non-responders."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Amostra pequena demais",
+      "en": "Sample too small"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Uma escola inteira com 30% de resposta não é pouco. O problema é quem ficou de fora.",
+      "en": "A whole school at 30% response isn't small. The problem is who was left out."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não há problema: foi enviado para todos",
+      "en": "No problem: it was sent to everyone"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Enviar para todos não basta se só um tipo de família responde.",
+      "en": "Sending it to everyone isn't enough if only one kind of family responds."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "A amostra foi escolhida por sorteio, conveniência… ou por quem quis responder?",
+    "en": "Was the sample chosen by lottery, convenience… or by who wanted to respond?"
+   },
+   {
+    "pt": "Quem está passando por um problema tem vontade de responder um e-mail sobre ele?",
+    "en": "Does someone going through a problem feel like answering an email about it?"
+   },
+   {
+    "pt": "Exemplo resolvido: 70% não responderam, e não sabemos como eles são. Se forem justamente as famílias afetadas, o “raro” é viés de não resposta.",
+    "en": "Worked example: 70% didn't respond, and we don't know what they're like. If they're precisely the affected families, “rare” is non-response bias."
+   }
+  ],
+  "regra": {
+   "pt": "Se quem não responde é diferente de quem responde, o resultado fica torto, mesmo enviando para todos.",
+   "en": "If non-responders differ from responders, the result is skewed, even if you sent it to everyone."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "tilia",
+   "pergunta": {
+    "pt": "Para estimar o tempo de tela dos alunos de uma escola com turmas da manhã e da noite (bem diferentes entre si), qual plano dá estimativas mais estáveis com o mesmo número de alunos?",
+    "en": "To estimate screen time at a school with morning and evening classes (very different from each other), which plan gives more stable estimates for the same number of students?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Sortear alunos da escola toda",
+       "en": "Draw students from the whole school"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Funciona sem viés, mas por azar pode vir quase só um turno. A estratificação evita isso.",
+       "en": "It's unbiased, but by bad luck it could pick almost only one shift. Stratifying prevents that."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sortear dentro de cada turno, na proporção do tamanho",
+       "en": "Draw within each shift, in proportion to its size"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: amostra estratificada.",
+       "en": "Right: a stratified sample."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Entrevistar o turno da manhã inteiro",
+       "en": "Interview the whole morning shift"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Deixa o turno da noite de fora: viés.",
+       "en": "Leaves the evening shift out: bias."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Tamanho reduz a variação (para cortar pela metade, cerca de 4 vezes mais dados), mas não corrige viés: mais do mesmo plano torto continua torto. Grupos bem diferentes? Estratifique. E pergunte sempre quem ficou sem responder.",
+  "en": "Size reduces variation (to halve it, about 4 times the data) but doesn't fix bias: more of the same skewed plan is still skewed. Very different groups? Stratify. And always ask who didn't respond."
+ }
+}

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Tamanho da amostra, amostra estratificada e viés de não resposta: aula grátis · Finch.stat</title>
+<meta name="description" content="Veja numa simulação por que amostra maior reduz a variação mas não corrige o viés, como a amostra estratificada deixa a estimativa mais estável e o que é viés de não resposta.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/tamanho-da-amostra-e-amostra-estratificada/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tamanho da amostra, amostra estratificada e viés de não resposta: aula grátis">
+<meta property="og:description" content="Veja numa simulação por que amostra maior reduz a variação mas não corrige o viés, como a amostra estratificada deixa a estimativa mais estável e o que é viés de não resposta.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/tamanho-da-amostra-e-amostra-estratificada/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Tamanho da amostra, amostra estratificada e viés de não resposta: aula grátis",
+  "description": "Veja numa simulação por que amostra maior reduz a variação mas não corrige o viés, como a amostra estratificada deixa a estimativa mais estável e o que é viés de não resposta.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/tamanho-da-amostra-e-amostra-estratificada/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Tamanho da amostra (n)",
+   "Variação amostral",
+   "Amostra estratificada",
+   "Viés de não resposta"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Tamanho da amostra, amostra estratificada e viés de não resposta",
+    "item": "https://yucavalcante.com/finch-stat/aulas/tamanho-da-amostra-e-amostra-estratificada/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../jogar/#/licao/mil-respostas">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../#ementa">Mundo 02 · <span lang="en">Survey</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 02 · Amostragem e viés</p>
+    <h1>Tamanho da amostra, amostra estratificada e viés de não resposta: aula grátis</h1>
+    <p class="lead">Veja numa simulação por que amostra maior reduz a variação mas não corrige o viés, como a amostra estratificada deixa a estimativa mais estável e o que é viés de não resposta.</p>
+    <p><a class="cta" href="../../jogar/#/licao/mil-respostas">Praticar esta aula jogando: “Mil respostas tortas”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Amostra maior diminui a <strong>variação</strong> das estimativas, mas <strong>não corrige o viés</strong>. Mil respostas tortas continuam tortas.</p>
+      <p>Quando a população tem grupos bem diferentes (bosque, campo, lago), sortear <strong>dentro de cada grupo</strong>, na proporção certa, garante que nenhum fique de fora: é a <strong>amostra estratificada</strong>, e a estimativa fica mais estável. E cuidado com quem não responde: se quem não responde é diferente de quem responde, aparece o <strong>viés de não resposta</strong>.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Tamanho da amostra (n)</dt><dd><p>Quantas unidades a amostra tem.</p><p class="ex"><span>No dia a dia:</span> Uma pesquisa com 1.000 entrevistados tem n = 1.000.</p><p class="ex"><span>Na reserva:</span> Contar 25 parcelas: n = 25.</p></dd></div>
+        <div class="termo"><dt>Variação amostral</dt><dd><p>O quanto as estimativas mudam de uma amostra para outra do mesmo plano.</p><p class="ex"><span>No dia a dia:</span> Provar a sopa em colheradas diferentes dá impressões um pouco diferentes.</p><p class="ex"><span>Na reserva:</span> Cada sorteio de 10 parcelas dá uma média.</p></dd></div>
+        <div class="termo"><dt>Amostra estratificada</dt><dd><p>Dividir a população em grupos parecidos por dentro (<strong>estratos</strong>) e sortear em cada um, na proporção do tamanho.</p><p class="ex"><span>No dia a dia:</span> Pesquisa escolar que sorteia alunos de cada série.</p><p class="ex"><span>Na reserva:</span> Sortear 4 parcelas do bosque, 3 do campo e 3 do lago.</p></dd></div>
+        <div class="termo"><dt>Viés de não resposta</dt><dd><p>Quando quem não responde é diferente de quem responde, e a amostra que sobra fica torta.</p><p class="ex"><span>No dia a dia:</span> Pesquisa sobre excesso de trabalho: quem está sobrecarregado não tem tempo de responder.</p><p class="ex"><span>Na reserva:</span> Parcelas alagadas que a equipe não consegue visitar.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Um restaurante quer saber a nota média dos clientes. Deixa um QR code na mesa: 900 respostas, média 4,8 de 5.</p>
+      <ol>
+        <li>900 é bastante, então a variação é pequena: outra semana daria perto de 4,8.</li>
+        <li>Mas quem responde? Quem gostou muito tende a responder mais. Quem saiu irritado foi embora sem escanear.</li>
+        <li>Então o 4,8 é estável <strong>e</strong> viesado para cima. Mais respostas do mesmo jeito só deixam o erro mais “firme”.</li>
+      </ol>
+      <p class="conclusao">Tamanho cuida da variação. Quem cuida do viés é o jeito de escolher (e de conseguir respostas).</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Tamanho reduz a variação (para cortar pela metade, cerca de 4 vezes mais dados), mas não corrige viés: mais do mesmo plano torto continua torto. Grupos bem diferentes? Estratifique. E pergunte sempre quem ficou sem responder.</p>
+      <ul>
+        <li>Amostra maior → estimativas menos espalhadas. Para cortar o espalhamento pela metade, cerca de 4 vezes mais dados.</li>
+        <li>Mais do mesmo plano torto não conserta o viés. Só um jeito melhor de escolher conserta.</li>
+        <li>Se a população tem grupos bem diferentes, sortear dentro de cada grupo, na proporção, dá estimativas mais estáveis.</li>
+        <li>Se quem não responde é diferente de quem responde, o resultado fica torto, mesmo enviando para todos.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../jogar/#/licao/mil-respostas">Jogar “Mil respostas tortas”</a> <a class="cta fantasma" href="../../jogar/">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Sample size, stratified sampling and non-response bias: free lesson</summary>
+      <div>
+        <p>See in a simulation why a bigger sample reduces variation but doesn&#x27;t fix bias, how stratified sampling makes the estimate more stable, and what non-response bias is.</p>
+        <p>A bigger sample reduces the <strong>variation</strong> of the estimates, but <strong>doesn&#x27;t fix bias</strong>. A thousand skewed answers are still skewed.</p>
+        <p>When the population has very different groups (woodland, meadow, lake), drawing <strong>within each group</strong>, in the right proportion, makes sure none is left out: that&#x27;s a <strong>stratified sample</strong>, and the estimate becomes more stable. And watch out for people who don&#x27;t respond: if non-responders differ from responders, you get <strong>non-response bias</strong>.</p>
+        <p class="regra">Size reduces variation (to halve it, about 4 times the data) but doesn&#x27;t fix bias: more of the same skewed plan is still skewed. Very different groups? Stratify. And always ask who didn&#x27;t respond.</p>
+        <p><a href="../../jogar/?lang=en#/licao/mil-respostas">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li aria-current="page"><span>Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</span></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+      </ol>
+      <p><a href="../../#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

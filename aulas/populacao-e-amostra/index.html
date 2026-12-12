@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>População e amostra, parâmetro e estatística: aula grátis · Finch.stat</title>
+<meta name="description" content="Entenda o que é uma pergunta estatística, a diferença entre população e amostra, parâmetro e estatística, e por que cada amostra dá um resultado um pouco diferente.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/populacao-e-amostra/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="População e amostra, parâmetro e estatística: aula grátis">
+<meta property="og:description" content="Entenda o que é uma pergunta estatística, a diferença entre população e amostra, parâmetro e estatística, e por que cada amostra dá um resultado um pouco diferente.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/populacao-e-amostra/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "População e amostra, parâmetro e estatística: aula grátis",
+  "description": "Entenda o que é uma pergunta estatística, a diferença entre população e amostra, parâmetro e estatística, e por que cada amostra dá um resultado um pouco diferente.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/populacao-e-amostra/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Pergunta estatística",
+   "População",
+   "Amostra",
+   "Censo",
+   "Parâmetro e estatística"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "População e amostra, parâmetro e estatística",
+    "item": "https://yucavalcante.com/finch-stat/aulas/populacao-e-amostra/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../jogar/#/licao/a-pergunta-certa">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../#ementa">Mundo 01 · <span lang="en">Field Notes</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 01 · Perguntas, variáveis e dados ausentes</p>
+    <h1>População e amostra, parâmetro e estatística: aula grátis</h1>
+    <p class="lead">Entenda o que é uma pergunta estatística, a diferença entre população e amostra, parâmetro e estatística, e por que cada amostra dá um resultado um pouco diferente.</p>
+    <p><a class="cta" href="../../jogar/#/licao/a-pergunta-certa">Praticar esta aula jogando: “A pergunta certa”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Uma <strong>pergunta estatística</strong> espera respostas que <strong>variam</strong> e precisa de dados para ser respondida. “Quanto pesa a ave A-1041?” tem uma resposta só. “Quanto pesam os tentilhões da reserva?” espera variação: uns pesam mais, outros menos.</p>
+      <p>Antes de coletar, declare a <strong>população</strong>: todos sobre quem você quer concluir. Quase nunca dá para observar todos, então observamos uma <strong>amostra</strong>. O número que descreve a população (desconhecido) é um <strong>parâmetro</strong>; o número calculado na amostra é uma <strong>estatística</strong>, e ele muda de amostra para amostra.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Pergunta estatística</dt><dd><p>Pergunta que espera respostas variadas e só se responde com dados.</p><p class="ex"><span>No dia a dia:</span> “Quanto tempo os alunos dormem?” (varia de aluno para aluno).</p><p class="ex"><span>Na reserva:</span> “Quantos ovos têm os ninhos do bosque?”</p></dd></div>
+        <div class="termo"><dt>População</dt><dd><p>Todo o grupo sobre o qual queremos concluir.</p><p class="ex"><span>No dia a dia:</span> Todos os eleitores do país.</p><p class="ex"><span>Na reserva:</span> Todos os tentilhões da reserva neste ano.</p></dd></div>
+        <div class="termo"><dt>Amostra</dt><dd><p>A parte da população que realmente observamos.</p><p class="ex"><span>No dia a dia:</span> As 1.000 pessoas entrevistadas numa pesquisa.</p><p class="ex"><span>Na reserva:</span> As 30 aves que caíram na rede.</p></dd></div>
+        <div class="termo"><dt>Censo</dt><dd><p>Observar a população inteira.</p><p class="ex"><span>No dia a dia:</span> O recenseamento que visita todas as casas.</p><p class="ex"><span>Na reserva:</span> Contar as aves de todas as parcelas.</p></dd></div>
+        <div class="termo"><dt>Parâmetro e estatística</dt><dd><p><strong>Parâmetro</strong> é um número da população (fixo, quase sempre desconhecido). <strong>Estatística</strong> é o número calculado na amostra (varia de amostra para amostra).</p><p class="ex"><span>No dia a dia:</span> A altura média de todos os brasileiros (parâmetro) e a de 500 medidos (estatística).</p><p class="ex"><span>Na reserva:</span> A massa média de todos os tentilhões e a das 30 aves da rede.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Atlas pergunta: <strong>“As aves do lago estão mais leves este ano?”</strong> Vamos montar a investigação.</p>
+      <ol>
+        <li>É estatística? Sim: as massas variam de ave para ave, e precisamos de dados.</li>
+        <li>População: <strong>todas as aves do lago neste ano</strong>. Unidade: uma ave. Variável: massa (g).</li>
+        <li>Amostra: as 30 aves capturadas na rede em uma semana.</li>
+        <li>Parâmetro: a massa média de <strong>todas</strong> as aves do lago (não sabemos). Estatística: a massa média das <strong>30</strong> (calculamos).</li>
+      </ol>
+      <p class="conclusao">A estatística é a nossa janela para o parâmetro. Uma janela boa depende de como a amostra foi escolhida (é o assunto do Mundo 02).</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Pergunta estatística espera variação. Declare a população (sobre quem concluir) e a unidade. A amostra é quem foi observado. Parâmetro é da população e fica parado; estatística é da amostra e varia de uma amostra para outra.</p>
+      <ul>
+        <li>Pergunta estatística espera variação e se responde com dados de muitas unidades.</li>
+        <li>População é sobre quem se quer concluir; amostra é quem foi observado.</li>
+        <li>A estatística varia de amostra para amostra; o parâmetro fica parado, mas é desconhecido.</li>
+        <li>Declare a população antes de coletar, e pergunte se a amostra se parece com ela.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../jogar/#/licao/a-pergunta-certa">Jogar “A pergunta certa”</a> <a class="cta fantasma" href="../../jogar/">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Population and sample, parameter and statistic: free lesson</summary>
+      <div>
+        <p>Understand what a statistical question is, the difference between population and sample, parameter and statistic, and why each sample gives a slightly different result.</p>
+        <p>A <strong>statistical question</strong> expects answers that <strong>vary</strong> and needs data to be answered. “How much does bird A-1041 weigh?” has a single answer. “How much do the reserve&#x27;s finches weigh?” expects variation: some weigh more, some less.</p>
+        <p>Before collecting, state the <strong>population</strong>: everyone you want to draw conclusions about. You can almost never observe them all, so you observe a <strong>sample</strong>. The number describing the population (unknown) is a <strong>parameter</strong>; the number calculated from the sample is a <strong>statistic</strong>, and it changes from sample to sample.</p>
+        <p class="regra">A statistical question expects variation. State the population (who to conclude about) and the unit. The sample is who was observed. A parameter belongs to the population and stays put; a statistic belongs to the sample and varies from one sample to another.</p>
+        <p><a href="../../jogar/?lang=en#/licao/a-pergunta-certa">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li aria-current="page"><span>Mundo 01 · População e amostra, parâmetro e estatística</span></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+      </ol>
+      <p><a href="../../#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1114 @@
+{
+ "id": "fichas-da-bruma",
+ "mundo": "01",
+ "quem": "bruma",
+ "titulo": {
+  "pt": "As fichas da Bruma",
+  "en": "Bruma's field sheets"
+ },
+ "seo": {
+  "slug": "tipos-de-variaveis",
+  "titulo": {
+   "pt": "Tipos de variáveis em estatística: aula grátis com exercícios",
+   "en": "Types of variables in statistics: free lesson with exercises"
+  },
+  "descricao": {
+   "pt": "Aprenda a diferença entre variável quantitativa (discreta e contínua) e qualitativa (nominal e ordinal), o que é unidade de observação e por que dado ausente não é zero, praticando com fichas de campo.",
+   "en": "Learn the difference between quantitative (discrete and continuous) and qualitative (nominal and ordinal) variables, what a unit of observation is and why missing data is not zero, practising with field sheets."
+  }
+ },
+ "abertura": {
+  "pt": "O conselho da Reserva Avelã pediu um resumo das aves do bosque. Bruma, a guardiã dos registros, abre a gaveta: dezenas de fichas, cada uma com um jeito de anotar. Antes de qualquer conta, é preciso entender o que está escrito ali.",
+  "en": "Hazel Reserve's council has asked for a summary of the woodland birds. Bruma, keeper of the records, opens the drawer: dozens of sheets, each noted down a different way. Before any calculation, we need to understand what is written there."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Antes de qualquer conta, a estatística pergunta: **de quem** é cada linha e **o que** foi medido em cada coluna?",
+    "en": "Before any calculation, statistics asks: **who** is each row about, and **what** was measured in each column?"
+   },
+   {
+    "pt": "Cada linha da ficha é uma **unidade de observação**: aqui, uma ave capturada e solta. Cada coluna é uma **variável**, algo que muda de uma unidade para outra. Algumas variáveis são quantidades, com as quais faz sentido fazer contas (**quantitativas**). Outras são categorias, rótulos (**qualitativas**). E quando uma medida não foi feita, a célula fica vazia: é um **dado ausente**, e ausente não é zero.",
+    "en": "Each row of the sheet is a **unit of observation**: here, one bird caught and released. Each column is a **variable**, something that changes from one unit to another. Some variables are amounts you can sensibly calculate with (**quantitative**). Others are categories, labels (**qualitative**). And when a measurement wasn't taken, the cell is empty: it is **missing data**, and missing is not zero."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Unidade de observação",
+     "en": "Unit of observation"
+    },
+    "def": {
+     "pt": "Quem ou o que fornece cada linha de dados.",
+     "en": "Who or what each row of data is about."
+    },
+    "dia": {
+     "pt": "Numa lista de chamada, cada aluno.",
+     "en": "In a class register, each student."
+    },
+    "reserva": {
+     "pt": "Cada ave anilhada na ficha da Bruma.",
+     "en": "Each ringed bird on Bruma's sheet."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Variável",
+     "en": "Variable"
+    },
+    "def": {
+     "pt": "Uma característica que muda de uma unidade para outra.",
+     "en": "A characteristic that changes from one unit to another."
+    },
+    "dia": {
+     "pt": "Altura, cor dos olhos, cidade onde nasceu.",
+     "en": "Height, eye colour, city of birth."
+    },
+    "reserva": {
+     "pt": "Massa, espécie, plumagem.",
+     "en": "Mass, species, plumage."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Quantitativa",
+     "en": "Quantitative"
+    },
+    "def": {
+     "pt": "Variável que é uma quantidade. **Discreta** quando se conta (0, 1, 2…); **contínua** quando se mede e pode ter casas decimais.",
+     "en": "A variable that is an amount. **Discrete** when you count it (0, 1, 2…); **continuous** when you measure it and it can have decimals."
+    },
+    "dia": {
+     "pt": "Irmãos (discreta), altura em cm (contínua).",
+     "en": "Siblings (discrete), height in cm (continuous)."
+    },
+    "reserva": {
+     "pt": "Ovos no ninho (discreta), asa em mm (contínua).",
+     "en": "Eggs in nest (discrete), wing in mm (continuous)."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Qualitativa",
+     "en": "Qualitative"
+    },
+    "def": {
+     "pt": "Variável que é uma categoria. **Ordinal** quando as categorias têm uma ordem natural; **nominal** quando não têm.",
+     "en": "A variable that is a category. **Ordinal** when the categories have a natural order; **nominal** when they don't."
+    },
+    "dia": {
+     "pt": "Tamanho da camiseta P, M, G (ordinal); time do coração (nominal).",
+     "en": "T-shirt size S, M, L (ordinal); favourite team (nominal)."
+    },
+    "reserva": {
+     "pt": "Plumagem ruim, regular, boa (ordinal); espécie (nominal).",
+     "en": "Plumage poor, fair, good (ordinal); species (nominal)."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Dado ausente",
+     "en": "Missing data"
+    },
+    "def": {
+     "pt": "Uma medida que não foi feita ou se perdeu. Fica vazia e **não vale zero**.",
+     "en": "A measurement that wasn't taken or got lost. It stays empty and **is not zero**."
+    },
+    "dia": {
+     "pt": "Quem pulou uma pergunta da prova não tirou zero naquela pergunta por ter errado: simplesmente não respondeu.",
+     "en": "Someone who skipped a survey question didn't answer zero: they just didn't answer."
+    },
+    "reserva": {
+     "pt": "A balança quebrou e duas aves ficaram sem pesar.",
+     "en": "The scale broke and two birds weren't weighed."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma linha da ficha: **A-1041 · tentilhão · 22 g · asa 78,5 mm · plumagem boa · 4 ovos**. Vamos classificar cada coluna.",
+    "en": "One row of the sheet: **A-1041 · finch · 22 g · wing 78.5 mm · good plumage · 4 eggs**. Let's classify each column."
+   },
+   "passos": [
+    {
+     "pt": "A linha inteira fala de **uma ave**: essa é a unidade de observação.",
+     "en": "The whole row is about **one bird**: that's the unit of observation."
+    },
+    {
+     "pt": "**Espécie** é um rótulo sem ordem (tentilhão não é “mais” que chapim): qualitativa nominal.",
+     "en": "**Species** is a label with no order (finch isn't “more” than tit): qualitative nominal."
+    },
+    {
+     "pt": "**Plumagem** é categoria, mas tem ordem (ruim < regular < boa): qualitativa ordinal.",
+     "en": "**Plumage** is a category but has an order (poor < fair < good): qualitative ordinal."
+    },
+    {
+     "pt": "**Massa** e **asa** são medidas com régua ou balança e podem ter decimais: quantitativas contínuas. **Ovos** se contam: quantitativa discreta.",
+     "en": "**Mass** and **wing** are measured with a ruler or scale and can have decimals: quantitative continuous. **Eggs** are counted: quantitative discrete."
+    },
+    {
+     "pt": "A **anilha** A-1041 só identifica a ave. Mesmo que fosse um número, seria um rótulo: qualitativa nominal.",
+     "en": "The **ring** A-1041 only identifies the bird. Even if it were a number, it would be a label: qualitative nominal."
+    }
+   ],
+   "conclusao": {
+    "pt": "Teste rápido para números: faz sentido tirar a média? Média de ovos, sim. Média de número de anilha, não. Então anilha é rótulo.",
+    "en": "Quick test for numbers: does an average make sense? Average eggs, yes. Average ring number, no. So the ring is a label."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "A ficha de visitantes tem a coluna **CEP**, cheia de números. Ela é quantitativa?",
+    "en": "The visitor sheet has a **postcode** column, full of numbers. Is it quantitative?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim, porque tem números",
+      "en": "Yes, because it has numbers"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ter números não basta: a média de dois CEPs não quer dizer nada. O CEP é um rótulo de lugar.",
+      "en": "Having digits isn't enough: the average of two postcodes means nothing. A postcode labels a place."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não: os números são rótulos, então é qualitativa nominal",
+      "en": "No: the digits are labels, so it is qualitative nominal"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Números usados como nome são categorias.",
+      "en": "Right. Numbers used as names are categories."
+     }
+    },
+    {
+     "texto": {
+      "pt": "É quantitativa contínua",
+      "en": "It is quantitative continuous"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Contínua seria uma medida com decimais, como massa. CEP não mede nada.",
+      "en": "Continuous would be a measurement with decimals, like mass. A postcode measures nothing."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "Esta é a ficha de outubro. Antes de resumir qualquer coisa, me diga: **o que é cada linha** desta tabela?",
+     "en": "This is October's sheet. Before summarising anything, tell me: **what is each row** of this table?"
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "Ficha de campo da Bruma · aves capturadas e soltas no bosque, outubro",
+     "en": "Bruma's field sheet · birds caught and released in the woodland, October"
+    },
+    "colunas": [
+     {
+      "pt": "anilha",
+      "en": "ring"
+     },
+     {
+      "pt": "espécie",
+      "en": "species"
+     },
+     {
+      "pt": "massa (g)",
+      "en": "mass (g)"
+     },
+     {
+      "pt": "asa (mm)",
+      "en": "wing (mm)"
+     },
+     {
+      "pt": "plumagem",
+      "en": "plumage"
+     },
+     {
+      "pt": "ovos no ninho",
+      "en": "eggs in nest"
+     }
+    ],
+    "linhas": [
+     [
+      "A-1041",
+      {
+       "pt": "tentilhão",
+       "en": "finch"
+      },
+      22,
+      78.5,
+      {
+       "pt": "boa",
+       "en": "good"
+      },
+      4
+     ],
+     [
+      "A-1042",
+      {
+       "pt": "tentilhão",
+       "en": "finch"
+      },
+      19,
+      76.0,
+      {
+       "pt": "regular",
+       "en": "fair"
+      },
+      3
+     ],
+     [
+      "A-1043",
+      {
+       "pt": "chapim",
+       "en": "tit"
+      },
+      null,
+      61.5,
+      {
+       "pt": "boa",
+       "en": "good"
+      },
+      6
+     ],
+     [
+      "A-1044",
+      {
+       "pt": "tentilhão",
+       "en": "finch"
+      },
+      21,
+      79.0,
+      {
+       "pt": "ruim",
+       "en": "poor"
+      },
+      4
+     ],
+     [
+      "A-1045",
+      {
+       "pt": "chapim",
+       "en": "tit"
+      },
+      20,
+      62.0,
+      {
+       "pt": "regular",
+       "en": "fair"
+      },
+      5
+     ],
+     [
+      "A-1046",
+      {
+       "pt": "tentilhão",
+       "en": "finch"
+      },
+      18,
+      75.5,
+      {
+       "pt": "boa",
+       "en": "good"
+      },
+      2
+     ],
+     [
+      "A-1047",
+      {
+       "pt": "tentilhão",
+       "en": "finch"
+      },
+      null,
+      77.0,
+      {
+       "pt": "regular",
+       "en": "fair"
+      },
+      3
+     ],
+     [
+      "A-1048",
+      {
+       "pt": "chapim",
+       "en": "tit"
+      },
+      20,
+      63.5,
+      {
+       "pt": "boa",
+       "en": "good"
+      },
+      5
+     ]
+    ]
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Um habitat da reserva",
+       "en": "A habitat in the reserve"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Todas as linhas são do bosque. O habitat é o mesmo; o que muda de linha para linha é outra coisa.",
+       "en": "All rows are from the woodland. The habitat is the same; something else changes from row to row."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Uma ave capturada e solta",
+       "en": "One bird caught and released"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Cada linha tem uma anilha diferente: uma ave por linha. Essa é a unidade de observação.",
+       "en": "Each row has a different ring: one bird per row. That's the unit of observation."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Uma espécie",
+       "en": "A species"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Há várias linhas de tentilhão. Se cada linha fosse uma espécie, tentilhão apareceria uma vez só.",
+       "en": "There are several finch rows. If each row were a species, finch would appear only once."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Um dia de campo",
+       "en": "A day in the field"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A ficha não tem coluna de data. Olhe a primeira coluna: o que ela identifica?",
+       "en": "The sheet has no date column. Look at the first column: what does it identify?"
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Procure a coluna que nunca se repete.",
+     "en": "Look for the column that never repeats."
+    },
+    {
+     "pt": "A anilha é um anel com código preso na pata da ave.",
+     "en": "A ring is a coded band fitted to the bird's leg."
+    },
+    {
+     "pt": "Exemplo resolvido: a anilha A-1041 aparece uma vez só, com a massa e a asa daquela ave. Então cada linha é **uma ave**.",
+     "en": "Worked example: ring A-1041 appears only once, with that bird's mass and wing. So each row is **one bird**."
+    }
+   ],
+   "regra": {
+    "pt": "Primeira pergunta diante de uma tabela: o que é cada linha? Essa é a unidade de observação.",
+    "en": "First question about any table: what is each row? That's the unit of observation."
+   }
+  },
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "Agora classifique as colunas. Cada tipo de variável pede gráficos e resumos diferentes, então errar aqui estraga tudo depois.",
+     "en": "Now classify the columns. Each type of variable calls for different charts and summaries, so a mistake here spoils everything later."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "Ficha de campo da Bruma · aves capturadas e soltas no bosque, outubro",
+     "en": "Bruma's field sheet · birds caught and released in the woodland, October"
+    },
+    "colunas": [
+     {
+      "pt": "anilha",
+      "en": "ring"
+     },
+     {
+      "pt": "espécie",
+      "en": "species"
+     },
+     {
+      "pt": "massa (g)",
+      "en": "mass (g)"
+     },
+     {
+      "pt": "asa (mm)",
+      "en": "wing (mm)"
+     },
+     {
+      "pt": "plumagem",
+      "en": "plumage"
+     },
+     {
+      "pt": "ovos no ninho",
+      "en": "eggs in nest"
+     }
+    ],
+    "linhas": [
+     [
+      "A-1041",
+      {
+       "pt": "tentilhão",
+       "en": "finch"
+      },
+      22,
+      78.5,
+      {
+       "pt": "boa",
+       "en": "good"
+      },
+      4
+     ],
+     [
+      "A-1042",
+      {
+       "pt": "tentilhão",
+       "en": "finch"
+      },
+      19,
+      76.0,
+      {
+       "pt": "regular",
+       "en": "fair"
+      },
+      3
+     ],
+     [
+      "A-1043",
+      {
+       "pt": "chapim",
+       "en": "tit"
+      },
+      null,
+      61.5,
+      {
+       "pt": "boa",
+       "en": "good"
+      },
+      6
+     ],
+     [
+      "A-1044",
+      {
+       "pt": "tentilhão",
+       "en": "finch"
+      },
+      21,
+      79.0,
+      {
+       "pt": "ruim",
+       "en": "poor"
+      },
+      4
+     ],
+     [
+      "A-1045",
+      {
+       "pt": "chapim",
+       "en": "tit"
+      },
+      20,
+      62.0,
+      {
+       "pt": "regular",
+       "en": "fair"
+      },
+      5
+     ],
+     [
+      "A-1046",
+      {
+       "pt": "tentilhão",
+       "en": "finch"
+      },
+      18,
+      75.5,
+      {
+       "pt": "boa",
+       "en": "good"
+      },
+      2
+     ],
+     [
+      "A-1047",
+      {
+       "pt": "tentilhão",
+       "en": "finch"
+      },
+      null,
+      77.0,
+      {
+       "pt": "regular",
+       "en": "fair"
+      },
+      3
+     ],
+     [
+      "A-1048",
+      {
+       "pt": "chapim",
+       "en": "tit"
+      },
+      20,
+      63.5,
+      {
+       "pt": "boa",
+       "en": "good"
+      },
+      5
+     ]
+    ]
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Classificar as variáveis",
+     "en": "Classify the variables"
+    },
+    "categorias": [
+     {
+      "id": "qd",
+      "texto": {
+       "pt": "Quantitativa discreta",
+       "en": "Quantitative discrete"
+      }
+     },
+     {
+      "id": "qc",
+      "texto": {
+       "pt": "Quantitativa contínua",
+       "en": "Quantitative continuous"
+      }
+     },
+     {
+      "id": "qn",
+      "texto": {
+       "pt": "Qualitativa nominal",
+       "en": "Qualitative nominal"
+      }
+     },
+     {
+      "id": "qo",
+      "texto": {
+       "pt": "Qualitativa ordinal",
+       "en": "Qualitative ordinal"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "**espécie** (tentilhão, chapim)",
+       "en": "**species** (finch, tit)"
+      },
+      "certa": "qn",
+      "fb": {
+       "pt": "Espécie é um nome, sem ordem entre as categorias.",
+       "en": "Species is a name, with no order between categories."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**massa (g)**",
+       "en": "**mass (g)**"
+      },
+      "certa": "qc",
+      "fb": {
+       "pt": "Massa é medida numa balança e pode ter casas decimais.",
+       "en": "Mass is measured on a scale and can have decimals."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**ovos no ninho**",
+       "en": "**eggs in nest**"
+      },
+      "certa": "qd",
+      "fb": {
+       "pt": "Ovos se contam: 2, 3, 4… não existe 3,7 ovos.",
+       "en": "Eggs are counted: 2, 3, 4… there's no such thing as 3.7 eggs."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**plumagem** (ruim, regular, boa)",
+       "en": "**plumage** (poor, fair, good)"
+      },
+      "certa": "qo",
+      "fb": {
+       "pt": "São categorias, mas com ordem natural: ruim < regular < boa.",
+       "en": "They are categories, but with a natural order: poor < fair < good."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**asa (mm)**",
+       "en": "**wing (mm)**"
+      },
+      "certa": "qc",
+      "fb": {
+       "pt": "Comprimento medido com régua, com decimais (78,5 mm).",
+       "en": "A length measured with a ruler, with decimals (78.5 mm)."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**anilha** (A-1041…)",
+       "en": "**ring** (A-1041…)"
+      },
+      "certa": "qn",
+      "fb": {
+       "pt": "A anilha só identifica a ave, como um nome.",
+       "en": "The ring only identifies the bird, like a name."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Para cada coluna, pergunte: isto se conta, se mede ou é um rótulo?",
+     "en": "For each column, ask: is it counted, measured or a label?"
+    },
+    {
+     "pt": "Se é rótulo, pergunte se as categorias têm uma ordem natural.",
+     "en": "If it's a label, ask whether the categories have a natural order."
+    },
+    {
+     "pt": "Exemplo resolvido: espécie e anilha → nominal; plumagem → ordinal; ovos → discreta; massa e asa → contínua.",
+     "en": "Worked example: species and ring → nominal; plumage → ordinal; eggs → discrete; mass and wing → continuous."
+    }
+   ],
+   "regra": {
+    "pt": "Conta-se → quantitativa discreta. Mede-se → quantitativa contínua. Rótulo com ordem → ordinal; sem ordem → nominal.",
+    "en": "Counted → quantitative discrete. Measured → quantitative continuous. Label with order → ordinal; without → nominal."
+   }
+  },
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "A balança quebrou e duas aves ficaram **sem massa** (as células com —). O estagiário quer preencher com 0 e tirar a média das oito.",
+     "en": "The scale broke and two birds have **no mass** (the cells with —). The intern wants to fill them with 0 and average all eight."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "Ficha de campo da Bruma · aves capturadas e soltas no bosque, outubro",
+     "en": "Bruma's field sheet · birds caught and released in the woodland, October"
+    },
+    "colunas": [
+     {
+      "pt": "anilha",
+      "en": "ring"
+     },
+     {
+      "pt": "espécie",
+      "en": "species"
+     },
+     {
+      "pt": "massa (g)",
+      "en": "mass (g)"
+     },
+     {
+      "pt": "asa (mm)",
+      "en": "wing (mm)"
+     },
+     {
+      "pt": "plumagem",
+      "en": "plumage"
+     },
+     {
+      "pt": "ovos no ninho",
+      "en": "eggs in nest"
+     }
+    ],
+    "linhas": [
+     [
+      "A-1041",
+      {
+       "pt": "tentilhão",
+       "en": "finch"
+      },
+      22,
+      78.5,
+      {
+       "pt": "boa",
+       "en": "good"
+      },
+      4
+     ],
+     [
+      "A-1042",
+      {
+       "pt": "tentilhão",
+       "en": "finch"
+      },
+      19,
+      76.0,
+      {
+       "pt": "regular",
+       "en": "fair"
+      },
+      3
+     ],
+     [
+      "A-1043",
+      {
+       "pt": "chapim",
+       "en": "tit"
+      },
+      null,
+      61.5,
+      {
+       "pt": "boa",
+       "en": "good"
+      },
+      6
+     ],
+     [
+      "A-1044",
+      {
+       "pt": "tentilhão",
+       "en": "finch"
+      },
+      21,
+      79.0,
+      {
+       "pt": "ruim",
+       "en": "poor"
+      },
+      4
+     ],
+     [
+      "A-1045",
+      {
+       "pt": "chapim",
+       "en": "tit"
+      },
+      20,
+      62.0,
+      {
+       "pt": "regular",
+       "en": "fair"
+      },
+      5
+     ],
+     [
+      "A-1046",
+      {
+       "pt": "tentilhão",
+       "en": "finch"
+      },
+      18,
+      75.5,
+      {
+       "pt": "boa",
+       "en": "good"
+      },
+      2
+     ],
+     [
+      "A-1047",
+      {
+       "pt": "tentilhão",
+       "en": "finch"
+      },
+      null,
+      77.0,
+      {
+       "pt": "regular",
+       "en": "fair"
+      },
+      3
+     ],
+     [
+      "A-1048",
+      {
+       "pt": "chapim",
+       "en": "tit"
+      },
+      20,
+      63.5,
+      {
+       "pt": "boa",
+       "en": "good"
+      },
+      5
+     ]
+    ]
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Se os vazios virarem 0, a média da massa vai ficar…",
+     "en": "If the blanks become 0, the average mass will be…"
+    },
+    "opcoes": [
+     {
+      "pt": "maior que a verdadeira",
+      "en": "higher than the real one"
+     },
+     {
+      "pt": "menor que a verdadeira",
+      "en": "lower than the real one"
+     },
+     {
+      "pt": "igual à verdadeira",
+      "en": "the same as the real one"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Dois zeros entram na soma sem pesar nada e ainda aumentam a quantidade que divide. A média desaba, como se existissem aves sem massa.",
+     "en": "Two zeros add nothing to the sum but still increase the count you divide by. The average drops, as if there were weightless birds."
+    }
+   },
+   "resposta": {
+    "tipo": "numero",
+    "stat": "media",
+    "valores": [
+     22,
+     19,
+     21,
+     20,
+     18,
+     20
+    ],
+    "tol": 0.05,
+    "unidade": {
+     "pt": "g",
+     "en": "g"
+    },
+    "casas": 2,
+    "pergunta": {
+     "pt": "Calcule a **média da massa só com as aves que foram pesadas**.",
+     "en": "Work out the **average mass using only the birds that were weighed**."
+    },
+    "erros": [
+     {
+      "valor": 15,
+      "fb": {
+       "pt": "15 é a média com os dois vazios contados como zero (120 ÷ 8). Ausente não é zero: divida só pelas aves pesadas.",
+       "en": "15 is the average with the two blanks counted as zero (120 ÷ 8). Missing isn't zero: divide only by the birds weighed."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quantas aves têm massa anotada?",
+     "en": "How many birds have a recorded mass?"
+    },
+    {
+     "pt": "Some as seis massas e divida por 6, não por 8.",
+     "en": "Add the six masses and divide by 6, not by 8."
+    },
+    {
+     "pt": "Exemplo resolvido: 22 + 19 + 21 + 20 + 18 + 20 = 120; 120 ÷ 6 = **20 g**.",
+     "en": "Worked example: 22 + 19 + 21 + 20 + 18 + 20 = 120; 120 ÷ 6 = **20 g**."
+    }
+   ],
+   "concluir": {
+    "pt": "E na hora de relatar: “média de 20 g, com base em 6 das 8 aves; 2 sem medida”. Dizer quantos dados faltam também é informação.",
+    "en": "And when reporting: “average 20 g, based on 6 of the 8 birds; 2 not measured”. Saying how much is missing is information too."
+   },
+   "regra": {
+    "pt": "Dado ausente não é zero. Calcule com o que foi medido e diga quantos faltaram.",
+    "en": "Missing data is not zero. Calculate with what was measured and say how many were missing."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Na portaria, a equipe aplicou um questionário aos visitantes. Classifique as colunas, com cuidado com os números que parecem quantidades.",
+    "en": "At the gate, the team ran a visitor questionnaire. Classify the columns, watching out for numbers that look like amounts."
+   }
+  ],
+  "bancada": {
+   "tipo": "classificar",
+   "titulo": {
+    "pt": "Questionário da portaria",
+    "en": "Gate questionnaire"
+   },
+   "categorias": [
+    {
+     "id": "qd",
+     "texto": {
+      "pt": "Quantitativa discreta",
+      "en": "Quantitative discrete"
+     }
+    },
+    {
+     "id": "qc",
+     "texto": {
+      "pt": "Quantitativa contínua",
+      "en": "Quantitative continuous"
+     }
+    },
+    {
+     "id": "qn",
+     "texto": {
+      "pt": "Qualitativa nominal",
+      "en": "Qualitative nominal"
+     }
+    },
+    {
+     "id": "qo",
+     "texto": {
+      "pt": "Qualitativa ordinal",
+      "en": "Qualitative ordinal"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "**tempo de visita** (em minutos, medido no relógio da portaria)",
+      "en": "**visit time** (in minutes, timed at the gate)"
+     },
+     "certa": "qc",
+     "fb": {
+      "pt": "Tempo é medida contínua: pode ser 47,5 minutos.",
+      "en": "Time is a continuous measurement: it can be 47.5 minutes."
+     }
+    },
+    {
+     "texto": {
+      "pt": "**pessoas no grupo**",
+      "en": "**people in the group**"
+     },
+     "certa": "qd",
+     "fb": {
+      "pt": "Pessoas se contam: 1, 2, 3…",
+      "en": "People are counted: 1, 2, 3…"
+     }
+    },
+    {
+     "texto": {
+      "pt": "**satisfação** (1 a 5 estrelas)",
+      "en": "**satisfaction** (1 to 5 stars)"
+     },
+     "certa": "qo",
+     "fb": {
+      "pt": "As estrelas são números, mas funcionam como categorias em ordem: 4 estrelas não é “o dobro” de 2.",
+      "en": "Stars are numbers, but they work as ordered categories: 4 stars isn't “twice” 2."
+     }
+    },
+    {
+     "texto": {
+      "pt": "**cidade de origem**",
+      "en": "**home city**"
+     },
+     "certa": "qn",
+     "fb": {
+      "pt": "Nome de cidade é rótulo sem ordem.",
+      "en": "A city name is a label with no order."
+     }
+    },
+    {
+     "texto": {
+      "pt": "**CEP**",
+      "en": "**postcode**"
+     },
+     "certa": "qn",
+     "fb": {
+      "pt": "CEP é número usado como nome de lugar.",
+      "en": "A postcode is a number used to name a place."
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Desconfie das colunas com números: dá para somar e tirar média com sentido?",
+    "en": "Be suspicious of number columns: can you meaningfully add and average them?"
+   },
+   {
+    "pt": "Estrelas têm ordem, mas a distância entre 1 e 2 estrelas não é uma medida.",
+    "en": "Stars have an order, but the gap between 1 and 2 stars isn't a measurement."
+   },
+   {
+    "pt": "Exemplo resolvido: tempo → contínua; pessoas → discreta; estrelas → ordinal; cidade e CEP → nominal.",
+    "en": "Worked example: time → continuous; people → discrete; stars → ordinal; city and postcode → nominal."
+   }
+  ],
+  "regra": {
+   "pt": "Número não garante variável quantitativa: estrelas e CEP são categorias.",
+   "en": "Digits don't guarantee a quantitative variable: stars and postcodes are categories."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bruma",
+   "pergunta": {
+    "pt": "Numa pesquisa, 12 pessoas deixaram a renda em branco. Como calcular a renda média?",
+    "en": "In a survey, 12 people left income blank. How should the average income be worked out?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Pôr 0 nas 12 e dividir por todos",
+       "en": "Put 0 for the 12 and divide by everyone"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Assim a média cai como se 12 pessoas não ganhassem nada.",
+       "en": "That drops the average as if 12 people earned nothing."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Calcular com quem respondeu e informar que 12 não responderam",
+       "en": "Use those who answered and report that 12 didn't"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. E vale pensar se quem não respondeu é diferente de quem respondeu.",
+       "en": "Right. And it's worth asking whether non-responders differ from responders."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Inventar um valor médio para as 12",
+       "en": "Make up an average value for the 12"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Inventar dados sem dizer distorce o resultado e esconde a falta.",
+       "en": "Making up data without saying so distorts the result and hides the gap."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Antes de calcular: o que é cada linha (unidade) e o que cada coluna mede (variável). Conta-se → discreta; mede-se → contínua; rótulo → nominal ou ordinal. Número usado como rótulo não vira média. Ausente não é zero.",
+  "en": "Before calculating: what each row is (unit) and what each column measures (variable). Counted → discrete; measured → continuous; label → nominal or ordinal. A number used as a label doesn't get averaged. Missing is not zero."
+ }
+}
