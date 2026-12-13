@@ -57,6 +57,10 @@ A tela inicial virou um caderno de campo desenhado (nanquim e aquarela, anotaç�
 - Aves voando, folha caindo e a página que vira param com "reduzir movimento" (a auditoria confere).
 - Auditoria refeita: 0 problemas nas três larguras.
 
+## Lições e missões em caderno de campo (13/12/2026)
+
+As telas focadas ganharam o mesmo estilo: página pautada com espiral, previsão como bilhete, retornos como fichas presas e regra do diário com carimbo. Os textos continuam em Atkinson Hyperlegible; a letra manuscrita fica nos rótulos curtos (etapa, quem fala, títulos de retorno). Em 320 px a página encolhe as margens para o mapa da reserva manter parcelas de 24 px. A auditoria agora espera a página terminar de virar antes de medir e, com `PRINTS=pasta`, guarda uma imagem de cada tela. Resultado: 0 problemas.
+
 ## Conferido à mão
 
 - Tudo funciona só com teclado: Tab para andar, Enter ou Espaço para escolher, setas para mover os pontos arrastáveis.

@@ -33,9 +33,10 @@ IDS.slice(0, 5).forEach(id => {
 });
 S.licoes[IDS[5]] = true;
 
-let problemas = 0;
+let problemas = 0, modoAtual = '';
 async function auditar(p, nome) {
   await p.waitForTimeout(350);
+  await p.waitForFunction(() => !document.querySelector('.pagina-vira'), null, { timeout: 3000 }).catch(() => {}); // espera a página terminar de virar
   await p.addScriptTag({ content: AXE });
   const v = await p.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] } }))
     .violations.map(x => `${x.impact} ${x.id}: ${x.nodes.slice(0, 3).map(n => n.target.join(' ')).join(', ')}`));
@@ -46,6 +47,8 @@ async function auditar(p, nome) {
   const erros = [...v, ...(sobra > 0 ? [`rolagem horizontal de ${sobra}px`] : []), ...pequenos.map(x => `alvo menor que 24px: ${x}`)];
   problemas += erros.length;
   console.log(`${erros.length ? '✗' : '✓'} ${nome}`);
+  // PRINTS=pasta guarda uma imagem de cada tela auditada (para comparar antes e depois de mudanças visuais)
+  if (process.env.PRINTS) await p.screenshot({ path: `${process.env.PRINTS}/${modoAtual}-${nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase()}.png` });
   erros.forEach(e => console.log('    ' + e));
 }
 
@@ -75,7 +78,7 @@ for (const [modo, opts] of [
   ['celular', { ...devices['iPhone 13'], locale: 'pt-BR', bypassCSP: true }],
   ['320 px', { viewport: { width: 320, height: 640 }, locale: 'pt-BR', bypassCSP: true }],
 ]) {
-  console.log(`\n== ${modo}`);
+  console.log(`\n== ${modo}`); modoAtual = modo.replace(/\s+/g, '');
   const ctx = await b.newContext(opts);
   const p = await ctx.newPage();
   const vazio = modo !== '320 px';
