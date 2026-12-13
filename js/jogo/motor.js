@@ -72,7 +72,7 @@ function blocoPrevisao(prev, salvo, aoRegistrar) {
     aoRegistrar(p);
   } }, t('registrarPrevisao'));
   return h('section', { class: 'previsao' },
-    h('h3', {}, t('previsaoTitulo')), rico(prev.pergunta),
+    h('h2', { class: 'prev-titulo' }, t('previsaoTitulo')), rico(prev.pergunta),
     ops, h('p', { class: 'certeza-rot' }, t('certeza')), confs, h('div', { class: 'acoes esq' }, registrar), msg);
 }
 function retornoPrevisao(prev, p) {
@@ -255,7 +255,7 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
         },
         aoErro: d => { falhou(d); },
       });
-      limpar(blocoBancada).append(h('h3', { class: 'bancada-tit' }, et.bancada.titulo ? tx(et.bancada.titulo) : t('bancada')), et.bancada.instrucao ? rico(et.bancada.instrucao, 'p', { class: 'instrucao' }) : null, bancada.el);
+      limpar(blocoBancada).append(h('h2', { class: 'bancada-tit' }, et.bancada.titulo ? tx(et.bancada.titulo) : t('bancada')), et.bancada.instrucao ? rico(et.bancada.instrucao, 'p', { class: 'instrucao' }) : null, bancada.el);
       if (bancada.pronta() && et.resposta && et.resposta.tipo !== 'meta') { montarResposta(); blocoResposta.hidden = false; }
     };
 
