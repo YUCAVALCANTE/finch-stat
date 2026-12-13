@@ -128,10 +128,12 @@ async function jogarMissao(p, id) {
     if (!(await seguir.isVisible())) { console.log(await p.locator('.bancada-area').innerText()); return false; }
     if (et.previsao) ok(await p.locator('.prev-retorno').count() === 1, `${id}.${i}: retorno da previsão aparece`);
     if (et.regra) ok(await p.locator('.regra').count() >= 1, `${id}.${i}: regra para o diário`);
+    if (et.resposta) ok(await p.locator('.bancada-area .retorno-ok.retorno-com-ave .finch-vivo').count() >= 1, `${id}.${i}: Finch reage ao acerto`);
     await seguir.click();
   }
   await p.waitForSelector('.resultado h2');
   ok(/Nível|Level/.test(await p.locator('.resultado h2').innerText()), `${id}: tela de resultado`);
+  ok(await p.locator('.resultado .finch-vivo').count() === 1, `${id}: Finch comemora no resultado`);
   return true;
 }
 
@@ -145,7 +147,14 @@ async function jogarMissao(p, id) {
   p.on('request', r => { if (/supabase\.co/.test(r.url())) envios.push(r.url()); });
 
   await p.goto(`${BASE}jogar/`);
-  await p.waitForSelector('.antes h1');
+  await p.waitForSelector('.abertura-tela h1');
+  // abertura em cena: três falas do Finch e só então o botão da primeira missão
+  ok(await p.locator('.abertura-tela .finch-vivo').count() === 1, 'abertura mostra o Finch animado');
+  ok(await p.locator('.abertura-tela a.btn.primario').isHidden(), 'botão de começar aparece só depois das falas');
+  await p.click('.abertura-tela button.btn.primario');
+  await p.click('.abertura-tela button.btn.primario');
+  ok(await p.locator('.abertura-tela a.btn.primario').isVisible(), 'na última fala aparece o botão de começar');
+  ok((await p.locator('.abertura-tela a.btn.primario').getAttribute('href')) === '#/licao/fichas-da-bruma', 'começar leva à primeira lição');
   ok(await p.locator('html').getAttribute('lang') === 'pt-BR', 'idioma inicial PT');
   for (const id of IDS) { console.log('·', id); if (!(await jogarMissao(p, id))) break; }
 
@@ -156,6 +165,7 @@ async function jogarMissao(p, id) {
 
   await p.goto(`${BASE}jogar/#/mapa`);
   await p.waitForSelector('.cert-cta');
+  ok(await p.locator('.mapa-ilustrado .finch-vivo').count() === 1, 'Finch pousado no mapa');
   ok(await p.locator('.missao-link.concluida').count() === IDS.length, 'mapa mostra as missões concluídas');
   ok(await p.locator('.conq.ganha').count() >= 5, 'insígnias de mundo e de surpresa ganhas');
 
@@ -188,6 +198,10 @@ async function jogarMissao(p, id) {
   await pc.locator('.licao .acoes .btn.primario').click();
   await pc.waitForSelector('.etapa-rotulo');
   ok(await pc.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'celular sem rolagem lateral');
+  await pc.goto(`${BASE}jogar/#/antes`);
+  await pc.waitForSelector('.abertura-tela .m-corpo');
+  ok(await pc.evaluate(() => getComputedStyle(document.querySelector('.m-corpo')).animationName) === 'none', 'com reduzir movimento o Finch fica parado');
+  ok(await pc.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'abertura no celular sem rolagem lateral');
 
   // acessibilidade (axe), se disponível
   if (AXE) {
