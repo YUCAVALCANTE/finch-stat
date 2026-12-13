@@ -46,12 +46,13 @@ css/finch.css              identidade visual: caderno naturalista (verde florest
 js/finch.js                idioma PT/EN, animações pausáveis, revelação ao rolar, menu ativo
 js/bancada.js              bancada de amostragem "O intervalo que se move" (mundo 09)
 img/                       ícone, glifos dos mundos e emblemas (SVG), PNGs e imagem de compartilhamento
-fontes/                    Newsreader, Atkinson Hyperlegible e IBM Plex Mono (SIL OFL, servidas localmente)
+fontes/                    Newsreader, Atkinson Hyperlegible, IBM Plex Mono e Caveat (SIL OFL, servidas localmente)
 testes/e2e.js              testes no Chromium: conteúdo, bancada, idioma, acessibilidade, celular, 404
 docs/github/               ruleset sugerido para proteger a main
 jogar/index.html           redireciona o endereço antigo para a raiz (mantém a rota)
                            rotas do jogo: #/ (início), #/diagnostico, #/licao/<id>, #/missao/<id>, #/diario, #/revisao, #/certificado
-js/jogo/                   motor, bancadas, lógica estatística, estado, revisão, conquistas, conta, métricas, certificado
+js/jogo/                   motor, bancadas, lógica estatística, estado, revisão, conquistas, conta, métricas, certificado;
+                           floresta.js desenha a Reserva Avelã em nanquim e aquarela (cena inicial e regiões do mapa)
 css/jogo.css               visual do jogo
 ferramentas/gerar_missoes.py   FONTE das 8 missões (PT/EN); gera conteudo/mundos.json e conteudo/missoes/*.json
 ferramentas/gerar_aulas.py     gera as páginas de aula aulas/<slug>/ (SEO) a partir das missões
