@@ -5,7 +5,7 @@ const VERSAO = 1;
 const novo = () => ({
   v: VERSAO,
   ajustes: { idioma: null, textoMaior: false, contraste: false, animacoes: null, metricas: true },
-  missoes: {}, licoes: {}, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], antesVisto: false,
+  missoes: {}, licoes: {}, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], antesVisto: false, diagnostico: false,
 });
 
 let E = novo(), disponivel = true, aoSalvar = () => {};
@@ -34,8 +34,8 @@ export const hoje = () => Math.floor((Date.now() - new Date().getTimezoneOffset(
 
 // Só o que vai para a nuvem (ajustes ficam no aparelho)
 export function progresso() {
-  const { missoes, licoes, dias, meta, revisao, revisoes, antesVisto } = E;
-  return { v: VERSAO, missoes, licoes, dias, meta, revisao, revisoes, antesVisto };
+  const { missoes, licoes, dias, meta, revisao, revisoes, antesVisto, diagnostico } = E;
+  return { v: VERSAO, missoes, licoes, dias, meta, revisao, revisoes, antesVisto, diagnostico };
 }
 
 // Junta o progresso da conta com o deste aparelho sem perder nada dos dois lados.
@@ -52,6 +52,7 @@ export function juntarProgresso(nuvem) {
     l.previsoes = { ...m.previsoes, ...l.previsoes };
     l.erros = [...(m.erros || []), ...(l.erros || [])].slice(-10);
     l.passo = Math.max(l.passo || 0, m.passo || 0);
+    l.pulada = l.pulada || m.pulada || false;
   }
   E.licoes = { ...nuvem.licoes, ...E.licoes };
   E.dias = [...new Set([...(nuvem.dias || []), ...E.dias])].sort((a, b) => a - b).slice(-400);
@@ -62,6 +63,7 @@ export function juntarProgresso(nuvem) {
   }
   E.revisoes = [...new Set([...(nuvem.revisoes || []), ...(E.revisoes || [])])].sort((a, b) => a - b).slice(-400);
   E.antesVisto = E.antesVisto || nuvem.antesVisto;
+  E.diagnostico = E.diagnostico || nuvem.diagnostico || false;
   salvar();
 }
 
@@ -102,6 +104,8 @@ export function concluirMissao(id) {
 }
 export function marcarLicao(id) { E.licoes[id] = true; salvar(); }
 export function marcarAntes() { E.antesVisto = true; salvar(); }
+// Diagnóstico "Já sei um pouco": a missão que a pessoa já domina fica liberada (não conta como concluída para o certificado)
+export function marcarPulada(id) { const m = missao(id); m.pulada = true; E.diagnostico = true; salvar(); }
 export function ajustar(chave, valor) { E.ajustes[chave] = valor; salvar(); }
 
 // ---------- revisão espaçada e meta semanal ----------

@@ -3,6 +3,7 @@
 import { t, tx, L } from './i18n.js';
 import { h, anunciar, limpar, fala, retorno, escolha, rico } from './ui.js';
 import { finchAnimado } from './mascote.js';
+import { abrirFoco } from './foco.js';
 import * as E from './estado.js';
 import { criarBancada } from './bancadas.js';
 import { ev } from './metricas.js';
@@ -82,34 +83,70 @@ function retornoPrevisao(prev, p) {
     prev.explica ? rico(prev.explica) : null);
 }
 
-// ---------- lição ----------
-export function mostrarLicao(C, id, raiz, { aoComecar }) {
+// ---------- lição (tela focada, um passo por vez) ----------
+const passosLicao = def => 2 + (def.licao.termos?.length || 0) + 1; // ideia, palavras, exemplo, confira
+const totalJornadaMissao = def => passosLicao(def) + def.etapas.length + 1;
+function cabecalhoFoco(C, id) {
   const def = C.missoes[id];
+  const mundo = C.mundos.find(m => m.missoes.includes(id));
+  return {
+    trilha: h('span', {}, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome)),
+    contador: L(`Missão ${C.ordem.indexOf(id) + 1}/${C.ordem.length}`, `Mission ${C.ordem.indexOf(id) + 1}/${C.ordem.length}`),
+    mundo, def,
+  };
+}
+
+export function mostrarLicao(C, id, raiz, { aoComecar }) {
+  const { trilha, contador, mundo, def } = cabecalhoFoco(C, id);
   const L0 = def.licao;
-  const confRet = h('div', { 'aria-live': 'polite' });
+  const jaViu = !!E.estado().licoes[id];
+  const termos = L0.termos || [];
+  const passos = [{ tipo: 'ideia' }, ...termos.map((tm, k) => ({ tipo: 'termo', tm, k })), { tipo: 'exemplo' }, { tipo: 'confira' }];
+  const total = totalJornadaMissao(def);
+  const f = abrirFoco(raiz, { trilha, contador });
   const sair = () => { E.marcarLicao(id); aoComecar(); };
-  let demo = null;
-  try { demo = L0.exemplo.bancada ? criarBancada({ ...L0.exemplo.bancada, editavel: L0.exemplo.bancada.editavel ?? true }) : null; } catch { demo = null; }
   ev('licao_inicio', { licao: id, detalhe: 'licao' });
-  limpar(raiz).append(h('article', { class: 'licao envelope' },
-    h('a', { class: 'voltar', href: '#/mapa' }, '← ', t('voltarMapa')),
-    h('p', { class: 'sobre' }, `${t('mundo', { n: def.mundo })} · ${t('licaoTitulo')}`),
-    h('h1', { tabindex: '-1' }, tx(def.titulo)),
-    h('section', { class: 'cartao' }, h('h2', {}, t('licaoIdeia')), fala(def.quem, ...[].concat(L0.ideia).map(p => rico(p)))),
-    L0.termos?.length ? h('section', { class: 'cartao' }, h('h2', {}, t('termosTitulo')), h('div', { class: 'termos' }, L0.termos.map(tm => cartaoTermo(tm)))) : null,
-    h('section', { class: 'cartao' }, h('h2', {}, t('exemploResolvido')),
-      rico(L0.exemplo.contexto),
-      L0.exemplo.passos ? h('ol', { class: 'passos-exemplo' }, L0.exemplo.passos.map(p => rico(p, 'li'))) : null,
-      demo ? demo.el : null,
-      L0.exemplo.conclusao ? rico(L0.exemplo.conclusao, 'p', { class: 'conclusao' }) : null),
-    h('section', { class: 'cartao' }, h('h2', {}, t('confira')), rico(L0.confira.pergunta),
-      escolha(L0.confira.opcoes, (o, i, b) => {
-        b.classList.add(o.ok ? 'certa' : 'errada');
-        limpar(confRet).append(retorno(o.ok ? 'ok' : 'nao', o.ok ? t('ok') : t('nao'), o.fb));
-      }), confRet),
-    h('div', { class: 'acoes' },
-      h('button', { class: 'btn primario', type: 'button', onclick: sair }, t('comecarMissao')),
-      h('button', { class: 'btn alt', type: 'button', onclick: sair }, t('pularLicao')))));
+
+  function passo(k) {
+    const p = passos[k];
+    f.progresso(k / total);
+    const seguir = h('button', { class: 'btn primario btn-largo', type: 'button', onclick: () => (k + 1 < passos.length ? passo(k + 1) : sair()) },
+      p.tipo === 'termo' ? L('Entendi', 'Got it') : p.tipo === 'confira' ? t('comecarMissao') : L('Continuar', 'Continue'));
+    let conteudo;
+    if (p.tipo === 'ideia') {
+      conteudo = [h('p', { class: 'kicker-foco' }, `${t('mundo', { n: mundo.numero })} · ${t('licaoTitulo')}`),
+        h('h1', { tabindex: '-1' }, tx(def.titulo)),
+        fala(def.quem, ...[].concat(L0.ideia).map(x => rico(x)))];
+    } else if (p.tipo === 'termo') {
+      conteudo = [h('p', { class: 'kicker-foco' }, L(`Palavra nova · ${p.k + 1}/${termos.length}`, `New word · ${p.k + 1}/${termos.length}`)),
+        h('h1', { tabindex: '-1' }, tx(p.tm.termo)),
+        h('div', { class: 'licao-termo' }, cartaoTermo(p.tm))];
+    } else if (p.tipo === 'exemplo') {
+      let demo = null;
+      try { demo = L0.exemplo.bancada ? criarBancada({ ...L0.exemplo.bancada, editavel: L0.exemplo.bancada.editavel ?? true }) : null; } catch { demo = null; }
+      conteudo = [h('p', { class: 'kicker-foco' }, t('exemploResolvido')),
+        h('h1', { tabindex: '-1' }, L('Vendo a ideia funcionar', 'Seeing the idea at work')),
+        rico(L0.exemplo.contexto),
+        L0.exemplo.passos ? h('ol', { class: 'passos-exemplo' }, L0.exemplo.passos.map(x => rico(x, 'li'))) : null,
+        demo ? demo.el : null,
+        L0.exemplo.conclusao ? rico(L0.exemplo.conclusao, 'p', { class: 'conclusao' }) : null];
+    } else {
+      const confRet = h('div', { 'aria-live': 'polite' });
+      seguir.disabled = !jaViu;
+      conteudo = [h('p', { class: 'kicker-foco' }, t('confira')),
+        h('h1', { tabindex: '-1' }, L('Antes da missão', 'Before the mission')),
+        rico(L0.confira.pergunta),
+        escolha(L0.confira.opcoes, (o, i, b) => {
+          b.classList.add(o.ok ? 'certa' : 'errada');
+          limpar(confRet).append(retorno(o.ok ? 'ok' : 'nao', o.ok ? t('ok') : t('nao'), o.fb));
+          if (o.ok) { seguir.disabled = false; seguir.focus(); }
+        }), confRet];
+    }
+    limpar(f.corpo).append(h('article', { class: `licao licao-${p.tipo}` }, ...conteudo));
+    limpar(f.rodape).append(seguir, jaViu && k + 1 < passos.length ? h('button', { class: 'btn-texto', type: 'button', onclick: sair }, t('pularLicao')) : null);
+    if (k > 0) { f.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo(0, 0); }
+  }
+  passo(0);
   return () => {};
 }
 
@@ -125,26 +162,20 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
   const exercicio = i => `${id.slice(0, 16)}.${i < total ? i + 1 : 'T'}`;
   ev('licao_inicio', { licao: id, detalhe: retomou ? 'retomou' : '' });
 
-  const caderno = h('aside', { class: 'caderno', 'aria-labelledby': 'cad-t' },
-    h('h2', { id: 'cad-t', class: 'painel-titulo' }, t('caderno')), h('p', { class: 'painel-ajuda' }, t('cadernoTx')),
-    ...(def.licao.termos || []).map(tm => h('details', { class: 'termo-det' }, h('summary', {}, tx(tm.termo)), cartaoTermo(tm, true))),
+  const { trilha, contador, mundo } = cabecalhoFoco(C, id);
+  const f = abrirFoco(raiz, { trilha, contador });
+  const base = passosLicao(def), totalGeral = totalJornadaMissao(def);
+  const caderno = h('details', { class: 'caderno caderno-foco' },
+    h('summary', {}, t('caderno')), h('p', { class: 'painel-ajuda' }, t('cadernoTx')),
+    ...(def.licao.termos || []).map(tm => h('div', { class: 'termo-det' }, cartaoTermo(tm, true))),
     h('p', { class: 'small' }, h('a', { href: `#/licao/${id}` }, L('Rever a lição', 'Review the lesson'))));
-  const progresso = h('ol', { class: 'passos', 'aria-label': L('Etapas da missão', 'Mission steps') });
   const area = h('section', { class: 'bancada-area' });
-  limpar(raiz).append(h('div', { class: 'missao' },
-    h('header', { class: 'missao-topo envelope' },
-      h('a', { class: 'voltar', href: '#/mapa' }, '← ', t('voltarMapa')),
-      h('p', { class: 'sobre' }, t('mundo', { n: def.mundo })),
-      h('h1', { tabindex: '-1' }, tx(def.titulo)),
-      progresso),
-    h('div', { class: 'missao-grade envelope' }, area, caderno)));
+  limpar(f.corpo).append(h('div', { class: 'missao' },
+    h('p', { class: 'kicker-foco' }, `${t('mundo', { n: mundo.numero })} · ${L('Missão', 'Mission')}`),
+    h('h1', { tabindex: '-1' }, tx(def.titulo)),
+    area, caderno));
 
-  const atualizarPassos = () => {
-    limpar(progresso).append(...etapas.map((e, i) => h('li', {
-      class: i < passo ? 'feito' : i === passo ? 'atual' : '', 'aria-current': i === passo ? 'step' : null,
-    }, h('span', { class: 'visualmente-oculto' }, e.transferencia ? t('transferencia') : t('etapa', { a: i + 1, b: total })),
-      h('span', { 'aria-hidden': 'true' }, e.transferencia ? '★' : String(i + 1)))));
-  };
+  const atualizarPassos = () => f.progresso((base + passo) / totalGeral);
 
   function mostrar(i) {
     passo = i;
@@ -153,7 +184,7 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
     const et = etapas[i];
     let pistaMax = 0, demo = false, resolvida = false;
     const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' });
-    const seguir = h('button', { class: 'btn primario', type: 'button', hidden: true, onclick: () => (i + 1 < etapas.length ? mostrar(i + 1) : terminar()) }, i + 1 < etapas.length ? t('seguir') : L('Ver o resultado', 'See the result'));
+    const seguir = h('button', { class: 'btn primario btn-largo', type: 'button', hidden: true, onclick: () => (i + 1 < etapas.length ? mostrar(i + 1) : terminar()) }, i + 1 < etapas.length ? t('seguir') : L('Ver o resultado', 'See the result'));
     const falhou = detalhe => ev('resposta', { licao: id, exercicio: exercicio(i), acertou: false, detalhe });
     let previsto = reg.previsoes?.[i] || null;
     const resolver = (extra = []) => {
@@ -244,7 +275,9 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
 
     limpar(area).append(...cabeca, rotulo, fala(et.quem || def.quem, ...[].concat(et.pergunta).map(p => rico(p))),
       et.dados ? criarBancada({ tipo: 'tabela', ...et.dados }).el : null,
-      prevBloco, blocoBancada, blocoResposta, ret, pistas, h('div', { class: 'acoes' }, seguir));
+      prevBloco, blocoBancada, blocoResposta, ret, pistas);
+    limpar(f.rodape).append(seguir, h('p', { class: 'rodape-dica', 'aria-hidden': 'true' }, L('Resolva a etapa para continuar', 'Solve the step to continue')));
+    if (i > 0) scrollTo(0, 0);
     const foco = prevBloco && !previsto ? prevBloco.querySelector('.opcao') : area.querySelector('.opcao, input, .bancada-corpo button');
     if (i > 0 || retomou) foco?.focus?.();
   }
@@ -271,10 +304,13 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
       def.diario ? h('div', { class: 'regra grande' }, h('p', { class: 'regra-tit' }, `${t('diario')} · ${tx(def.titulo)}`), rico(def.diario)) : null,
       avisoNovas(novas),
       h('div', { class: 'acoes' },
-        aoProxima ? h('button', { class: 'btn primario', type: 'button', onclick: aoProxima }, t('proximaMissao')) : null,
         h('a', { class: 'btn alt', href: '#/diario' }, L('Abrir o diário de campo', 'Open the field journal')),
         h('button', { class: 'btn alt', type: 'button', onclick: () => { E.missao(id).passo = 0; E.salvar(); mostrar(0); } }, t('jogarDeNovo')),
         h('button', { class: 'btn alt', type: 'button', onclick: aoTerminar }, t('voltarMapa'))))));
+    limpar(f.rodape).append(aoProxima
+      ? h('button', { class: 'btn primario btn-largo', type: 'button', onclick: aoProxima }, t('proximaMissao'))
+      : h('a', { class: 'btn primario btn-largo', href: '#/certificado' }, L('Ver o certificado', 'See the certificate')));
+    scrollTo(0, 0);
     area.querySelector('h2').focus();
     anunciar(`${t('resultadoTitulo')}. ${t('nivelTitulo', { n: t(`nivel${nv}`) })}`);
   }

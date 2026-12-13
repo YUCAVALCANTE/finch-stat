@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Gera index.html do Finch.stat a partir de ferramentas/conteudo.py.
+"""Gera ementa/index.html do Finch.stat a partir de ferramentas/conteudo.py.
+(O endereço raiz /finch-stat/ abre o jogo; a ementa mora em /finch-stat/ementa/.)
 
 Uso:
-  python3 ferramentas/gerar_pagina.py             # regrava index.html
-  python3 ferramentas/gerar_pagina.py --conferir  # falha se index.html estiver desatualizado (CI)
+  python3 ferramentas/gerar_pagina.py             # regrava ementa/index.html
+  python3 ferramentas/gerar_pagina.py --conferir  # falha se ementa/index.html estiver desatualizado (CI)
 """
-import html, json, math, os, random, sys
+import html, json, math, os, random, re, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from conteudo import ATOS, CICLO, MISSOES, PERSONAGENS, RUBRICA, FRONTEIRAS, REFERENCIAS  # noqa: E402
 
 RAIZ = os.path.dirname(AQUI)
-URL = "https://yucavalcante.com/finch-stat/"
+URL = "https://yucavalcante.com/finch-stat/ementa/"
+JOGO = "https://yucavalcante.com/finch-stat/"
 TITULO = "Curso de estatística grátis, do zero · Finch.stat"
 DESC = ("Aprenda estatística do zero, de graça e jogando: amostragem, gráficos, probabilidade, "
         "intervalos de confiança, testes e regressão. 16 mundos, sem programar.")
@@ -120,7 +122,7 @@ def json_ld():
         "educationalLevel": "Iniciante",
         "teaches": ["Estatística descritiva", "Amostragem", "Probabilidade", "Intervalos de confiança",
                     "Testes de hipóteses", "Regressão linear", "Desenho de experimentos", "Estatística bayesiana"],
-        "image": URL + "img/og.png",
+        "image": JOGO + "img/og.png",
         "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
         "author": {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"},
         "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"},
@@ -227,7 +229,7 @@ def pagina():
 <meta property="og:title" content="Finch.stat · Observe. Question. Infer.">
 <meta property="og:description" content="Curso de estatística grátis, do zero e jogando: 16 mundos, da amostragem à inferência. Open source e bilíngue.">
 <meta property="og:url" content="{URL}">
-<meta property="og:image" content="{URL}img/og.png">
+<meta property="og:image" content="{JOGO}img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(OG_ALT)}">
@@ -454,19 +456,26 @@ def pagina():
 '''
 
 
+def na_pasta_ementa(html_):
+    """A página fica em ementa/: caminhos relativos sobem um nível; "jogar/" vira a raiz (o jogo)."""
+    html_ = re.sub(r'(href|src)="(img/|js/|css/|fontes/|aulas/|manifest\.webmanifest)', r'\1="../\2', html_)
+    return html_.replace('href="jogar/"', 'href="../"')
+
+
 def main():
-    saida = pagina()
-    alvo = os.path.join(RAIZ, "index.html")
+    saida = na_pasta_ementa(pagina())
+    alvo = os.path.join(RAIZ, "ementa", "index.html")
+    os.makedirs(os.path.dirname(alvo), exist_ok=True)
     if "--conferir" in sys.argv:
         atual = open(alvo, encoding="utf-8").read() if os.path.exists(alvo) else ""
         if atual != saida:
-            print("index.html está desatualizado: rode python3 ferramentas/gerar_pagina.py")
+            print("ementa/index.html está desatualizado: rode python3 ferramentas/gerar_pagina.py")
             sys.exit(1)
-        print("index.html em dia")
+        print("ementa/index.html em dia")
         return
     with open(alvo, "w", encoding="utf-8") as f:
         f.write(saida)
-    print("index.html gerado")
+    print("ementa/index.html gerado")
 
 
 if __name__ == "__main__":

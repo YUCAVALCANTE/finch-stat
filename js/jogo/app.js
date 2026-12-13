@@ -1,8 +1,11 @@
 // Finch.stat: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço:
-// #/antes, #/mapa, #/diario, #/revisao, #/certificado, #/licao/<missao>, #/missao/<missao>.
+// #/ (início: cena, jornada e os 16 mundos), #/diagnostico, #/diario, #/revisao, #/certificado,
+// #/licao/<missao> e #/missao/<missao> (tela focada). #/mapa e #/antes, de versões antigas, abrem o início.
 import { t, tx, L, setLang, getLang } from './i18n.js';
-import { h, s, anunciar, limpar, retrato, rico } from './ui.js';
-import { finchAnimado } from './mascote.js';
+import { h, s, anunciar, limpar, retrato, rico, retorno } from './ui.js';
+import { finchAnimado, retratoVivo } from './mascote.js';
+import { abrirFoco, fecharFoco } from './foco.js';
+import { xpTotal, nivelAtual, sequencia, liberada, proxima, feita } from './jornada.js';
 import * as E from './estado.js';
 import { mostrarLicao, abrirMissao } from './motor.js';
 import { nivel, xp, calibracao } from './logica.js';
@@ -21,7 +24,7 @@ async function carregarConteudo() {
   const j = await (await fetch(new URL('mundos.json', base))).json();
   const ids = j.mundos.flatMap(m => m.missoes);
   const missoes = Object.fromEntries(await Promise.all(ids.map(async id => [id, await (await fetch(new URL(`missoes/${id}.json`, base))).json()])));
-  return { mundos: j.mundos, missoes, ordem: ids };
+  return { mundos: j.mundos, missoes, ordem: ids, atos: j.atos, futuros: j.futuros };
 }
 
 function aplicarAjustes() {
@@ -54,9 +57,9 @@ function montarTopo() {
   const topo = document.getElementById('topo');
   limpar(topo).append(h('div', { class: 'envelope topo-linha' },
     h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
-    h('a', { class: 'marca', href: '../' }, retrato('finch', 'marca-icone'), h('span', {}, 'Finch', h('b', {}, '.stat'))),
+    h('a', { class: 'marca', href: '#/' }, retrato('finch', 'marca-icone'), h('span', {}, 'Finch', h('b', {}, '.stat'))),
     h('nav', { class: 'menu', 'aria-label': L('Jogo', 'Game') },
-      h('a', { href: '#/mapa' }, L('Mapa', 'Map')), h('a', { href: '#/diario' }, t('diario')), h('a', { href: '#/revisao' }, L('Revisão', 'Review'))),
+      h('a', { href: '#/' }, L('Início', 'Home')), h('a', { href: '#/diario' }, t('diario')), h('a', { href: '#/revisao' }, L('Revisão', 'Review'))),
     h('div', { class: 'controles' },
       botaoConta(),
       h('button', { class: 'botao-icone', type: 'button', onclick: abrirAjustes }, t('ajustes')),
@@ -65,8 +68,9 @@ function montarTopo() {
   marcarMenu();
 }
 function marcarMenu() {
-  const tela = (location.hash.match(/^#\/([\w-]+)/) || [])[1] || 'mapa';
-  document.querySelectorAll('.menu a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === `#/${tela}`));
+  const tela = (location.hash.match(/^#\/([\w-]+)/) || [])[1] || '';
+  const alvo = ['', 'inicio', 'mapa', 'antes'].includes(tela) ? '#/' : `#/${tela}`;
+  document.querySelectorAll('.menu a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === alvo));
 }
 
 function abrirAjustes() {
@@ -94,65 +98,35 @@ function abrirAjustes() {
 }
 
 // ---------- telas ----------
-function telaAntes() {
-  // Abertura em cena: o Finch chega pulando e conversa em três falas curtas; o jogo começa logo depois.
-  const falas = [
-    L('Oi! Eu sou o Finch, o tentilhão da Reserva Avelã. Que bom que você chegou!', 'Hi! I\'m Finch, the finch of Hazel Reserve. So glad you made it!'),
-    L('Os registros das aves estão uma bagunça: cada equipe conta uma história diferente. Preciso de alguém que saiba desconfiar dos números do jeito certo.', 'The bird records are a mess: every team tells a different story. I need someone who knows how to doubt numbers the right way.'),
-    L('Aqui a gente aprende fazendo: você prevê, experimenta e vê se acertou. Errar não custa nada. Vamos à primeira investigação?', 'Here we learn by doing: you predict, experiment and see if you were right. Mistakes cost nothing. Shall we start the first investigation?'),
-  ];
-  const ave = finchAnimado({ tamanho: 'grande', chegar: true });
-  let k = 0;
-  const texto = h('p', { class: 'abertura-fala' });
-  const passos = h('p', { class: 'abertura-passos', 'aria-hidden': 'true' }, falas.map((_, i) => h('span', { class: 'abertura-ponto' })));
-  const comecar = h('a', { class: 'btn primario btn-grande', href: `#/licao/${C.ordem[0]}`, onclick: () => E.marcarAntes() }, t('comecarZero'), ' →');
-  const seguir = h('button', { class: 'btn primario btn-grande', type: 'button', onclick: () => mostrar(k + 1) }, L('Continuar', 'Continue'));
-  const mapa = h('a', { class: 'btn alt', href: '#/mapa', onclick: () => E.marcarAntes() }, t('jaJoguei'));
-  function mostrar(i) {
-    k = i;
-    texto.textContent = falas[i];
-    texto.classList.remove('abertura-entra'); void texto.offsetWidth; texto.classList.add('abertura-entra');
-    [...passos.children].forEach((p, n) => p.classList.toggle('feito', n <= i));
-    const ultimo = i === falas.length - 1;
-    seguir.hidden = ultimo; comecar.hidden = !ultimo;
-    ave.falar(Math.min(2600, 600 + falas[i].length * 18));
-    if (ultimo) setTimeout(() => ave.reagir('feliz'), 700);
-    if (i > 0) (ultimo ? comecar : seguir).focus();
-  }
-  limpar(raiz).append(h('article', { class: 'abertura-tela envelope' },
-    h('div', { class: 'abertura-cena' },
-      h('div', { class: 'abertura-ave' }, ave.el),
-      h('div', { class: 'abertura-texto' },
-        h('p', { class: 'sobre' }, L('Reserva Avelã · mundos 01 a 04', 'Hazel Reserve · worlds 01 to 04')),
-        h('h1', { tabindex: '-1' }, L('Bem-vindo à investigação', 'Welcome to the investigation')),
-        h('div', { class: 'abertura-balao', 'aria-live': 'polite' }, h('p', { class: 'fala-quem' }, 'Finch'), texto, passos),
-        h('div', { class: 'acoes' }, seguir, comecar, mapa))),
-    h('details', { class: 'cartao abertura-como' }, h('summary', {}, t('antesComo')),
-      h('ol', { class: 'ciclo-lista' }, ['antes1', 'antes2', 'antes3', 'antes4', 'antes5'].map(n => h('li', {}, t(n)))),
-      h('h2', {}, t('antesDicas')),
-      h('ul', { class: 'dicas-lista' }, ['antesD1', 'antesD2', 'antesD3', 'antesD4'].map(n => h('li', {}, t(n)))))));
-  mostrar(0);
+const EMENTA = new URL('../../ementa/', import.meta.url).href;
+const GLIFOS = new URL('../../img/glifos.svg', import.meta.url).href;
+
+function destinoMissao(id) {
+  const st = E.estado();
+  return st.licoes[id] || st.missoes[id] ? `#/missao/${id}` : `#/licao/${id}`;
 }
 
 function statusMissao(id) {
-  const r = E.estado().missoes[id];
+  const st = E.estado();
+  const r = st.missoes[id];
   const total = C.missoes[id].etapas.length;
-  if (r?.concluida) return { classe: 'concluida', texto: `${t('concluida')} · ${t(`nivel${nivel(r, total) || 1}`)}` };
-  if (r && (r.passo > 0 || Object.keys(r.etapas || {}).length)) return { classe: 'andamento', texto: t('emAndamento') };
-  return { classe: 'nova', texto: t('nova') };
+  if (r?.concluida) return { classe: 'concluida', texto: `${t('concluida')} · ${t(`nivel${nivel(r, total) || 1}`)}`, icone: '✓' };
+  if (!liberada(C, st, id)) return { classe: 'travada', texto: L('Conclua a missão anterior', 'Finish the previous mission'), icone: '🔒' };
+  if (r?.pulada && !(r.passo > 0)) return { classe: 'pulada', texto: L('Você já sabe · pode jogar quando quiser', 'You already know it · play any time'), icone: '✓' };
+  if (r && (r.passo > 0 || Object.keys(r.etapas || {}).length)) return { classe: 'andamento', texto: t('emAndamento'), icone: '▶' };
+  return { classe: 'nova', texto: t('nova'), icone: '▶' };
 }
 
-// Ilustração do mapa: a trilha da Reserva Avelã passando pelas quatro estações (os mundos do MVP)
+// Cena viva: a trilha da Reserva Avelã com as quatro estações do MVP e o Finch pousado na próxima
 function mapaIlustrado() {
   const st = E.estado();
   const pos = [[92, 140], [262, 82], [432, 130], [600, 80]];
   const svg = s('svg', { viewBox: '0 0 700 236', class: 'mapa-ilustrado', 'aria-hidden': 'true' });
-  // relevo e água
   svg.append(
     s('path', { d: 'M0 200C120 180 200 210 320 196S560 170 700 188V236H0Z', fill: '#DCE7DD' }),
     s('path', { d: 'M520 222c30-18 90-20 126-6 22 10 8 20-30 20-46 2-112 0-96-14z', fill: '#DCE6EE', stroke: '#557D9B', 'stroke-width': 1.2 }),
-    ...[0, 1, 2].map(k => s('path', { d: `M${470 + k * 6} ${60 - k * 14}c40-20 110-22 150 2`, fill: 'none', stroke: 'rgba(38,59,56,.22)', 'stroke-width': 1.2 })),
-    ...[[40, 70], [70, 56], [150, 40], [190, 62], [330, 40], [360, 58]].map(([x, y]) => s('path', { d: `M${x} ${y + 26}l12-30 12 30z`, fill: '#4F8069', opacity: 0.8 })),
+    ...[0, 1, 2].map(k => s('path', { class: 'vento', d: `M${470 + k * 6} ${60 - k * 14}c40-20 110-22 150 2`, fill: 'none', stroke: 'rgba(38,59,56,.22)', 'stroke-width': 1.2 })),
+    ...[[40, 70], [70, 56], [150, 40], [190, 62], [330, 40], [360, 58]].map(([x, y], k) => s('path', { class: `arvore arvore-${k % 3}`, d: `M${x} ${y + 26}l12-30 12 30z`, fill: '#4F8069', opacity: 0.8 })),
     s('path', { d: `M30 196C70 170 80 160 ${pos[0][0]} ${pos[0][1]}S200 100 ${pos[1][0]} ${pos[1][1]}S380 150 ${pos[2][0]} ${pos[2][1]}S540 96 ${pos[3][0]} ${pos[3][1]}S680 60 690 40`, fill: 'none', stroke: '#B77A40', 'stroke-width': 3, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round' }));
   C.mundos.forEach((m, k) => {
     const feitos = m.missoes.filter(id => st.missoes[id]?.concluida).length;
@@ -160,53 +134,187 @@ function mapaIlustrado() {
     const [x, y] = pos[k];
     const g = s('g', { transform: `translate(${x} ${y})` });
     g.append(s('circle', { r: 30, fill: completo ? '#386C59' : '#FCFAF3', stroke: '#263B38', 'stroke-width': 1.6 }),
-      s('use', { href: `../img/glifos.svg#g${m.numero}`, x: -15, y: -15, width: 30, height: 30, color: completo ? '#F7F4EA' : '#263B38', class: completo ? 'glifo-claro' : 'glifo' }),
+      s('use', { href: `${GLIFOS}#g${m.numero}`, x: -15, y: -15, width: 30, height: 30, color: completo ? '#F7F4EA' : '#263B38', class: completo ? 'glifo-claro' : 'glifo' }),
       s('text', { y: 50, 'text-anchor': 'middle', class: 'mapa-rot' }, `${m.numero} · ${m.nome}`),
       s('text', { y: 66, 'text-anchor': 'middle', class: 'mapa-sub' }, `${feitos}/${m.missoes.length}`));
     svg.append(g);
   });
+  // "você está aqui": anel pulsando na estação da próxima missão
   const prox = C.mundos.findIndex(m => m.missoes.some(id => !st.missoes[id]?.concluida));
-  const [fx, fy] = pos[prox < 0 ? pos.length - 1 : prox];
-  const ave = finchAnimado({ tamanho: 'mapa', chegar: true });
-  ave.el.setAttribute('x', fx - 33); ave.el.setAttribute('y', fy - 88); ave.el.setAttribute('width', 76); ave.el.setAttribute('height', 64);
-  svg.append(ave.el);
+  if (prox >= 0) {
+    const [fx, fy] = pos[prox];
+    svg.append(s('circle', { class: 'aqui', cx: fx, cy: fy, r: 36, fill: 'none', stroke: '#B77A40', 'stroke-width': 3 }));
+  }
   return svg;
 }
 
-function telaMapa() {
+const minutos = def => 6 + def.etapas.length * 4 + 4; // lição curta + etapas + caso novo
+
+function telaInicio() {
   const st = E.estado();
-  const ult = st.ultima && C.missoes[st.ultima] && !st.missoes[st.ultima]?.concluida ? st.ultima : null;
-  const totalXp = Object.values(st.missoes).reduce((n, r) => n + xp(r), 0);
-  limpar(raiz).append(h('article', { class: 'mapa-jogo envelope' },
-    h('div', { class: 'mapa-cab' },
-      h('div', {}, h('p', { class: 'sobre' }, L('Mapa da Reserva Avelã', 'Hazel Reserve map')), h('h1', { tabindex: '-1' }, L('Por onde começa a investigação?', 'Where does the investigation start?'))),
-      totalXp ? h('p', { class: 'xp-total' }, t('xp', { n: totalXp })) : null),
+  const id = proxima(C, st);
+  const total = xpTotal(st);
+  const nv = nivelAtual(total);
+  const concluidas = C.ordem.filter(x => st.missoes[x]?.concluida).length;
+  const seq = sequencia(st.dias, E.hoje());
+  const primeiraVez = !Object.keys(st.missoes).length && !Object.keys(st.licoes).length;
+  const def = id ? C.missoes[id] : null;
+  const mundo = def ? C.mundos.find(m => m.missoes.includes(id)) : null;
+  const faltam = mundo ? mundo.missoes.filter(x => !feita(st, x)).length : 0;
+
+  let fala;
+  if (!def) fala = L('Você concluiu os mundos 01 a 04! O certificado já está pronto, e os próximos mundos chegam aos poucos.', 'You completed worlds 01 to 04! Your certificate is ready, and the next worlds arrive gradually.');
+  else if (primeiraVez) fala = L('Oi! Eu sou o Finch. Os registros da reserva estão uma bagunça e preciso de ajuda para saber em quais dá para confiar. Aqui a gente aprende fazendo: você prevê, experimenta e vê se acertou.', 'Hi! I\'m Finch. The reserve\'s records are a mess and I need help finding which ones can be trusted. Here we learn by doing: you predict, experiment and see if you were right.');
+  else fala = faltam > 1 ? L(`Faltam ${faltam} missões para fechar o mundo ${mundo.numero}.`, `${faltam} missions left to close world ${mundo.numero}.`) : L(`Última missão do mundo ${mundo.numero}. Vamos?`, `Last mission of world ${mundo.numero}. Shall we?`);
+
+  const ave = retratoVivo('inicio-ave');
+  const botao = def
+    ? h('a', { class: 'btn primario btn-jornada', href: destinoMissao(id), onclick: () => E.marcarAntes() }, h('span', { 'aria-hidden': 'true' }, '▶ '), primeiraVez ? L('Começar a jornada', 'Start the journey') : L('Continuar a jornada', 'Continue the journey'))
+    : h('a', { class: 'btn primario btn-jornada', href: '#/certificado' }, L('Ver o certificado', 'See the certificate'));
+  const fracNivel = nv.prox ? (total - nv.base) / (nv.prox - nv.base) : 1;
+
+  const painel = h('section', { class: 'painel-jornada', 'aria-labelledby': 'jornada-t' },
+    h('div', { class: 'jornada-fala' }, ave,
+      h('div', { class: 'jornada-balao' },
+        def ? h('p', { class: 'sobre' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome), ` · ${L('uns', 'about')} ${minutos(def)} min`) : h('p', { class: 'sobre' }, L('Jornada concluída', 'Journey complete')),
+        h('h2', { id: 'jornada-t' }, def ? tx(def.titulo) : L('Mundos 01 a 04 investigados', 'Worlds 01 to 04 investigated')),
+        h('p', {}, fala))),
+    botao,
+    h('div', { class: 'nivel-linha' }, h('span', { class: 'nivel-pilula' }, L(`Nível ${nv.numero}`, `Level ${nv.numero}`)), h('b', {}, nv.nome)),
+    h('div', { class: 'barra-nivel', role: 'progressbar', 'aria-label': L('Progresso até o próximo nível', 'Progress to the next level'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(fracNivel * 100)) }, h('span', { class: 'barra-nivel-int', 'data-frac': fracNivel.toFixed(3) })),
+    h('p', { class: 'placar' },
+      nv.prox ? L(`${total}/${nv.prox} XP · próximo: ${nv.proxNome}`, `${total}/${nv.prox} XP · next: ${nv.proxNome}`) : `${total} XP`,
+      ` · ${L(`${concluidas}/${C.ordem.length} missões`, `${concluidas}/${C.ordem.length} missions`)} · `,
+      h('span', { class: 'sequencia' }, h('span', { 'aria-hidden': 'true' }, '🔥 '), seq === 1 ? L('1 dia seguido', '1 day in a row') : L(`${seq} dias seguidos`, `${seq} days in a row`))),
+    h('div', { class: 'jornada-botoes' },
+      def ? h('a', { class: 'btn alt', href: '#/diagnostico' }, L('Já sei um pouco: diagnóstico', 'I know a bit: diagnostic')) : null,
+      h('a', { class: 'btn alt', href: '#/diario' }, t('diario')),
+      h('a', { class: 'btn alt', href: '#/revisao' }, L('Revisão', 'Review')),
+      cursoCompleto(C) && def ? h('a', { class: 'btn alt', href: '#/certificado' }, L('Certificado', 'Certificate')) : null));
+
+  const aveCena = finchAnimado({ tamanho: 'cena', chegar: true });
+  if (primeiraVez) setTimeout(() => aveCena.falar(2200), 900);
+  const cena = h('figure', { class: 'cena-reserva' },
+    h('div', { class: 'cena-ave' }, h('div', { class: 'cena-galho', 'aria-hidden': 'true' }), aveCena.el),
     mapaIlustrado(),
-    ult ? h('a', { class: 'continuar', href: `#/missao/${ult}` }, retrato(C.missoes[ult].quem),
-      h('span', {}, h('b', {}, t('continuarDeOnde')), h('span', {}, `${tx(C.missoes[ult].titulo)} · ${t('etapaDe', { a: (st.missoes[ult].passo || 0) + 1, b: C.missoes[ult].etapas.length + 1 })}`))) : null,
-    cursoCompleto(C)
-      ? h('a', { class: 'continuar cert-cta', href: '#/certificado' }, retrato('finch'),
-          h('span', {}, h('b', {}, L('Você concluiu os quatro mundos!', 'You completed all four worlds!')), h('span', {}, L('Ver e emitir o certificado', 'View and issue the certificate'))))
-      : null,
-    cartaoRevisao(C),
-    h('ol', { class: 'mundos' }, C.mundos.map(m => h('li', { class: 'mundo' },
+    h('figcaption', {}, h('b', {}, L('Reserva Avelã', 'Hazel Reserve')), ' · ', L(`${C.mundos.filter(m => m.missoes.every(x => st.missoes[x]?.concluida)).length} de 16 mundos investigados`, `${C.mundos.filter(m => m.missoes.every(x => st.missoes[x]?.concluida)).length} of 16 worlds investigated`)));
+
+  const jogaveis = Object.fromEntries(C.mundos.map(m => [m.numero, m]));
+  const futuros = Object.fromEntries((C.futuros || []).map(m => [m.numero, m]));
+  const blocoMundo = numero => {
+    const m = jogaveis[numero];
+    if (!m) {
+      const f = futuros[numero];
+      return h('li', { class: 'mundo mundo-futuro' },
+        h('div', { class: 'mundo-cab' }, h('span', { class: 'mundo-num' }, numero),
+          h('div', {}, h('h3', {}, h('span', { lang: 'en' }, f.nome), h('span', { class: 'cadeado', 'aria-hidden': 'true' }, ' 🔒')),
+            h('p', { class: 'mundo-tema' }, tx(f.tema)), h('p', { class: 'em-breve' }, t('emBreve')))));
+    }
+    const feitos = m.missoes.filter(x => st.missoes[x]?.concluida).length;
+    return h('li', { class: 'mundo' },
       h('div', { class: 'mundo-cab' },
-        s('svg', { class: 'mundo-glifo', 'aria-hidden': 'true', viewBox: '0 0 32 32' }, s('use', { href: `../img/glifos.svg#g${m.numero}` })),
-        h('div', {}, h('h2', {}, h('span', { class: 'mundo-n' }, t('mundo', { n: m.numero })), ' · ', h('span', { lang: 'en' }, m.nome)),
-          h('p', { class: 'mundo-tema' }, tx(m.tema)))),
-      h('p', {}, tx(m.resumo)),
-      h('ul', { class: 'mundo-missoes' }, m.missoes.map(id => {
-        const sm = statusMissao(id);
-        return h('li', {}, h('a', { class: `missao-link ${sm.classe}`, href: `#/missao/${id}` }, retrato(C.missoes[id].quem),
-          h('span', { class: 'ml-texto' }, h('b', {}, tx(C.missoes[id].titulo)), h('span', { class: 'ml-status' }, sm.texto))));
-      }))))),
-    h('section', { class: 'proximos' }, h('h2', {}, L('Mais adiante na reserva', 'Further into the reserve')),
-      h('p', {}, L('Os mundos 05 a 16 (probabilidade, simulação, inferência, regressão, experimentos e Bayes) estão na ementa e chegam aos poucos.', 'Worlds 05 to 16 (probability, simulation, inference, regression, experiments and Bayes) are in the syllabus and arrive gradually.'), ' ',
-        h('a', { href: '../#mundos' }, L('Ver a ementa completa', 'See the full syllabus')))),
+        h('span', { class: `mundo-num ${feitos === m.missoes.length ? 'completo' : ''}` }, numero),
+        h('div', {}, h('h3', {}, h('span', { lang: 'en' }, m.nome)), h('p', { class: 'mundo-tema' }, `${tx(m.tema)} · ${feitos}/${m.missoes.length}`))),
+      h('ol', { class: 'trilha-missoes' }, m.missoes.map(x => {
+        const sm = statusMissao(x);
+        const atual = x === id;
+        const conteudo = [h('span', { class: 'no-icone', 'aria-hidden': 'true' }, sm.icone), h('span', { class: 'no-texto' }, h('b', {}, tx(C.missoes[x].titulo)), h('span', { class: 'ml-status' }, atual ? L('Próxima da jornada', 'Next on the journey') : sm.texto))];
+        return h('li', {}, sm.classe === 'travada'
+          ? h('span', { class: `missao-link ${sm.classe}`, 'aria-disabled': 'true' }, ...conteudo)
+          : h('a', { class: `missao-link ${sm.classe}${atual ? ' atual' : ''}`, href: destinoMissao(x), 'aria-current': atual ? 'step' : null }, ...conteudo));
+      })));
+  };
+
+  limpar(raiz).append(h('article', { class: 'inicio envelope' },
+    h('h1', { class: 'visualmente-oculto', tabindex: '-1' }, L('Finch.stat: sua jornada na Reserva Avelã', 'Finch.stat: your journey in Hazel Reserve')),
+    h('div', { class: 'inicio-topo' }, cena, painel),
+    cartaoRevisao(C),
+    h('section', { class: 'jornada-mapa', 'aria-labelledby': 'mapa-t' },
+      h('h2', { id: 'mapa-t' }, L('Os 16 mundos da reserva', 'The reserve\'s 16 worlds')),
+      (C.atos || []).map(a => h('section', { class: 'ato' },
+        h('h3', { class: 'ato-tit' }, h('span', { class: 'sobre' }, tx(a.no)), ' ', h('span', { lang: 'en' }, a.nome), h('span', { class: 'ato-sub' }, ` · ${tx(a.sub)}`)),
+        h('ol', { class: 'mundos' }, a.mundos.map(blocoMundo))))),
     secaoConquistas(C, st),
-    h('p', { class: 'rodape-jogo' }, t('rodape'), ' ', h('a', { href: '../' }, L('Ementa completa', 'Full syllabus')), ' · ',
+    h('details', { class: 'cartao como-funciona' }, h('summary', {}, t('antesComo')),
+      h('ol', { class: 'ciclo-lista' }, ['antes1', 'antes2', 'antes3', 'antes4', 'antes5'].map(n => h('li', {}, t(n)))),
+      h('ul', { class: 'dicas-lista' }, ['antesD1', 'antesD2', 'antesD3', 'antesD4'].map(n => h('li', {}, t(n))))),
+    h('p', { class: 'rodape-jogo' }, t('rodape'), ' ', h('a', { href: EMENTA }, L('Ementa completa', 'Full syllabus')), ' · ',
       h('a', { href: '/code-fauna/privacidade/' + L('', '#en') }, L('Privacidade', 'Privacy')), ' · ',
       h('a', { href: '/code-fauna/termos/' + L('', '#en') }, L('Termos de uso', 'Terms of use')))));
+  const int = raiz.querySelector('.barra-nivel-int');
+  int.style.width = `${(fracNivel * 100).toFixed(1)}%`;
+}
+
+// Diagnóstico "Já sei um pouco": uma pergunta por missão, em tela focada. Quem acerta libera a missão.
+function telaDiagnostico() {
+  const perguntas = C.ordem.map(id => {
+    const def = C.missoes[id];
+    const rv = (def.revisao || []).find(r => r.resposta?.tipo === 'escolha');
+    return rv ? { id, pergunta: rv.pergunta, opcoes: rv.resposta.opcoes } : { id, pergunta: def.licao.confira.pergunta, opcoes: def.licao.confira.opcoes };
+  });
+  const acertos = {};
+  const f = abrirFoco(raiz, { trilha: L('Diagnóstico', 'Diagnostic'), fechar: '#/' });
+  function mostrar(i) {
+    const q = perguntas[i], def = C.missoes[q.id];
+    const mundo = C.mundos.find(m => m.missoes.includes(q.id));
+    f.contador(L(`Pergunta ${i + 1}/${perguntas.length}`, `Question ${i + 1}/${perguntas.length}`));
+    f.progresso(i / perguntas.length);
+    let escolhida = null;
+    const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' });
+    const grupo = h('div', { class: 'opcoes', role: 'radiogroup', 'aria-label': tx(q.pergunta) });
+    const botoes = q.opcoes.map((o, k) => {
+      const b = h('button', { class: 'opcao', type: 'button', role: 'radio', 'aria-checked': 'false', onclick: () => {
+        if (verificado) return;
+        escolhida = k; botoes.forEach((x, j) => x.setAttribute('aria-checked', String(j === k))); verificar.disabled = false;
+      } }, h('span', { class: 'opcao-letra', 'aria-hidden': 'true' }, 'ABCDE'[k]), rico(o.texto, 'span'));
+      grupo.append(b);
+      return b;
+    });
+    let verificado = false;
+    const verificar = h('button', { class: 'btn primario btn-largo', type: 'button', disabled: true, onclick: () => {
+      if (!verificado) {
+        if (escolhida == null) return;
+        verificado = true;
+        const o = q.opcoes[escolhida];
+        acertos[q.id] = !!o.ok;
+        botoes[escolhida].classList.add(o.ok ? 'certa' : 'errada');
+        botoes.forEach(b => b.setAttribute('aria-disabled', 'true'));
+        limpar(ret).append(retorno(o.ok ? 'ok' : 'nao', o.ok ? t('ok') : L('Essa fica para a missão', 'This one is for the mission'), o.fb));
+        verificar.textContent = i + 1 < perguntas.length ? L('Continuar', 'Continue') : L('Ver o resultado', 'See the result');
+        verificar.focus();
+      } else if (i + 1 < perguntas.length) mostrar(i + 1);
+      else resultado();
+    } }, L('Verificar', 'Check'));
+    limpar(f.corpo).append(
+      h('p', { class: 'kicker-foco' }, `${t('mundo', { n: mundo.numero })} · ${tx(def.titulo)}`),
+      h('h1', { tabindex: '-1' }, L('Já sei um pouco', 'I know a bit')),
+      rico(q.pergunta, 'p', { class: 'pergunta-diag' }), grupo, ret);
+    limpar(f.rodape).append(verificar);
+    f.corpo.querySelector('h1').focus({ preventScroll: true });
+    scrollTo(0, 0);
+  }
+  function resultado() {
+    f.progresso(1);
+    f.contador('');
+    // libera, em ordem, as missões acertadas
+    const sabe = C.ordem.filter(id => acertos[id]);
+    sabe.forEach(id => { if (!E.estado().missoes[id]?.concluida) E.marcarPulada(id); });
+    const comeco = proxima(C, E.estado());
+    const ave = finchAnimado({ tamanho: 'medio', chegar: true });
+    setTimeout(() => ave.reagir(sabe.length ? 'feliz' : 'pensa', 1400), 950);
+    limpar(f.corpo).append(h('div', { class: 'resultado-diag' }, ave.el,
+      h('div', {},
+        h('p', { class: 'kicker-foco' }, L('Diagnóstico concluído', 'Diagnostic complete')),
+        h('h1', { tabindex: '-1' }, L(`Você já sabe ${sabe.length} de ${perguntas.length}`, `You already know ${sabe.length} of ${perguntas.length}`)),
+        h('p', {}, sabe.length
+          ? L('As missões que você acertou ficaram liberadas: dá para pular ou jogar mesmo assim. O certificado conta as missões concluídas.', 'The missions you got right are unlocked: skip them or play anyway. The certificate counts completed missions.')
+          : L('Sem problema: a jornada começa do começo, com uma lição curta antes de cada missão.', 'No problem: the journey starts from the beginning, with a short lesson before each mission.')),
+        comeco ? h('p', {}, L('Vamos começar por: ', 'We\'ll start with: '), h('b', {}, tx(C.missoes[comeco].titulo)), '.') : null)));
+    limpar(f.rodape).append(h('a', { class: 'btn primario btn-largo', href: comeco ? destinoMissao(comeco) : '#/' }, comeco ? L('Continuar a jornada', 'Continue the journey') : L('Voltar ao início', 'Back home')));
+    f.corpo.querySelector('h1').focus({ preventScroll: true });
+    E.registrarAtividade(); E.salvar();
+  }
+  mostrar(0);
 }
 
 // Diário de campo: as regras de cada missão concluída e a calibração das previsões
@@ -234,7 +342,7 @@ function telaDiario() {
         regras.length ? h('ul', { class: 'diario-notas' }, regras.map(rg => rico(rg, 'li'))) : null);
     })));
   limpar(raiz).append(h('article', { class: 'diario envelope' },
-    h('a', { class: 'voltar', href: '#/mapa' }, '← ', t('voltarMapa')),
+    h('a', { class: 'voltar', href: '#/' }, '← ', t('voltarMapa')),
     h('p', { class: 'sobre' }, 'Finch.stat'),
     h('h1', { tabindex: '-1' }, t('diario')),
     h('p', { class: 'lead' }, L('O que você descobriu em campo, com as palavras certas. Volte aqui antes de uma missão nova.', 'What you found in the field, in the right words. Come back here before a new mission.')),
@@ -253,12 +361,16 @@ function telaDiario() {
 // ---------- rotas ----------
 function rota() {
   encerrarTela?.(); encerrarTela = null;
+  fecharFoco();
   const [, tela, id] = (location.hash || '').match(/^#\/([\w-]+)(?:\/([\w-]+))?/) || [];
   const st = E.estado();
-  const temProgresso = Object.keys(st.missoes).length > 0;
   document.title = t('titulo');
-  if (tela === 'antes' || (!tela && !st.antesVisto && !temProgresso)) telaAntes();
-  else if (tela === 'licao' && C.missoes[id]) {
+  if ((tela === 'licao' || tela === 'missao') && C.missoes[id] && !liberada(C, st, id)) {
+    location.replace('#/');
+    anunciar(L('Essa missão abre quando você concluir a anterior ou acertá-la no diagnóstico.', 'This mission opens when you finish the previous one or get it right in the diagnostic.'));
+    return;
+  }
+  if (tela === 'licao' && C.missoes[id]) {
     document.title = `${tx(C.missoes[id].titulo)} · Finch.stat`;
     encerrarTela = mostrarLicao(C, id, raiz, { aoComecar: () => { location.hash = `#/missao/${id}`; } });
   } else if (tela === 'missao' && C.missoes[id]) {
@@ -266,9 +378,12 @@ function rota() {
     document.title = `${tx(C.missoes[id].titulo)} · Finch.stat`;
     const prox = C.ordem[C.ordem.indexOf(id) + 1];
     encerrarTela = abrirMissao(C, id, raiz, {
-      aoTerminar: () => { location.hash = '#/mapa'; },
-      aoProxima: prox ? () => { location.hash = `#/missao/${prox}`; } : null,
+      aoTerminar: () => { location.hash = '#/'; },
+      aoProxima: prox ? () => { location.hash = destinoMissao(prox); } : null,
     });
+  } else if (tela === 'diagnostico') {
+    document.title = `${L('Diagnóstico', 'Diagnostic')} · Finch.stat`;
+    telaDiagnostico();
   } else if (tela === 'certificado') {
     document.title = `${L('Certificado', 'Certificate')} · Finch.stat`;
     telaCertificado(C, raiz);
@@ -278,7 +393,7 @@ function rota() {
   } else if (tela === 'diario') {
     document.title = `${t('diario')} · Finch.stat`;
     telaDiario();
-  } else telaMapa();
+  } else telaInicio();
   marcarMenu();
   const h1 = raiz.querySelector('h1');
   if (h1) h1.focus({ preventScroll: true });

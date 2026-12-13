@@ -3,7 +3,7 @@
 **Observe. Question. Infer.**
 Jogo educacional gratuito e open source da [Code Fauna](https://yucavalcante.com/code-fauna/): estatística do zero, em português e inglês.
 
-Página: **https://yucavalcante.com/finch-stat/** · Jogo: **https://yucavalcante.com/finch-stat/jogar/** (mundos 01 a 04)
+Jogo: **https://yucavalcante.com/finch-stat/** (mundos 01 a 04) · Ementa: **https://yucavalcante.com/finch-stat/ementa/**
 
 ## O jogo
 
@@ -22,6 +22,8 @@ Cada investigação segue seis etapas: perguntar, coletar, explorar, inferir, co
 
 São 8 missões, duas por mundo. Cada uma tem três etapas e um caso novo no fim (transferência):
 
+Como nos primeiros jogos da coleção: a tela inicial tem a cena da reserva com o Finch, o botão "Começar a jornada", nível, XP e sequência de dias, e os 16 mundos (05 a 16 travados, "em breve"). As missões abrem em ordem; o diagnóstico "Já sei um pouco" libera as que você já domina. Lição e missão abrem em tela focada: um passo por vez, barra de progresso no topo e botão fixo embaixo.
+
 1. **Lição curta** antes da missão: a ideia, os termos com exemplo do dia a dia e um exemplo resolvido.
 2. **Previsão com grau de certeza** (chute, acho, tenho certeza) antes de cada experimento. Errar com certeza não tira ponto: a surpresa é o que fixa a ideia, e o Diário de campo mostra a sua calibração.
 3. **Bancada**: um experimento com meta, não um formulário. São 11 tipos (classificar fichas, amostrar parcelas no mapa e repetir o plano 200 vezes, arrastar pontos de uma distribuição, desenhar o boxplot à mão, adivinhar a correlação, mover um ponto atípico, separar grupos, tabela de contingência e outros).
@@ -35,7 +37,8 @@ A referência oficial é o GDD conceitual v1.0, no [hub da Code Fauna](https://g
 ## Estrutura
 
 ```
-index.html                 a ementa, GERADA por ferramentas/gerar_pagina.py (não edite à mão)
+index.html                 o jogo (o endereço raiz abre o jogo, como no Coral.py e no Silk.web)
+ementa/index.html          a ementa, GERADA por ferramentas/gerar_pagina.py (não edite à mão)
 ferramentas/conteudo.py    textos dos 16 mundos, ciclo, missões, personagens e rubrica (PT/EN)
 404.html                   página de erro do GitHub Pages
 manifest.webmanifest       nome, cores e ícones para instalar no celular
@@ -46,7 +49,8 @@ img/                       ícone, glifos dos mundos e emblemas (SVG), PNGs e im
 fontes/                    Newsreader, Atkinson Hyperlegible e IBM Plex Mono (SIL OFL, servidas localmente)
 testes/e2e.js              testes no Chromium: conteúdo, bancada, idioma, acessibilidade, celular, 404
 docs/github/               ruleset sugerido para proteger a main
-jogar/index.html           o jogo (rotas #/mapa, #/licao/<id>, #/missao/<id>, #/diario, #/revisao, #/certificado)
+jogar/index.html           redireciona o endereço antigo para a raiz (mantém a rota)
+                           rotas do jogo: #/ (início), #/diagnostico, #/licao/<id>, #/missao/<id>, #/diario, #/revisao, #/certificado
 js/jogo/                   motor, bancadas, lógica estatística, estado, revisão, conquistas, conta, métricas, certificado
 css/jogo.css               visual do jogo
 ferramentas/gerar_missoes.py   FONTE das 8 missões (PT/EN); gera conteudo/mundos.json e conteudo/missoes/*.json

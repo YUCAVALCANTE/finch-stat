@@ -102,18 +102,37 @@ async function responder(p, r) {
   }
 }
 
+// Lição em tela focada: ideia, uma palavra por tela, exemplo e a pergunta de conferência (só segue com acerto)
+async function passarLicao(p, def, id) {
+  const n = def.licao.termos.length;
+  ok(await p.locator('.foco-barra').count() === 1 && await p.locator('.foco-rodape .btn.primario').isVisible(), `${id}: lição em tela focada com botão fixo`);
+  await p.locator('.foco-rodape .btn.primario').click();
+  for (let k = 0; k < n; k++) {
+    await p.waitForSelector('.licao-termo');
+    ok((await p.locator('.licao-termo .termo').count()) === 1, `${id}: uma palavra por tela (${k + 1}/${n})`);
+    await p.locator('.foco-rodape .btn.primario').click();
+  }
+  await p.waitForSelector('.licao-exemplo');
+  await p.locator('.foco-rodape .btn.primario').click();
+  await p.waitForSelector('.licao-confira');
+  const certa = def.licao.confira.opcoes.findIndex(o => o.ok);
+  if (!(await p.evaluate(() => JSON.parse(localStorage.getItem('finch-stat:v1') || '{}').licoes))?.[id])
+    ok(await p.locator('.foco-rodape .btn.primario').isDisabled(), `${id}: só começa a missão depois de acertar a conferência`);
+  await p.locator('.licao-confira .opcao').nth(certa).click();
+  await p.locator('.foco-rodape .btn.primario').click();
+}
+
 async function jogarMissao(p, id) {
   const def = DEF[id];
-  await p.goto(`${BASE}jogar/#/licao/${id}`);
+  await p.goto(`${BASE}#/licao/${id}`);
   await p.waitForSelector('.licao h1');
-  ok((await p.locator('.termo').count()) === def.licao.termos.length, `${id}: lição mostra os termos`);
-  await p.locator('.licao .acoes .btn.primario').click();
+  await passarLicao(p, def, id);
   await p.waitForSelector('.missao h1');
   const etapas = [...def.etapas, def.transferencia];
   for (let i = 0; i < etapas.length; i++) {
     const et = etapas[i];
     await p.waitForSelector('.etapa-rotulo');
-    ok(!(await p.locator('.bancada-area > .acoes .btn.primario').isVisible()), `${id}.${i}: “Seguir” só aparece depois de resolver`);
+    ok(!(await p.locator('.foco-rodape .btn.primario').isVisible()), `${id}.${i}: “Seguir” só aparece depois de resolver`);
     if (et.previsao) {
       ok(await p.locator('.bancada-bloco').isHidden(), `${id}.${i}: bancada escondida antes da previsão`);
       await p.locator('.previsao .opcao').nth(et.previsao.certa === 0 ? 1 : 0).click(); // previsão errada de propósito
@@ -122,7 +141,7 @@ async function jogarMissao(p, id) {
     }
     if (et.bancada) await cumprirBancada(p, et.bancada, `${id}:${i}`);
     await responder(p, et.resposta);
-    const seguir = p.locator('.bancada-area > .acoes .btn.primario');
+    const seguir = p.locator('.foco-rodape .btn.primario');
     await seguir.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
     ok(await seguir.isVisible(), `${id}: etapa ${i + 1} resolvida`);
     if (!(await seguir.isVisible())) { console.log(await p.locator('.bancada-area').innerText()); return false; }
@@ -146,15 +165,19 @@ async function jogarMissao(p, id) {
   p.on('console', m => { if (m.type() === 'error' && !/404|Failed to load resource/.test(m.text())) erros.push(m.text()); });
   p.on('request', r => { if (/supabase\.co/.test(r.url())) envios.push(r.url()); });
 
-  await p.goto(`${BASE}jogar/`);
-  await p.waitForSelector('.abertura-tela h1');
-  // abertura em cena: três falas do Finch e só então o botão da primeira missão
-  ok(await p.locator('.abertura-tela .finch-vivo').count() === 1, 'abertura mostra o Finch animado');
-  ok(await p.locator('.abertura-tela a.btn.primario').isHidden(), 'botão de começar aparece só depois das falas');
-  await p.click('.abertura-tela button.btn.primario');
-  await p.click('.abertura-tela button.btn.primario');
-  ok(await p.locator('.abertura-tela a.btn.primario').isVisible(), 'na última fala aparece o botão de começar');
-  ok((await p.locator('.abertura-tela a.btn.primario').getAttribute('href')) === '#/licao/fichas-da-bruma', 'começar leva à primeira lição');
+  await p.goto(BASE);
+  await p.waitForSelector('.painel-jornada');
+  // início no estilo dos primeiros jogos: cena viva, jornada, placar e os 16 mundos
+  ok(await p.locator('.cena-reserva .finch-vivo').count() === 1, 'início com o Finch vivo na cena');
+  ok(/Começar a jornada/.test(await p.locator('.btn-jornada').innerText()), 'botão "Começar a jornada"');
+  ok((await p.locator('.btn-jornada').getAttribute('href')) === '#/licao/fichas-da-bruma', 'a jornada começa pela primeira lição');
+  ok(/Nível 1/.test(await p.locator('.nivel-linha').innerText()) && /XP/.test(await p.locator('.placar').innerText()) && /dias? seguidos?/.test(await p.locator('.placar').innerText()), 'placar com nível, XP e sequência');
+  ok(await p.locator('.jornada-mapa .mundo').count() === 16, 'mapa com os 16 mundos');
+  ok(await p.locator('.jornada-mapa .mundo-futuro').count() === 12, 'mundos 05 a 16 travados');
+  ok(await p.locator('.missao-link.travada').count() === IDS.length - 1, 'missões em ordem: só a primeira liberada');
+  await p.goto(`${BASE}#/missao/mil-respostas`);
+  await p.waitForSelector('.painel-jornada');
+  ok(true, 'missão travada volta ao início');
   ok(await p.locator('html').getAttribute('lang') === 'pt-BR', 'idioma inicial PT');
   for (const id of IDS) { console.log('·', id); if (!(await jogarMissao(p, id))) break; }
 
@@ -163,45 +186,58 @@ async function jogarMissao(p, id) {
   ok(IDS.every(id => st.missoes[id]?.concluida), 'todas as missões concluídas no progresso');
   ok(Object.values(st.missoes).some(r => Object.values(r.previsoes).some(x => x.conf === 3 && !x.certa)), 'previsões com certeza guardadas');
 
-  await p.goto(`${BASE}jogar/#/mapa`);
-  await p.waitForSelector('.cert-cta');
-  ok(await p.locator('.mapa-ilustrado .finch-vivo').count() === 1, 'Finch pousado no mapa');
+  await p.goto(BASE);
+  await p.waitForSelector('.painel-jornada');
+  ok((await p.locator('.btn-jornada').getAttribute('href')) === '#/certificado', 'jornada concluída leva ao certificado');
   ok(await p.locator('.missao-link.concluida').count() === IDS.length, 'mapa mostra as missões concluídas');
+  ok(!/Nível 1\b/.test(await p.locator('.nivel-linha').innerText()), 'nível sobe com o XP');
   ok(await p.locator('.conq.ganha').count() >= 5, 'insígnias de mundo e de surpresa ganhas');
 
-  await p.goto(`${BASE}jogar/#/diario`);
+  await p.goto(`${BASE}#/diario`);
   await p.waitForSelector('.diario-regra');
   ok(await p.locator('.diario-regra').count() === IDS.length, 'diário com uma regra por missão');
   ok(await p.locator('.calibracao table tbody tr').count() === 3, 'calibração por grau de certeza');
 
-  await p.goto(`${BASE}jogar/#/certificado`);
+  await p.goto(`${BASE}#/certificado`);
   await p.waitForSelector('.certificado');
   ok(/8 missões/.test(await p.locator('.certificado').innerText()), 'certificado cita as 8 missões');
 
   // revisão: um dia depois, as perguntas vencem
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('finch-stat:v1')); for (const r of Object.values(s.missoes)) r.concluidaEm -= 2 * 86400000; localStorage.setItem('finch-stat:v1', JSON.stringify(s)); });
-  await p.goto(`${BASE}jogar/#/revisao`);
+  await p.goto(`${BASE}#/revisao`);
   await p.reload();
   await p.waitForSelector('.rev-item');
   ok(/Revisão do dia|Daily review/.test(await p.locator('h1').innerText()), 'revisão espaçada abre com perguntas vencidas');
 
   // inglês
-  await p.goto(`${BASE}jogar/?lang=en#/mapa`);
+  await p.goto(`${BASE}?lang=en#/`);
   await p.waitForSelector('.mundos');
-  ok(/Where does the investigation start/.test(await p.locator('h1').innerText()), 'tela em inglês');
+  ok(/16 worlds/.test(await p.locator('.jornada-mapa h2').first().innerText()), 'tela em inglês');
 
   // celular sem rolagem lateral, numa missão com mapa
   const cel = await b.newContext({ viewport: { width: 375, height: 800 }, locale: 'pt-BR', reducedMotion: 'reduce' });
   const pc = await cel.newPage();
-  await pc.goto(`${BASE}jogar/#/licao/censo-ou-amostra`);
+  // diagnóstico "Já sei um pouco": acertando tudo, as missões ficam liberadas
+  await pc.goto(`${BASE}#/diagnostico`);
+  for (const id of IDS) {
+    await pc.waitForSelector('.pergunta-diag');
+    const rv = (DEF[id].revisao || []).find(r => r.resposta?.tipo === 'escolha');
+    const ops = rv ? rv.resposta.opcoes : DEF[id].licao.confira.opcoes;
+    await pc.locator('.foco .opcao').nth(ops.findIndex(o => o.ok)).click();
+    await pc.locator('.foco-rodape .btn').click();
+    await pc.locator('.foco-rodape .btn').click();
+  }
+  await pc.waitForSelector('.resultado-diag');
+  ok(/8 de 8/.test(await pc.locator('.resultado-diag h1').innerText()), 'diagnóstico reconhece o que a pessoa já sabe');
+  await pc.goto(`${BASE}#/licao/censo-ou-amostra`);
   await pc.waitForSelector('.licao');
-  await pc.locator('.licao .acoes .btn.primario').click();
+  await passarLicao(pc, DEF['censo-ou-amostra'], 'censo-ou-amostra');
   await pc.waitForSelector('.etapa-rotulo');
   ok(await pc.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'celular sem rolagem lateral');
-  await pc.goto(`${BASE}jogar/#/antes`);
-  await pc.waitForSelector('.abertura-tela .m-corpo');
+  await pc.goto(BASE);
+  await pc.waitForSelector('.cena-reserva .m-corpo');
   ok(await pc.evaluate(() => getComputedStyle(document.querySelector('.m-corpo')).animationName) === 'none', 'com reduzir movimento o Finch fica parado');
-  ok(await pc.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'abertura no celular sem rolagem lateral');
+  ok(await pc.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'início no celular sem rolagem lateral');
 
   // acessibilidade (axe), se disponível
   if (AXE) {
@@ -209,7 +245,7 @@ async function jogarMissao(p, id) {
     const salvo = await p.evaluate(() => localStorage.getItem('finch-stat:v1'));
     await actx.addInitScript(v => { if (!localStorage.getItem('finch-stat:v1')) localStorage.setItem('finch-stat:v1', v); }, salvo);
     const pa = await actx.newPage();
-    for (const url of ['jogar/#/antes', 'jogar/#/mapa', 'jogar/#/diario', 'jogar/#/licao/o-centro-que-engana', 'jogar/#/missao/censo-ou-amostra', 'jogar/#/certificado']) {
+    for (const url of ['', '#/diario', '#/licao/o-centro-que-engana', '#/missao/censo-ou-amostra', '#/diagnostico', '#/certificado']) {
       await pa.goto(BASE + url); await pa.waitForTimeout(500);
       await pa.addScriptTag({ content: AXE });
       const r = await pa.evaluate(() => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } }));

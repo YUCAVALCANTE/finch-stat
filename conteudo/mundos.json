@@ -65,5 +65,173 @@
     "chuva-e-avistamentos"
    ]
   }
+ ],
+ "atos": [
+  {
+   "no": {
+    "pt": "Ato I",
+    "en": "Act I"
+   },
+   "nome": "Observe",
+   "sub": {
+    "pt": "Observar · amostras e variação",
+    "en": "Observe · samples and variation"
+   },
+   "mundos": [
+    "01",
+    "02",
+    "03",
+    "04"
+   ]
+  },
+  {
+   "no": {
+    "pt": "Ato II",
+    "en": "Act II"
+   },
+   "nome": "Experiment",
+   "sub": {
+    "pt": "Experimentar · probabilidade e simulação",
+    "en": "Experiment · probability and simulation"
+   },
+   "mundos": [
+    "05",
+    "06",
+    "07",
+    "08"
+   ]
+  },
+  {
+   "no": {
+    "pt": "Ato III",
+    "en": "Act III"
+   },
+   "nome": "Infer",
+   "sub": {
+    "pt": "Inferir · evidência e incerteza",
+    "en": "Infer · evidence and uncertainty"
+   },
+   "mundos": [
+    "09",
+    "10",
+    "11",
+    "12"
+   ]
+  },
+  {
+   "no": {
+    "pt": "Ato IV",
+    "en": "Act IV"
+   },
+   "nome": "Advise",
+   "sub": {
+    "pt": "Aconselhar · modelos e decisão",
+    "en": "Advise · models and decisions"
+   },
+   "mundos": [
+    "13",
+    "14",
+    "15",
+    "16"
+   ]
+  }
+ ],
+ "futuros": [
+  {
+   "numero": "05",
+   "nome": "Chance",
+   "tema": {
+    "pt": "Espaço amostral, eventos, união e interseção, complemento, probabilidade condicional, independência e árvore de probabilidades.",
+    "en": "Sample space, events, union and intersection, complement, conditional probability, independence and probability trees."
+   }
+  },
+  {
+   "numero": "06",
+   "nome": "Models",
+   "tema": {
+    "pt": "Variáveis aleatórias, esperança e variância; Bernoulli, binomial, Poisson, normal e uniforme; quando cada uma se aplica.",
+    "en": "Random variables, expectation and variance; Bernoulli, binomial, Poisson, normal and uniform; when each one applies."
+   }
+  },
+  {
+   "numero": "07",
+   "nome": "Repetition",
+   "tema": {
+    "pt": "Simulação de Monte Carlo, frequência relativa, lei dos grandes números e a diferença entre processo e observação.",
+    "en": "Monte Carlo simulation, relative frequency, the law of large numbers and the difference between process and observation."
+   }
+  },
+  {
+   "numero": "08",
+   "nome": "Sampling Lab",
+   "tema": {
+    "pt": "Distribuições amostrais, erro padrão, teorema central do limite e efeitos do tamanho da amostra.",
+    "en": "Sampling distributions, standard error, the central limit theorem and the effects of sample size."
+   }
+  },
+  {
+   "numero": "09",
+   "nome": "Estimate",
+   "tema": {
+    "pt": "Estimativas pontuais, viés, erro padrão, intervalos de confiança para médias e proporções; t de Student e suas condições.",
+    "en": "Point estimates, bias, standard error, confidence intervals for means and proportions; Student's t and its conditions."
+   }
+  },
+  {
+   "numero": "10",
+   "nome": "Resample",
+   "tema": {
+    "pt": "Bootstrap, distribuições de reamostragem, testes por permutação, intercambiabilidade e limites em amostras dependentes.",
+    "en": "Bootstrap, resampling distributions, permutation tests, exchangeability and limits with dependent samples."
+   }
+  },
+  {
+   "numero": "11",
+   "nome": "Hypotheses",
+   "tema": {
+    "pt": "Hipóteses nula e alternativa, estatística de teste, p-valor, significância, erros tipo I e II, poder e tamanho de efeito.",
+    "en": "Null and alternative hypotheses, test statistic, p-value, significance, type I and II errors, power and effect size."
+   }
+  },
+  {
+   "numero": "12",
+   "nome": "Compare",
+   "tema": {
+    "pt": "Comparação de médias e proporções; testes t pareado e independente, qui-quadrado, ANOVA, comparações múltiplas e alternativas não paramétricas.",
+    "en": "Comparing means and proportions; paired and independent t-tests, chi-square, ANOVA, multiple comparisons and non-parametric alternatives."
+   }
+  },
+  {
+   "numero": "13",
+   "nome": "Regression",
+   "tema": {
+    "pt": "Regressão linear simples e múltipla, coeficientes, resíduos, R², intervalos de confiança e de predição, multicolinearidade e introdução à regressão logística.",
+    "en": "Simple and multiple linear regression, coefficients, residuals, R², confidence and prediction intervals, multicollinearity and an introduction to logistic regression."
+   }
+  },
+  {
+   "numero": "14",
+   "nome": "Experiment Design",
+   "tema": {
+    "pt": "Randomização, controle, bloqueio, replicação, fatorial introdutório, causalidade, confundimento e poder amostral.",
+    "en": "Randomization, control, blocking, replication, introductory factorial designs, causation, confounding and statistical power."
+   }
+  },
+  {
+   "numero": "15",
+   "nome": "Bayes",
+   "tema": {
+    "pt": "Probabilidade condicional, teorema de Bayes, prior, verossimilhança, posterior e intervalos de credibilidade; sensibilidade ao prior.",
+    "en": "Conditional probability, Bayes' theorem, prior, likelihood, posterior and credible intervals; sensitivity to the prior."
+   }
+  },
+  {
+   "numero": "16",
+   "nome": "Evidence",
+   "tema": {
+    "pt": "Síntese de evidências, dados faltantes, multiplicidade, transparência, comunicação da incerteza e relatório final.",
+    "en": "Evidence synthesis, missing data, multiplicity, transparency, communicating uncertainty and the final report."
+   }
+  }
  ]
 }
