@@ -310,7 +310,8 @@ function distribuicao(def, ctx) {
 
   const pontos = vals.map((v, i) => {
     const g = s('g', { class: 'ponto', tabindex: def.editavel === false ? null : '0', role: def.editavel === false ? null : 'slider', 'aria-valuemin': min, 'aria-valuemax': max });
-    g.append(s('circle', { r: 9, class: 'ponto-c' }));
+    // área de toque de 28 px (WCAG 2.5.8) em volta do ponto visível
+    g.append(s('circle', { r: 15, class: 'ponto-alvo', fill: 'transparent' }), s('circle', { r: 9, class: 'ponto-c' }));
     if (def.editavel !== false) {
       g.addEventListener('keydown', e => {
         const k = { ArrowRight: passo, ArrowUp: passo, ArrowLeft: -passo, ArrowDown: -passo, PageUp: 5 * passo, PageDown: -5 * passo }[e.key];
@@ -594,7 +595,7 @@ function arrastar(def, ctx) {
   d.svg.append(linhaT, camada);
   const passo = def.passo || 1;
   const movel = s('g', { class: 'ponto movel', tabindex: '0', role: 'application', 'aria-roledescription': L('ponto arrastável', 'draggable point') });
-  movel.append(s('circle', { r: 11, class: 'halo' }), s('circle', { r: 7, class: 'ponto-c' }));
+  movel.append(s('circle', { r: 15, class: 'ponto-alvo', fill: 'transparent' }), s('circle', { r: 11, class: 'halo' }), s('circle', { r: 7, class: 'ponto-c' }));
   d.svg.append(movel);
   const painel = h('div', { class: 'dist-painel', 'aria-live': 'polite' }), metas = h('div', { class: 'dist-metas' });
   let arrastando = false;
@@ -746,5 +747,22 @@ export function criarBancada(def, ctx = {}) {
   if (!fn) throw new Error(`bancada desconhecida: ${def.tipo}`);
   const b = fn(def, { aoMeta: () => {}, ...ctx });
   b.el.classList.add('bancada-corpo');
+  alvosMinimos(b.el);
   return b;
+}
+
+// Pontos arrastáveis num SVG que encolhe no celular: o círculo de toque cresce
+// para continuar com pelo menos 27 px na tela (WCAG 2.5.8 pede 24 px).
+function alvosMinimos(raiz) {
+  if (typeof ResizeObserver === 'undefined') return;
+  const ajustar = svg => {
+    const vb = svg.viewBox?.baseVal, larg = svg.getBoundingClientRect().width;
+    if (!vb || !vb.width || !larg) return;
+    const r = Math.max(15, 13.5 / (larg / vb.width));
+    svg.querySelectorAll('.ponto-alvo').forEach(c => c.setAttribute('r', r.toFixed(1)));
+  };
+  const ro = new ResizeObserver(itens => itens.forEach(i => ajustar(i.target)));
+  const vigiar = () => raiz.querySelectorAll('svg').forEach(svg => { if (svg.querySelector('.ponto-alvo') && !svg.dataset.alvos) { svg.dataset.alvos = '1'; ro.observe(svg); ajustar(svg); } });
+  vigiar();
+  new MutationObserver(vigiar).observe(raiz, { childList: true, subtree: true });
 }

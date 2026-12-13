@@ -57,6 +57,8 @@ ferramentas/gerar_missoes.py   FONTE das 8 missões (PT/EN); gera conteudo/mundo
 ferramentas/gerar_aulas.py     gera as páginas de aula aulas/<slug>/ (SEO) a partir das missões
 supabase/esquema.sql       tabela progresso_stat, certificado FST e métricas 'stat' (rodar no SQL Editor)
 testes/jogo.mjs            joga as 8 missões de ponta a ponta no Chromium (com axe, se instalado)
+testes/acessibilidade.mjs  auditoria WCAG 2.2 AA de todas as telas (computador, celular e 320 px)
+ACESSIBILIDADE.md          resultado da auditoria e o que ainda falta
 ```
 
 Sem cookies e sem rastreamento. A página da ementa não faz chamadas externas; o jogo só fala com o Supabase da Code Fauna quando a pessoa entra na conta ou para métricas anônimas de uso (nunca o que ela digita). As animações param sozinhas com "reduzir movimento" do sistema, e o botão de pausa no topo vale para qualquer pessoa. A bancada tem alternativa em tabela e descreve cada amostra em texto.
@@ -70,6 +72,7 @@ python3 ferramentas/gerar_pagina.py                # depois de mudar ferramentas
 python3 -m http.server 8000                        # abra http://localhost:8000/
 node testes/e2e.js http://localhost:8000/          # precisa do Playwright
 node testes/jogo.mjs http://localhost:8000/        # o jogo inteiro (npm i --no-save axe-core@4 para o axe)
+node testes/acessibilidade.mjs http://localhost:8000/  # auditoria de acessibilidade (axe-core@4)
 node ferramentas/gerar_imagens.js http://localhost:8000/   # regenera PNGs e imagem de compartilhamento
 ```
 

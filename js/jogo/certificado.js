@@ -29,7 +29,7 @@ export function telaCertificado(C, raiz) {
       h('p', { class: 'sobre' }, 'Finch.stat'), h('h1', { tabindex: '-1' }, titulo),
       h('p', { class: 'lead' }, L(`Você concluiu ${feitas} de ${total} missões. O certificado sai quando as ${total} estiverem concluídas.`, `You have completed ${feitas} of ${total} missions. The certificate is available once all ${total} are complete.`)),
       h('p', { class: 'small' }, L('Com a conta Code Fauna, ele vem com um código e um QR code que qualquer pessoa pode conferir.', 'With a Code Fauna account, it comes with a code and a QR code anyone can verify.')),
-      h('div', { class: 'acoes esq' }, h('a', { class: 'btn primario', href: '#/' }, L('Voltar às missões', 'Back to the missions')))));
+      h('div', { class: 'acoes esq' }, h('a', { class: 'btn primario', href: '#/' }, L('Seguir a jornada', 'Continue the journey')))));
     return;
   }
 

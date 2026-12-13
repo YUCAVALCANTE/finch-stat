@@ -1,0 +1,71 @@
+# Acessibilidade do Finch.stat
+
+Auditoria feita em 13/12/2026, no mesmo formato da do Silk.web. Meta: WCAG 2.2 nível AA em todas as telas do jogo, da ementa e das aulas.
+
+## Como foi feita
+
+O script `testes/acessibilidade.mjs` abre o site no Chromium (Playwright) e passa o [axe-core](https://github.com/dequelabs/axe-core) com as regras WCAG 2.0, 2.1 e 2.2 (A e AA) e as boas práticas. Além do axe, ele confere em cada tela:
+
+- se a página rola para o lado (não pode);
+- se algum alvo de toque fica menor que 24 × 24 px (WCAG 2.5.8), fora links dentro de texto corrido;
+- se o foco do teclado aparece (contorno ou sombra de pelo menos 2 px) ao andar com Tab;
+- se, com "reduzir movimento" ligado, o Finch e a trilha ficam parados.
+
+Ele roda em três tamanhos: computador (1280 × 900), celular (iPhone 13) e uma tela de 320 px de largura (WCAG 1.4.10, refluxo).
+
+## Telas auditadas
+
+- Início na primeira visita e com progresso (os 16 mundos, com os futuros travados).
+- Lição em tela focada: ideia, palavra nova, exemplo resolvido, conferência com erro e certa.
+- Missão: previsão com grau de certeza, bancada depois da previsão, mapa de amostragem, pontos arrastáveis, correlação, retorno de erro e acerto com o botão fixo.
+- Diagnóstico "Já sei um pouco": pergunta, retorno e resultado.
+- Diário de campo, revisão espaçada, certificado e a janela de ajustes.
+- Início em inglês.
+- Ementa (`/ementa/`), duas aulas (`/aulas/...`) e a página 404.
+
+## O que a auditoria achou e como ficou
+
+| Problema | Onde | Critério | Correção |
+|---|---|---|---|
+| Pontos arrastáveis com menos de 24 px | bancadas de distribuição e de arrastar, no celular | 2.5.8 | círculo de toque invisível que cresce quando o gráfico encolhe |
+| Parcelas do mapa com menos de 24 px | mapa da reserva em 320 px | 2.5.8 | colunas com mínimo de 24 px e espaçamento menor em telas estreitas |
+| Títulos pulando nível (h1 → h3) | previsão e bancada da missão | 1.3.1 | títulos viraram h2 |
+| Resumos de "Como funciona" pequenos | início | 2.5.8 | altura mínima de 32 px e marcador próprio |
+| Cabeçalho de coluna vazio | tabela de calibração do diário | 1.3.1 | coluna ganhou o nome "Proporção" |
+| Página rolando para o lado | diário em celular e 320 px | 1.4.10 | a tabela rola dentro de uma região com nome e foco de teclado |
+| Nome acessível diferente do texto visível | botão EN/PT da ementa | 2.5.3 | o nome começa com o texto visível ("EN: Switch to English") |
+| Link da marca sem nome no celular | ementa | 2.4.4 / 4.1.2 | `aria-label="Finch.stat"` |
+| "< Code Fauna" e trilha de navegação pequenos | ementa, aulas e 404 | 2.5.8 | altura mínima de 24 px |
+
+Resultado: **0 problemas** nas três larguras.
+
+## Revisão de UI e UX (13/12/2026)
+
+- "< Code Fauna" agora aparece também no topo da tela focada (lição, missão e diagnóstico), antes da marca, como manda o padrão dos jogos. No celular fica só "<".
+- Revisão sem nada para revisar: a tela explica quando a revisão começa, em vez de mostrar duas frases que se contradiziam.
+- Botões de volta com o mesmo texto: "Voltar ao início" no topo das telas e "Seguir a jornada" como ação principal.
+- Título da aba do jogo igual ao título da página ("Curso de estatística grátis, jogando, do zero").
+- Conferidos: todos os textos fixos existem em PT e EN; privacidade e termos no rodapé do início; sistema mostra onde a pessoa está (barra de progresso, contador "Missão n/8", nível e XP); erro nunca trava (cada resposta vem explicada e dá para tentar de novo); fechar (×) e voltar sempre visíveis.
+
+## Conferido à mão
+
+- Tudo funciona só com teclado: Tab para andar, Enter ou Espaço para escolher, setas para mover os pontos arrastáveis.
+- Mensagens de acerto, erro e mudança de tela são anunciadas numa região `aria-live`.
+- O idioma da página muda junto com o texto (`lang`), e nomes em inglês dentro do texto em português têm `lang="en"`.
+- A opção "Reduzir movimento" nos ajustes funciona mesmo sem a preferência do sistema.
+
+## O que ainda falta
+
+- Teste com leitor de tela de verdade (NVDA, VoiceOver no iPhone e TalkBack).
+- Teste com pessoas, incluindo quem usa ampliação de tela ou só teclado.
+- Uma tabela alternativa com os números de cada gráfico das bancadas ajudaria quem usa leitor de tela.
+
+## Como rodar
+
+```sh
+npm i --no-save playwright axe-core@4
+python3 -m http.server 8000
+node testes/acessibilidade.mjs http://localhost:8000/
+```
+
+O CI roda essa auditoria em todo PR, e o PR só entra com zero problemas.

@@ -103,14 +103,16 @@ export function telaRevisao(C, raiz) {
   const palco = h('div', { class: 'rev-palco' });
   limpar(raiz).append(h('article', { class: 'revisao envelope' },
     h('a', { class: 'voltar', href: '#/' }, '← ', t('voltarMapa')),
-    h('p', { class: 'sobre' }, treino ? L('Treino livre', 'Free practice') : L('Revisão espaçada', 'Spaced review')),
-    h('h1', { tabindex: '-1' }, treino ? L('Treinar o que já foi visto', 'Practise what you have seen') : L('Revisão do dia', 'Daily review')),
-    h('p', { class: 'lead' }, treino
+    h('p', { class: 'sobre' }, !total ? 'Finch.stat' : treino ? L('Treino livre', 'Free practice') : L('Revisão espaçada', 'Spaced review')),
+    h('h1', { tabindex: '-1' }, !total ? L('Revisão espaçada', 'Spaced review') : treino ? L('Treinar o que já foi visto', 'Practise what you have seen') : L('Revisão do dia', 'Daily review')),
+    h('p', { class: 'lead' }, !total
+      ? L('A revisão começa depois da primeira missão. As perguntas voltam em dias espaçados, na hora em que você estaria esquecendo.', 'Review starts after your first mission. Questions come back on spaced days, right when you would start to forget.')
+      : treino
       ? L('Nada vence hoje, então este treino não mexe nos intervalos. Perguntas sorteadas das missões concluídas.', 'Nothing is due today, so this practice does not change the intervals. Random questions from completed missions.')
       : L('Perguntas de missões que você já concluiu, às vezes num lugar novo. Acertar de primeira empurra a pergunta para mais longe; errar a traz de volta logo.', 'Questions from missions you have completed, sometimes in a new setting. Getting it right first time pushes the question further away; a miss brings it back soon.')),
     palco));
   if (!total) {
-    palco.append(h('p', {}, L('Ainda não há o que revisar: conclua uma missão primeiro.', 'Nothing to review yet: complete a mission first.')), h('a', { class: 'btn primario', href: '#/' }, t('voltarMapa')));
+    palco.append(h('a', { class: 'btn primario', href: '#/' }, L('Seguir a jornada', 'Continue the journey')));
     return () => {};
   }
   const registrar = (it, ok) => { if (ok) deprimeira++; if (!treino) E.responderRevisao(it.id, ok); };
