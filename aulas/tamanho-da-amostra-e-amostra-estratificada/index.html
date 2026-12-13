@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
 <title>Tamanho da amostra, amostra estratificada e viés de não resposta: aula grátis · Finch.stat</title>
 <meta name="description" content="Veja numa simulação por que amostra maior reduz a variação mas não corrige o viés, como a amostra estratificada deixa a estimativa mais estável e o que é viés de não resposta.">
 <link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/tamanho-da-amostra-e-amostra-estratificada/">
@@ -79,6 +79,7 @@
  }
 ]
 </script>
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#aula">Pular para o conteúdo</a>

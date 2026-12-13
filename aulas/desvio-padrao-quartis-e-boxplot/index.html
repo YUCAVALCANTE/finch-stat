@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
 <title>Desvio padrão, quartis, IQR e boxplot: aula grátis interativa · Finch.stat</title>
 <meta name="description" content="Aprenda medidas de dispersão (amplitude, quartis, IQR, desvio padrão), desenhe um boxplot à mão, encontre valores atípicos pela regra de 1,5 IQR e compare duas distribuições.">
 <link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/desvio-padrao-quartis-e-boxplot/">
@@ -81,6 +81,7 @@
  }
 ]
 </script>
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#aula">Pular para o conteúdo</a>
