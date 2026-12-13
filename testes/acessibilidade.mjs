@@ -154,7 +154,7 @@ for (const [modo, opts] of [
 // Movimento reduzido: o Finch e a trilha ficam parados
 const rm = await (await b.newContext({ viewport: { width: 1280, height: 900 }, locale: 'pt-BR', reducedMotion: 'reduce' })).newPage();
 await rm.goto(BASE); await rm.waitForSelector('.cena-reserva .m-corpo');
-const anima = await rm.evaluate(() => [...document.querySelectorAll('.m-corpo, .m-olho, .arvore, .aqui, .missao-link.atual .no-icone')].filter(e => getComputedStyle(e).animationName !== 'none').length);
+const anima = await rm.evaluate(() => [...document.querySelectorAll('.m-corpo, .m-olho, .voo, .folha-cai, .aqui, .missao-link.atual .no-icone, .pagina-vira')].filter(e => getComputedStyle(e).animationName !== 'none').length);
 problemas += anima ? 1 : 0;
 console.log(`\n${anima ? '✗' : '✓'} reduzir movimento: animações paradas (${anima} animando)`);
 

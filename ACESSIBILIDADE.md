@@ -47,6 +47,16 @@ Resultado: **0 problemas** nas três larguras.
 - Título da aba do jogo igual ao título da página ("Curso de estatística grátis, jogando, do zero").
 - Conferidos: todos os textos fixos existem em PT e EN; privacidade e termos no rodapé do início; sistema mostra onde a pessoa está (barra de progresso, contador "Missão n/8", nível e XP); erro nunca trava (cada resposta vem explicada e dá para tentar de novo); fechar (×) e voltar sempre visíveis.
 
+## Tela inicial em caderno de campo (13/12/2026)
+
+A tela inicial virou um caderno de campo desenhado (nanquim e aquarela, anotações à mão, trilha pelos 16 mundos). Cuidados:
+
+- Todo desenho é decorativo (`aria-hidden`); o que importa (mundo, tema, progresso, missões) continua em texto.
+- A letra manuscrita (Caveat) só aparece em anotações e títulos grandes, sempre com contraste AA; o texto corrido segue em Atkinson Hyperlegible.
+- O número de cada mundo, que agora fica no carimbo, também está no título para leitor de tela ("Mundo 01: Field Notes").
+- Aves voando, folha caindo e a página que vira param com "reduzir movimento" (a auditoria confere).
+- Auditoria refeita: 0 problemas nas três larguras.
+
 ## Conferido à mão
 
 - Tudo funciona só com teclado: Tab para andar, Enter ou Espaço para escolher, setas para mover os pontos arrastáveis.

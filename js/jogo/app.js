@@ -4,6 +4,7 @@
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, s, anunciar, limpar, retrato, rico, retorno } from './ui.js';
 import { finchAnimado, retratoVivo } from './mascote.js';
+import { cenaFloresta, vinhetaAto, trilhaAto, folhaPrensada } from './floresta.js';
 import { abrirFoco, fecharFoco } from './foco.js';
 import { xpTotal, nivelAtual, sequencia, liberada, proxima, feita } from './jornada.js';
 import * as E from './estado.js';
@@ -117,37 +118,6 @@ function statusMissao(id) {
   return { classe: 'nova', texto: t('nova'), icone: '▶' };
 }
 
-// Cena viva: a trilha da Reserva Avelã com as quatro estações do MVP e o Finch pousado na próxima
-function mapaIlustrado() {
-  const st = E.estado();
-  const pos = [[92, 140], [262, 82], [432, 130], [600, 80]];
-  const svg = s('svg', { viewBox: '0 0 700 236', class: 'mapa-ilustrado', 'aria-hidden': 'true' });
-  svg.append(
-    s('path', { d: 'M0 200C120 180 200 210 320 196S560 170 700 188V236H0Z', fill: '#DCE7DD' }),
-    s('path', { d: 'M520 222c30-18 90-20 126-6 22 10 8 20-30 20-46 2-112 0-96-14z', fill: '#DCE6EE', stroke: '#557D9B', 'stroke-width': 1.2 }),
-    ...[0, 1, 2].map(k => s('path', { class: 'vento', d: `M${470 + k * 6} ${60 - k * 14}c40-20 110-22 150 2`, fill: 'none', stroke: 'rgba(38,59,56,.22)', 'stroke-width': 1.2 })),
-    ...[[40, 70], [70, 56], [150, 40], [190, 62], [330, 40], [360, 58]].map(([x, y], k) => s('path', { class: `arvore arvore-${k % 3}`, d: `M${x} ${y + 26}l12-30 12 30z`, fill: '#4F8069', opacity: 0.8 })),
-    s('path', { d: `M30 196C70 170 80 160 ${pos[0][0]} ${pos[0][1]}S200 100 ${pos[1][0]} ${pos[1][1]}S380 150 ${pos[2][0]} ${pos[2][1]}S540 96 ${pos[3][0]} ${pos[3][1]}S680 60 690 40`, fill: 'none', stroke: '#B77A40', 'stroke-width': 3, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round' }));
-  C.mundos.forEach((m, k) => {
-    const feitos = m.missoes.filter(id => st.missoes[id]?.concluida).length;
-    const completo = feitos === m.missoes.length;
-    const [x, y] = pos[k];
-    const g = s('g', { transform: `translate(${x} ${y})` });
-    g.append(s('circle', { r: 30, fill: completo ? '#386C59' : '#FCFAF3', stroke: '#263B38', 'stroke-width': 1.6 }),
-      s('use', { href: `${GLIFOS}#g${m.numero}`, x: -15, y: -15, width: 30, height: 30, color: completo ? '#F7F4EA' : '#263B38', class: completo ? 'glifo-claro' : 'glifo' }),
-      s('text', { y: 50, 'text-anchor': 'middle', class: 'mapa-rot' }, `${m.numero} · ${m.nome}`),
-      s('text', { y: 66, 'text-anchor': 'middle', class: 'mapa-sub' }, `${feitos}/${m.missoes.length}`));
-    svg.append(g);
-  });
-  // "você está aqui": anel pulsando na estação da próxima missão
-  const prox = C.mundos.findIndex(m => m.missoes.some(id => !st.missoes[id]?.concluida));
-  if (prox >= 0) {
-    const [fx, fy] = pos[prox];
-    svg.append(s('circle', { class: 'aqui', cx: fx, cy: fy, r: 36, fill: 'none', stroke: '#B77A40', 'stroke-width': 3 }));
-  }
-  return svg;
-}
-
 const minutos = def => 6 + def.etapas.length * 4 + 4; // lição curta + etapas + caso novo
 
 function telaInicio() {
@@ -174,6 +144,7 @@ function telaInicio() {
   const fracNivel = nv.prox ? (total - nv.base) / (nv.prox - nv.base) : 1;
 
   const painel = h('section', { class: 'painel-jornada', 'aria-labelledby': 'jornada-t' },
+    h('p', { class: 'ficha-campo' }, L(`Ficha de campo nº ${concluidas + 1}`, `Field sheet no. ${concluidas + 1}`), h('span', { 'aria-hidden': 'true' }, ' · '), L('Reserva Avelã', 'Hazel Reserve')),
     h('div', { class: 'jornada-fala' }, ave,
       h('div', { class: 'jornada-balao' },
         def ? h('p', { class: 'sobre' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome), ` · ${L('uns', 'about')} ${minutos(def)} min`) : h('p', { class: 'sobre' }, L('Jornada concluída', 'Journey complete')),
@@ -192,29 +163,36 @@ function telaInicio() {
       h('a', { class: 'btn alt', href: '#/revisao' }, L('Revisão', 'Review')),
       cursoCompleto(C) && def ? h('a', { class: 'btn alt', href: '#/certificado' }, L('Certificado', 'Certificate')) : null));
 
-  const aveCena = finchAnimado({ tamanho: 'cena', chegar: true });
+  const aveCena = finchAnimado({ tamanho: 'floresta', chegar: true });
   if (primeiraVez) setTimeout(() => aveCena.falar(2200), 900);
+  const investigados = C.mundos.filter(m => m.missoes.every(x => st.missoes[x]?.concluida)).length;
   const cena = h('figure', { class: 'cena-reserva' },
-    h('div', { class: 'cena-ave' }, h('div', { class: 'cena-galho', 'aria-hidden': 'true' }), aveCena.el),
-    mapaIlustrado(),
-    h('figcaption', {}, h('b', {}, L('Reserva Avelã', 'Hazel Reserve')), ' · ', L(`${C.mundos.filter(m => m.missoes.every(x => st.missoes[x]?.concluida)).length} de 16 mundos investigados`, `${C.mundos.filter(m => m.missoes.every(x => st.missoes[x]?.concluida)).length} of 16 worlds investigated`)));
+    cenaFloresta(aveCena.el),
+    h('figcaption', {}, h('b', {}, L('Reserva Avelã', 'Hazel Reserve')), ' · ', L(`${investigados} de 16 mundos investigados`, `${investigados} of 16 worlds investigated`)));
 
   const jogaveis = Object.fromEntries(C.mundos.map(m => [m.numero, m]));
   const futuros = Object.fromEntries((C.futuros || []).map(m => [m.numero, m]));
+  const mundoAtual = id ? C.mundos.find(m => m.missoes.includes(id))?.numero : null;
+  const carimbo = (numero, classe) => h('span', { class: `mundo-num ${classe}`, 'aria-hidden': 'true' },
+    s('svg', { viewBox: '0 0 30 30', class: 'mundo-glifo' }, s('use', { href: `${GLIFOS}#g${numero}` })),
+    h('span', { class: 'mundo-n-txt' }, numero),
+    numero === mundoAtual ? h('span', { class: 'aqui' }) : null);
   const blocoMundo = numero => {
     const m = jogaveis[numero];
     if (!m) {
       const f = futuros[numero];
       return h('li', { class: 'mundo mundo-futuro' },
-        h('div', { class: 'mundo-cab' }, h('span', { class: 'mundo-num' }, numero),
-          h('div', {}, h('h3', {}, h('span', { lang: 'en' }, f.nome), h('span', { class: 'cadeado', 'aria-hidden': 'true' }, ' 🔒')),
-            h('p', { class: 'mundo-tema' }, tx(f.tema)), h('p', { class: 'em-breve' }, t('emBreve')))));
+        h('div', { class: 'mundo-cab' }, carimbo(numero, ''),
+          h('div', {}, h('h3', {}, h('span', { class: 'visualmente-oculto' }, `${t('mundo', { n: numero })}: `), h('span', { lang: 'en' }, f.nome)),
+            h('p', { class: 'mundo-tema' }, tx(f.tema)), h('p', { class: 'em-breve' }, h('span', { 'aria-hidden': 'true' }, '🔒 '), t('emBreve')))));
     }
     const feitos = m.missoes.filter(x => st.missoes[x]?.concluida).length;
-    return h('li', { class: 'mundo' },
+    const completo = feitos === m.missoes.length;
+    return h('li', { class: `mundo${completo ? ' mundo-completo' : ''}${numero === mundoAtual ? ' mundo-atual' : ''}` },
       h('div', { class: 'mundo-cab' },
-        h('span', { class: `mundo-num ${feitos === m.missoes.length ? 'completo' : ''}` }, numero),
-        h('div', {}, h('h3', {}, h('span', { lang: 'en' }, m.nome)), h('p', { class: 'mundo-tema' }, `${tx(m.tema)} · ${feitos}/${m.missoes.length}`))),
+        carimbo(numero, completo ? 'completo' : ''),
+        completo ? h('span', { class: 'visto', 'aria-hidden': 'true' }, L('visto!', 'done!')) : null,
+        h('div', {}, h('h3', {}, h('span', { class: 'visualmente-oculto' }, `${t('mundo', { n: numero })}: `), h('span', { lang: 'en' }, m.nome)), h('p', { class: 'mundo-tema' }, `${tx(m.tema)} · ${feitos}/${m.missoes.length}`))),
       h('ol', { class: 'trilha-missoes' }, m.missoes.map(x => {
         const sm = statusMissao(x);
         const atual = x === id;
@@ -224,16 +202,20 @@ function telaInicio() {
           : h('a', { class: `missao-link ${sm.classe}${atual ? ' atual' : ''}`, href: destinoMissao(x), 'aria-current': atual ? 'step' : null }, ...conteudo));
       })));
   };
+  const LUGARES = [L('Borda da mata', 'Forest edge'), L('Riacho dos ensaios', 'Trial creek'), L('Mata fechada', 'Deep woods'), L('Mirante do conselho', 'Council lookout')];
 
   limpar(raiz).append(h('article', { class: 'inicio envelope' },
     h('h1', { class: 'visualmente-oculto', tabindex: '-1' }, L('Finch.stat: sua jornada na Reserva Avelã', 'Finch.stat: your journey in Hazel Reserve')),
-    h('div', { class: 'inicio-topo' }, cena, painel),
+    h('div', { class: 'inicio-topo' }, cena, painel, folhaPrensada('folha-topo')),
     cartaoRevisao(C),
     h('section', { class: 'jornada-mapa', 'aria-labelledby': 'mapa-t' },
       h('h2', { id: 'mapa-t' }, L('Os 16 mundos da reserva', 'The reserve\'s 16 worlds')),
-      (C.atos || []).map(a => h('section', { class: 'ato' },
-        h('h3', { class: 'ato-tit' }, h('span', { class: 'sobre' }, tx(a.no)), ' ', h('span', { lang: 'en' }, a.nome), h('span', { class: 'ato-sub' }, ` · ${tx(a.sub)}`)),
-        h('ol', { class: 'mundos' }, a.mundos.map(blocoMundo))))),
+      h('p', { class: 'mapa-lead' }, L('Uma trilha pela Reserva Avelã: cada clareira é um mundo, cada folha é uma missão.', 'A trail through Hazel Reserve: each clearing is a world, each leaf is a mission.')),
+      (C.atos || []).map((a, k) => h('section', { class: `ato ato-${k}` },
+        h('div', { class: 'ato-cab' }, vinhetaAto(k),
+          h('h3', { class: 'ato-tit' }, h('span', { class: 'sobre' }, tx(a.no)), ' ', h('span', { lang: 'en' }, a.nome), h('span', { class: 'ato-sub' }, ` · ${tx(a.sub)}`)),
+          h('p', { class: 'ato-lugar' }, LUGARES[k] || '', h('span', { class: 'ato-conta' }, ` · ${L(`${a.mundos.filter(n => jogaveis[n]?.missoes.every(x => st.missoes[x]?.concluida)).length} de ${a.mundos.length} clareiras`, `${a.mundos.filter(n => jogaveis[n]?.missoes.every(x => st.missoes[x]?.concluida)).length} of ${a.mundos.length} clearings`)}`))),
+        h('div', { class: 'mundos-trilha' }, trilhaAto(), h('ol', { class: 'mundos' }, a.mundos.map(blocoMundo)))))),
     secaoConquistas(C, st),
     h('details', { class: 'cartao como-funciona' }, h('summary', {}, t('antesComo')),
       h('ol', { class: 'ciclo-lista' }, ['antes1', 'antes2', 'antes3', 'antes4', 'antes5'].map(n => h('li', {}, t(n)))),
@@ -395,9 +377,21 @@ function rota() {
     telaDiario();
   } else telaInicio();
   marcarMenu();
+  virarPagina();
   const h1 = raiz.querySelector('h1');
   if (h1) h1.focus({ preventScroll: true });
   scrollTo(0, 0);
+}
+
+// Troca de tela como quem vira a página do caderno (o CSS desliga com "reduzir movimento").
+// Na tela focada só o miolo vira: o rodapé fixo não pode ganhar transform.
+function virarPagina() {
+  const alvo = raiz.querySelector('.foco-conteudo') || raiz.firstElementChild;
+  if (!alvo) return;
+  alvo.classList.remove('pagina-vira');
+  void alvo.offsetWidth;
+  alvo.classList.add('pagina-vira');
+  alvo.addEventListener('animationend', () => alvo.classList.remove('pagina-vira'), { once: true });
 }
 
 async function iniciar() {
