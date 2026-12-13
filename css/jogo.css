@@ -481,3 +481,86 @@ dialog hr { border: 0; border-top: 1px solid var(--linha); margin: 14px 0; }
   .barra-linha { grid-template-columns: 90px 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---------- Finch animado (js/jogo/mascote.js) ---------- */
+.finch-vivo { display: block; overflow: visible; }
+.finch-vivo * { transform-box: view-box; }
+.finch-grande { width: min(100%, 300px); height: auto; }
+.finch-medio { width: 150px; height: auto; }
+.finch-mini { width: 64px; height: auto; flex: none; }
+.m-ave { transform-origin: 224px 318px; animation: m-inclina 9s ease-in-out infinite; }
+.m-corpo { transform-origin: 224px 300px; animation: m-respira 3.4s ease-in-out infinite; }
+.m-cauda { transform-origin: 294px 268px; animation: m-cauda 2.8s ease-in-out infinite; }
+.m-olho { transform-origin: 151px 132px; animation: m-pisca 5.2s infinite; }
+.m-asa { transform-origin: 204px 176px; }
+.m-bico-baixo { transform-origin: 133px 146px; }
+.m-pupila { transition: transform .25s ease-out; }
+.m-sombra { transform-origin: 222px 334px; }
+.m-bochecha { transition: opacity .3s; }
+@keyframes m-respira { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 1.028); } }
+@keyframes m-cauda { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } }
+@keyframes m-pisca { 0%, 90%, 96%, 100% { transform: scaleY(1); } 93% { transform: scaleY(.12); } }
+@keyframes m-inclina { 0%, 62%, 100% { transform: rotate(0); } 68%, 80% { transform: rotate(-5deg); } 86% { transform: rotate(1.5deg); } }
+/* reações */
+.m-feliz .m-pulo { animation: m-pulo .5s cubic-bezier(.3, .7, .4, 1) 2; }
+.m-feliz .m-asa { animation: m-bate .16s ease-in-out 6; }
+.m-feliz .m-bochecha { opacity: .7; }
+.m-feliz .m-sombra { animation: m-sombra .5s ease 2; }
+.m-pensa .m-ave { animation: m-pensa 1.3s ease-in-out both; }
+.m-pensa .m-olho { animation: none; transform: scaleY(.8); }
+.m-surpresa .m-olho { animation: none; transform: scale(1.3); transition: transform .15s; }
+.m-surpresa .m-pulo { animation: m-susto .4s ease-out 1; }
+.m-fala .m-bico-baixo { animation: m-fala .26s ease-in-out infinite; }
+.m-chega .m-pulo { animation: m-chega .9s cubic-bezier(.3, .8, .4, 1) both; }
+.m-chega .m-sombra { animation: m-sombra-chega .9s ease both; }
+@keyframes m-pulo { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.04, .95); } 50% { transform: translateY(-26px) scale(.98, 1.03); } 85% { transform: translateY(0) scale(1.03, .97); } }
+@keyframes m-bate { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-22deg); } }
+@keyframes m-sombra { 0%, 100% { transform: scale(1); opacity: .12; } 50% { transform: scale(.7); opacity: .06; } }
+@keyframes m-pensa { 0% { transform: rotate(0); } 25%, 75% { transform: rotate(-9deg); } 100% { transform: rotate(0); } }
+@keyframes m-susto { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } }
+@keyframes m-fala { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(14deg); } }
+@keyframes m-chega { 0% { transform: translate(140px, -60px) rotate(12deg); opacity: 0; } 45% { transform: translate(40px, -40px) rotate(4deg); opacity: 1; } 70% { transform: translate(0, 0) scale(1.05, .93); } 85% { transform: translateY(-8px); } 100% { transform: none; } }
+@keyframes m-sombra-chega { 0%, 45% { opacity: 0; transform: scale(.4); } 70%, 100% { opacity: .12; transform: scale(1); } }
+html.sem-movimento .m-pupila { transform: none !important; }
+
+/* ---------- Abertura em cena ---------- */
+.abertura-cena { display: grid; grid-template-columns: minmax(200px, 340px) 1fr; gap: 36px; align-items: center; padding: 40px 0 12px; min-height: min(68vh, 560px); }
+.abertura-ave { position: relative; display: grid; place-items: center; }
+.abertura-ave::before { content: ""; position: absolute; inset: 8% 4% 4%; border-radius: 50%; background: radial-gradient(circle at 50% 55%, var(--verde-claro), rgba(220, 231, 221, 0) 70%); z-index: -1; }
+.abertura-texto h1 { margin: 4px 0 18px; }
+.abertura-balao { position: relative; background: #fff; border: 1px solid var(--linha-forte); border-radius: 18px; padding: 18px 22px 14px; box-shadow: var(--sombra); max-width: 620px; }
+.abertura-balao::before { content: ""; position: absolute; left: -11px; top: 30px; width: 20px; height: 20px; background: #fff; border-left: 1px solid var(--linha-forte); border-bottom: 1px solid var(--linha-forte); transform: rotate(45deg); }
+.abertura-fala { font-size: 1.22rem; line-height: 1.55; margin: 2px 0 12px; min-height: 3.1em; color: var(--grafite); }
+.abertura-entra { animation: fala-entra .45s ease both; }
+@keyframes fala-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.abertura-passos { display: flex; gap: 6px; margin: 0; }
+.abertura-ponto { width: 22px; height: 5px; border-radius: 3px; background: var(--linha-forte); transition: background .3s; }
+.abertura-ponto.feito { background: var(--verde); }
+.abertura-texto .acoes { margin-top: 22px; }
+.btn-grande { font-size: 1.08rem; padding: 14px 26px; min-height: 52px; }
+.abertura-como summary { cursor: pointer; font: 600 1.2rem var(--serifa); }
+.abertura-como[open] summary { margin-bottom: 12px; }
+.abertura-como h2 { font-size: 1.1rem; margin-top: 18px; }
+@media (max-width: 720px) {
+  .abertura-cena { grid-template-columns: 1fr; gap: 10px; padding-top: 18px; min-height: 0; }
+  .abertura-ave .finch-grande { width: 190px; }
+  .abertura-balao::before { left: 46px; top: -11px; transform: rotate(135deg); }
+}
+.retorno-com-ave { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: start; }
+.retorno-com-ave .finch-mini { margin-top: 2px; }
+.retorno-corpo > :last-child { margin-bottom: 0; }
+.retrato-vivo { display: inline-grid; place-items: center; border-radius: 50%; background: var(--verde-claro); border: 2px solid var(--verde); overflow: hidden; }
+.retrato-vivo .finch-vivo { width: 100%; height: 100%; }
+@media (max-width: 520px) { .retorno-com-ave { grid-template-columns: 44px 1fr; } .retorno-com-ave .finch-mini { width: 44px; } }
+/* fim da missão: o Finch chega comemorando, com folhas da reserva voando */
+.resultado-com-ave { display: grid; grid-template-columns: 170px 1fr; gap: 24px; align-items: start; }
+.resultado-ave { position: relative; padding-top: 18px; }
+.festa { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.folha { position: absolute; width: 12px; height: 7px; border-radius: 0 100% 0 100%; opacity: 0; animation: folha 1.6s cubic-bezier(.2, .7, .3, 1) .9s both; }
+.folha:nth-child(3n) { background: var(--verde); } .folha:nth-child(3n+1) { background: var(--ocre); } .folha:nth-child(3n+2) { background: var(--ardosia); }
+.folha-0 { --x: -90px; --y: -80px; --r: 200deg; } .folha-1 { --x: 80px; --y: -100px; --r: -160deg; } .folha-2 { --x: -110px; --y: 10px; --r: 120deg; }
+.folha-3 { --x: 100px; --y: -20px; --r: -240deg; } .folha-4 { --x: -40px; --y: -120px; --r: 300deg; } .folha-5 { --x: 40px; --y: -130px; --r: -90deg; } .folha-6 { --x: 0; --y: -90px; --r: 180deg; }
+.folha:nth-child(n+8) { animation-delay: 1.15s; --x2: 1; }
+.folha:nth-child(n+8).folha-0 { --x: -70px; --y: -40px; } .folha:nth-child(n+8).folha-1 { --x: 120px; --y: -60px; } .folha:nth-child(n+8).folha-2 { --x: -130px; --y: -50px; }
+@keyframes folha { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 15% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 60px)) rotate(var(--r)); } }
+@media (max-width: 720px) { .resultado-com-ave { grid-template-columns: 1fr; } .resultado-ave { justify-self: center; } }

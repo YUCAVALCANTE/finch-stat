@@ -375,3 +375,11 @@ html.parado { scroll-behavior: auto; }
 .aulas-abertas ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 24px; }
 .aulas-abertas li { display: flex; gap: 10px; align-items: baseline; }
 .aulas-abertas .aula-no { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--verde); }
+
+/* Finch da prancha: respira, balança a cauda e dá um pulinho quando o ponteiro passa (parado com "reduzir movimento") */
+.prancha .ave { transform-box: view-box; transform-origin: 224px 318px; animation: respirar 3.4s ease-in-out infinite; }
+.prancha .cauda { transform-box: view-box; transform-origin: 294px 268px; animation: cauda 2.8s ease-in-out infinite; }
+.prancha:hover .ave { animation: pulinho .5s cubic-bezier(.3, .7, .4, 1) 2; }
+@keyframes respirar { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.01, 1.025); } }
+@keyframes cauda { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } }
+@keyframes pulinho { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: scale(1.04, .95); } 50% { transform: translateY(-22px) scale(.98, 1.03); } 85% { transform: scale(1.03, .97); } }

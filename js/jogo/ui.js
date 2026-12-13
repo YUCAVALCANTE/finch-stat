@@ -1,5 +1,6 @@
 // Finch.stat: peças de tela.
 import { t, tx, L } from './i18n.js';
+import { finchAnimado, retratoVivo } from './mascote.js';
 
 export function h(tag, attrs = {}, ...filhos) {
   const el = document.createElement(tag);
@@ -52,7 +53,7 @@ const QUEM = { finch: 'quemFinch', bruma: 'quemBruma', tilia: 'quemTilia', atlas
 export const nomeQuem = q => t(QUEM[q] || 'quemFinch');
 
 export function fala(quem, ...conteudo) {
-  return h('div', { class: `fala fala-${quem}` }, retrato(quem), h('div', { class: 'fala-balao' }, h('p', { class: 'fala-quem' }, nomeQuem(quem)), ...conteudo));
+  return h('div', { class: `fala fala-${quem}` }, quem === 'finch' ? retratoVivo() : retrato(quem), h('div', { class: 'fala-balao' }, h('p', { class: 'fala-quem' }, nomeQuem(quem)), ...conteudo));
 }
 
 // Texto do conteúdo com **destaque** (só negrito; nada de HTML vindo do JSON)
@@ -66,8 +67,12 @@ export function rico(o, tag = 'p', attrs = {}) {
 }
 
 export function retorno(tipo, titulo, ...texto) {
-  return h('div', { class: `retorno retorno-${tipo}`, role: tipo === 'nao' ? 'alert' : 'status' },
-    h('p', { class: 'retorno-titulo' }, titulo), ...texto.filter(Boolean).map(x => typeof x === 'string' || (x && !(x instanceof Node)) ? rico(x) : x));
+  const corpo = [h('p', { class: 'retorno-titulo' }, titulo), ...texto.filter(Boolean).map(x => typeof x === 'string' || (x && !(x instanceof Node)) ? rico(x) : x)];
+  if (tipo !== 'ok' && tipo !== 'nao') return h('div', { class: `retorno retorno-${tipo}`, role: 'status' }, ...corpo);
+  // O Finch reage junto: comemora no acerto e inclina a cabeça, pensando, no erro.
+  const ave = finchAnimado({ tamanho: 'mini' });
+  requestAnimationFrame(() => requestAnimationFrame(() => ave.reagir(tipo === 'ok' ? 'feliz' : 'pensa')));
+  return h('div', { class: `retorno retorno-${tipo} retorno-com-ave`, role: tipo === 'nao' ? 'alert' : 'status' }, ave.el, h('div', { class: 'retorno-corpo' }, ...corpo));
 }
 
 // Escolha acessível: um grupo de botões; cada um mostra o retorno da alternativa.

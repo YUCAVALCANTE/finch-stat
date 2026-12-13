@@ -2,6 +2,7 @@
 // #/antes, #/mapa, #/diario, #/revisao, #/certificado, #/licao/<missao>, #/missao/<missao>.
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, s, anunciar, limpar, retrato, rico } from './ui.js';
+import { finchAnimado } from './mascote.js';
 import * as E from './estado.js';
 import { mostrarLicao, abrirMissao } from './motor.js';
 import { nivel, xp, calibracao } from './logica.js';
@@ -94,17 +95,43 @@ function abrirAjustes() {
 
 // ---------- telas ----------
 function telaAntes() {
-  limpar(raiz).append(h('article', { class: 'antes envelope' },
-    h('div', { class: 'antes-heroi' },
-      s('svg', { viewBox: '88 84 312 262', class: 'antes-ave', 'aria-hidden': 'true' }, s('use', { href: '#ave-finch' })),
-      h('div', {}, h('p', { class: 'sobre' }, 'Finch.stat'), h('h1', { tabindex: '-1' }, t('antesTitulo')), h('p', { class: 'lead' }, t('antesLead')))),
-    h('section', { class: 'cartao' }, h('h2', {}, t('antesComo')),
-      h('ol', { class: 'ciclo-lista' }, ['antes1', 'antes2', 'antes3', 'antes4', 'antes5'].map(k => h('li', {}, t(k))))),
-    h('section', { class: 'cartao' }, h('h2', {}, t('antesDicas')),
-      h('ul', { class: 'dicas-lista' }, ['antesD1', 'antesD2', 'antesD3', 'antesD4'].map(k => h('li', {}, t(k))))),
-    h('div', { class: 'acoes' },
-      h('a', { class: 'btn primario', href: `#/licao/${C.ordem[0]}`, onclick: () => E.marcarAntes() }, t('comecarZero')),
-      h('a', { class: 'btn alt', href: '#/mapa', onclick: () => E.marcarAntes() }, t('jaJoguei')))));
+  // Abertura em cena: o Finch chega pulando e conversa em três falas curtas; o jogo começa logo depois.
+  const falas = [
+    L('Oi! Eu sou o Finch, o tentilhão da Reserva Avelã. Que bom que você chegou!', 'Hi! I\'m Finch, the finch of Hazel Reserve. So glad you made it!'),
+    L('Os registros das aves estão uma bagunça: cada equipe conta uma história diferente. Preciso de alguém que saiba desconfiar dos números do jeito certo.', 'The bird records are a mess: every team tells a different story. I need someone who knows how to doubt numbers the right way.'),
+    L('Aqui a gente aprende fazendo: você prevê, experimenta e vê se acertou. Errar não custa nada. Vamos à primeira investigação?', 'Here we learn by doing: you predict, experiment and see if you were right. Mistakes cost nothing. Shall we start the first investigation?'),
+  ];
+  const ave = finchAnimado({ tamanho: 'grande', chegar: true });
+  let k = 0;
+  const texto = h('p', { class: 'abertura-fala' });
+  const passos = h('p', { class: 'abertura-passos', 'aria-hidden': 'true' }, falas.map((_, i) => h('span', { class: 'abertura-ponto' })));
+  const comecar = h('a', { class: 'btn primario btn-grande', href: `#/licao/${C.ordem[0]}`, onclick: () => E.marcarAntes() }, t('comecarZero'), ' →');
+  const seguir = h('button', { class: 'btn primario btn-grande', type: 'button', onclick: () => mostrar(k + 1) }, L('Continuar', 'Continue'));
+  const mapa = h('a', { class: 'btn alt', href: '#/mapa', onclick: () => E.marcarAntes() }, t('jaJoguei'));
+  function mostrar(i) {
+    k = i;
+    texto.textContent = falas[i];
+    texto.classList.remove('abertura-entra'); void texto.offsetWidth; texto.classList.add('abertura-entra');
+    [...passos.children].forEach((p, n) => p.classList.toggle('feito', n <= i));
+    const ultimo = i === falas.length - 1;
+    seguir.hidden = ultimo; comecar.hidden = !ultimo;
+    ave.falar(Math.min(2600, 600 + falas[i].length * 18));
+    if (ultimo) setTimeout(() => ave.reagir('feliz'), 700);
+    if (i > 0) (ultimo ? comecar : seguir).focus();
+  }
+  limpar(raiz).append(h('article', { class: 'abertura-tela envelope' },
+    h('div', { class: 'abertura-cena' },
+      h('div', { class: 'abertura-ave' }, ave.el),
+      h('div', { class: 'abertura-texto' },
+        h('p', { class: 'sobre' }, L('Reserva Avelã · mundos 01 a 04', 'Hazel Reserve · worlds 01 to 04')),
+        h('h1', { tabindex: '-1' }, L('Bem-vindo à investigação', 'Welcome to the investigation')),
+        h('div', { class: 'abertura-balao', 'aria-live': 'polite' }, h('p', { class: 'fala-quem' }, 'Finch'), texto, passos),
+        h('div', { class: 'acoes' }, seguir, comecar, mapa))),
+    h('details', { class: 'cartao abertura-como' }, h('summary', {}, t('antesComo')),
+      h('ol', { class: 'ciclo-lista' }, ['antes1', 'antes2', 'antes3', 'antes4', 'antes5'].map(n => h('li', {}, t(n)))),
+      h('h2', {}, t('antesDicas')),
+      h('ul', { class: 'dicas-lista' }, ['antesD1', 'antesD2', 'antesD3', 'antesD4'].map(n => h('li', {}, t(n)))))));
+  mostrar(0);
 }
 
 function statusMissao(id) {
@@ -138,6 +165,11 @@ function mapaIlustrado() {
       s('text', { y: 66, 'text-anchor': 'middle', class: 'mapa-sub' }, `${feitos}/${m.missoes.length}`));
     svg.append(g);
   });
+  const prox = C.mundos.findIndex(m => m.missoes.some(id => !st.missoes[id]?.concluida));
+  const [fx, fy] = pos[prox < 0 ? pos.length - 1 : prox];
+  const ave = finchAnimado({ tamanho: 'mapa', chegar: true });
+  ave.el.setAttribute('x', fx - 33); ave.el.setAttribute('y', fy - 88); ave.el.setAttribute('width', 76); ave.el.setAttribute('height', 64);
+  svg.append(ave.el);
   return svg;
 }
 

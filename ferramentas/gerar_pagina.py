@@ -236,7 +236,7 @@ def pagina():
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fontes/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/finch.css?v=2">
+<link rel="stylesheet" href="css/finch.css?v=3">
 <script type="application/ld+json">
 {json_ld()}
 </script>

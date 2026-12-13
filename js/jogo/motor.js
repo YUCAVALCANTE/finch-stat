@@ -2,6 +2,7 @@
 // (abertura → etapas com previsão, bancada e resposta → caso novo → resultado), com o caderno de palavras ao lado.
 import { t, tx, L } from './i18n.js';
 import { h, anunciar, limpar, fala, retorno, escolha, rico } from './ui.js';
+import { finchAnimado } from './mascote.js';
 import * as E from './estado.js';
 import { criarBancada } from './bancadas.js';
 import { ev } from './metricas.js';
@@ -256,7 +257,12 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
     const prevs = Object.values(r.previsoes || {});
     const novas = novasDesde(C, E.estado(), conquistasAntes);
     passo = etapas.length; atualizarPassos();
-    limpar(area).append(h('div', { class: 'resultado' },
+    const ave = finchAnimado({ tamanho: 'medio', chegar: true });
+    setTimeout(() => ave.reagir('feliz', 1400), 950);
+    const festa = h('div', { class: 'festa', 'aria-hidden': 'true' }, Array.from({ length: 14 }, (_, n) => h('span', { class: `folha folha-${n % 7}` })));
+    limpar(area).append(h('div', { class: 'resultado resultado-com-ave' },
+      h('div', { class: 'resultado-ave' }, festa, ave.el),
+      h('div', { class: 'resultado-corpo' },
       h('p', { class: 'sobre' }, t('resultadoTitulo')),
       h('h2', { tabindex: '-1' }, t('nivelTitulo', { n: t(`nivel${nv}`) })),
       h('p', {}, t(`nivelExp${nv}`)),
@@ -268,7 +274,7 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
         aoProxima ? h('button', { class: 'btn primario', type: 'button', onclick: aoProxima }, t('proximaMissao')) : null,
         h('a', { class: 'btn alt', href: '#/diario' }, L('Abrir o diário de campo', 'Open the field journal')),
         h('button', { class: 'btn alt', type: 'button', onclick: () => { E.missao(id).passo = 0; E.salvar(); mostrar(0); } }, t('jogarDeNovo')),
-        h('button', { class: 'btn alt', type: 'button', onclick: aoTerminar }, t('voltarMapa')))));
+        h('button', { class: 'btn alt', type: 'button', onclick: aoTerminar }, t('voltarMapa'))))));
     area.querySelector('h2').focus();
     anunciar(`${t('resultadoTitulo')}. ${t('nivelTitulo', { n: t(`nivel${nv}`) })}`);
   }
