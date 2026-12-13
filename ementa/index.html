@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Curso de estatística grátis, do zero · Finch.stat</title>
+<meta name="description" content="Aprenda estatística do zero, de graça e jogando: amostragem, gráficos, probabilidade, intervalos de confiança, testes e regressão. 16 mundos, sem programar.">
+<meta name="theme-color" content="#386C59">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/ementa/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/finch-stat/ementa/">
+<link rel="alternate" hreflang="en" href="https://yucavalcante.com/finch-stat/ementa/?lang=en">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Finch.stat · Observe. Question. Infer.">
+<meta property="og:description" content="Curso de estatística grátis, do zero e jogando: 16 mundos, da amostragem à inferência. Open source e bilíngue.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/ementa/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tentilhão desenhado como prancha de caderno naturalista sobre um ramo de aveleira, com o nome Finch.stat.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fontes/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/finch.css?v=3">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Course",
+ "name": "Curso de estatística grátis · Finch.stat",
+ "description": "Aprenda estatística do zero jogando: 16 mundos, da amostragem e dos gráficos à probabilidade, intervalos de confiança, testes, regressão e Bayes, sem precisar programar.",
+ "url": "https://yucavalcante.com/finch-stat/ementa/",
+ "inLanguage": [
+  "pt-BR",
+  "en"
+ ],
+ "isAccessibleForFree": true,
+ "educationalLevel": "Iniciante",
+ "teaches": [
+  "Estatística descritiva",
+  "Amostragem",
+  "Probabilidade",
+  "Intervalos de confiança",
+  "Testes de hipóteses",
+  "Regressão linear",
+  "Desenho de experimentos",
+  "Estatística bayesiana"
+ ],
+ "image": "https://yucavalcante.com/finch-stat/img/og.png",
+ "provider": {
+  "@type": "Organization",
+  "name": "Code Fauna",
+  "url": "https://yucavalcante.com/code-fauna/"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Yury Cavalcante",
+  "url": "https://yucavalcante.com/"
+ },
+ "offers": {
+  "@type": "Offer",
+  "price": 0,
+  "priceCurrency": "BRL",
+  "category": "Free"
+ },
+ "hasCourseInstance": {
+  "@type": "CourseInstance",
+  "courseMode": "Online",
+  "courseWorkload": "PT40H"
+ },
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "syllabusSections": [
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 01: Field Notes",
+   "description": "Pergunta estatística; população, unidade, variáveis quantitativas e qualitativas; escalas e dados ausentes."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 02: Survey",
+   "description": "Censo, amostra aleatória simples, estratificação, conveniência, não resposta, viés de seleção e de medição."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 03: Shape",
+   "description": "Média, mediana, moda, quantis, amplitude, variância, desvio padrão, IQR, histogramas e boxplots."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 04: Relations",
+   "description": "Tabelas de contingência, frequências condicionais, dispersão, correlação de Pearson e Spearman, outliers e confundimento."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 05: Chance",
+   "description": "Espaço amostral, eventos, união e interseção, complemento, probabilidade condicional, independência e árvore de probabilidades."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 06: Models",
+   "description": "Variáveis aleatórias, esperança e variância; Bernoulli, binomial, Poisson, normal e uniforme; quando cada uma se aplica."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 07: Repetition",
+   "description": "Simulação de Monte Carlo, frequência relativa, lei dos grandes números e a diferença entre processo e observação."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 08: Sampling Lab",
+   "description": "Distribuições amostrais, erro padrão, teorema central do limite e efeitos do tamanho da amostra."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 09: Estimate",
+   "description": "Estimativas pontuais, viés, erro padrão, intervalos de confiança para médias e proporções; t de Student e suas condições."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 10: Resample",
+   "description": "Bootstrap, distribuições de reamostragem, testes por permutação, intercambiabilidade e limites em amostras dependentes."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 11: Hypotheses",
+   "description": "Hipóteses nula e alternativa, estatística de teste, p-valor, significância, erros tipo I e II, poder e tamanho de efeito."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 12: Compare",
+   "description": "Comparação de médias e proporções; testes t pareado e independente, qui-quadrado, ANOVA, comparações múltiplas e alternativas não paramétricas."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 13: Regression",
+   "description": "Regressão linear simples e múltipla, coeficientes, resíduos, R², intervalos de confiança e de predição, multicolinearidade e introdução à regressão logística."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 14: Experiment Design",
+   "description": "Randomização, controle, bloqueio, replicação, fatorial introdutório, causalidade, confundimento e poder amostral."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 15: Bayes",
+   "description": "Probabilidade condicional, teorema de Bayes, prior, verossimilhança, posterior e intervalos de credibilidade; sensibilidade ao prior."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 16: Evidence",
+   "description": "Síntese de evidências, dados faltantes, multiplicidade, transparência, comunicação da incerteza e relatório final."
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#principal" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+
+<header class="topo" id="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/"><span aria-hidden="true">&lt;</span> Code Fauna<span class="so-leitor" data-pt=" (voltar ao ecossistema)" data-en=" (back to the ecosystem)"> (voltar ao ecossistema)</span></a>
+    <a class="marca-topo" href="#inicio"><img src="../img/icone.svg" alt="" width="34" height="34"><span>Finch<em>.stat</em></span></a>
+    <nav class="menu" aria-label="Seções" data-pt-aria-label="Seções" data-en-aria-label="Sections">
+      <a href="../" data-pt="Jogar" data-en="Play">Jogar</a>
+      <a href="#bancada" data-pt="Bancada" data-en="Lab bench">Bancada</a>
+      <a href="#ementa" data-pt="Ementa" data-en="Syllabus">Ementa</a>
+      <a href="#ciclo" data-pt="Como funciona" data-en="How it works">Como funciona</a>
+      <a href="#personagens" data-pt="Personagens" data-en="Characters">Personagens</a>
+      <a href="#projeto" data-pt="Projeto final" data-en="Final project">Projeto final</a>
+    </nav>
+    <div class="acoes-topo">
+      <button type="button" class="b-topo" id="b-movimento" aria-pressed="false"><span class="ico-mov" aria-hidden="true"></span><span class="so-leitor" id="movimento-rotulo">Pausar animações</span></button>
+      <button type="button" class="b-topo b-idioma" id="b-idioma" lang="en" aria-label="Switch to English">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="principal">
+  <section class="heroi" id="inicio" aria-labelledby="titulo">
+    <svg class="topografia" viewBox="0 0 1400 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M1085.6 120.0 L1083.1 122.8 L1080.7 125.3 L1078.6 127.7 L1077.1 130.0 L1076.1 132.5 L1075.3 135.1 L1074.5 137.9 L1073.4 140.8 L1072.0 143.7 L1069.9 146.4 L1067.2 148.8 L1064.0 150.8 L1060.4 152.4 L1056.5 153.6 L1052.5 154.6 L1048.4 155.4 L1044.3 156.1 L1040.0 156.6 L1035.6 157.0 L1031.2 157.2 L1026.7 156.8 L1022.4 155.9 L1018.4 154.3 L1015.1 152.0 L1012.5 149.1 L1010.7 145.8 L1009.8 142.4 L1009.3 139.1 L1009.2 136.0 L1008.9 133.3 L1008.3 131.0 L1006.9 128.9 L1004.8 127.0 L1002.0 125.0 L998.8 122.7 L995.5 120.0 L992.7 116.9 L990.7 113.6 L989.8 110.0 L990.1 106.5 L991.6 103.3 L994.0 100.3 L997.2 97.8 L1000.9 95.7 L1004.7 93.9 L1008.6 92.3 L1012.5 90.9 L1016.3 89.5 L1020.1 88.3 L1024.0 87.3 L1027.9 86.7 L1032.0 86.4 L1036.1 86.7 L1040.0 87.4 L1043.7 88.5 L1047.2 89.8 L1050.4 91.3 L1053.5 92.5 L1056.6 93.6 L1060.0 94.4 L1063.7 94.9 L1067.9 95.4 L1072.4 96.0 L1077.0 97.0 L1081.4 98.5 L1085.3 100.6 L1088.2 103.3 L1090.0 106.5 L1090.4 110.0 L1089.7 113.5 L1088.0 116.9 L1085.6 120.0Z"/><path d="M1129.6 120.0 L1125.1 125.5 L1121.0 130.6 L1117.8 135.4 L1115.4 140.3 L1113.7 145.5 L1112.2 150.9 L1110.4 156.5 L1107.8 162.2 L1104.3 167.6 L1099.5 172.6 L1093.8 176.9 L1087.1 180.5 L1079.9 183.5 L1072.4 186.0 L1064.7 188.2 L1056.7 190.3 L1048.5 192.2 L1040.0 194.0 L1031.1 195.2 L1022.0 195.7 L1012.9 195.0 L1004.2 192.8 L996.5 189.1 L990.1 184.0 L985.4 177.7 L982.4 170.8 L980.8 163.8 L980.1 157.2 L979.7 151.3 L978.7 146.2 L976.7 141.9 L973.2 138.0 L968.2 134.3 L962.1 130.2 L955.6 125.5 L949.4 120.0 L944.4 113.8 L941.1 107.1 L940.1 100.2 L941.4 93.4 L944.7 87.1 L949.7 81.4 L955.9 76.4 L962.7 72.0 L969.8 68.0 L977.0 64.4 L984.3 61.1 L991.7 58.0 L999.3 55.4 L1007.3 53.4 L1015.5 52.4 L1023.9 52.4 L1032.1 53.5 L1040.0 55.5 L1047.3 58.1 L1054.0 61.1 L1060.3 63.8 L1066.5 66.1 L1072.9 67.7 L1080.0 68.7 L1087.9 69.3 L1096.7 70.0 L1106.0 71.1 L1115.4 73.1 L1124.1 76.4 L1131.4 80.9 L1136.6 86.6 L1139.3 93.2 L1139.6 100.2 L1137.6 107.2 L1134.1 113.9 L1129.6 120.0Z"/><path d="M1172.5 120.0 L1166.7 128.2 L1161.9 135.9 L1158.1 143.4 L1155.4 151.1 L1153.1 159.1 L1150.6 167.3 L1147.3 175.7 L1142.6 183.8 L1136.3 191.3 L1128.5 198.1 L1119.3 203.9 L1109.3 208.9 L1098.7 213.3 L1087.8 217.3 L1076.6 221.3 L1065.1 225.3 L1052.9 229.1 L1040.0 232.5 L1026.4 234.9 L1012.5 235.6 L998.7 234.2 L985.8 230.3 L974.6 223.9 L965.6 215.4 L959.3 205.4 L955.3 194.8 L953.3 184.3 L952.2 174.6 L951.0 166.2 L948.6 159.1 L944.5 153.0 L938.1 147.5 L929.8 141.9 L920.4 135.6 L910.8 128.4 L902.2 120.0 L895.7 110.6 L892.1 100.7 L891.6 90.6 L894.3 80.7 L899.7 71.5 L907.0 63.1 L915.6 55.5 L925.0 48.5 L934.7 42.0 L944.7 35.9 L955.1 30.2 L966.1 25.2 L977.8 21.2 L990.2 18.6 L1003.0 17.6 L1015.8 18.5 L1028.3 21.0 L1040.0 24.8 L1050.7 29.2 L1060.5 33.7 L1069.8 37.5 L1079.2 40.3 L1089.2 41.9 L1100.4 42.5 L1113.0 42.8 L1126.7 43.4 L1141.1 45.1 L1155.1 48.5 L1167.6 53.8 L1177.6 61.1 L1184.3 70.2 L1187.3 80.3 L1186.9 90.8 L1183.6 101.2 L1178.4 111.0 L1172.5 120.0Z"/><path d="M1215.0 120.0 L1209.0 130.9 L1204.1 141.4 L1200.3 151.8 L1197.3 162.4 L1194.2 173.3 L1190.3 184.3 L1184.7 195.0 L1177.1 205.2 L1167.5 214.5 L1156.2 222.6 L1143.7 229.7 L1130.5 236.1 L1116.9 242.1 L1103.0 248.2 L1088.7 254.6 L1073.6 261.1 L1057.4 267.3 L1040.0 272.6 L1021.6 276.0 L1002.7 276.7 L984.3 274.0 L967.4 267.8 L953.1 258.1 L941.9 245.8 L934.2 231.9 L929.6 217.5 L926.9 203.8 L925.0 191.5 L922.4 181.0 L917.9 172.2 L910.9 164.6 L901.2 157.4 L889.5 149.9 L876.8 141.3 L864.7 131.4 L854.6 120.0 L847.5 107.5 L844.3 94.4 L845.0 81.3 L849.3 68.6 L856.3 56.6 L865.4 45.3 L875.8 34.8 L886.9 24.8 L898.7 15.3 L911.2 6.3 L924.7 -1.9 L939.6 -8.9 L955.6 -14.0 L972.8 -16.8 L990.4 -17.0 L1007.9 -14.7 L1024.6 -10.2 L1040.0 -4.4 L1054.0 1.8 L1066.8 7.5 L1079.1 11.8 L1091.9 14.4 L1105.9 15.4 L1121.6 15.3 L1139.2 15.1 L1158.1 15.8 L1177.3 18.3 L1195.6 23.3 L1211.3 31.2 L1223.2 41.6 L1230.7 54.1 L1233.5 67.8 L1232.2 81.9 L1227.8 95.5 L1221.6 108.2 L1215.0 120.0Z"/><path d="M1258.0 120.0 L1252.6 133.8 L1248.2 147.2 L1244.7 160.6 L1241.2 174.2 L1236.7 187.9 L1230.4 201.4 L1221.8 214.3 L1210.7 226.1 L1197.4 236.6 L1182.6 245.9 L1166.9 254.2 L1150.9 262.3 L1134.7 270.5 L1118.2 279.2 L1101.0 288.6 L1082.4 298.2 L1062.1 307.1 L1040.0 314.3 L1016.6 318.4 L992.7 318.5 L969.9 313.9 L949.3 304.6 L932.2 291.2 L919.3 274.9 L910.5 257.0 L905.0 239.2 L901.4 222.7 L898.0 208.3 L893.2 196.1 L885.9 185.9 L875.5 176.8 L862.2 167.9 L847.2 158.3 L832.0 147.2 L818.3 134.4 L807.5 120.0 L800.8 104.5 L798.5 88.5 L800.5 72.5 L806.1 56.9 L814.3 42.0 L824.4 27.8 L835.6 14.0 L847.9 0.6 L861.3 -12.4 L876.3 -24.5 L893.2 -35.3 L912.2 -44.0 L933.2 -49.7 L955.4 -52.1 L978.2 -50.9 L1000.4 -46.5 L1021.1 -39.8 L1040.0 -32.0 L1057.0 -24.3 L1072.9 -18.1 L1088.4 -13.9 L1104.9 -12.1 L1123.2 -12.2 L1143.9 -13.3 L1166.6 -14.0 L1190.6 -13.0 L1214.4 -9.2 L1236.2 -1.9 L1254.3 8.8 L1267.5 22.7 L1275.2 38.8 L1277.6 55.9 L1275.6 73.2 L1270.7 89.9 L1264.4 105.5 L1258.0 120.0Z"/><path d="M1302.5 120.0 L1298.3 136.7 L1294.7 153.3 L1291.1 169.8 L1286.5 186.5 L1279.8 202.8 L1270.3 218.5 L1257.8 233.0 L1242.7 246.0 L1225.6 257.5 L1207.5 267.8 L1189.1 277.7 L1170.8 287.8 L1152.6 298.8 L1133.8 311.0 L1113.8 324.0 L1091.6 337.0 L1067.0 348.6 L1040.0 357.4 L1011.5 361.6 L982.8 360.4 L955.7 353.1 L931.8 340.2 L912.4 322.8 L897.9 302.4 L887.9 280.9 L881.2 260.2 L876.0 241.4 L870.5 225.4 L862.8 211.9 L852.0 200.4 L837.9 189.8 L821.3 179.0 L803.6 166.9 L786.7 153.1 L772.3 137.3 L761.9 120.0 L756.1 101.6 L755.1 82.8 L758.2 64.1 L764.4 45.7 L773.0 27.8 L783.0 10.1 L794.4 -7.4 L807.3 -24.6 L822.3 -41.3 L839.9 -56.6 L860.6 -69.8 L884.4 -79.6 L910.7 -85.4 L938.5 -86.6 L966.4 -83.4 L993.2 -76.7 L1017.8 -67.7 L1040.0 -58.2 L1060.0 -49.7 L1078.9 -43.5 L1098.0 -40.3 L1118.5 -39.8 L1141.6 -41.3 L1167.3 -43.4 L1195.3 -44.2 L1224.0 -42.4 L1251.7 -36.8 L1276.3 -26.9 L1296.1 -12.8 L1309.9 4.6 L1317.6 24.1 L1319.7 44.6 L1317.7 64.9 L1313.1 84.3 L1307.7 102.7 L1302.5 120.0Z"/><path d="M1349.2 120.0 L1346.5 139.9 L1343.6 159.7 L1339.4 179.4 L1332.7 198.9 L1322.7 217.7 L1309.1 235.1 L1292.2 250.8 L1272.7 264.7 L1252.0 277.0 L1231.1 288.7 L1210.6 300.5 L1190.7 313.4 L1170.9 327.9 L1150.1 344.1 L1127.2 361.1 L1101.3 377.6 L1072.1 391.7 L1040.0 401.4 L1006.3 405.0 L973.0 401.6 L941.9 391.1 L915.1 374.2 L893.6 352.6 L877.5 328.5 L866.1 303.9 L857.7 280.9 L850.3 260.5 L841.7 243.3 L830.4 228.7 L815.8 215.9 L798.2 203.5 L778.7 190.4 L759.3 175.7 L741.8 159.0 L727.8 140.2 L718.5 120.0 L714.0 98.9 L714.0 77.4 L717.6 56.0 L723.6 34.7 L731.4 13.4 L740.6 -8.0 L751.5 -29.6 L764.8 -51.0 L781.5 -71.5 L802.3 -89.9 L827.4 -104.9 L856.6 -115.3 L888.7 -120.3 L922.2 -119.7 L955.3 -114.2 L986.4 -105.0 L1014.7 -94.0 L1040.0 -83.4 L1063.0 -74.8 L1085.1 -69.6 L1108.0 -67.9 L1133.0 -69.2 L1161.0 -72.2 L1191.9 -74.9 L1224.7 -75.4 L1257.7 -72.2 L1288.5 -64.1 L1315.1 -51.0 L1335.9 -33.5 L1350.1 -12.6 L1357.8 10.2 L1360.3 33.7 L1359.1 56.7 L1355.9 78.7 L1352.4 99.8 L1349.2 120.0Z"/><path d="M234.2 520.0 L230.3 523.3 L226.5 526.1 L223.1 528.6 L220.5 530.9 L218.6 533.4 L217.5 536.0 L216.6 539.0 L215.8 542.3 L214.7 545.7 L212.9 549.1 L210.5 552.3 L207.3 555.0 L203.5 557.4 L199.2 559.2 L194.7 560.6 L189.9 561.6 L185.0 562.4 L180.0 563.1 L174.8 563.6 L169.6 563.8 L164.2 563.7 L158.9 562.9 L153.9 561.4 L149.5 559.2 L145.8 556.2 L143.1 552.6 L141.4 548.6 L140.5 544.6 L140.2 540.7 L140.0 537.1 L139.7 533.9 L138.8 531.1 L137.1 528.5 L134.6 525.9 L131.6 523.1 L128.5 520.0 L125.6 516.5 L123.4 512.6 L122.5 508.6 L122.8 504.6 L124.6 500.9 L127.7 497.6 L131.6 494.9 L136.2 492.8 L140.9 491.0 L145.6 489.6 L150.1 488.4 L154.4 487.1 L158.5 485.8 L162.5 484.4 L166.7 483.2 L171.0 482.2 L175.5 481.6 L180.0 481.4 L184.5 481.8 L188.9 482.6 L193.1 483.7 L197.3 484.9 L201.4 486.0 L205.6 487.1 L210.2 488.1 L215.1 489.0 L220.4 490.1 L225.7 491.6 L230.9 493.6 L235.4 496.3 L238.8 499.7 L240.9 503.6 L241.3 507.8 L240.2 512.1 L237.7 516.3 L234.2 520.0Z"/><path d="M278.2 520.0 L271.4 525.9 L265.0 531.1 L259.6 535.8 L255.6 540.4 L252.9 545.2 L251.0 550.4 L249.5 556.0 L247.6 562.0 L245.0 568.1 L241.1 574.0 L236.1 579.3 L229.8 583.9 L222.7 587.8 L214.9 591.0 L206.7 593.7 L198.1 596.0 L189.2 598.2 L180.0 600.1 L170.4 601.6 L160.4 602.4 L150.2 602.2 L140.3 600.7 L131.2 597.6 L123.2 592.9 L116.9 586.7 L112.5 579.6 L109.8 572.0 L108.5 564.4 L108.0 557.4 L107.4 551.0 L106.2 545.5 L103.7 540.6 L99.7 535.9 L94.5 531.2 L88.5 525.9 L82.6 520.0 L77.6 513.4 L74.4 506.2 L73.4 498.8 L75.0 491.7 L79.0 485.1 L84.9 479.3 L92.2 474.5 L100.3 470.4 L108.5 467.0 L116.6 464.0 L124.3 461.1 L131.9 458.2 L139.3 455.4 L147.0 452.8 L154.9 450.6 L163.1 449.1 L171.6 448.6 L180.0 449.0 L188.2 450.3 L196.2 452.1 L203.8 454.3 L211.3 456.4 L218.9 458.1 L227.1 459.6 L236.0 460.8 L245.7 462.0 L255.9 463.8 L266.2 466.4 L275.7 470.3 L283.8 475.6 L289.6 482.2 L292.5 489.7 L292.5 497.7 L289.7 505.7 L284.7 513.2 L278.2 520.0Z"/><path d="M320.7 520.0 L311.6 528.5 L303.4 536.1 L296.9 543.2 L292.1 550.2 L288.8 557.6 L286.3 565.5 L283.7 573.8 L280.2 582.3 L275.4 590.7 L269.0 598.5 L260.9 605.6 L251.4 611.7 L241.0 616.9 L229.9 621.6 L218.3 626.0 L206.2 630.1 L193.5 634.2 L180.0 637.9 L165.7 640.9 L150.8 642.5 L135.8 642.2 L121.3 639.4 L108.1 634.1 L97.1 626.4 L88.6 616.7 L82.9 605.7 L79.6 594.4 L78.0 583.4 L77.0 573.4 L75.5 564.7 L72.6 557.1 L67.7 550.3 L60.8 543.7 L52.4 536.7 L43.4 528.8 L35.2 520.0 L28.8 510.2 L25.2 499.8 L25.1 489.3 L28.5 479.2 L35.0 469.9 L43.8 461.8 L54.2 454.7 L65.2 448.6 L76.3 443.2 L87.1 438.0 L97.8 433.0 L108.4 428.2 L119.4 423.7 L130.8 419.9 L142.8 417.1 L155.2 415.7 L167.7 415.9 L180.0 417.4 L191.8 420.0 L203.1 423.1 L213.9 426.2 L224.8 428.8 L236.3 430.6 L248.7 431.8 L262.4 432.8 L277.3 434.1 L292.8 436.4 L308.1 440.4 L321.8 446.5 L332.9 454.6 L340.2 464.7 L343.4 476.0 L342.2 487.8 L337.3 499.5 L329.7 510.3 L320.7 520.0Z"/><path d="M362.2 520.0 L351.7 531.1 L342.7 541.2 L335.7 550.9 L330.6 560.6 L326.7 570.7 L323.1 581.2 L318.8 592.0 L313.1 602.7 L305.4 612.9 L295.8 622.3 L284.5 630.6 L272.0 638.0 L258.6 644.8 L244.5 651.3 L229.9 657.9 L214.4 664.6 L197.9 671.2 L180.0 677.2 L160.9 681.7 L141.0 684.0 L121.0 683.1 L102.1 678.6 L85.3 670.5 L71.5 659.2 L61.3 645.5 L54.7 630.6 L50.8 615.7 L48.6 601.7 L46.6 589.2 L43.4 578.4 L38.1 569.0 L30.1 560.4 L19.9 551.8 L8.3 542.4 L-3.3 531.9 L-13.2 520.0 L-20.2 507.0 L-23.1 493.5 L-21.7 480.0 L-16.1 467.1 L-7.1 455.4 L4.3 444.9 L17.1 435.5 L30.3 427.0 L43.6 419.0 L56.8 411.2 L70.1 403.8 L84.0 396.8 L98.6 390.7 L114.2 386.1 L130.6 383.3 L147.3 382.7 L164.0 384.2 L180.0 387.3 L195.2 391.3 L209.6 395.5 L223.7 399.1 L238.2 401.6 L253.7 402.9 L270.9 403.4 L289.9 403.8 L310.3 405.0 L331.2 408.0 L351.1 413.6 L368.5 422.2 L381.8 433.7 L390.0 447.5 L392.6 462.7 L389.9 478.3 L382.9 493.5 L373.1 507.5 L362.2 520.0Z"/><path d="M403.5 520.0 L392.6 533.8 L383.5 546.6 L376.5 559.0 L371.1 571.5 L366.3 584.3 L361.0 597.4 L354.2 610.4 L345.4 622.8 L334.4 634.4 L321.4 644.8 L306.9 654.3 L291.5 663.1 L275.5 671.8 L259.0 680.7 L241.6 690.2 L222.9 700.0 L202.4 709.7 L180.0 718.1 L155.9 724.1 L130.8 726.6 L106.0 724.5 L82.9 717.6 L62.9 706.1 L46.9 690.8 L35.4 673.0 L27.8 654.3 L23.2 636.1 L20.0 619.5 L16.2 605.0 L10.5 592.5 L2.0 581.5 L-9.5 571.1 L-23.2 560.3 L-37.6 548.4 L-51.1 535.0 L-61.8 520.0 L-68.3 503.9 L-69.8 487.4 L-66.4 471.1 L-58.5 455.7 L-47.4 441.5 L-34.1 428.4 L-19.8 416.4 L-5.1 405.0 L9.8 394.0 L25.1 383.3 L41.2 373.1 L58.5 364.1 L77.3 356.8 L97.4 351.9 L118.5 349.8 L139.7 350.6 L160.4 353.9 L180.0 358.8 L198.4 364.2 L215.9 369.1 L233.3 372.6 L251.6 374.3 L271.6 374.4 L294.0 373.7 L318.6 373.4 L344.7 374.6 L370.7 378.7 L394.9 386.4 L415.2 398.0 L429.9 413.1 L438.2 430.8 L439.7 450.0 L435.4 469.3 L426.7 487.8 L415.4 504.7 L403.5 520.0Z"/><path d="M445.7 520.0 L435.2 536.5 L426.6 552.2 L419.7 567.6 L413.6 583.0 L407.1 598.4 L399.2 613.8 L389.1 628.5 L376.6 642.2 L361.8 654.7 L345.4 666.0 L328.1 676.6 L310.3 687.2 L292.2 698.3 L273.5 710.3 L253.6 723.4 L231.6 737.0 L207.2 749.9 L180.0 760.7 L150.7 767.8 L120.5 769.8 L91.1 765.8 L64.1 755.8 L41.3 740.3 L23.4 720.9 L10.7 699.1 L2.2 677.0 L-3.6 656.0 L-8.7 637.3 L-15.0 621.2 L-24.0 607.2 L-36.2 594.7 L-51.3 582.4 L-68.1 569.2 L-84.7 554.6 L-99.1 538.1 L-109.5 520.0 L-114.7 500.9 L-114.3 481.6 L-108.8 462.7 L-99.0 444.8 L-86.4 428.0 L-72.2 412.1 L-57.1 397.0 L-41.6 382.3 L-25.4 367.8 L-8.1 353.9 L11.0 341.2 L32.2 330.4 L55.7 322.5 L80.8 318.0 L106.7 317.4 L132.4 320.1 L157.0 325.4 L180.0 331.9 L201.5 338.3 L222.1 343.2 L243.0 345.9 L265.4 346.2 L290.4 344.6 L318.3 342.6 L348.7 341.6 L380.2 343.2 L411.0 348.9 L438.7 359.2 L461.0 374.2 L476.5 393.2 L484.2 414.9 L484.7 437.9 L479.1 460.6 L469.3 482.2 L457.5 502.0 L445.7 520.0Z"/><path d="M803.9 640.0 L802.8 642.8 L801.3 645.4 L799.6 647.9 L797.9 650.2 L796.2 652.5 L794.5 654.7 L792.6 656.9 L790.5 658.9 L788.0 660.7 L785.2 662.2 L782.1 663.4 L778.8 664.1 L775.5 664.6 L772.2 664.9 L769.1 665.1 L766.1 665.5 L763.1 666.2 L760.0 667.2 L756.6 668.5 L752.9 669.9 L748.7 671.1 L744.3 672.0 L739.7 672.2 L735.3 671.7 L731.3 670.3 L728.1 668.2 L725.8 665.3 L724.5 662.1 L724.0 658.7 L724.2 655.3 L724.7 652.2 L725.3 649.3 L725.8 646.8 L725.9 644.5 L725.7 642.2 L725.3 640.0 L724.8 637.7 L724.5 635.4 L724.4 632.9 L724.9 630.5 L725.7 628.2 L727.0 625.9 L728.6 623.7 L730.4 621.6 L732.3 619.5 L734.3 617.3 L736.4 615.0 L738.7 612.7 L741.3 610.4 L744.4 608.2 L747.9 606.5 L751.8 605.4 L755.9 605.0 L760.0 605.5 L763.9 606.7 L767.5 608.6 L770.5 610.9 L773.1 613.3 L775.3 615.7 L777.3 617.8 L779.4 619.4 L781.8 620.7 L784.6 621.7 L787.9 622.7 L791.4 623.7 L795.0 625.1 L798.3 626.8 L801.1 628.9 L803.1 631.4 L804.3 634.2 L804.5 637.1 L803.9 640.0Z"/><path d="M852.0 640.0 L849.9 645.8 L847.3 651.4 L844.5 656.8 L841.6 662.0 L838.5 667.1 L835.1 672.1 L831.0 676.8 L826.2 681.1 L820.4 684.8 L813.9 687.6 L806.8 689.6 L799.5 690.7 L792.3 691.4 L785.5 691.8 L779.0 692.5 L772.8 693.7 L766.6 695.7 L760.0 698.4 L752.7 701.6 L744.6 704.9 L735.5 707.6 L725.9 709.4 L716.2 709.6 L707.0 708.0 L699.0 704.6 L692.6 699.5 L688.1 693.2 L685.5 686.3 L684.6 679.1 L684.7 672.2 L685.3 665.8 L685.9 660.0 L686.2 654.7 L685.9 649.7 L685.1 644.9 L684.2 640.0 L683.5 635.0 L683.4 630.0 L684.1 624.9 L685.7 620.0 L688.1 615.2 L691.1 610.6 L694.5 606.0 L698.0 601.5 L701.6 596.7 L705.3 591.7 L709.3 586.4 L713.9 580.9 L719.5 575.6 L726.1 571.0 L733.7 567.4 L742.2 565.4 L751.2 565.1 L760.0 566.6 L768.3 569.8 L775.7 574.2 L782.0 579.2 L787.4 584.3 L792.1 589.0 L796.7 592.9 L801.6 596.0 L807.2 598.3 L813.7 600.2 L820.8 602.2 L828.4 604.5 L835.7 607.6 L842.3 611.6 L847.6 616.4 L851.2 621.9 L853.0 627.9 L853.1 634.0 L852.0 640.0Z"/><path d="M898.4 640.0 L896.1 648.8 L893.2 657.4 L890.1 665.8 L886.6 674.1 L882.5 682.3 L877.3 690.2 L870.8 697.5 L862.7 703.8 L853.0 708.9 L842.2 712.6 L830.8 714.9 L819.3 716.1 L808.3 716.8 L798.1 717.5 L788.6 719.0 L779.4 721.5 L770.1 725.4 L760.0 730.4 L748.7 736.0 L735.9 741.3 L721.8 745.5 L707.1 747.7 L692.4 747.3 L678.9 744.1 L667.2 738.1 L658.1 729.9 L651.8 720.1 L648.1 709.6 L646.4 698.9 L645.9 688.8 L645.9 679.4 L645.7 670.8 L645.1 662.8 L643.9 655.2 L642.6 647.6 L641.5 640.0 L641.3 632.3 L642.2 624.6 L644.4 617.1 L647.9 609.8 L652.2 602.8 L657.0 595.9 L661.8 589.1 L666.5 581.9 L671.1 574.1 L675.9 565.8 L681.5 556.9 L688.3 548.0 L696.8 539.6 L707.2 532.5 L719.3 527.5 L732.6 525.0 L746.5 525.5 L760.0 528.7 L772.5 534.2 L783.5 541.2 L793.0 548.8 L801.2 556.2 L808.7 562.6 L816.2 567.9 L824.4 571.9 L833.7 575.0 L844.1 577.7 L855.2 580.8 L866.5 584.7 L877.1 589.9 L886.2 596.4 L893.2 604.1 L897.7 612.7 L899.8 621.7 L899.9 630.9 L898.4 640.0Z"/><path d="M943.9 640.0 L942.1 651.8 L939.9 663.5 L937.1 675.2 L933.5 686.8 L928.3 698.1 L921.1 708.9 L911.5 718.6 L899.4 726.6 L885.2 732.8 L869.7 736.8 L853.7 739.1 L838.1 740.2 L823.6 741.0 L810.3 742.4 L798.0 745.1 L786.1 749.7 L773.7 756.1 L760.0 763.8 L744.4 771.9 L726.9 779.1 L707.8 784.4 L688.0 786.5 L668.8 784.9 L651.3 779.5 L636.5 770.7 L625.0 759.2 L616.9 746.0 L611.8 732.1 L608.8 718.4 L607.0 705.4 L605.6 693.3 L603.9 682.1 L602.0 671.4 L600.0 660.9 L598.4 650.5 L597.9 640.0 L599.0 629.6 L601.8 619.3 L606.3 609.5 L611.9 600.1 L618.1 591.0 L624.3 582.0 L630.0 572.6 L635.1 562.4 L640.1 551.2 L645.6 539.0 L652.5 526.3 L661.6 513.7 L673.3 502.3 L687.8 493.1 L704.7 487.2 L723.1 485.0 L741.9 486.8 L760.0 492.1 L776.5 500.1 L791.0 509.6 L803.6 519.4 L814.8 528.5 L825.4 536.1 L836.3 542.1 L848.2 546.7 L861.5 550.4 L875.9 554.2 L890.8 558.7 L905.4 564.6 L918.5 572.2 L929.3 581.5 L937.3 592.2 L942.3 603.8 L944.7 615.9 L945.0 628.0 L943.9 640.0Z"/><path d="M989.3 640.0 L989.0 654.8 L988.1 669.8 L986.2 684.9 L982.4 700.0 L975.9 714.6 L966.0 728.1 L952.5 739.8 L935.7 749.2 L916.4 755.8 L895.8 759.9 L875.3 762.0 L855.9 763.0 L838.2 764.3 L822.3 766.8 L807.6 771.6 L793.0 778.8 L777.5 788.2 L760.0 798.8 L740.0 809.3 L717.6 818.1 L693.5 823.7 L669.0 825.1 L645.6 821.7 L624.6 813.8 L607.0 801.9 L593.2 787.2 L583.2 771.0 L576.2 754.2 L571.2 737.9 L567.3 722.4 L563.7 707.8 L560.2 693.9 L556.8 680.3 L554.3 666.9 L553.2 653.4 L554.1 640.0 L557.4 626.9 L563.0 614.3 L570.1 602.3 L578.0 590.9 L585.8 579.8 L592.7 568.5 L598.5 556.2 L603.3 542.6 L608.2 527.5 L614.1 511.2 L622.3 494.3 L633.9 478.2 L649.3 464.1 L668.3 453.4 L690.3 447.2 L713.8 446.0 L737.5 449.5 L760.0 457.1 L780.4 467.5 L798.3 479.1 L814.1 490.5 L828.5 500.7 L842.5 508.9 L857.3 515.2 L873.2 520.2 L890.6 524.7 L908.8 529.7 L927.1 536.1 L944.2 544.5 L959.0 554.9 L970.9 567.2 L979.4 580.9 L984.8 595.4 L987.8 610.3 L989.0 625.2 L989.3 640.0Z"/></svg>
+    <div class="heroi-in">
+      <div class="heroi-texto">
+        <p class="sobretitulo"><span>Code Fauna</span><span>Nº 11</span><span data-pt="Estatística" data-en="Statistics">Estatística</span></p>
+        <h1 id="titulo"><span class="marca">Finch<em>.stat</em></span> <span class="h1-busca" data-pt="Curso de estatística grátis, do zero" data-en="A free statistics course, from zero">Curso de estatística grátis, do zero</span></h1>
+        <p class="lema" lang="en">Observe. Question. Infer.</p>
+        <p class="lead" data-pt="Na Reserva Avelã, cada investigação começa com uma pergunta e termina numa conclusão que você precisa justificar. Ao lado do tentilhão Finch, você aprende estatística do zero: enxergar a variação, simular o acaso, medir a incerteza e decidir com evidência. Sem programar e sem decorar fórmulas soltas." data-en="At Avelã Reserve, every investigation starts with a question and ends with a conclusion you have to justify. Alongside Finch the finch, you learn statistics from zero: see variation, simulate chance, measure uncertainty and decide with evidence. No coding, no memorizing loose formulas.">Na Reserva Avelã, cada investigação começa com uma pergunta e termina numa conclusão que você precisa justificar. Ao lado do tentilhão Finch, você aprende estatística do zero: enxergar a variação, simular o acaso, medir a incerteza e decidir com evidência. Sem programar e sem decorar fórmulas soltas.</p>
+        <div class="heroi-acoes">
+          <a class="cta" href="../"><span data-pt="Jogar os mundos 01 a 04" data-en="Play worlds 01 to 04">Jogar os mundos 01 a 04</span> <span aria-hidden="true">→</span></a>
+          <a class="cta fantasma" href="#ementa"><span data-pt="Ver a ementa" data-en="See the syllabus">Ver a ementa</span> <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="selo"><span class="ponto" aria-hidden="true"></span><span data-pt="Mundos 01 a 04 jogáveis · gratuito, open source, em português e inglês" data-en="Worlds 01 to 04 playable · free, open source, in Portuguese and English">Mundos 01 a 04 jogáveis · gratuito, open source, em português e inglês</span></p>
+      </div>
+      <figure class="heroi-arte">
+        <svg class="prancha" viewBox="0 0 520 440" role="img" aria-labelledby="prancha-tit">
+          <title id="prancha-tit" data-pt="Prancha de campo: o tentilhão Finch pousado num ramo de aveleira, com anotações e um pequeno gráfico de dispersão" data-en="Field plate: Finch the finch perched on a hazel branch, with notes and a small scatter plot">Prancha de campo: o tentilhão Finch pousado num ramo de aveleira, com anotações e um pequeno gráfico de dispersão</title>
+          <g class="mini" transform="translate(362 34)">
+            <rect x="-10" y="-14" width="134" height="112" rx="4" class="mini-papel"/>
+            <path class="eixo" d="M8 4v80h106"/>
+            <path class="tend" d="M14 72L104 24"/>
+            <circle class="pt" cx="18" cy="70" r="3.2"/><circle class="pt" cx="30" cy="62" r="3.2"/><circle class="pt" cx="40" cy="58" r="3.2"/><circle class="pt" cx="48" cy="50" r="3.2"/><circle class="pt" cx="58" cy="46" r="3.2"/><circle class="pt" cx="66" cy="40" r="3.2"/><circle class="pt" cx="76" cy="36" r="3.2"/><circle class="pt" cx="86" cy="28" r="3.2"/><circle class="pt" cx="96" cy="26" r="3.2"/>
+            <text x="61" y="100" text-anchor="middle" class="rot" data-pt="asa (mm)" data-en="wing (mm)">asa (mm)</text>
+            <text x="-2" y="44" text-anchor="middle" class="rot" transform="rotate(-90 -2 44)" data-pt="bico (mm)" data-en="beak (mm)">bico (mm)</text>
+          </g>
+          <g class="ramo">
+            <path class="galho" d="M24 334C150 314 300 320 504 300"/>
+            <path class="galho fino" d="M372 314C402 284 436 270 474 262"/>
+            <g class="folha f1" transform="translate(92 326) rotate(-168)"><path d="M0 0C14-20 46-28 76-8C62 14 26 22 0 0Z"/><path class="nerv" d="M2 0L74-8M22-4l10-9M38-6l11-9M52-7l9-7M22-4l9 7M38-6l9 8M52-7l8 6"/></g>
+            <g class="folha f2" transform="translate(436 272) rotate(-26)"><path d="M0 0C14-20 46-28 76-8C62 14 26 22 0 0Z"/><path class="nerv" d="M2 0L74-8M22-4l10-9M38-6l11-9M52-7l9-7M22-4l9 7M38-6l9 8M52-7l8 6"/></g>
+            <g class="folha f3" transform="translate(470 302) rotate(18)"><path d="M0 0C14-20 46-28 76-8C62 14 26 22 0 0Z"/><path class="nerv" d="M2 0L74-8M22-4l10-9M38-6l11-9M52-7l9-7M22-4l9 7M38-6l9 8M52-7l8 6"/></g>
+            <g class="avela"><path d="M408 304c-10 2-16 12-12 22 4 9 16 10 22 3 6-8 2-22-10-25z"/><path class="casca" d="M398 306c4-8 16-10 22-4-4 6-14 9-22 4z"/></g>
+          </g>
+          <g class="ave">
+            <path class="cauda" d="M296 256L394 318L388 332L374 328L382 342L366 341L288 284Z"/>
+            <path class="pernas" d="M214 286l-7 30M238 290l-2 28M199 318c3-3 8-3 12 0M228 320c3-3 8-3 12 0"/>
+            <path class="corpo" d="M128 150C126 116 150 92 184 90C214 88 236 104 250 124C276 156 300 196 314 238C320 258 318 276 300 286C276 300 236 300 204 288C166 274 140 246 132 210C129 192 128 170 128 150Z"/>
+            <path class="peito" d="M131 166C134 214 158 258 206 284C238 296 266 296 286 288C252 270 222 236 204 196C190 166 168 150 131 152Z"/>
+            <path class="hachura" d="M150 196q8 6 16 6M160 218q9 7 19 8M176 240q10 7 21 8M196 260q10 5 22 6M150 176q6 4 12 4M214 276q9 4 18 4"/>
+            <path class="asa" d="M194 168C232 154 278 176 302 214C320 244 324 270 314 286C286 272 252 248 228 224C210 206 196 188 194 168Z"/>
+            <path class="barra" d="M212 186C240 182 268 198 284 222"/>
+            <path class="barra fina" d="M236 216C256 222 274 238 292 258"/>
+            <path class="penas" d="M262 236l40 36M250 246l46 34M276 226l32 32"/>
+            <g class="cabeca">
+              <path class="bone" d="M134 134C138 104 162 89 188 89C214 89 236 104 249 125C226 120 200 124 178 132C160 139 146 141 134 134Z"/>
+              <ellipse class="face" cx="160" cy="152" rx="24" ry="16"/>
+              <path class="bico" d="M133 133L95 146L133 159Z"/>
+              <path class="bico-l" d="M132 146H100"/>
+              <g class="olho"><circle cx="151" cy="132" r="7.5"/><circle class="brilho" cx="153.6" cy="129.4" r="2.2"/></g>
+            </g>
+          </g>
+          <g class="notas">
+            <path class="guia" d="M95 146L58 104H22"/>
+            <text x="22" y="96" class="rot" data-pt="bico cônico" data-en="conical beak">bico cônico</text>
+            <path class="guia" d="M196 90L176 40H150"/>
+            <text x="150" y="32" class="rot" data-pt="barrete cinza-azulado" data-en="blue-grey cap">barrete cinza-azulado</text>
+            <path class="cota" d="M95 376H394M95 368v16M394 368v16"/>
+            <text x="244" y="398" text-anchor="middle" class="rot" data-pt="comprimento ≈ 14,5 cm" data-en="length ≈ 14.5 cm">comprimento ≈ 14,5 cm</text>
+            <text x="24" y="430" class="legenda" data-pt="Fig. 1 · Finch, pesquisador da Reserva Avelã" data-en="Fig. 1 · Finch, researcher at Avelã Reserve">Fig. 1 · Finch, pesquisador da Reserva Avelã</text>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="faixa-numeros" aria-label="O jogo em números" data-pt-aria-label="O jogo em números" data-en-aria-label="The game in numbers">
+    <ul>
+      <li class="revela"><strong>16</strong><span data-pt="mundos" data-en="worlds">mundos</span></li>
+      <li class="revela"><strong>4</strong><span data-pt="atos" data-en="acts">atos</span></li>
+      <li class="revela"><strong>6</strong><span data-pt="etapas por investigação" data-en="steps per investigation">etapas por investigação</span></li>
+      <li class="revela"><strong>0</strong><span data-pt="linhas de código exigidas" data-en="lines of code required">linhas de código exigidas</span></li>
+      <li class="revela"><strong>R$ 0</strong><span data-pt="para sempre" data-en="forever">para sempre</span></li>
+    </ul>
+  </section>
+
+  <section class="bancada" id="bancada" aria-labelledby="bancada-tit">
+    <div class="wrap">
+      <div class="bancada-cab">
+        <p class="rotulo" data-pt="Bancada de amostragem · Mundo 09" data-en="Sampling bench · World 09">Bancada de amostragem · Mundo 09</p>
+        <h2 id="bancada-tit" data-pt="O intervalo que se move" data-en="The moving interval">O intervalo que se move</h2>
+        <p data-pt="A média verdadeira da população é 50. A cada amostra, calculamos um intervalo de confiança de 95%. Alguns acertam o 50, outros não. O que fica perto de 95% não é a chance de um intervalo específico acertar: é a proporção de acertos quando a coleta se repete muitas vezes." data-en="The true population mean is 50. For each sample, we compute a 95% confidence interval. Some contain 50, some do not. What stays close to 95% is not the chance that one specific interval is right: it is the share of hits when the sampling is repeated many times.">A média verdadeira da população é 50. A cada amostra, calculamos um intervalo de confiança de 95%. Alguns acertam o 50, outros não. O que fica perto de 95% não é a chance de um intervalo específico acertar: é a proporção de acertos quando a coleta se repete muitas vezes.</p>
+      </div>
+      <div class="bancada-corpo">
+        <div class="painel">
+          <div class="grafico-cab">
+            <p class="grafico-tit" id="grafico-tit" data-pt="Últimos 20 intervalos de 95% para a média (unidades)" data-en="Last 20 95% intervals for the mean (units)">Últimos 20 intervalos de 95% para a média (unidades)</p>
+            <ul class="legenda-graf">
+              <li><span class="chave acerta" aria-hidden="true"></span><span data-pt="contém 50 (traço contínuo, ✓)" data-en="contains 50 (solid line, ✓)">contém 50 (traço contínuo, ✓)</span></li>
+              <li><span class="chave erra" aria-hidden="true"></span><span data-pt="não contém 50 (tracejado, ✕)" data-en="misses 50 (dashed, ✕)">não contém 50 (tracejado, ✕)</span></li>
+            </ul>
+          </div>
+          <svg id="grafico" class="grafico" viewBox="0 0 720 420" role="img" aria-labelledby="grafico-tit" aria-describedby="placar"></svg>
+        </div>
+        <div class="controles">
+          <fieldset class="tamanho">
+            <legend data-pt="Tamanho de cada amostra (n)" data-en="Size of each sample (n)">Tamanho de cada amostra (n)</legend>
+            <label><input type="radio" name="n" value="10"> <span>10</span></label>
+            <label><input type="radio" name="n" value="25" checked> <span>25</span></label>
+            <label><input type="radio" name="n" value="100"> <span>100</span></label>
+          </fieldset>
+          <p class="formula"><span data-pt="erro padrão = 10 ÷ √n =" data-en="standard error = 10 ÷ √n =">erro padrão = 10 ÷ √n =</span> <output id="ep">2</output></p>
+          <div class="botoes">
+            <button type="button" class="b" id="b-uma" data-pt="Coletar uma amostra" data-en="Draw one sample">Coletar uma amostra</button>
+            <button type="button" class="b" id="b-vinte" data-pt="Coletar 20" data-en="Draw 20">Coletar 20</button>
+            <button type="button" class="b fantasma" id="b-zerar" data-pt="Recomeçar" data-en="Start over">Recomeçar</button>
+          </div>
+          <div class="placar" id="placar" aria-live="polite">
+            <p><strong id="p-total">0</strong> <span data-pt="intervalos" data-en="intervals">intervalos</span></p>
+            <p><strong id="p-acertos">0</strong> <span data-pt="contêm o 50" data-en="contain 50">contêm o 50</span></p>
+            <p><strong id="p-taxa">—</strong> <span data-pt="de cobertura" data-en="coverage">de cobertura</span></p>
+          </div>
+          <p class="ultima" id="ultima" aria-live="polite"></p>
+          <p class="nota-sim" data-pt="Cenário didático simulado (população normal, média 50, desvio padrão 10), não um resultado científico real." data-en="A simulated teaching scenario (normal population, mean 50, standard deviation 10), not a real scientific result.">Cenário didático simulado (população normal, média 50, desvio padrão 10), não um resultado científico real.</p>
+        </div>
+      </div>
+      <details class="tabela-alt">
+        <summary data-pt="Ver os intervalos em tabela" data-en="See the intervals as a table">Ver os intervalos em tabela</summary>
+        <table>
+          <caption data-pt="Últimas amostras, da mais recente para a mais antiga" data-en="Latest samples, newest first">Últimas amostras, da mais recente para a mais antiga</caption>
+          <thead><tr><th scope="col" data-pt="Amostra" data-en="Sample">Amostra</th><th scope="col">n</th><th scope="col" data-pt="Média" data-en="Mean">Média</th><th scope="col" data-pt="Intervalo de 95%" data-en="95% interval">Intervalo de 95%</th><th scope="col" data-pt="Contém 50?" data-en="Contains 50?">Contém 50?</th></tr></thead>
+          <tbody id="tabela-corpo"></tbody>
+        </table>
+      </details>
+    </div>
+  </section>
+
+  <section class="ementa" id="ementa" aria-labelledby="ementa-tit">
+    <div class="wrap">
+      <div class="secao-cab">
+        <p class="rotulo" data-pt="Ementa" data-en="Syllabus">Ementa</p>
+        <h2 id="ementa-tit" data-pt="Dezesseis mundos em quatro atos" data-en="Sixteen worlds in four acts">Dezesseis mundos em quatro atos</h2>
+        <p data-pt="Do caderno de campo ao relatório final. Cada mundo termina com um desafio de transferência num contexto novo, e a revisão espaçada traz os conceitos de volta sem punir ausências. O MVP começa pelos mundos 01 a 04." data-en="From field notebook to final report. Each world ends with a transfer challenge in a new context, and spaced review brings concepts back without punishing absences. The MVP starts with worlds 01 to 04.">Do caderno de campo ao relatório final. Cada mundo termina com um desafio de transferência num contexto novo, e a revisão espaçada traz os conceitos de volta sem punir ausências. O MVP começa pelos mundos 01 a 04.</p>
+      </div>
+      <article class="ato" id="ato-1" aria-labelledby="ato-1-tit">
+        <header class="ato-cab revela">
+          <span class="ato-no" data-pt="Ato I" data-en="Act I">Ato I</span>
+          <h3 id="ato-1-tit" lang="en">Observe</h3>
+          <p class="ato-sub" data-pt="Observar · amostras e variação" data-en="Observe · samples and variation">Observar · amostras e variação</p>
+          <p class="ato-meta" data-pt="Construir alfabetização estatística, entender como cada informação foi produzida e enxergar a variação antes de calcular probabilidades." data-en="Build statistical literacy, understand how each piece of information was produced and see variation before computing probabilities.">Construir alfabetização estatística, entender como cada informação foi produzida e enxergar a variação antes de calcular probabilidades.</p>
+        </header>
+        <ol class="mundos">
+          <li class="mundo revela" data-mvp>
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g01"/></svg><span class="mundo-no">01</span><span class="mvp" data-pt="MVP" data-en="MVP">MVP</span></div>
+            <h4 lang="en">Field Notes</h4>
+            <p class="comp" data-pt="Pergunta estatística; população, unidade, variáveis quantitativas e qualitativas; escalas e dados ausentes." data-en="Statistical questions; population, unit, quantitative and qualitative variables; scales and missing data.">Pergunta estatística; população, unidade, variáveis quantitativas e qualitativas; escalas e dados ausentes.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Organizar os registros de três habitats e declarar a população-alvo." data-en="Organize the records of three habitats and state the target population.">Organizar os registros de três habitats e declarar a população-alvo.</span></p>
+          </li>
+          <li class="mundo revela" data-mvp>
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g02"/></svg><span class="mundo-no">02</span><span class="mvp" data-pt="MVP" data-en="MVP">MVP</span></div>
+            <h4 lang="en">Survey</h4>
+            <p class="comp" data-pt="Censo, amostra aleatória simples, estratificação, conveniência, não resposta, viés de seleção e de medição." data-en="Census, simple random sample, stratification, convenience, non-response, selection and measurement bias.">Censo, amostra aleatória simples, estratificação, conveniência, não resposta, viés de seleção e de medição.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Planejar um levantamento que represente os habitats sem confundir quantidade com representatividade." data-en="Plan a survey that represents the habitats without confusing quantity with representativeness.">Planejar um levantamento que represente os habitats sem confundir quantidade com representatividade.</span></p>
+          </li>
+          <li class="mundo revela" data-mvp>
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g03"/></svg><span class="mundo-no">03</span><span class="mvp" data-pt="MVP" data-en="MVP">MVP</span></div>
+            <h4 lang="en">Shape</h4>
+            <p class="comp" data-pt="Média, mediana, moda, quantis, amplitude, variância, desvio padrão, IQR, histogramas e boxplots." data-en="Mean, median, mode, quantiles, range, variance, standard deviation, IQR, histograms and boxplots.">Média, mediana, moda, quantis, amplitude, variância, desvio padrão, IQR, histogramas e boxplots.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Comparar a distribuição de duas estações, justificando a medida de centro e de dispersão." data-en="Compare the distribution of two seasons, justifying the measure of center and spread.">Comparar a distribuição de duas estações, justificando a medida de centro e de dispersão.</span></p>
+          </li>
+          <li class="mundo revela" data-mvp>
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g04"/></svg><span class="mundo-no">04</span><span class="mvp" data-pt="MVP" data-en="MVP">MVP</span></div>
+            <h4 lang="en">Relations</h4>
+            <p class="comp" data-pt="Tabelas de contingência, frequências condicionais, dispersão, correlação de Pearson e Spearman, outliers e confundimento." data-en="Contingency tables, conditional frequencies, scatter plots, Pearson and Spearman correlation, outliers and confounding.">Tabelas de contingência, frequências condicionais, dispersão, correlação de Pearson e Spearman, outliers e confundimento.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Investigar a associação entre chuva e observações, sem afirmar causalidade." data-en="Investigate the association between rain and sightings without claiming causation.">Investigar a associação entre chuva e observações, sem afirmar causalidade.</span></p>
+          </li>
+        </ol>
+        <div class="ato-pe revela">
+          <div class="checkpoint"><p class="mini-tit" data-pt="Checkpoint do ato" data-en="Act checkpoint">Checkpoint do ato</p><p data-pt="O conselho recebe dois relatórios com médias parecidas, mas dispersões e coberturas de amostragem diferentes. Você escolhe os gráficos, explica as diferenças e decide se a comparação se sustenta. Não basta acertar um número: é preciso apontar pelo menos uma limitação relevante." data-en="The council receives two reports with similar means but different spreads and sampling coverage. You choose the charts, explain the differences and decide whether the comparison holds up. Getting a number right is not enough: you must point out at least one relevant limitation.">O conselho recebe dois relatórios com médias parecidas, mas dispersões e coberturas de amostragem diferentes. Você escolhe os gráficos, explica as diferenças e decide se a comparação se sustenta. Não basta acertar um número: é preciso apontar pelo menos uma limitação relevante.</p></div>
+          <div class="mitos"><p class="mini-tit" data-pt="Equívocos que o ato desmonta" data-en="Misconceptions this act takes apart">Equívocos que o ato desmonta</p><ul><li><span data-pt="Amostra grande não é, por si só, representativa." data-en="A large sample is not representative by itself.">Amostra grande não é, por si só, representativa.</span></li><li><span data-pt="A média não descreve a distribuição inteira." data-en="The mean does not describe the whole distribution.">A média não descreve a distribuição inteira.</span></li><li><span data-pt="Sem correlação linear não quer dizer sem relação." data-en="No linear correlation does not mean no relationship.">Sem correlação linear não quer dizer sem relação.</span></li><li><span data-pt="Dado ausente não é zero." data-en="Missing data is not zero.">Dado ausente não é zero.</span></li></ul></div>
+        </div>
+      </article>
+      <article class="ato" id="ato-2" aria-labelledby="ato-2-tit">
+        <header class="ato-cab revela">
+          <span class="ato-no" data-pt="Ato II" data-en="Act II">Ato II</span>
+          <h3 id="ato-2-tit" lang="en">Experiment</h3>
+          <p class="ato-sub" data-pt="Experimentar · probabilidade e simulação" data-en="Experiment · probability and simulation">Experimentar · probabilidade e simulação</p>
+          <p class="ato-meta" data-pt="Reconhecer o acaso, construir modelos de probabilidade e entender como uma estatística muda de amostra para amostra." data-en="Recognize randomness, build probability models and understand how a statistic changes from sample to sample.">Reconhecer o acaso, construir modelos de probabilidade e entender como uma estatística muda de amostra para amostra.</p>
+        </header>
+        <ol class="mundos">
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g05"/></svg><span class="mundo-no">05</span></div>
+            <h4 lang="en">Chance</h4>
+            <p class="comp" data-pt="Espaço amostral, eventos, união e interseção, complemento, probabilidade condicional, independência e árvore de probabilidades." data-en="Sample space, events, union and intersection, complement, conditional probability, independence and probability trees.">Espaço amostral, eventos, união e interseção, complemento, probabilidade condicional, independência e árvore de probabilidades.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Avaliar as chances de detecção em condições diferentes e distinguir independência de exclusão mútua." data-en="Assess detection chances under different conditions and tell independence from mutual exclusivity.">Avaliar as chances de detecção em condições diferentes e distinguir independência de exclusão mútua.</span></p>
+          </li>
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g06"/></svg><span class="mundo-no">06</span></div>
+            <h4 lang="en">Models</h4>
+            <p class="comp" data-pt="Variáveis aleatórias, esperança e variância; Bernoulli, binomial, Poisson, normal e uniforme; quando cada uma se aplica." data-en="Random variables, expectation and variance; Bernoulli, binomial, Poisson, normal and uniform; when each one applies.">Variáveis aleatórias, esperança e variância; Bernoulli, binomial, Poisson, normal e uniforme; quando cada uma se aplica.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Escolher uma distribuição para contagens ou medições e justificar suas hipóteses." data-en="Choose a distribution for counts or measurements and justify its assumptions.">Escolher uma distribuição para contagens ou medições e justificar suas hipóteses.</span></p>
+          </li>
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g07"/></svg><span class="mundo-no">07</span></div>
+            <h4 lang="en">Repetition</h4>
+            <p class="comp" data-pt="Simulação de Monte Carlo, frequência relativa, lei dos grandes números e a diferença entre processo e observação." data-en="Monte Carlo simulation, relative frequency, the law of large numbers and the difference between process and observation.">Simulação de Monte Carlo, frequência relativa, lei dos grandes números e a diferença entre processo e observação.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Repetir um levantamento virtual e comparar as frequências com as probabilidades esperadas." data-en="Repeat a virtual survey and compare the frequencies with the expected probabilities.">Repetir um levantamento virtual e comparar as frequências com as probabilidades esperadas.</span></p>
+          </li>
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g08"/></svg><span class="mundo-no">08</span></div>
+            <h4 lang="en">Sampling Lab</h4>
+            <p class="comp" data-pt="Distribuições amostrais, erro padrão, teorema central do limite e efeitos do tamanho da amostra." data-en="Sampling distributions, standard error, the central limit theorem and the effects of sample size.">Distribuições amostrais, erro padrão, teorema central do limite e efeitos do tamanho da amostra.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Comparar médias de amostras de tamanhos diferentes e interpretar sua variabilidade." data-en="Compare means of samples of different sizes and interpret their variability.">Comparar médias de amostras de tamanhos diferentes e interpretar sua variabilidade.</span></p>
+          </li>
+        </ol>
+        <div class="ato-pe revela">
+          <div class="checkpoint"><p class="mini-tit" data-pt="Checkpoint do ato" data-en="Act checkpoint">Checkpoint do ato</p><p data-pt="Você observa uma população assimétrica, coleta muitas amostras independentes e compara as distribuições das médias. Precisa prever que o erro padrão tende a diminuir com o tamanho da amostra e reconhecer que os dados originais não se tornam normais." data-en="You observe a skewed population, collect many independent samples and compare the distributions of the means. You must predict that the standard error tends to shrink with sample size and recognize that the original data do not become normal.">Você observa uma população assimétrica, coleta muitas amostras independentes e compara as distribuições das médias. Precisa prever que o erro padrão tende a diminuir com o tamanho da amostra e reconhecer que os dados originais não se tornam normais.</p></div>
+          <div class="mitos"><p class="mini-tit" data-pt="Equívocos que o ato desmonta" data-en="Misconceptions this act takes apart">Equívocos que o ato desmonta</p><ul><li><span data-pt="Uma sequência de resultados não deixa o próximo evento “devido”." data-en="A streak of outcomes does not make the next event “due”.">Uma sequência de resultados não deixa o próximo evento “devido”.</span></li><li><span data-pt="A lei dos grandes números não garante um resultado exato numa amostra finita." data-en="The law of large numbers does not guarantee an exact result in a finite sample.">A lei dos grandes números não garante um resultado exato numa amostra finita.</span></li><li><span data-pt="O TCL tem condições e não diz que os dados brutos ficam normais." data-en="The CLT has conditions and does not say raw data become normal.">O TCL tem condições e não diz que os dados brutos ficam normais.</span></li></ul></div>
+        </div>
+      </article>
+      <article class="ato" id="ato-3" aria-labelledby="ato-3-tit">
+        <header class="ato-cab revela">
+          <span class="ato-no" data-pt="Ato III" data-en="Act III">Ato III</span>
+          <h3 id="ato-3-tit" lang="en">Infer</h3>
+          <p class="ato-sub" data-pt="Inferir · evidência e incerteza" data-en="Infer · evidence and uncertainty">Inferir · evidência e incerteza</p>
+          <p class="ato-meta" data-pt="Estimar parâmetros, medir a incerteza e avaliar hipóteses com critérios definidos antes de olhar os resultados." data-en="Estimate parameters, measure uncertainty and evaluate hypotheses with criteria set before looking at the results.">Estimar parâmetros, medir a incerteza e avaliar hipóteses com critérios definidos antes de olhar os resultados.</p>
+        </header>
+        <ol class="mundos">
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g09"/></svg><span class="mundo-no">09</span></div>
+            <h4 lang="en">Estimate</h4>
+            <p class="comp" data-pt="Estimativas pontuais, viés, erro padrão, intervalos de confiança para médias e proporções; t de Student e suas condições." data-en="Point estimates, bias, standard error, confidence intervals for means and proportions; Student&#x27;s t and its conditions.">Estimativas pontuais, viés, erro padrão, intervalos de confiança para médias e proporções; t de Student e suas condições.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Construir e interpretar um intervalo de confiança e comparar a precisão de planos amostrais." data-en="Build and interpret a confidence interval and compare the precision of sampling plans.">Construir e interpretar um intervalo de confiança e comparar a precisão de planos amostrais.</span></p>
+          </li>
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g10"/></svg><span class="mundo-no">10</span></div>
+            <h4 lang="en">Resample</h4>
+            <p class="comp" data-pt="Bootstrap, distribuições de reamostragem, testes por permutação, intercambiabilidade e limites em amostras dependentes." data-en="Bootstrap, resampling distributions, permutation tests, exchangeability and limits with dependent samples.">Bootstrap, distribuições de reamostragem, testes por permutação, intercambiabilidade e limites em amostras dependentes.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Reamostrar registros para estimar a incerteza e justificar a unidade de reamostragem." data-en="Resample records to estimate uncertainty and justify the resampling unit.">Reamostrar registros para estimar a incerteza e justificar a unidade de reamostragem.</span></p>
+          </li>
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g11"/></svg><span class="mundo-no">11</span></div>
+            <h4 lang="en">Hypotheses</h4>
+            <p class="comp" data-pt="Hipóteses nula e alternativa, estatística de teste, p-valor, significância, erros tipo I e II, poder e tamanho de efeito." data-en="Null and alternative hypotheses, test statistic, p-value, significance, type I and II errors, power and effect size.">Hipóteses nula e alternativa, estatística de teste, p-valor, significância, erros tipo I e II, poder e tamanho de efeito.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Avaliar a evidência sem confundir o p-valor com a probabilidade de a hipótese nula ser verdadeira." data-en="Weigh the evidence without mistaking the p-value for the probability that the null hypothesis is true.">Avaliar a evidência sem confundir o p-valor com a probabilidade de a hipótese nula ser verdadeira.</span></p>
+          </li>
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g12"/></svg><span class="mundo-no">12</span></div>
+            <h4 lang="en">Compare</h4>
+            <p class="comp" data-pt="Comparação de médias e proporções; testes t pareado e independente, qui-quadrado, ANOVA, comparações múltiplas e alternativas não paramétricas." data-en="Comparing means and proportions; paired and independent t-tests, chi-square, ANOVA, multiple comparisons and non-parametric alternatives.">Comparação de médias e proporções; testes t pareado e independente, qui-quadrado, ANOVA, comparações múltiplas e alternativas não paramétricas.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Escolher o teste conforme o desenho, o tipo de dado, a dependência e as hipóteses." data-en="Choose the test according to the design, data type, dependence and assumptions.">Escolher o teste conforme o desenho, o tipo de dado, a dependência e as hipóteses.</span></p>
+          </li>
+        </ol>
+        <div class="ato-pe revela">
+          <div class="checkpoint"><p class="mini-tit" data-pt="Checkpoint do ato" data-en="Act checkpoint">Checkpoint do ato</p><p data-pt="O conselho recebe estudos com tamanhos de amostra diferentes e resultados que parecem contraditórios. Você interpreta efeitos, intervalos, significância e qualidade do desenho, e propõe uma nova coleta quando for preciso." data-en="The council receives studies with different sample sizes and seemingly contradictory results. You interpret effects, intervals, significance and design quality, and propose new data collection when needed.">O conselho recebe estudos com tamanhos de amostra diferentes e resultados que parecem contraditórios. Você interpreta efeitos, intervalos, significância e qualidade do desenho, e propõe uma nova coleta quando for preciso.</p></div>
+          <div class="mitos"><p class="mini-tit" data-pt="Equívocos que o ato desmonta" data-en="Misconceptions this act takes apart">Equívocos que o ato desmonta</p><ul><li><span data-pt="Um intervalo de 95% não dá 95% de probabilidade de o parâmetro fixo estar no intervalo observado." data-en="A 95% interval does not give a 95% probability that the fixed parameter lies in the observed interval.">Um intervalo de 95% não dá 95% de probabilidade de o parâmetro fixo estar no intervalo observado.</span></li><li><span data-pt="Não rejeitar H0 não prova igualdade." data-en="Failing to reject H0 does not prove equality.">Não rejeitar H0 não prova igualdade.</span></li><li><span data-pt="Significância estatística não é importância prática." data-en="Statistical significance is not practical importance.">Significância estatística não é importância prática.</span></li></ul></div>
+        </div>
+      </article>
+      <article class="ato" id="ato-4" aria-labelledby="ato-4-tit">
+        <header class="ato-cab revela">
+          <span class="ato-no" data-pt="Ato IV" data-en="Act IV">Ato IV</span>
+          <h3 id="ato-4-tit" lang="en">Advise</h3>
+          <p class="ato-sub" data-pt="Aconselhar · modelos e decisão" data-en="Advise · models and decisions">Aconselhar · modelos e decisão</p>
+          <p class="ato-meta" data-pt="Juntar modelos, desenho de pesquisa e comunicação. Você deixa de ser só investigador e passa a assinar uma recomendação que pode ser auditada." data-en="Bring together models, research design and communication. You stop being just an investigator and sign a recommendation that can be audited.">Juntar modelos, desenho de pesquisa e comunicação. Você deixa de ser só investigador e passa a assinar uma recomendação que pode ser auditada.</p>
+        </header>
+        <ol class="mundos">
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g13"/></svg><span class="mundo-no">13</span></div>
+            <h4 lang="en">Regression</h4>
+            <p class="comp" data-pt="Regressão linear simples e múltipla, coeficientes, resíduos, R², intervalos de confiança e de predição, multicolinearidade e introdução à regressão logística." data-en="Simple and multiple linear regression, coefficients, residuals, R², confidence and prediction intervals, multicollinearity and an introduction to logistic regression.">Regressão linear simples e múltipla, coeficientes, resíduos, R², intervalos de confiança e de predição, multicolinearidade e introdução à regressão logística.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Explicar uma associação ajustada, diagnosticar os resíduos e evitar extrapolar sem evidência." data-en="Explain an adjusted association, diagnose the residuals and avoid extrapolating without evidence.">Explicar uma associação ajustada, diagnosticar os resíduos e evitar extrapolar sem evidência.</span></p>
+          </li>
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g14"/></svg><span class="mundo-no">14</span></div>
+            <h4 lang="en">Experiment Design</h4>
+            <p class="comp" data-pt="Randomização, controle, bloqueio, replicação, fatorial introdutório, causalidade, confundimento e poder amostral." data-en="Randomization, control, blocking, replication, introductory factorial designs, causation, confounding and statistical power.">Randomização, controle, bloqueio, replicação, fatorial introdutório, causalidade, confundimento e poder amostral.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Planejar uma intervenção controlada e distinguir unidades experimentais de medições repetidas." data-en="Plan a controlled intervention and tell experimental units from repeated measurements.">Planejar uma intervenção controlada e distinguir unidades experimentais de medições repetidas.</span></p>
+          </li>
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g15"/></svg><span class="mundo-no">15</span></div>
+            <h4 lang="en">Bayes</h4>
+            <p class="comp" data-pt="Probabilidade condicional, teorema de Bayes, prior, verossimilhança, posterior e intervalos de credibilidade; sensibilidade ao prior." data-en="Conditional probability, Bayes&#x27; theorem, prior, likelihood, posterior and credible intervals; sensitivity to the prior.">Probabilidade condicional, teorema de Bayes, prior, verossimilhança, posterior e intervalos de credibilidade; sensibilidade ao prior.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Atualizar uma estimativa com novas observações, comparando pressupostos iniciais." data-en="Update an estimate with new observations, comparing initial assumptions.">Atualizar uma estimativa com novas observações, comparando pressupostos iniciais.</span></p>
+          </li>
+          <li class="mundo revela">
+            <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="../img/glifos.svg#g16"/></svg><span class="mundo-no">16</span></div>
+            <h4 lang="en">Evidence</h4>
+            <p class="comp" data-pt="Síntese de evidências, dados faltantes, multiplicidade, transparência, comunicação da incerteza e relatório final." data-en="Evidence synthesis, missing data, multiplicity, transparency, communicating uncertainty and the final report.">Síntese de evidências, dados faltantes, multiplicidade, transparência, comunicação da incerteza e relatório final.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão de domínio" data-en="Mastery mission">Missão de domínio</span><span class="dom-txt" data-pt="Apresentar uma decisão justificada, com limitações, métodos e próximos passos." data-en="Present a justified decision, with limitations, methods and next steps.">Apresentar uma decisão justificada, com limitações, métodos e próximos passos.</span></p>
+          </li>
+        </ol>
+        <div class="ato-pe revela">
+          <div class="checkpoint"><p class="mini-tit" data-pt="Checkpoint do ato" data-en="Act checkpoint">Checkpoint do ato</p><p data-pt="Defender uma recomendação diante do conselho, respondendo a uma objeção sobre validade, uma sobre interpretação e uma sobre aplicabilidade. A conclusão pode recomendar ação, nova coleta ou nenhuma mudança." data-en="Defend a recommendation before the council, answering one objection about validity, one about interpretation and one about applicability. The conclusion may recommend action, more data collection or no change.">Defender uma recomendação diante do conselho, respondendo a uma objeção sobre validade, uma sobre interpretação e uma sobre aplicabilidade. A conclusão pode recomendar ação, nova coleta ou nenhuma mudança.</p></div>
+          <div class="mitos"><p class="mini-tit" data-pt="Extensões opcionais" data-en="Optional extensions">Extensões opcionais</p><p data-pt="Depois da campanha, desafios opcionais: séries temporais, autocorrelação, controle estatístico de processos, análise de sobrevivência, modelos hierárquicos e inferência causal avançada." data-en="After the campaign, optional challenges: time series, autocorrelation, statistical process control, survival analysis, hierarchical models and advanced causal inference.">Depois da campanha, desafios opcionais: séries temporais, autocorrelação, controle estatístico de processos, análise de sobrevivência, modelos hierárquicos e inferência causal avançada.</p></div>
+        </div>
+      </article>
+      <div class="aulas-abertas">
+        <h3><span data-pt="Aulas abertas dos mundos 01 a 04" data-en="Open lessons from worlds 01 to 04">Aulas abertas dos mundos 01 a 04</span></h3>
+        <p><span data-pt="Cada aula explica a ideia com exemplos e leva direto para a missão jogável." data-en="Each lesson explains the idea with examples and takes you straight to the playable mission.">Cada aula explica a ideia com exemplos e leva direto para a missão jogável.</span></p>
+        <ul>
+          <li><span class="aula-no">01</span> <a href="../aulas/tipos-de-variaveis/"><span data-pt="Tipos de variáveis em estatística" data-en="Types of variables in statistics">Tipos de variáveis em estatística</span></a></li>
+          <li><span class="aula-no">01</span> <a href="../aulas/populacao-e-amostra/"><span data-pt="População e amostra, parâmetro e estatística" data-en="Population and sample, parameter and statistic">População e amostra, parâmetro e estatística</span></a></li>
+          <li><span class="aula-no">02</span> <a href="../aulas/amostragem-e-vies/"><span data-pt="Amostra aleatória, amostra por conveniência e viés" data-en="Random sample, convenience sample and bias">Amostra aleatória, amostra por conveniência e viés</span></a></li>
+          <li><span class="aula-no">02</span> <a href="../aulas/tamanho-da-amostra-e-amostra-estratificada/"><span data-pt="Tamanho da amostra, amostra estratificada e viés de não resposta" data-en="Sample size, stratified sampling and non-response bias">Tamanho da amostra, amostra estratificada e viés de não resposta</span></a></li>
+          <li><span class="aula-no">03</span> <a href="../aulas/media-mediana-e-moda/"><span data-pt="Média, mediana e moda" data-en="Mean, median and mode">Média, mediana e moda</span></a></li>
+          <li><span class="aula-no">03</span> <a href="../aulas/desvio-padrao-quartis-e-boxplot/"><span data-pt="Desvio padrão, quartis, IQR e boxplot" data-en="Standard deviation, quartiles, IQR and boxplot">Desvio padrão, quartis, IQR e boxplot</span></a></li>
+          <li><span class="aula-no">04</span> <a href="../aulas/correlacao-e-grafico-de-dispersao/"><span data-pt="Correlação de Pearson e gráfico de dispersão" data-en="Pearson correlation and scatter plots">Correlação de Pearson e gráfico de dispersão</span></a></li>
+          <li><span class="aula-no">04</span> <a href="../aulas/correlacao-nao-e-causalidade/"><span data-pt="Correlação não é causalidade" data-en="Correlation is not causation">Correlação não é causalidade</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ciclo" id="ciclo" aria-labelledby="ciclo-tit">
+    <div class="wrap">
+      <div class="secao-cab">
+        <p class="rotulo" data-pt="Como funciona" data-en="How it works">Como funciona</p>
+        <h2 id="ciclo-tit" data-pt="Uma investigação em seis etapas" data-en="An investigation in six steps">Uma investigação em seis etapas</h2>
+        <p data-pt="Antes de receber uma técnica, você entende a pergunta e decide de que evidência precisa. XP registra prática, mas não substitui domínio, e dá para repetir qualquer missão sem perder progresso." data-en="Before you get a technique, you understand the question and decide what evidence you need. XP records practice but does not replace mastery, and you can repeat any mission without losing progress.">Antes de receber uma técnica, você entende a pergunta e decide de que evidência precisa. XP registra prática, mas não substitui domínio, e dá para repetir qualquer missão sem perder progresso.</p>
+      </div>
+      <ol class="etapas">
+        <li class="etapa revela"><span class="etapa-no">1</span><h3 data-pt="Perguntar" data-en="Ask">Perguntar</h3><p class="acao" data-pt="Definir população, desfecho e hipótese." data-en="Define the population, outcome and hypothesis.">Definir população, desfecho e hipótese.</p><p class="retorno"><span class="ret-rot" data-pt="Retorno" data-en="Feedback">Retorno</span><span class="ret-txt" data-pt="Mentoria sobre ambiguidades." data-en="Mentoring on ambiguities.">Mentoria sobre ambiguidades.</span></p></li>
+        <li class="etapa revela"><span class="etapa-no">2</span><h3 data-pt="Coletar" data-en="Collect">Coletar</h3><p class="acao" data-pt="Escolher locais, indivíduos e método de amostragem." data-en="Choose sites, individuals and sampling method.">Escolher locais, indivíduos e método de amostragem.</p><p class="retorno"><span class="ret-rot" data-pt="Retorno" data-en="Feedback">Retorno</span><span class="ret-txt" data-pt="Dados, custo e diagnóstico de viés." data-en="Data, cost and a bias check.">Dados, custo e diagnóstico de viés.</span></p></li>
+        <li class="etapa revela"><span class="etapa-no">3</span><h3 data-pt="Explorar" data-en="Explore">Explorar</h3><p class="acao" data-pt="Construir gráficos e resumos." data-en="Build charts and summaries.">Construir gráficos e resumos.</p><p class="retorno"><span class="ret-rot" data-pt="Retorno" data-en="Feedback">Retorno</span><span class="ret-txt" data-pt="Padrões, dispersão e alertas." data-en="Patterns, spread and warnings.">Padrões, dispersão e alertas.</span></p></li>
+        <li class="etapa revela"><span class="etapa-no">4</span><h3 data-pt="Inferir" data-en="Infer">Inferir</h3><p class="acao" data-pt="Escolher o método, simular ou calcular." data-en="Choose the method, simulate or calculate.">Escolher o método, simular ou calcular.</p><p class="retorno"><span class="ret-rot" data-pt="Retorno" data-en="Feedback">Retorno</span><span class="ret-txt" data-pt="Estimativa, incerteza e condições." data-en="Estimate, uncertainty and conditions.">Estimativa, incerteza e condições.</span></p></li>
+        <li class="etapa revela"><span class="etapa-no">5</span><h3 data-pt="Comunicar" data-en="Communicate">Comunicar</h3><p class="acao" data-pt="Redigir ou escolher a justificativa." data-en="Write or choose the justification.">Redigir ou escolher a justificativa.</p><p class="retorno"><span class="ret-rot" data-pt="Retorno" data-en="Feedback">Retorno</span><span class="ret-txt" data-pt="Rubrica e consequências na história." data-en="Rubric and consequences in the story.">Rubrica e consequências na história.</span></p></li>
+        <li class="etapa revela"><span class="etapa-no">6</span><h3 data-pt="Revisar" data-en="Revise">Revisar</h3><p class="acao" data-pt="Comparar soluções e corrigir hipóteses." data-en="Compare solutions and correct hypotheses.">Comparar soluções e corrigir hipóteses.</p><p class="retorno"><span class="ret-rot" data-pt="Retorno" data-en="Feedback">Retorno</span><span class="ret-txt" data-pt="Desbloqueio por competência." data-en="Unlocks by competence.">Desbloqueio por competência.</span></p></li>
+      </ol>
+      <div class="secao-cab sub">
+        <h2 class="h2-menor" data-pt="Missões de exemplo" data-en="Sample missions">Missões de exemplo</h2>
+        <p class="nota-sim" data-pt="Todos os números destas missões são cenários didáticos simulados, não resultados científicos reais." data-en="All numbers in these missions are simulated teaching scenarios, not real scientific results.">Todos os números destas missões são cenários didáticos simulados, não resultados científicos reais.</p>
+      </div>
+      <div class="missoes">
+        <article class="missao revela">
+          <p class="missao-topo"><span class="missao-letra">A</span><span class="missao-mundo" data-pt="Mundo 02" data-en="World 02">Mundo 02</span></p>
+          <h3 data-pt="O levantamento desigual" data-en="The uneven survey">O levantamento desigual</h3>
+          <p data-pt="A reserva tem 100 locais, 80 no bosque e 20 no campo, e um observador só visita os que ficam perto da trilha. Com 20 visitas, você compara estratégias. Uma amostra estratificada proporcional sortearia 16 locais do bosque e 4 do campo; outras divisões também valem, com ponderação e justificativa." data-en="The reserve has 100 sites, 80 in the woods and 20 in the field, and one observer only visits those near the trail. With 20 visits, you compare strategies. A proportional stratified sample would draw 16 woodland sites and 4 field sites at random; other allocations are also valid, with weighting and justification.">A reserva tem 100 locais, 80 no bosque e 20 no campo, e um observador só visita os que ficam perto da trilha. Com 20 visitas, você compara estratégias. Uma amostra estratificada proporcional sortearia 16 locais do bosque e 4 do campo; outras divisões também valem, com ponderação e justificativa.</p>
+          <p class="criterio"><span class="crit-rot" data-pt="Critério" data-en="Criterion">Critério</span><span class="crit-txt" data-pt="Deixar claros a população, o sorteio e os limites da generalização." data-en="Make the population, the random selection and the limits of generalization explicit.">Deixar claros a população, o sorteio e os limites da generalização.</span></p>
+        </article>
+        <article class="missao revela">
+          <p class="missao-topo"><span class="missao-letra">B</span><span class="missao-mundo" data-pt="Mundo 09" data-en="World 09">Mundo 09</span></p>
+          <h3 data-pt="O intervalo que se move" data-en="The moving interval">O intervalo que se move</h3>
+          <p data-pt="Numa população simulada com desvio padrão 10, uma amostra de 25 observações tem média 50. O erro padrão é 2, e o intervalo de confiança de 95% fica em cerca de [46,08; 53,92]. Você repete a coleta e conta quantos intervalos incluem o valor verdadeiro." data-en="In a simulated population with standard deviation 10, a sample of 25 observations has mean 50. The standard error is 2, and the 95% confidence interval is about [46.08; 53.92]. You repeat the sampling and count how many intervals contain the true value.">Numa população simulada com desvio padrão 10, uma amostra de 25 observações tem média 50. O erro padrão é 2, e o intervalo de confiança de 95% fica em cerca de [46,08; 53,92]. Você repete a coleta e conta quantos intervalos incluem o valor verdadeiro.</p>
+          <p class="criterio"><span class="crit-rot" data-pt="Critério" data-en="Criterion">Critério</span><span class="crit-txt" data-pt="Interpretar a cobertura de longo prazo, sem dar probabilidade ao parâmetro fixo." data-en="Interpret long-run coverage without assigning a probability to the fixed parameter.">Interpretar a cobertura de longo prazo, sem dar probabilidade ao parâmetro fixo.</span></p>
+        </article>
+        <article class="missao revela">
+          <p class="missao-topo"><span class="missao-letra">C</span><span class="missao-mundo" data-pt="Mundo 11" data-en="World 11">Mundo 11</span></p>
+          <h3 data-pt="Evidência ou ruído?" data-en="Evidence or noise?">Evidência ou ruído?</h3>
+          <p data-pt="Um estudo controlado fictício encontra diferença média de 0,4 unidade, com p = 0,03 e intervalo de 95% [0,04; 0,76]. O efeito mínimo relevante, definido antes, era 1 unidade. O resultado é significativo a 5%, mas não chega ao limiar que importa na prática." data-en="A fictional controlled study finds a mean difference of 0.4 units, with p = 0.03 and a 95% interval of [0.04; 0.76]. The minimum relevant effect, set in advance, was 1 unit. The result is significant at 5%, but it does not reach the threshold that matters in practice.">Um estudo controlado fictício encontra diferença média de 0,4 unidade, com p = 0,03 e intervalo de 95% [0,04; 0,76]. O efeito mínimo relevante, definido antes, era 1 unidade. O resultado é significativo a 5%, mas não chega ao limiar que importa na prática.</p>
+          <p class="criterio"><span class="crit-rot" data-pt="Critério" data-en="Criterion">Critério</span><span class="crit-txt" data-pt="Não confundir significância com utilidade e discutir a precisão." data-en="Do not confuse significance with usefulness, and discuss precision.">Não confundir significância com utilidade e discutir a precisão.</span></p>
+        </article>
+        <article class="missao revela">
+          <p class="missao-topo"><span class="missao-letra">D</span><span class="missao-mundo" data-pt="Mundo 14" data-en="World 14">Mundo 14</span></p>
+          <h3 data-pt="A decisão do conselho" data-en="The council&#x27;s decision">A decisão do conselho</h3>
+          <p data-pt="O conselho quer testar um novo manejo em 24 parcelas. Você define o desfecho, o sorteio, o grupo de controle e o bloqueio por habitat. Várias medições na mesma parcela não contam como parcelas novas." data-en="The council wants to test a new management practice on 24 plots. You define the outcome, the random allocation, the control group and blocking by habitat. Several measurements on the same plot do not count as new plots.">O conselho quer testar um novo manejo em 24 parcelas. Você define o desfecho, o sorteio, o grupo de controle e o bloqueio por habitat. Várias medições na mesma parcela não contam como parcelas novas.</p>
+          <p class="criterio"><span class="crit-rot" data-pt="Critério" data-en="Criterion">Critério</span><span class="crit-txt" data-pt="Justificar a unidade experimental, evitar pseudorreplicação e planejar a análise antes de ver os resultados." data-en="Justify the experimental unit, avoid pseudoreplication and plan the analysis before seeing the results.">Justificar a unidade experimental, evitar pseudorreplicação e planejar a análise antes de ver os resultados.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="personagens" id="personagens" aria-labelledby="pers-tit">
+    <div class="wrap">
+      <div class="secao-cab">
+        <p class="rotulo" data-pt="Personagens" data-en="Characters">Personagens</p>
+        <h2 id="pers-tit" data-pt="Sem vilão. Só ruído, viés e pressa." data-en="No villain. Just noise, bias and haste.">Sem vilão. Só ruído, viés e pressa.</h2>
+        <p data-pt="Os obstáculos da reserva são ruído, vieses, recursos limitados e conclusões precipitadas. Errar é chance de revisar, e uma conclusão inconclusiva bem fundamentada é uma vitória legítima." data-en="The reserve's obstacles are noise, biases, limited resources and hasty conclusions. A mistake is a chance to revise, and a well-founded inconclusive result is a legitimate win.">Os obstáculos da reserva são ruído, vieses, recursos limitados e conclusões precipitadas. Errar é chance de revisar, e uma conclusão inconclusiva bem fundamentada é uma vitória legítima.</p>
+      </div>
+      <ul class="lista-pers">
+        <li class="pers revela pers-finch">
+          <svg class="emblema" aria-hidden="true"><use href="../img/glifos.svg#e-finch"/></svg>
+          <h3>Finch</h3>
+          <p class="papel" data-pt="Tentilhão pesquisador e mentor" data-en="Researcher finch and mentor">Tentilhão pesquisador e mentor</p>
+          <p data-pt="Acompanha cada investigação. A variedade de características entre indivíduos inspira o tema da variabilidade, sem substituir explicações de evolução ou de estatística." data-en="Joins every investigation. The variety of traits among individuals inspires the theme of variability, without replacing explanations of evolution or statistics.">Acompanha cada investigação. A variedade de características entre indivíduos inspira o tema da variabilidade, sem substituir explicações de evolução ou de estatística.</p>
+        </li>
+        <li class="pers revela pers-bruma">
+          <svg class="emblema" aria-hidden="true"><use href="../img/glifos.svg#e-bruma"/></svg>
+          <h3>Bruma</h3>
+          <p class="papel" data-pt="Guardiã dos registros" data-en="Keeper of the records">Guardiã dos registros</p>
+          <p data-pt="Ensina de onde vem cada dado: proveniência, unidades e qualidade." data-en="Teaches where each piece of data comes from: provenance, units and quality.">Ensina de onde vem cada dado: proveniência, unidades e qualidade.</p>
+        </li>
+        <li class="pers revela pers-tilia">
+          <svg class="emblema" aria-hidden="true"><use href="../img/glifos.svg#e-tilia"/></svg>
+          <h3>Tília</h3>
+          <p class="papel" data-pt="Naturalista de campo" data-en="Field naturalist">Naturalista de campo</p>
+          <p data-pt="Apresenta as estratégias de amostragem e os cuidados do trabalho de campo." data-en="Introduces sampling strategies and the care that fieldwork requires.">Apresenta as estratégias de amostragem e os cuidados do trabalho de campo.</p>
+        </li>
+        <li class="pers revela pers-atlas">
+          <svg class="emblema" aria-hidden="true"><use href="../img/glifos.svg#e-atlas"/></svg>
+          <h3>Atlas</h3>
+          <p class="papel" data-pt="Responsável pelo conselho" data-en="Head of the council">Responsável pelo conselho</p>
+          <p data-pt="Pede justificativas e questiona afirmações confiantes demais." data-en="Asks for justifications and questions overconfident claims.">Pede justificativas e questiona afirmações confiantes demais.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="projeto" id="projeto" aria-labelledby="projeto-tit">
+    <div class="wrap projeto-in">
+      <div>
+        <p class="rotulo" data-pt="Projeto final" data-en="Final project">Projeto final</p>
+        <h2 id="projeto-tit" data-pt="O estado da Reserva Avelã" data-en="The state of Avelã Reserve">O estado da Reserva Avelã</h2>
+        <p data-pt="O conselho pergunta se um novo manejo está associado à melhora de um indicador ecológico e se há evidência suficiente para ampliar a intervenção. Você recebe registros, metadados, limitações de coleta e orçamento para uma investigação complementar, e recomenda ação ou nova coleta. O relatório precisa separar associação de efeito causal." data-en="The council asks whether a new management practice is associated with an improvement in an ecological indicator, and whether there is enough evidence to expand it. You receive records, metadata, collection limitations and a budget for a follow-up study, and you recommend action or more data collection. The report must separate association from causal effect.">O conselho pergunta se um novo manejo está associado à melhora de um indicador ecológico e se há evidência suficiente para ampliar a intervenção. Você recebe registros, metadados, limitações de coleta e orçamento para uma investigação complementar, e recomenda ação ou nova coleta. O relatório precisa separar associação de efeito causal.</p>
+        <p class="conclusao" data-pt="Para concluir: pelo menos 80 de 100 na rubrica e nenhum erro crítico, como afirmar causalidade sem um desenho que a sustente ou ler o p-valor como a probabilidade de H0. Dá para revisar e reenviar. O certificado registra a conclusão do jogo, não uma acreditação profissional." data-en="To finish: at least 80 out of 100 on the rubric and no critical errors, such as claiming causation without a design that supports it or reading the p-value as the probability of H0. You can revise and resubmit. The certificate records completion of the game, not a professional accreditation.">Para concluir: pelo menos 80 de 100 na rubrica e nenhum erro crítico, como afirmar causalidade sem um desenho que a sustente ou ler o p-valor como a probabilidade de H0. Dá para revisar e reenviar. O certificado registra a conclusão do jogo, não uma acreditação profissional.</p>
+      </div>
+      <figure class="rubrica">
+        <figcaption data-pt="Rubrica proposta (peso de cada dimensão, total 100%)" data-en="Proposed rubric (weight of each dimension, 100% total)">Rubrica proposta (peso de cada dimensão, total 100%)</figcaption>
+        <ul>
+            <li><div class="rub-cab"><span class="rub-nome" data-pt="Pergunta e desenho" data-en="Question and design">Pergunta e desenho</span><span class="rub-peso">20%</span></div><div class="rub-barra" aria-hidden="true"><span class="w20"></span></div><p class="rub-desc" data-pt="População, variável, estimando e método de coleta definidos." data-en="Population, variable, estimand and collection method defined.">População, variável, estimando e método de coleta definidos.</p></li>
+            <li><div class="rub-cab"><span class="rub-nome" data-pt="Exploração e qualidade" data-en="Exploration and quality">Exploração e qualidade</span><span class="rub-peso">20%</span></div><div class="rub-barra" aria-hidden="true"><span class="w20"></span></div><p class="rub-desc" data-pt="Resumos adequados, dados faltantes e vieses discutidos." data-en="Suitable summaries, missing data and biases discussed.">Resumos adequados, dados faltantes e vieses discutidos.</p></li>
+            <li><div class="rub-cab"><span class="rub-nome" data-pt="Inferência e método" data-en="Inference and method">Inferência e método</span><span class="rub-peso">25%</span></div><div class="rub-barra" aria-hidden="true"><span class="w25"></span></div><p class="rub-desc" data-pt="Método compatível, hipóteses verificadas, incerteza quantificada." data-en="Compatible method, assumptions checked, uncertainty quantified.">Método compatível, hipóteses verificadas, incerteza quantificada.</p></li>
+            <li><div class="rub-cab"><span class="rub-nome" data-pt="Interpretação" data-en="Interpretation">Interpretação</span><span class="rub-peso">25%</span></div><div class="rub-barra" aria-hidden="true"><span class="w25"></span></div><p class="rub-desc" data-pt="Efeito, relevância, limites e causalidade tratados corretamente." data-en="Effect, relevance, limits and causation handled correctly.">Efeito, relevância, limites e causalidade tratados corretamente.</p></li>
+            <li><div class="rub-cab"><span class="rub-nome" data-pt="Comunicação" data-en="Communication">Comunicação</span><span class="rub-peso">10%</span></div><div class="rub-barra" aria-hidden="true"><span class="w10"></span></div><p class="rub-desc" data-pt="Conclusão clara, reproduzível e proporcional à evidência." data-en="A clear, reproducible conclusion proportional to the evidence.">Conclusão clara, reproduzível e proporcional à evidência.</p></li>
+        </ul>
+      </figure>
+    </div>
+  </section>
+
+  <section class="publico" aria-labelledby="publico-tit">
+    <div class="wrap publico-in">
+      <div>
+        <p class="rotulo" data-pt="Para quem é" data-en="Who it is for">Para quem é</p>
+        <h2 id="publico-tit" data-pt="Só precisa da aritmética da escola" data-en="All you need is school arithmetic">Só precisa da aritmética da escola</h2>
+        <p data-pt="Para iniciantes, estudantes de dados, pesquisadores e profissionais de tecnologia. O jogo revisa frações, porcentagem e leitura de gráficos quando precisa. Não exige programação." data-en="For beginners, data students, researchers and tech professionals. The game reviews fractions, percentages and reading charts when needed. No coding required.">Para iniciantes, estudantes de dados, pesquisadores e profissionais de tecnologia. O jogo revisa frações, porcentagem e leitura de gráficos quando precisa. Não exige programação.</p>
+        <p data-pt="Acessível por princípio: navegação por teclado, alternativas em texto ou tabela para todo gráfico, cor nunca como único sinal, animações que podem ser pausadas e nenhum cronômetro obrigatório." data-en="Accessible by principle: keyboard navigation, text or table alternatives for every chart, color never the only signal, animations that can be paused and no mandatory timers.">Acessível por princípio: navegação por teclado, alternativas em texto ou tabela para todo gráfico, cor nunca como único sinal, animações que podem ser pausadas e nenhum cronômetro obrigatório.</p>
+      </div>
+      <div>
+        <h3 data-pt="Como ele conversa com os outros jogos" data-en="How it fits with the other games">Como ele conversa com os outros jogos</h3>
+        <ul class="fronteiras">
+          <li><a href="/sepia-lab/">Sepia.lab</a><span data-pt="Introdução à investigação com dados e IA. O Finch.stat aprofunda fundamentos, suposições e inferência." data-en="An introduction to investigating with data and AI. Finch.stat goes deeper into foundations, assumptions and inference.">Introdução à investigação com dados e IA. O Finch.stat aprofunda fundamentos, suposições e inferência.</span></li>
+          <li><a href="/nautilus-math/">Nautilus.math</a><span data-pt="Formalização matemática, álgebra e geometria. O Finch.stat se concentra na variação e na incerteza." data-en="Mathematical formalization, algebra and geometry. Finch.stat focuses on variation and uncertainty.">Formalização matemática, álgebra e geometria. O Finch.stat se concentra na variação e na incerteza.</span></li>
+          <li><a href="/coral-py/">Coral.py</a><span data-pt="Implementação em Python. O Finch.stat ensina a escolher, interpretar e justificar métodos, em qualquer linguagem." data-en="Implementation in Python. Finch.stat teaches you to choose, interpret and justify methods, in any language.">Implementação em Python. O Finch.stat ensina a escolher, interpretar e justificar métodos, em qualquer linguagem.</span></li>
+        </ul>
+        <p class="nota" data-pt="Recomendado como aprofundamento da trilha de dados e IA da Code Fauna, sem ser pré-requisito de nenhum outro jogo." data-en="Recommended as a deeper dive in the Code Fauna data and AI track, without being a prerequisite for any other game.">Recomendado como aprofundamento da trilha de dados e IA da Code Fauna, sem ser pré-requisito de nenhum outro jogo.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape-in">
+    <div>
+      <p class="marca-rodape"><img src="../img/icone.svg" alt="" width="40" height="40"><span>Finch<em>.stat</em></span></p>
+      <p data-pt="Um jogo da Code Fauna, coleção gratuita e open source de jogos para aprender tecnologia. Projeto de Yury Cavalcante." data-en="A Code Fauna game, a free and open source collection of games to learn tech. A project by Yury Cavalcante.">Um jogo da Code Fauna, coleção gratuita e open source de jogos para aprender tecnologia. Projeto de Yury Cavalcante.</p>
+      <p class="links-rodape"><a href="/code-fauna/" data-pt="Todos os jogos" data-en="All games">Todos os jogos</a> <a href="https://github.com/YUCAVALCANTE/finch-stat">GitHub</a> <a href="/code-fauna/privacidade/" data-pt="Privacidade" data-en="Privacy">Privacidade</a> <a href="/code-fauna/termos/" data-pt="Termos de uso" data-en="Terms of use">Termos de uso</a></p>
+    </div>
+    <div>
+      <p class="mini-tit" data-pt="Referências do currículo" data-en="Curriculum references">Referências do currículo</p>
+      <ul class="refs">
+          <li><a href="https://asacollegegaise.org/" rel="noopener">American Statistical Association · GAISE College Report</a></li>
+          <li><a href="https://www.openintro.org/book/os/" rel="noopener">OpenIntro Statistics</a></li>
+          <li><a href="https://www.openintro.org/book/ims/" rel="noopener">OpenIntro · Introduction to Modern Statistics</a></li>
+          <li><a href="https://www.nist.gov/programs-projects/nistsematech-engineering-statistics-handbook" rel="noopener">NIST/SEMATECH · Engineering Statistics Handbook</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="mini-tit" data-pt="Licenças" data-en="Licenses">Licenças</p>
+      <p data-pt="Código sob AGPL-3.0. Textos e arte sob CC BY-NC-SA 4.0: use em aulas e projetos sem fins lucrativos, citando a fonte, mas não venda. Fontes sob SIL OFL." data-en="Code under AGPL-3.0. Text and art under CC BY-NC-SA 4.0: use it in classes and non-profit projects with credit, but do not sell it. Fonts under SIL OFL.">Código sob AGPL-3.0. Textos e arte sob CC BY-NC-SA 4.0: use em aulas e projetos sem fins lucrativos, citando a fonte, mas não venda. Fontes sob SIL OFL.</p>
+      <p class="lema-rodape" lang="en">Different worlds. Different languages. One journey.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/finch.js"></script>
+<script src="../js/bancada.js"></script>
+</body>
+</html>

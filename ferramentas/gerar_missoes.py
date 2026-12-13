@@ -1020,8 +1020,19 @@ MUNDOS = [
 MISSOES = [fichas, pergunta, censo, mil, centro, estacoes, correl, chuva]
 
 
+# Os 16 mundos do GDD, para o mapa do jogo mostrar a jornada inteira (05 a 16 aparecem travados, "em breve").
+# Vêm da mesma fonte da ementa (ferramentas/conteudo.py).
+sys.path.insert(0, str(RAIZ / "ferramentas"))
+from conteudo import ATOS as _ATOS  # noqa: E402
+
+ATOS = [{"no": P(*a["no"]), "nome": a["nome"], "sub": P(*a["sub"]),
+         "mundos": [m[0] for m in a["mundos"]]} for a in _ATOS]
+FUTUROS = [{"numero": m[0], "nome": m[1], "tema": P(*m[2])}
+           for a in _ATOS for m in a["mundos"] if m[0] not in {x["numero"] for x in MUNDOS}]
+
+
 def arquivos():
-    out = {DEST / "mundos.json": {"versao": 1, "mundos": MUNDOS}}
+    out = {DEST / "mundos.json": {"versao": 1, "mundos": MUNDOS, "atos": ATOS, "futuros": FUTUROS}}
     for m in MISSOES:
         out[DEST / "missoes" / f"{m['id']}.json"] = m
     return {p: json.dumps(d, ensure_ascii=False, indent=1) + "\n" for p, d in out.items()}

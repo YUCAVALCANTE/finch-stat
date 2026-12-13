@@ -102,7 +102,7 @@ export function telaRevisao(C, raiz) {
   let i = 0, deprimeira = 0;
   const palco = h('div', { class: 'rev-palco' });
   limpar(raiz).append(h('article', { class: 'revisao envelope' },
-    h('a', { class: 'voltar', href: '#/mapa' }, '← ', t('voltarMapa')),
+    h('a', { class: 'voltar', href: '#/' }, '← ', t('voltarMapa')),
     h('p', { class: 'sobre' }, treino ? L('Treino livre', 'Free practice') : L('Revisão espaçada', 'Spaced review')),
     h('h1', { tabindex: '-1' }, treino ? L('Treinar o que já foi visto', 'Practise what you have seen') : L('Revisão do dia', 'Daily review')),
     h('p', { class: 'lead' }, treino
@@ -110,7 +110,7 @@ export function telaRevisao(C, raiz) {
       : L('Perguntas de missões que você já concluiu, às vezes num lugar novo. Acertar de primeira empurra a pergunta para mais longe; errar a traz de volta logo.', 'Questions from missions you have completed, sometimes in a new setting. Getting it right first time pushes the question further away; a miss brings it back soon.')),
     palco));
   if (!total) {
-    palco.append(h('p', {}, L('Ainda não há o que revisar: conclua uma missão primeiro.', 'Nothing to review yet: complete a mission first.')), h('a', { class: 'btn primario', href: '#/mapa' }, t('voltarMapa')));
+    palco.append(h('p', {}, L('Ainda não há o que revisar: conclua uma missão primeiro.', 'Nothing to review yet: complete a mission first.')), h('a', { class: 'btn primario', href: '#/' }, t('voltarMapa')));
     return () => {};
   }
   const registrar = (it, ok) => { if (ok) deprimeira++; if (!treino) E.responderRevisao(it.id, ok); };
@@ -162,7 +162,7 @@ export function telaRevisao(C, raiz) {
         : L('O que escapou volta amanhã. Não é castigo: é assim que a memória firma.', 'What slipped comes back tomorrow. It is not a penalty: that is how memory sets.')),
       em != null ? h('p', { class: 'small' }, em > 0 ? L(`Próxima revisão em ${em} ${em === 1 ? 'dia' : 'dias'}.`, `Next review in ${em} ${em === 1 ? 'day' : 'days'}.`) : L('Ainda há perguntas vencidas para hoje.', 'There are still questions due today.')) : null,
       avisoNovas(novas),
-      h('div', { class: 'acoes' }, h('a', { class: 'btn primario', href: '#/mapa' }, t('voltarMapa')))));
+      h('div', { class: 'acoes' }, h('a', { class: 'btn primario', href: '#/' }, t('voltarMapa')))));
     palco.querySelector('h2').focus();
     anunciar(L('Revisão feita', 'Review done'));
   }

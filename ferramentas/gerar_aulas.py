@@ -104,7 +104,7 @@ def pagina(d, missoes):
     conclusao = f'      <p class="conclusao">{rico(L0["exemplo"]["conclusao"]["pt"])}</p>' if L0["exemplo"].get("conclusao") else ""
     regras = "\n".join(f"        <li>{rico(et['regra']['pt'])}</li>" for et in [*d["etapas"], d["transferencia"]] if et.get("regra"))
     mundo = d["_mundo"]
-    jogar = f'../../jogar/#/licao/{d["id"]}'
+    jogar = f'../../#/licao/{d["id"]}'
     return f'''<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -141,7 +141,7 @@ def pagina(d, missoes):
 </header>
 <main id="aula">
   <article class="folha">
-    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../#ementa">Mundo {e(mundo["numero"])} · <span lang="en">{e(mundo["nome"])}</span></a></nav>
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo {e(mundo["numero"])} · <span lang="en">{e(mundo["nome"])}</span></a></nav>
     <p class="rotulo">Aula grátis · Mundo {e(mundo["numero"])} · {e(mundo["tema"]["pt"])}</p>
     <h1>{e(titulo)}</h1>
     <p class="lead">{rico(s["descricao"]["pt"])}</p>
@@ -179,7 +179,7 @@ def pagina(d, missoes):
     <section class="pratique" aria-labelledby="t-prat">
       <h2 id="t-prat">Agora, na prática</h2>
       <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
-      <p><a class="cta" href="{jogar}">Jogar “{e(d["titulo"]["pt"])}”</a> <a class="cta fantasma" href="../../jogar/">Ver o mapa do jogo</a></p>
+      <p><a class="cta" href="{jogar}">Jogar “{e(d["titulo"]["pt"])}”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
     </section>
 
     <details class="em-ingles" lang="en">
@@ -197,7 +197,7 @@ def pagina(d, missoes):
       <ol>
 {lista_aulas(missoes, s["slug"])}
       </ol>
-      <p><a href="../../#ementa">Ver a ementa completa (16 mundos)</a></p>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
     </nav>
   </article>
 </main>
@@ -217,7 +217,7 @@ def arquivos():
 
 def urls():
     _, missoes = carregar()
-    return [URL + "jogar/"] + [f'{URL}aulas/{d["seo"]["slug"]}/' for d in missoes]
+    return [URL, URL + "ementa/"] + [f'{URL}aulas/{d["seo"]["slug"]}/' for d in missoes]
 
 
 def main():

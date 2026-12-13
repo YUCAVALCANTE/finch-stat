@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 
 const BASE = process.argv[2] || 'http://localhost:8765/';
+const EMENTA = BASE + 'ementa/'; // a raiz abre o jogo; a página da ementa mora em /ementa/
 const RAIZ = path.resolve(__dirname, '..');
 let falhas = 0;
 function ok(cond, msg) {
@@ -16,11 +17,11 @@ function ok(cond, msg) {
   const b = await chromium.launch();
 
   console.log('Arquivos e configuração');
-  const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(RAIZ, 'ementa', 'index.html'), 'utf8');
   const manifesto = JSON.parse(fs.readFileSync(path.join(RAIZ, 'manifest.webmanifest'), 'utf8'));
   ok(manifesto.icons.every(i => fs.existsSync(path.join(RAIZ, i.src))), 'todos os ícones do manifest existem');
   const locais = [...html.matchAll(/(?:href|src)="([^"#:?]+?)(?:#[^"]*)?"/g)].map(m => m[1]).filter(u => !u.startsWith('/'));
-  ok(locais.every(u => fs.existsSync(path.join(RAIZ, u))), 'todos os arquivos referenciados pela página existem');
+  ok(locais.every(u => fs.existsSync(path.join(RAIZ, 'ementa', u))), 'todos os arquivos referenciados pela página existem');
   ok(!/<script>(?!\s*$)/.test(html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')), 'nenhum script inline (CSP)');
   ok(!/style="/.test(html), 'nenhum estilo inline (CSP)');
   const ld = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1]);
@@ -33,7 +34,7 @@ function ok(cond, msg) {
   const erros = [];
   p.on('console', m => { if (m.type() === 'error') erros.push(m.text()); });
   p.on('pageerror', e => erros.push(e.message));
-  await p.goto(BASE);
+  await p.goto(EMENTA);
   await p.waitForTimeout(800);
   await p.keyboard.press('Tab');
   ok((await p.evaluate(() => document.activeElement.className)) === 'pular', 'o primeiro Tab leva ao link "Pular para o conteúdo"');
@@ -82,7 +83,7 @@ function ok(cond, msg) {
   console.log('Celular');
   const ctx = await b.newContext({ ...devices['Pixel 7'], locale: 'pt-BR' });
   const m = await ctx.newPage();
-  await m.goto(BASE);
+  await m.goto(EMENTA);
   await m.waitForTimeout(500);
   const transborda = await m.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   ok(transborda <= 0, 'sem rolagem horizontal no celular');
@@ -91,7 +92,7 @@ function ok(cond, msg) {
   console.log('Movimento reduzido');
   const ctxR = await b.newContext({ reducedMotion: 'reduce', locale: 'pt-BR' });
   const r = await ctxR.newPage();
-  await r.goto(BASE);
+  await r.goto(EMENTA);
   await r.waitForTimeout(300);
   ok(await r.evaluate(() => document.documentElement.classList.contains('parado')), 'com "reduzir movimento" a página já abre parada');
   const ocultos = await r.evaluate(() => [...document.querySelectorAll('.revela')].filter(e => getComputedStyle(e).opacity !== '1').length);

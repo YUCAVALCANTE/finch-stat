@@ -7,7 +7,7 @@ export const L = (pt, en) => lang === 'en' ? en : pt;
 
 const T = {
   pt: {
-    titulo: 'Finch.stat · Jogar', voltarMapa: 'Voltar ao mapa', ajustes: 'Ajustes', fechar: 'Fechar',
+    titulo: 'Finch.stat · Jogar', voltarMapa: 'Voltar ao início', ajustes: 'Ajustes', fechar: 'Fechar',
     antesTitulo: 'Antes de começar',
     antesLead: 'A Reserva Avelã precisa decidir como proteger suas aves, mas os registros estão bagunçados e cada equipe conta uma história diferente. Você chega como pesquisadora ou pesquisador aprendiz para descobrir em quais evidências dá para confiar. Não precisa saber matemática avançada nem programar.',
     antesComo: 'Como funciona uma missão', antes1: 'Finch, Bruma, Tília ou Atlas trazem uma pergunta da reserva.', antes2: 'Antes de ver qualquer resultado, você faz uma previsão e diz o quanto tem certeza.', antes3: 'Depois mexe na bancada: coleta amostras no mapa, arrasta pontos, separa grupos.', antes4: 'Compara o que aconteceu com o que você previu. A surpresa é onde o raciocínio se ajusta.', antes5: 'A regra da missão vai para o seu diário de campo, com as palavras certas.',
@@ -36,7 +36,7 @@ const T = {
     rodape: 'Finch.stat faz parte da Code Fauna. Gratuito e open source.', erroCarregar: 'Não deu para abrir o jogo. Tente atualizar a página.',
   },
   en: {
-    titulo: 'Finch.stat · Play', voltarMapa: 'Back to the map', ajustes: 'Settings', fechar: 'Close',
+    titulo: 'Finch.stat · Play', voltarMapa: 'Back home', ajustes: 'Settings', fechar: 'Close',
     antesTitulo: 'Before you start',
     antesLead: 'Hazel Reserve needs to decide how to protect its birds, but the records are a mess and every team tells a different story. You arrive as an apprentice researcher to find out which evidence can be trusted. No advanced maths or coding needed.',
     antesComo: 'How a mission works', antes1: 'Finch, Bruma, Tília or Atlas bring a question from the reserve.', antes2: 'Before seeing any result, you make a prediction and say how sure you are.', antes3: 'Then you work at the bench: collect samples on the map, drag points, split groups.', antes4: 'You compare what happened with what you predicted. Surprise is where reasoning gets adjusted.', antes5: 'The mission\'s rule goes into your field journal, in the right words.',
