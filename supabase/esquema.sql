@@ -52,6 +52,11 @@ grant execute on function public.apagar_minha_conta() to authenticated;
 --    (code-fauna-tudo.sql). O Finch.stat guarda as missões como objeto { id: { concluida: true, ... } }
 --    em dados.missoes; o curso fecha com as 8 missões do MVP (mundos 01 a 04). Ao acrescentar missões, suba o mínimo.
 ------------------------------------------------------------------------------------------
+-- O check de certificado_cursos.tabela (code-fauna-tudo.sql) só aceita tabelas conhecidas; recria com progresso_stat.
+alter table public.certificado_cursos drop constraint if exists certificado_cursos_tabela_check;
+alter table public.certificado_cursos add constraint certificado_cursos_tabela_check
+  check (tabela in ('progresso', 'progresso_web', 'progresso_sepia', 'progresso_rs', 'progresso_sql', 'progresso_flow',
+                    'progresso_sec', 'progresso_net', 'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat'));
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo)
 values ('stat', 'FST', 'Finch.stat · Estatística', 'Finch.stat · Statistics', 'progresso_stat', 'missoes', 'concluida', 8)
 on conflict (jogo) do update set curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
