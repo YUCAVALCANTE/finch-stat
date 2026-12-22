@@ -1,0 +1,534 @@
+{
+ "id": "o-teste-do-fungo",
+ "mundo": "15",
+ "quem": "finch",
+ "titulo": {
+  "pt": "O teste do fungo",
+  "en": "The fungus test"
+ },
+ "seo": {
+  "slug": "teorema-de-bayes",
+  "titulo": {
+   "pt": "Teorema de Bayes com árvore de probabilidades: falso positivo e taxa de base (aula grátis)",
+   "en": "Bayes' theorem with a probability tree: false positives and base rates (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda por que um teste 90% sensível pode dar positivo e ainda assim a chance de doença ser baixa: árvore de probabilidades, taxa de base, P(A|B) × P(B|A) e atualização com um segundo teste.",
+   "en": "Understand why a 90%-sensitive test can come back positive and the chance of disease still be low: probability trees, base rates, P(A|B) × P(B|A) and updating with a second test."
+  }
+ },
+ "abertura": {
+  "pt": "Um fungo ameaça as rãs do riacho. Ele é raro (**2% das rãs**), e o laboratório tem um teste que acerta **90% das infectadas** mas dá **falso positivo em 5% das sadias**. A primeira rã testada deu positivo. O conselho quer saber: ela está doente?",
+  "en": "A fungus threatens the stream's frogs. It's rare (**2% of frogs**), and the lab has a test that catches **90% of infected frogs** but gives a **false positive in 5% of healthy ones**. The first frog tested came back positive. The council wants to know: is she sick?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "**Bayes** responde à pergunta ao contrário: sabemos P(positivo | doente), mas queremos **P(doente | positivo)**. A conta: entre todos os positivos, que fração vem de doentes de verdade?",
+    "en": "**Bayes** answers the question the other way round: we know P(positive | sick), but we want **P(sick | positive)**. The calculation: among all positives, what share comes from truly sick frogs?"
+   },
+   {
+    "pt": "P(doente | +) = P(doente) × P(+ | doente) ÷ P(+). Quando a doença é rara, os falsos positivos das muitas sadias superam os verdadeiros positivos das poucas doentes. Por isso a **taxa de base** (a **priori**) pesa tanto. Um segundo teste usa o resultado do primeiro como nova priori.",
+    "en": "P(sick | +) = P(sick) × P(+ | sick) ÷ P(+). When the disease is rare, false positives from the many healthy frogs outnumber true positives from the few sick ones. That's why the **base rate** (the **prior**) matters so much. A second test uses the first result as the new prior."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Probabilidade condicional",
+     "en": "Conditional probability"
+    },
+    "def": {
+     "pt": "Chance de A sabendo que B aconteceu: P(A | B). Em geral, P(A | B) ≠ P(B | A).",
+     "en": "The chance of A given that B happened: P(A | B). In general, P(A | B) ≠ P(B | A)."
+    },
+    "dia": {
+     "pt": "P(molhado | choveu) é alta; P(choveu | molhado) depende do irrigador.",
+     "en": "P(wet | rained) is high; P(rained | wet) depends on the sprinkler."
+    },
+    "reserva": {
+     "pt": "P(+ | doente) = 0,9, mas P(doente | +) ≈ 0,27.",
+     "en": "P(+ | sick) = 0.9, but P(sick | +) ≈ 0.27."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Taxa de base (priori)",
+     "en": "Base rate (prior)"
+    },
+    "def": {
+     "pt": "A chance antes de ver a evidência nova.",
+     "en": "The chance before seeing the new evidence."
+    },
+    "dia": {
+     "pt": "Quantas pessoas têm a doença na população.",
+     "en": "How many people have the disease in the population."
+    },
+    "reserva": {
+     "pt": "2% das rãs infectadas.",
+     "en": "2% of frogs infected."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Verossimilhança",
+     "en": "Likelihood"
+    },
+    "def": {
+     "pt": "A chance da evidência em cada hipótese: P(+ | doente) e P(+ | sadia).",
+     "en": "The chance of the evidence under each hypothesis: P(+ | sick) and P(+ | healthy)."
+    },
+    "dia": {
+     "pt": "Quão comum é tosse com e sem gripe.",
+     "en": "How common a cough is with and without flu."
+    },
+    "reserva": {
+     "pt": "0,9 nas doentes, 0,05 nas sadias.",
+     "en": "0.9 in sick frogs, 0.05 in healthy ones."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Posteriori",
+     "en": "Posterior"
+    },
+    "def": {
+     "pt": "A chance atualizada depois da evidência: priori combinada com a verossimilhança.",
+     "en": "The updated chance after the evidence: prior combined with the likelihood."
+    },
+    "dia": {
+     "pt": "Depois do exame, a chance que o médico recalcula.",
+     "en": "After the test, the chance the doctor recalculates."
+    },
+    "reserva": {
+     "pt": "27% depois de um positivo.",
+     "en": "27% after one positive."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Numa cidade, 1% das pessoas tem uma doença. O exame detecta 99% dos doentes e dá falso positivo em 2% dos sadios. Pense em 10.000 pessoas.",
+    "en": "In a town, 1% of people have a disease. The test detects 99% of the sick and gives a false positive in 2% of the healthy. Think of 10,000 people."
+   },
+   "passos": [
+    {
+     "pt": "Doentes: 100 → **99 positivos**. Sadios: 9.900 → **198 positivos** falsos.",
+     "en": "Sick: 100 → **99 positives**. Healthy: 9,900 → **198 false positives**."
+    },
+    {
+     "pt": "Total de positivos: 99 + 198 = 297.",
+     "en": "Total positives: 99 + 198 = 297."
+    },
+    {
+     "pt": "P(doente | +) = 99 ÷ 297 ≈ **0,33**.",
+     "en": "P(sick | +) = 99 ÷ 297 ≈ **0.33**."
+    },
+    {
+     "pt": "Mesmo com um exame ótimo, 2 em cada 3 positivos são falsos, porque a doença é rara.",
+     "en": "Even with a great test, 2 in every 3 positives are false, because the disease is rare."
+    }
+   ],
+   "conclusao": {
+    "pt": "Contar em frequências (de 10.000) deixa Bayes intuitivo: positivos verdadeiros ÷ todos os positivos.",
+    "en": "Counting in frequencies (out of 10,000) makes Bayes intuitive: true positives ÷ all positives."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "“O teste acerta 90% das doentes.” Isso é…",
+    "en": "“The test catches 90% of sick frogs.” That's…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "P(+ | doente)",
+      "en": "P(+ | sick)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: é a sensibilidade. A pergunta do conselho é a outra direção.",
+      "en": "Right: it's the sensitivity. The council's question is the other direction."
+     }
+    },
+    {
+     "texto": {
+      "pt": "P(doente | +)",
+      "en": "P(sick | +)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esse é o que queremos descobrir, e é bem diferente.",
+      "en": "That's what we want to find out, and it's quite different."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Monte a árvore: primeiro, rã infectada (2%) ou sadia (98%); depois, o resultado do teste. **Marque os dois caminhos que terminam em positivo**.",
+     "en": "Build the tree: first, infected frog (2%) or healthy (98%); then the test result. **Mark the two paths that end in a positive**."
+    }
+   ],
+   "bancada": {
+    "tipo": "arvore",
+    "raiz": {
+     "pt": "rã testada",
+     "en": "frog tested"
+    },
+    "evento": {
+     "pt": "dar positivo",
+     "en": "testing positive"
+    },
+    "meta": {
+     "folhas": [
+      "0-0",
+      "1-0"
+     ]
+    },
+    "ramos": [
+     {
+      "texto": {
+       "pt": "infectada",
+       "en": "infected"
+      },
+      "p": 0.02,
+      "filhos": [
+       {
+        "texto": {
+         "pt": "positivo",
+         "en": "positive"
+        },
+        "p": 0.9
+       },
+       {
+        "texto": {
+         "pt": "negativo",
+         "en": "negative"
+        },
+        "p": 0.1
+       }
+      ]
+     },
+     {
+      "texto": {
+       "pt": "sadia",
+       "en": "healthy"
+      },
+      "p": 0.98,
+      "filhos": [
+       {
+        "texto": {
+         "pt": "positivo",
+         "en": "positive"
+        },
+        "p": 0.05
+       },
+       {
+        "texto": {
+         "pt": "negativo",
+         "en": "negative"
+        },
+        "p": 0.95
+       }
+      ]
+     }
+    ]
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.067,
+    "tol": 0.001,
+    "casas": 3,
+    "pergunta": {
+     "pt": "Qual a probabilidade de uma rã qualquer **dar positivo**?",
+     "en": "What's the probability that any frog **tests positive**?"
+    },
+    "erros": [
+     {
+      "valor": 0.018,
+      "fb": {
+       "pt": "0,018 são só os positivos verdadeiros. Some os falsos positivos das sadias (0,98 × 0,05).",
+       "en": "0.018 is only the true positives. Add the false positives from healthy frogs (0.98 × 0.05)."
+      }
+     },
+     {
+      "valor": 0.95,
+      "fb": {
+       "pt": "Some os dois caminhos que terminam em positivo, multiplicando os galhos.",
+       "en": "Add the two paths ending in positive, multiplying along the branches."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Caminho 1: 0,02 × 0,9.",
+     "en": "Path 1: 0.02 × 0.9."
+    },
+    {
+     "pt": "Caminho 2: 0,98 × 0,05.",
+     "en": "Path 2: 0.98 × 0.05."
+    },
+    {
+     "pt": "Exemplo resolvido: 0,018 + 0,049 = **0,067**. Uns 6,7% das rãs dão positivo.",
+     "en": "Worked example: 0.018 + 0.049 = **0.067**. About 6.7% of frogs test positive."
+    }
+   ],
+   "regra": {
+    "pt": "Probabilidade total: some todos os caminhos que levam à evidência.",
+    "en": "Total probability: add up every path that leads to the evidence."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Agora a pergunta do conselho: a rã deu positivo. Qual a probabilidade de ela estar **infectada**?",
+     "en": "Now the council's question: the frog tested positive. What's the probability she's **infected**?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "O teste acerta 90% das infectadas. A chance de a rã positiva estar infectada é…",
+     "en": "The test catches 90% of infected frogs. The chance the positive frog is infected is…"
+    },
+    "opcoes": [
+     {
+      "pt": "uns 90%",
+      "en": "about 90%"
+     },
+     {
+      "pt": "bem menos que 50%",
+      "en": "well under 50%"
+     },
+     {
+      "pt": "uns 50%",
+      "en": "about 50%"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Dos 6,7% de positivos, só 1,8% são infectadas de verdade: cerca de 27%. A raridade do fungo manda.",
+     "en": "Of the 6.7% positives, only 1.8% are truly infected: about 27%. The fungus's rarity rules."
+    }
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.27,
+    "tol": 0.005,
+    "casas": 2,
+    "erros": [
+     {
+      "valor": 0.9,
+      "fb": {
+       "pt": "0,9 é P(+ | infectada). Você quer P(infectada | +): positivos verdadeiros ÷ todos os positivos.",
+       "en": "0.9 is P(+ | infected). You want P(infected | +): true positives ÷ all positives."
+      }
+     },
+     {
+      "valor": 0.018,
+      "fb": {
+       "pt": "0,018 é P(infectada E positivo). Divida por P(+) = 0,067.",
+       "en": "0.018 is P(infected AND positive). Divide by P(+) = 0.067."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Positivos verdadeiros = 0,018.",
+     "en": "True positives = 0.018."
+    },
+    {
+     "pt": "Todos os positivos = 0,067.",
+     "en": "All positives = 0.067."
+    },
+    {
+     "pt": "Exemplo resolvido: 0,018 ÷ 0,067 ≈ **0,27**. Em 1.000 rãs: 18 positivos verdadeiros e 49 falsos.",
+     "en": "Worked example: 0.018 ÷ 0.067 ≈ **0.27**. In 1,000 frogs: 18 true positives and 49 false ones."
+    }
+   ],
+   "concluir": {
+    "pt": "Com doença rara, a maioria dos positivos é falsa. O conselho não deve isolar a lagoa só com um teste.",
+    "en": "With a rare disease, most positives are false. The council shouldn't quarantine the pond on one test alone."
+   },
+   "regra": {
+    "pt": "P(doente | +) = P(doente)·P(+ | doente) ÷ P(+). Não confunda com P(+ | doente).",
+    "en": "P(sick | +) = P(sick)·P(+ | sick) ÷ P(+). Don't confuse it with P(+ | sick)."
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "Atlas manda repetir o teste na mesma rã, e dá **positivo de novo**. A priori agora é a posteriori do primeiro teste (≈ 0,27). O que acontece com a chance de infecção?",
+     "en": "Atlas orders the test repeated on the same frog, and it's **positive again**. The prior now is the first test's posterior (≈ 0.27). What happens to the chance of infection?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Fica em 27%: o teste é o mesmo",
+       "en": "Stays at 27%: it's the same test"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A evidência nova atualiza a crença: a priori mudou de 2% para 27%.",
+       "en": "New evidence updates the belief: the prior changed from 2% to 27%."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sobe para uns 87%: a posteriori do primeiro vira a priori do segundo",
+       "en": "Rises to about 87%: the first posterior becomes the second's prior"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: 0,27 × 0,9 ÷ (0,27 × 0,9 + 0,73 × 0,05) ≈ 0,87 (supondo erros independentes entre testes).",
+       "en": "Right: 0.27 × 0.9 ÷ (0.27 × 0.9 + 0.73 × 0.05) ≈ 0.87 (assuming independent errors between tests)."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Vira 100%",
+       "en": "Becomes 100%"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Dois positivos aumentam muito a chance, mas falsos positivos duplos ainda são possíveis.",
+       "en": "Two positives raise the chance a lot, but double false positives are still possible."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Use 0,27 no lugar de 0,02.",
+     "en": "Use 0.27 in place of 0.02."
+    },
+    {
+     "pt": "Positivos verdadeiros: 0,27 × 0,9; falsos: 0,73 × 0,05.",
+     "en": "True positives: 0.27 × 0.9; false: 0.73 × 0.05."
+    },
+    {
+     "pt": "Exemplo resolvido: 0,243 ÷ (0,243 + 0,0365) ≈ **0,87**.",
+     "en": "Worked example: 0.243 ÷ (0.243 + 0.0365) ≈ **0.87**."
+    }
+   ],
+   "regra": {
+    "pt": "Bayes em sequência: a posteriori de hoje é a priori de amanhã.",
+    "en": "Bayes in sequence: today's posterior is tomorrow's prior."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "tilia",
+  "pergunta": [
+   {
+    "pt": "Numa lagoa onde o fungo já se espalhou, **30%** das rãs estão infectadas. Com o mesmo teste (90% de acerto nas infectadas, 5% de falso positivo), qual a chance de uma rã **positiva** estar infectada?",
+    "en": "In a pond where the fungus has already spread, **30%** of frogs are infected. With the same test (90% hits in infected frogs, 5% false positives), what's the chance a **positive** frog is infected?"
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "valor": 0.89,
+   "tol": 0.005,
+   "casas": 2,
+   "erros": [
+    {
+     "valor": 0.27,
+     "fb": {
+      "pt": "0,27 era com 2% de infecção. Aqui a priori é 0,3.",
+      "en": "0.27 was with 2% infection. Here the prior is 0.3."
+     }
+    },
+    {
+     "valor": 0.9,
+     "fb": {
+      "pt": "0,9 é P(+ | infectada) de novo.",
+      "en": "0.9 is P(+ | infected) again."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Positivos verdadeiros: 0,3 × 0,9 = 0,27.",
+    "en": "True positives: 0.3 × 0.9 = 0.27."
+   },
+   {
+    "pt": "Falsos: 0,7 × 0,05 = 0,035.",
+    "en": "False: 0.7 × 0.05 = 0.035."
+   },
+   {
+    "pt": "Exemplo resolvido: 0,27 ÷ 0,305 ≈ **0,89**. O mesmo teste vale muito mais onde a doença é comum.",
+    "en": "Worked example: 0.27 ÷ 0.305 ≈ **0.89**. The same test is worth much more where the disease is common."
+   }
+  ],
+  "regra": {
+   "pt": "O mesmo teste dá posterioris diferentes conforme a taxa de base.",
+   "en": "The same test gives different posteriors depending on the base rate."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "finch",
+   "pergunta": {
+    "pt": "P(choveu | chão molhado) é igual a P(chão molhado | choveu)?",
+    "en": "Is P(rained | wet ground) equal to P(wet ground | rained)?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Não: as condicionais invertidas costumam ser bem diferentes",
+       "en": "No: reversed conditionals are usually quite different"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o chão molha por outras razões também.",
+       "en": "Right: the ground gets wet for other reasons too."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim, é a mesma coisa",
+       "en": "Yes, it's the same thing"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É o erro clássico que Bayes corrige.",
+       "en": "It's the classic error Bayes corrects."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": {
+    "pt": "Priori 0,1; P(+ | doente) = 0,8; P(+ | sadio) = 0,1. Qual P(doente | +)?",
+    "en": "Prior 0.1; P(+ | sick) = 0.8; P(+ | healthy) = 0.1. What's P(sick | +)?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.47,
+    "tol": 0.005,
+    "casas": 2
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Bayes: P(H | E) = P(H)·P(E | H) ÷ P(E), com P(E) = soma dos caminhos. Pense em frequências (de 1.000). Taxa de base baixa → muitos falsos positivos. P(A | B) ≠ P(B | A). A posteriori vira a priori da próxima evidência.",
+  "en": "Bayes: P(H | E) = P(H)·P(E | H) ÷ P(E), with P(E) = sum of paths. Think in frequencies (out of 1,000). Low base rate → many false positives. P(A | B) ≠ P(B | A). The posterior becomes the prior for the next evidence."
+ }
+}

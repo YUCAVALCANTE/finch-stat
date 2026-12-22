@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Teorema de Bayes com árvore de probabilidades: falso positivo e taxa de base (aula grátis) · Finch.stat</title>
+<meta name="description" content="Entenda por que um teste 90% sensível pode dar positivo e ainda assim a chance de doença ser baixa: árvore de probabilidades, taxa de base, P(A|B) × P(B|A) e atualização com um segundo teste.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/teorema-de-bayes/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Teorema de Bayes com árvore de probabilidades: falso positivo e taxa de base (aula grátis)">
+<meta property="og:description" content="Entenda por que um teste 90% sensível pode dar positivo e ainda assim a chance de doença ser baixa: árvore de probabilidades, taxa de base, P(A|B) × P(B|A) e atualização com um segundo teste.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/teorema-de-bayes/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Teorema de Bayes com árvore de probabilidades: falso positivo e taxa de base (aula grátis)",
+  "description": "Entenda por que um teste 90% sensível pode dar positivo e ainda assim a chance de doença ser baixa: árvore de probabilidades, taxa de base, P(A|B) × P(B|A) e atualização com um segundo teste.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/teorema-de-bayes/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Probabilidade condicional",
+   "Taxa de base (priori)",
+   "Verossimilhança",
+   "Posteriori"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Teorema de Bayes com árvore de probabilidades",
+    "item": "https://yucavalcante.com/finch-stat/aulas/teorema-de-bayes/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/o-teste-do-fungo">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 15 · <span lang="en">Bayes</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 15 · Priori, dados e posteriori</p>
+    <h1>Teorema de Bayes com árvore de probabilidades: falso positivo e taxa de base (aula grátis)</h1>
+    <p class="lead">Entenda por que um teste 90% sensível pode dar positivo e ainda assim a chance de doença ser baixa: árvore de probabilidades, taxa de base, P(A|B) × P(B|A) e atualização com um segundo teste.</p>
+    <p><a class="cta" href="../../#/licao/o-teste-do-fungo">Praticar esta aula jogando: “O teste do fungo”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p><strong>Bayes</strong> responde à pergunta ao contrário: sabemos P(positivo | doente), mas queremos <strong>P(doente | positivo)</strong>. A conta: entre todos os positivos, que fração vem de doentes de verdade?</p>
+      <p>P(doente | +) = P(doente) × P(+ | doente) ÷ P(+). Quando a doença é rara, os falsos positivos das muitas sadias superam os verdadeiros positivos das poucas doentes. Por isso a <strong>taxa de base</strong> (a <strong>priori</strong>) pesa tanto. Um segundo teste usa o resultado do primeiro como nova priori.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Probabilidade condicional</dt><dd><p>Chance de A sabendo que B aconteceu: P(A | B). Em geral, P(A | B) ≠ P(B | A).</p><p class="ex"><span>No dia a dia:</span> P(molhado | choveu) é alta; P(choveu | molhado) depende do irrigador.</p><p class="ex"><span>Na reserva:</span> P(+ | doente) = 0,9, mas P(doente | +) ≈ 0,27.</p></dd></div>
+        <div class="termo"><dt>Taxa de base (priori)</dt><dd><p>A chance antes de ver a evidência nova.</p><p class="ex"><span>No dia a dia:</span> Quantas pessoas têm a doença na população.</p><p class="ex"><span>Na reserva:</span> 2% das rãs infectadas.</p></dd></div>
+        <div class="termo"><dt>Verossimilhança</dt><dd><p>A chance da evidência em cada hipótese: P(+ | doente) e P(+ | sadia).</p><p class="ex"><span>No dia a dia:</span> Quão comum é tosse com e sem gripe.</p><p class="ex"><span>Na reserva:</span> 0,9 nas doentes, 0,05 nas sadias.</p></dd></div>
+        <div class="termo"><dt>Posteriori</dt><dd><p>A chance atualizada depois da evidência: priori combinada com a verossimilhança.</p><p class="ex"><span>No dia a dia:</span> Depois do exame, a chance que o médico recalcula.</p><p class="ex"><span>Na reserva:</span> 27% depois de um positivo.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Numa cidade, 1% das pessoas tem uma doença. O exame detecta 99% dos doentes e dá falso positivo em 2% dos sadios. Pense em 10.000 pessoas.</p>
+      <ol>
+        <li>Doentes: 100 → <strong>99 positivos</strong>. Sadios: 9.900 → <strong>198 positivos</strong> falsos.</li>
+        <li>Total de positivos: 99 + 198 = 297.</li>
+        <li>P(doente | +) = 99 ÷ 297 ≈ <strong>0,33</strong>.</li>
+        <li>Mesmo com um exame ótimo, 2 em cada 3 positivos são falsos, porque a doença é rara.</li>
+      </ol>
+      <p class="conclusao">Contar em frequências (de 10.000) deixa Bayes intuitivo: positivos verdadeiros ÷ todos os positivos.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Bayes: P(H | E) = P(H)·P(E | H) ÷ P(E), com P(E) = soma dos caminhos. Pense em frequências (de 1.000). Taxa de base baixa → muitos falsos positivos. P(A | B) ≠ P(B | A). A posteriori vira a priori da próxima evidência.</p>
+      <ul>
+        <li>Probabilidade total: some todos os caminhos que levam à evidência.</li>
+        <li>P(doente | +) = P(doente)·P(+ | doente) ÷ P(+). Não confunda com P(+ | doente).</li>
+        <li>Bayes em sequência: a posteriori de hoje é a priori de amanhã.</li>
+        <li>O mesmo teste dá posterioris diferentes conforme a taxa de base.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/o-teste-do-fungo">Jogar “O teste do fungo”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Bayes&#x27; theorem with a probability tree: false positives and base rates (free lesson)</summary>
+      <div>
+        <p>Understand why a 90%-sensitive test can come back positive and the chance of disease still be low: probability trees, base rates, P(A|B) × P(B|A) and updating with a second test.</p>
+        <p><strong>Bayes</strong> answers the question the other way round: we know P(positive | sick), but we want <strong>P(sick | positive)</strong>. The calculation: among all positives, what share comes from truly sick frogs?</p>
+        <p>P(sick | +) = P(sick) × P(+ | sick) ÷ P(+). When the disease is rare, false positives from the many healthy frogs outnumber true positives from the few sick ones. That&#x27;s why the <strong>base rate</strong> (the <strong>prior</strong>) matters so much. A second test uses the first result as the new prior.</p>
+        <p class="regra">Bayes: P(H | E) = P(H)·P(E | H) ÷ P(E), with P(E) = sum of paths. Think in frequencies (out of 1,000). Low base rate → many false positives. P(A | B) ≠ P(B | A). The posterior becomes the prior for the next evidence.</p>
+        <p><a href="../../?lang=en#/licao/o-teste-do-fungo">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+        <li><a href="../intervalo-de-confianca/">Mundo 09 · Intervalo de confiança</a></li>
+        <li><a href="../distribuicao-t-de-student/">Mundo 09 · Distribuição t de Student, viés e precisão</a></li>
+        <li><a href="../bootstrap/">Mundo 10 · Bootstrap</a></li>
+        <li><a href="../teste-de-permutacao/">Mundo 10 · Teste de permutação</a></li>
+        <li><a href="../valor-p-e-teste-de-hipotese/">Mundo 11 · Valor-p e teste de hipótese</a></li>
+        <li><a href="../poder-estatistico-e-tamanho-de-efeito/">Mundo 11 · Poder estatístico e tamanho de efeito</a></li>
+        <li><a href="../anova-e-comparacoes-multiplas/">Mundo 12 · ANOVA, comparações múltiplas e qui-quadrado</a></li>
+        <li><a href="../teste-t-pareado/">Mundo 12 · Teste pareado × independente</a></li>
+        <li><a href="../regressao-linear-simples/">Mundo 13 · Regressão linear simples</a></li>
+        <li><a href="../regressao-multipla-e-residuos/">Mundo 13 · Regressão múltipla, diagnóstico de resíduos e regressão logística (aula grátis)</a></li>
+        <li><a href="../desenho-de-experimentos/">Mundo 14 · Desenho de experimentos</a></li>
+        <li><a href="../causalidade-e-confundimento/">Mundo 14 · Correlação não é causalidade</a></li>
+        <li aria-current="page"><span>Mundo 15 · Teorema de Bayes com árvore de probabilidades</span></li>
+        <li><a href="../estatistica-bayesiana-priori-e-posteriori/">Mundo 15 · Estatística bayesiana</a></li>
+        <li><a href="../meta-analise-e-sintese-de-evidencias/">Mundo 16 · Meta-análise e síntese de evidências</a></li>
+        <li><a href="../dados-faltantes-e-comunicacao-da-incerteza/">Mundo 16 · Dados faltantes, relevância prática e como comunicar a incerteza num relatório (aula grátis)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

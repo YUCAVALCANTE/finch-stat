@@ -1,0 +1,523 @@
+{
+ "id": "o-relatorio-do-mirante",
+ "mundo": "16",
+ "quem": "finch",
+ "titulo": {
+  "pt": "O relatório do Mirante",
+  "en": "The Lookout report"
+ },
+ "seo": {
+  "slug": "dados-faltantes-e-comunicacao-da-incerteza",
+  "titulo": {
+   "pt": "Dados faltantes, relevância prática e como comunicar a incerteza num relatório (aula grátis)",
+   "en": "Missing data, practical relevance and how to communicate uncertainty in a report (free lesson)"
+  },
+  "descricao": {
+   "pt": "Descubra quando dados faltantes enviesam a conclusão, faça uma análise de pior caso, separe resultado significativo de resultado relevante e escreva uma conclusão proporcional à evidência.",
+   "en": "Find out when missing data bias the conclusion, run a worst-case analysis, separate a significant result from a relevant one and write a conclusion proportional to the evidence."
+  }
+ },
+ "abertura": {
+  "pt": "Último mundo. Finch vai entregar ao conselho o relatório do novo manejo. O estudo achou efeito “significativo”, mas faltam medidas de alguns ninhos e o efeito parece pequeno. O relatório precisa dizer **o que se sabe, o quanto se sabe e o que ainda falta**.",
+  "en": "The last world. Finch will hand the council the report on the new management. The study found a “significant” effect, but some nests are missing measurements and the effect looks small. The report needs to say **what is known, how well it's known and what's still missing**."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "**Dados faltantes** não são neutros. Se faltam ao acaso, só perdemos precisão. Se faltam **por um motivo ligado ao valor** (os ninhos mais altos, mais difíceis de alcançar, são os que ficaram sem medida), analisar só os completos dá **viés**. Uma **análise de sensibilidade** (pior e melhor caso) mostra o quanto a conclusão depende disso.",
+    "en": "**Missing data** aren't neutral. If they're missing at random, we only lose precision. If they're missing **for a reason linked to the value** (the highest nests, hardest to reach, are the ones left unmeasured), analysing only the complete cases gives **bias**. A **sensitivity analysis** (worst and best case) shows how much the conclusion depends on it."
+   },
+   {
+    "pt": "Na comunicação, mostre **efeito + intervalo + relevância**: um resultado pode ser significativo e ainda pequeno demais para importar. Escreva a conclusão **proporcional à evidência**, com métodos, limitações e próximos passos. Recomendar nova coleta ou nenhuma mudança também é uma conclusão válida.",
+    "en": "In communication, show **effect + interval + relevance**: a result can be significant and still too small to matter. Write the conclusion **proportional to the evidence**, with methods, limitations and next steps. Recommending more data collection or no change is also a valid conclusion."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Dados faltantes ao acaso",
+     "en": "Missing at random"
+    },
+    "def": {
+     "pt": "A falta não tem relação com o valor que faltou; perde-se precisão, sem viés.",
+     "en": "The missingness isn't related to the missing value; you lose precision, without bias."
+    },
+    "dia": {
+     "pt": "Questionários perdidos numa enchente.",
+     "en": "Questionnaires lost in a flood."
+    },
+    "reserva": {
+     "pt": "Fichas molhadas pela chuva, quaisquer ninhos.",
+     "en": "Records soaked by rain, any nests."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Falta informativa",
+     "en": "Informative missingness"
+    },
+    "def": {
+     "pt": "A falta depende do próprio valor; analisar só os completos enviesa.",
+     "en": "The missingness depends on the value itself; analysing only complete cases biases."
+    },
+    "dia": {
+     "pt": "Quem está mais doente desiste do estudo.",
+     "en": "The sickest people drop out of the study."
+    },
+    "reserva": {
+     "pt": "Ninhos altos (diferentes) sem medida.",
+     "en": "High nests (different) left unmeasured."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Análise de sensibilidade",
+     "en": "Sensitivity analysis"
+    },
+    "def": {
+     "pt": "Refazer a conta sob suposições diferentes para ver se a conclusão se mantém.",
+     "en": "Redoing the calculation under different assumptions to see if the conclusion holds."
+    },
+    "dia": {
+     "pt": "“E se todos os que sumiram tivessem piorado?”",
+     "en": "“What if everyone who dropped out got worse?”"
+    },
+    "reserva": {
+     "pt": "Pior caso para os 20 ninhos sem medida.",
+     "en": "Worst case for the 20 unmeasured nests."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Relevância prática",
+     "en": "Practical relevance"
+    },
+    "def": {
+     "pt": "Se o tamanho do efeito importa para a decisão, comparado a um limiar definido antes.",
+     "en": "Whether the effect size matters for the decision, compared with a threshold set beforehand."
+    },
+    "dia": {
+     "pt": "Um remédio que baixa a pressão 0,5 mmHg.",
+     "en": "A drug that lowers blood pressure by 0.5 mmHg."
+    },
+    "reserva": {
+     "pt": "Efeito de 0,4 quando o relevante era 1.",
+     "en": "A 0.4 effect when 1 was the relevant threshold."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma pesquisa de satisfação teve 40% de resposta. Os insatisfeitos tendem a não responder.",
+    "en": "A satisfaction survey got a 40% response rate. Dissatisfied people tend not to respond."
+   },
+   "passos": [
+    {
+     "pt": "Os respondentes dão nota média 8.",
+     "en": "Respondents give an average score of 8."
+    },
+    {
+     "pt": "Como a falta depende da satisfação, 8 provavelmente **superestima** a média de todos.",
+     "en": "Since missingness depends on satisfaction, 8 probably **overestimates** everyone's mean."
+    },
+    {
+     "pt": "Sensibilidade: se os 60% que faltam dessem 5, a média geral seria 0,4 × 8 + 0,6 × 5 = **6,2**.",
+     "en": "Sensitivity: if the missing 60% scored 5, the overall mean would be 0.4 × 8 + 0.6 × 5 = **6.2**."
+    },
+    {
+     "pt": "Relato honesto: “entre 6,2 e 8, conforme a suposição sobre quem não respondeu”.",
+     "en": "Honest report: “between 6.2 and 8, depending on the assumption about non-respondents”."
+    }
+   ],
+   "conclusao": {
+    "pt": "Quando a falta é informativa, mostre a faixa de conclusões possíveis em vez de um número só.",
+    "en": "When missingness is informative, show the range of possible conclusions instead of a single number."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Os ninhos sem medida são justamente os mais altos. Analisar só os medidos…",
+    "en": "The unmeasured nests are precisely the highest ones. Analysing only the measured ones…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "só perde precisão",
+      "en": "only loses precision"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Seria assim se a falta fosse ao acaso. Aqui ela depende de onde o ninho está.",
+      "en": "That would be true if missingness were random. Here it depends on where the nest is."
+     }
+    },
+    {
+     "texto": {
+      "pt": "pode enviesar, porque os que faltam são diferentes",
+      "en": "may bias, because the missing ones are different"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: falta informativa → viés.",
+      "en": "Right: informative missingness → bias."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "De **80 ninhos**, **60** foram medidos (diâmetro médio **12 cm**). Os **20** que faltam são os mais altos, onde ninguém conseguiu subir; ninhos altos costumam ser menores, **no máximo 8 cm**. No pior caso, qual seria a média dos 80?",
+     "en": "Of **80 nests**, **60** were measured (mean diameter **12 cm**). The **20** missing are the highest ones, where nobody could climb; high nests tend to be smaller, **at most 8 cm**. In the worst case, what would the mean of all 80 be?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Analisar só os 60 medidos tende a…",
+     "en": "Analysing only the 60 measured ones tends to…"
+    },
+    "opcoes": [
+     {
+      "pt": "acertar a média de todos",
+      "en": "get everyone's mean right"
+     },
+     {
+      "pt": "superestimar a média de todos",
+      "en": "overestimate everyone's mean"
+     },
+     {
+      "pt": "subestimar a média de todos",
+      "en": "underestimate everyone's mean"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Os que faltam são menores; sem eles, a média fica alta demais.",
+     "en": "The missing ones are smaller; without them, the mean is too high."
+    }
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 11.0,
+    "tol": 0.01,
+    "casas": 1,
+    "unidade": {
+     "pt": "cm",
+     "en": "cm"
+    },
+    "erros": [
+     {
+      "valor": 10,
+      "fb": {
+       "pt": "10 é a média simples de 12 e 8, mas os grupos têm tamanhos diferentes (60 e 20). Pondere.",
+       "en": "10 is the simple mean of 12 and 8, but the groups have different sizes (60 and 20). Weight them."
+      }
+     },
+     {
+      "valor": 12,
+      "fb": {
+       "pt": "12 ignora os 20 ninhos que faltam: é exatamente o viés.",
+       "en": "12 ignores the 20 missing nests: that's exactly the bias."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Soma dos 60: 60 × 12 = 720.",
+     "en": "Sum of the 60: 60 × 12 = 720."
+    },
+    {
+     "pt": "Soma dos 20 no pior caso: 20 × 8 = 160.",
+     "en": "Sum of the 20 in the worst case: 20 × 8 = 160."
+    },
+    {
+     "pt": "Exemplo resolvido: (720 + 160) ÷ 80 = **11 cm**. A média verdadeira deve estar entre 11 e 12 cm, não “12 cm” cravados.",
+     "en": "Worked example: (720 + 160) ÷ 80 = **11 cm**. The true mean should be between 11 and 12 cm, not exactly “12 cm”."
+    }
+   ],
+   "regra": {
+    "pt": "Falta informativa → sensibilidade: refaça a conta no pior e no melhor caso e relate a faixa.",
+    "en": "Informative missingness → sensitivity: redo the calculation in the worst and best case and report the range."
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "O estudo do manejo: diferença média de **0,4** unidade, **p = 0,03**, IC 95% **[0,04; 0,76]**. Antes do estudo, o conselho definiu que só vale a pena mudar com efeito de **pelo menos 1** unidade (linha ocre tracejada). O que o gráfico mostra?",
+     "en": "The management study: mean difference of **0.4** units, **p = 0.03**, 95% CI **[0.04; 0.76]**. Before the study, the council decided change is only worth it with an effect of **at least 1** unit (dashed ochre line). What does the chart show?"
+    }
+   ],
+   "bancada": {
+    "tipo": "estudos",
+    "estudos": [
+     {
+      "id": "m",
+      "nome": {
+       "pt": "Estudo do manejo",
+       "en": "Management study"
+      },
+      "est": 0.4,
+      "ep": 0.1837,
+      "nota": {
+       "pt": "parcelas sorteadas; p = 0,03",
+       "en": "randomized plots; p = 0.03"
+      }
+     }
+    ],
+    "xr": [
+     -0.5,
+     1.5
+    ],
+    "relevancia": 1,
+    "eixoX": {
+     "pt": "diferença média (unidades)",
+     "en": "mean difference (units)"
+    }
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Efeito comprovado e importante: mudar o manejo já",
+       "en": "A proven, important effect: change management now"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Significativo, sim; mas o intervalo inteiro fica abaixo de 1, o limiar que importa.",
+       "en": "Significant, yes; but the whole interval lies below 1, the threshold that matters."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Provavelmente há efeito, mas pequeno: todo o intervalo fica abaixo do mínimo relevante",
+       "en": "There's probably an effect, but a small one: the whole interval lies below the minimum relevant value"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: significativo não é relevante. Recomendar não mudar (ou buscar um manejo melhor) é uma conclusão defensável.",
+       "en": "Right: significant isn't relevant. Recommending no change (or looking for a better practice) is a defensible conclusion."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não há efeito nenhum",
+       "en": "There's no effect at all"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O intervalo não inclui 0: há sinal de efeito, só que pequeno.",
+       "en": "The interval excludes 0: there's a sign of an effect, just a small one."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Onde está o intervalo em relação ao 0? E em relação ao 1?",
+     "en": "Where is the interval relative to 0? And relative to 1?"
+    },
+    {
+     "pt": "Acima de 0 → significativo; abaixo de 1 → pequeno demais.",
+     "en": "Above 0 → significant; below 1 → too small."
+    },
+    {
+     "pt": "Exemplo resolvido: [0,04; 0,76] exclui 0 (p = 0,03) e fica todo abaixo de 1. Conclusão: efeito provavelmente real, mas sem relevância prática para mudar.",
+     "en": "Worked example: [0.04; 0.76] excludes 0 (p = 0.03) and lies entirely below 1. Conclusion: a probably real effect, but without practical relevance for a change."
+    }
+   ],
+   "regra": {
+    "pt": "Compare o intervalo com 0 (há efeito?) e com o limiar relevante (importa?). Significativo ≠ relevante.",
+    "en": "Compare the interval with 0 (is there an effect?) and with the relevant threshold (does it matter?). Significant ≠ relevant."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Hora de escrever a conclusão do relatório. Qual versão é **proporcional à evidência**?",
+     "en": "Time to write the report's conclusion. Which version is **proportional to the evidence**?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“O manejo funciona (p = 0,03). Recomendamos adotar em toda a reserva.”",
+       "en": "“The management works (p = 0.03). We recommend adopting it across the reserve.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esconde o tamanho do efeito, o intervalo, o limiar e as limitações.",
+       "en": "It hides the effect size, the interval, the threshold and the limitations."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Estudo randomizado em 24 parcelas: efeito de 0,4 (IC 95%: 0,04 a 0,76), abaixo do mínimo relevante de 1. Faltam medidas de 20 ninhos altos (pior caso analisado). Recomendamos não mudar agora e testar uma versão mais intensa do manejo.”",
+       "en": "“Randomized study on 24 plots: effect of 0.4 (95% CI: 0.04 to 0.76), below the minimum relevant value of 1. 20 high nests are missing measurements (worst case analysed). We recommend no change for now and testing a more intensive version of the practice.”"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: método, efeito com incerteza, relevância, limitações e próximo passo. Pode ser auditado.",
+       "en": "Right: method, effect with uncertainty, relevance, limitations and next step. It can be audited."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Os resultados foram inconclusivos e nada se pode dizer.”",
+       "en": "“The results were inconclusive and nothing can be said.”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Dá para dizer bastante: há sinal de efeito, ele é pequeno e sabemos o que fazer a seguir.",
+       "en": "Quite a lot can be said: there's a sign of an effect, it's small and we know what to do next."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Uma boa conclusão tem: método, efeito + intervalo, relevância, limitações, próximo passo.",
+     "en": "A good conclusion has: method, effect + interval, relevance, limitations, next step."
+    },
+    {
+     "pt": "Desconfie de frases que só citam o p.",
+     "en": "Be wary of sentences that only cite p."
+    },
+    {
+     "pt": "Exemplo resolvido: a segunda versão diz o que foi feito, quanto se sabe, o que falta e o que fazer. É isso que o conselho consegue auditar.",
+     "en": "Worked example: the second version says what was done, how much is known, what's missing and what to do. That's what the council can audit."
+    }
+   ],
+   "regra": {
+    "pt": "Conclusão proporcional: método + efeito com intervalo + relevância + limitações + próximos passos.",
+    "en": "A proportional conclusion: method + effect with interval + relevance + limitations + next steps."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "tilia",
+  "pergunta": [
+   {
+    "pt": "Um aplicativo de trilhas diz: “usuários que ativaram o modo silencioso viram **20% mais aves**”. O modo foi ativado por quem quis, e 70% dos usuários nunca responderam ao questionário. Qual a principal crítica?",
+    "en": "A trail app says: “users who turned on silent mode saw **20% more birds**”. The mode was turned on by whoever wanted, and 70% of users never answered the questionnaire. What's the main criticism?"
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Nenhuma: 20% é muito",
+      "en": "None: 20% is a lot"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O número pode ser grande e ainda assim enviesado.",
+      "en": "The number can be large and still biased."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Escolha própria (confundimento) e falta informativa: quem ativa e quem responde pode ser quem já gosta mais de aves",
+      "en": "Self-selection (confounding) and informative missingness: those who turn it on and those who answer may be the keener birders"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: dois problemas de desenho; o número não mede o efeito do modo.",
+      "en": "Right: two design problems; the number doesn't measure the mode's effect."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Faltou o valor-p",
+      "en": "The p-value is missing"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Um p não conserta desenho ruim.",
+      "en": "A p-value doesn't fix a bad design."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Quem decidiu quem usa o modo silencioso?",
+    "en": "Who decided who uses silent mode?"
+   },
+   {
+    "pt": "Quem respondeu ao questionário?",
+    "en": "Who answered the questionnaire?"
+   },
+   {
+    "pt": "Exemplo resolvido: observadores dedicados ativam o modo e respondem mais. Os 20% misturam o modo com o perfil do usuário.",
+    "en": "Worked example: dedicated birders turn the mode on and answer more. The 20% mixes the mode with the user's profile."
+   }
+  ],
+  "regra": {
+   "pt": "Antes de confiar num número: quem escolheu o tratamento? Quem ficou de fora dos dados?",
+   "en": "Before trusting a number: who chose the treatment? Who was left out of the data?"
+  }
+ },
+ "revisao": [
+  {
+   "quem": "finch",
+   "pergunta": {
+    "pt": "IC 95% de um efeito: [0,1; 0,3]. Limiar relevante: 2. Qual leitura?",
+    "en": "95% CI for an effect: [0.1; 0.3]. Relevant threshold: 2. Which reading?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Efeito provável, mas pequeno demais para importar",
+       "en": "A probable effect, but too small to matter"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: exclui 0 e fica longe de 2.",
+       "en": "Right: it excludes 0 and is far from 2."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Efeito grande e importante",
+       "en": "A large and important effect"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O intervalo inteiro está muito abaixo do limiar.",
+       "en": "The whole interval is well below the threshold."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": {
+    "pt": "50 medidos com média 20; 50 faltando, no pior caso 10. Média geral no pior caso?",
+    "en": "50 measured with mean 20; 50 missing, worst case 10. Overall mean in the worst case?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 15,
+    "tol": 0.01,
+    "casas": 0
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Dados faltantes: ao acaso → perde precisão; informativos → viés; faça pior/melhor caso. Compare o IC com 0 (há efeito?) e com o limiar (importa?). Relatório: método, efeito + intervalo, relevância, limitações, próximos passos. “Não mudar” ou “coletar mais” também são recomendações.",
+  "en": "Missing data: at random → lose precision; informative → bias; do worst/best case. Compare the CI with 0 (is there an effect?) and with the threshold (does it matter?). Report: method, effect + interval, relevance, limitations, next steps. “No change” or “collect more” are also recommendations."
+ }
+}

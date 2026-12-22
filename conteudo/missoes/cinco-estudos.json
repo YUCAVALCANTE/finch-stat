@@ -1,0 +1,564 @@
+{
+ "id": "cinco-estudos",
+ "mundo": "16",
+ "quem": "atlas",
+ "titulo": {
+  "pt": "Cinco estudos",
+  "en": "Five studies"
+ },
+ "seo": {
+  "slug": "meta-analise-e-sintese-de-evidencias",
+  "titulo": {
+   "pt": "Meta-análise e síntese de evidências: gráfico de floresta, peso dos estudos e viés de publicação (aula grátis)",
+   "en": "Meta-analysis and evidence synthesis: forest plots, study weights and publication bias (free lesson)"
+  },
+  "descricao": {
+   "pt": "Junte vários estudos num gráfico de floresta, entenda por que estudos mais precisos pesam mais, retire um estudo com problema de desenho, e conheça viés de publicação e comparações múltiplas.",
+   "en": "Combine several studies in a forest plot, understand why more precise studies weigh more, remove a study with a design flaw, and learn about publication bias and multiple comparisons."
+  }
+ },
+ "abertura": {
+  "pt": "O conselho precisa decidir se vale replantar a mata ciliar ao longo dos riachos. Há **cinco estudos** sobre quantas espécies de peixe a mais aparecem com a mata replantada, e eles não concordam. Atlas não quer escolher o estudo de que mais gosta: quer juntar a evidência com critério.",
+  "en": "The council needs to decide whether to replant the riparian forest along the streams. There are **five studies** on how many more fish species show up with replanted forest, and they disagree. Atlas doesn't want to pick the study he likes best: he wants to combine the evidence with judgement."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Uma **meta-análise** combina estudos sobre a mesma pergunta. O **gráfico de floresta** mostra cada estimativa com seu intervalo; a combinação dá **mais peso aos estudos mais precisos** (peso = 1 ÷ EP²) e termina num losango com a estimativa geral.",
+    "en": "A **meta-analysis** combines studies on the same question. The **forest plot** shows each estimate with its interval; the combination gives **more weight to more precise studies** (weight = 1 ÷ SE²) and ends in a diamond with the overall estimate."
+   },
+   {
+    "pt": "Combinar não conserta estudo ruim: um estudo sem controle entra puxando tudo. Também cuidado com o que **não aparece**: estudos pequenos com resultado nulo muitas vezes não são publicados (**viés de publicação**). E quem testa muitas coisas acha “efeitos” por acaso (**comparações múltiplas**).",
+    "en": "Combining doesn't fix a bad study: a study without a control drags everything. Also watch out for what **doesn't show up**: small studies with null results often go unpublished (**publication bias**). And whoever tests many things finds “effects” by chance (**multiple comparisons**)."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Meta-análise",
+     "en": "Meta-analysis"
+    },
+    "def": {
+     "pt": "Combinação estatística de vários estudos sobre a mesma pergunta.",
+     "en": "A statistical combination of several studies on the same question."
+    },
+    "dia": {
+     "pt": "Juntar todos os ensaios de um remédio.",
+     "en": "Pooling all of a drug's trials."
+    },
+    "reserva": {
+     "pt": "Os estudos de mata ciliar juntos.",
+     "en": "The riparian forest studies together."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Gráfico de floresta",
+     "en": "Forest plot"
+    },
+    "def": {
+     "pt": "Uma linha por estudo (quadrado = estimativa, traço = IC) e um losango com a combinação.",
+     "en": "One line per study (square = estimate, line = CI) and a diamond with the combination."
+    },
+    "dia": {
+     "pt": "Aparece em revisões de saúde.",
+     "en": "It appears in health reviews."
+    },
+    "reserva": {
+     "pt": "O gráfico da bancada.",
+     "en": "The bench's chart."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Peso por variância inversa",
+     "en": "Inverse-variance weight"
+    },
+    "def": {
+     "pt": "Cada estudo pesa 1 ÷ EP²: os mais precisos contam mais.",
+     "en": "Each study weighs 1 ÷ SE²: the more precise count more."
+    },
+    "dia": {
+     "pt": "Uma pesquisa com 5.000 pessoas vale mais que uma com 50.",
+     "en": "A 5,000-person poll counts more than a 50-person one."
+    },
+    "reserva": {
+     "pt": "B (EP 0,4) pesa 5 vezes mais que E (EP 0,9).",
+     "en": "B (SE 0.4) weighs 5 times more than E (SE 0.9)."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Viés de publicação",
+     "en": "Publication bias"
+    },
+    "def": {
+     "pt": "Resultados “sem efeito” ficam na gaveta; a literatura publicada exagera o efeito.",
+     "en": "“No effect” results stay in the drawer; the published literature exaggerates the effect."
+    },
+    "dia": {
+     "pt": "Só as dietas que funcionaram viram notícia.",
+     "en": "Only the diets that worked make the news."
+    },
+    "reserva": {
+     "pt": "Estudos pequenos e nulos que ninguém publicou.",
+     "en": "Small, null studies nobody published."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Dois estudos: um estima +2 (EP 1), outro +5 (EP 2).",
+    "en": "Two studies: one estimates +2 (SE 1), the other +5 (SE 2)."
+   },
+   "passos": [
+    {
+     "pt": "Pesos: 1 ÷ 1² = **1** e 1 ÷ 2² = **0,25**.",
+     "en": "Weights: 1 ÷ 1² = **1** and 1 ÷ 2² = **0.25**."
+    },
+    {
+     "pt": "Média ponderada: (2 × 1 + 5 × 0,25) ÷ 1,25 = 3,25 ÷ 1,25 = **2,6**.",
+     "en": "Weighted mean: (2 × 1 + 5 × 0.25) ÷ 1.25 = 3.25 ÷ 1.25 = **2.6**."
+    },
+    {
+     "pt": "EP combinado: √(1 ÷ 1,25) ≈ **0,89**, menor que o de cada estudo.",
+     "en": "Combined SE: √(1 ÷ 1.25) ≈ **0.89**, smaller than each study's."
+    }
+   ],
+   "conclusao": {
+    "pt": "O combinado fica mais perto do estudo mais preciso e é mais preciso que qualquer um sozinho.",
+    "en": "The combination sits closer to the more precise study and is more precise than either alone."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Por que o estudo com EP 0,4 pesa mais que o com EP 0,9?",
+    "en": "Why does the study with SE 0.4 weigh more than the one with SE 0.9?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porque estima com mais precisão (intervalo mais curto)",
+      "en": "Because it estimates more precisely (a shorter interval)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: peso = 1 ÷ EP².",
+      "en": "Right: weight = 1 ÷ SE²."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque o efeito dele é maior",
+      "en": "Because its effect is bigger"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O peso não depende do tamanho do efeito, só da precisão.",
+      "en": "The weight doesn't depend on the effect size, only on precision."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "Leia a tabela dos cinco estudos e o gráfico de floresta. Um deles tem um **problema de desenho** que o torna inadequado para a síntese. **Tire-o da análise** e veja o que acontece com o losango.",
+     "en": "Read the five studies' table and the forest plot. One of them has a **design flaw** that makes it unfit for the synthesis. **Remove it from the analysis** and see what happens to the diamond."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Ao tirar o estudo problemático, a estimativa combinada vai…",
+     "en": "When you remove the flawed study, the combined estimate will…"
+    },
+    "opcoes": [
+     {
+      "pt": "subir",
+      "en": "go up"
+     },
+     {
+      "pt": "cair",
+      "en": "go down"
+     },
+     {
+      "pt": "ficar igual",
+      "en": "stay the same"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O estudo C estimava 3,5 espécies, muito acima dos outros, e puxava o losango para cima: cai de 1,35 para 0,91.",
+     "en": "Study C estimated 3.5 species, far above the others, and pulled the diamond up: it drops from 1.35 to 0.91."
+    }
+   },
+   "bancada": {
+    "tipo": "estudos",
+    "estudos": [
+     {
+      "id": "a",
+      "nome": {
+       "pt": "Estudo A (riacho norte)",
+       "en": "Study A (north stream)"
+      },
+      "est": 1.2,
+      "ep": 0.5,
+      "nota": {
+       "pt": "parcelas sorteadas, 40 parcelas",
+       "en": "randomized plots, 40 plots"
+      }
+     },
+     {
+      "id": "b",
+      "nome": {
+       "pt": "Estudo B (várzea)",
+       "en": "Study B (floodplain)"
+      },
+      "est": 0.8,
+      "ep": 0.4,
+      "nota": {
+       "pt": "parcelas sorteadas, 60 parcelas",
+       "en": "randomized plots, 60 plots"
+      }
+     },
+     {
+      "id": "c",
+      "nome": {
+       "pt": "Estudo C (fazenda vizinha)",
+       "en": "Study C (neighbouring farm)"
+      },
+      "est": 3.5,
+      "ep": 0.6,
+      "nota": {
+       "pt": "sem grupo controle; o dono escolheu os trechos mais bonitos",
+       "en": "no control group; the owner picked the nicest stretches"
+      }
+     },
+     {
+      "id": "d",
+      "nome": {
+       "pt": "Estudo D (riacho sul)",
+       "en": "Study D (south stream)"
+      },
+      "est": 1.0,
+      "ep": 0.7,
+      "nota": {
+       "pt": "parcelas sorteadas, 20 parcelas",
+       "en": "randomized plots, 20 plots"
+      }
+     },
+     {
+      "id": "e",
+      "nome": {
+       "pt": "Estudo E (nascente)",
+       "en": "Study E (spring)"
+      },
+      "est": 0.4,
+      "ep": 0.9,
+      "nota": {
+       "pt": "parcelas sorteadas, 12 parcelas",
+       "en": "randomized plots, 12 plots"
+      }
+     }
+    ],
+    "xr": [
+     -2,
+     6
+    ],
+    "eixoX": {
+     "pt": "espécies de peixe a mais com a mata replantada",
+     "en": "extra fish species with replanted forest"
+    },
+    "meta": {
+     "fora": [
+      "c"
+     ]
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Por que o estudo C saiu?",
+     "en": "Why did study C come out?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Porque o resultado dele era muito diferente dos outros",
+       "en": "Because its result was very different from the others"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Discordar não é motivo para tirar um estudo (isso seria escolher o resultado). O motivo é o desenho.",
+       "en": "Disagreeing is no reason to remove a study (that would be picking the result). The reason is the design."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque não tinha controle e os trechos foram escolhidos a dedo: o efeito está misturado com a escolha",
+       "en": "Because it had no control and the stretches were hand-picked: the effect is mixed up with the choice"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o critério de inclusão é a qualidade do desenho, decidido antes de olhar os resultados.",
+       "en": "Right: the inclusion criterion is design quality, decided before looking at the results."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque era o mais preciso",
+       "en": "Because it was the most precise"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Precisão não é defeito; o problema é o viés de seleção.",
+       "en": "Precision isn't a flaw; the problem is selection bias."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Leia a coluna “Notas” da tabela.",
+     "en": "Read the “Notes” column of the table."
+    },
+    {
+     "pt": "Qual estudo não sorteou nada e não tinha controle?",
+     "en": "Which study randomized nothing and had no control?"
+    },
+    {
+     "pt": "Exemplo resolvido: tire o C. O losango vai para ≈ 0,91 espécies (IC 95% de 0,38 a 1,44).",
+     "en": "Worked example: remove C. The diamond moves to ≈ 0.91 species (95% CI from 0.38 to 1.44)."
+    }
+   ],
+   "regra": {
+    "pt": "Critério de inclusão = qualidade do desenho, definido antes. Nunca tirar estudo só porque discorda.",
+    "en": "Inclusion criterion = design quality, set beforehand. Never remove a study just because it disagrees."
+   }
+  },
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "Bruma confere a conta à mão com dois estudos: um estima **+2** espécies (EP **1**), outro **+5** (EP **2**). Qual a estimativa combinada por variância inversa?",
+     "en": "Bruma checks the calculation by hand with two studies: one estimates **+2** species (SE **1**), the other **+5** (SE **2**). What's the inverse-variance combined estimate?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 2.6,
+    "tol": 0.01,
+    "casas": 1,
+    "unidade": {
+     "pt": "espécies",
+     "en": "species"
+    },
+    "erros": [
+     {
+      "valor": 3.5,
+      "fb": {
+       "pt": "3,5 é a média simples. Os pesos são 1 ÷ EP²: 1 e 0,25.",
+       "en": "3.5 is the simple mean. The weights are 1 ÷ SE²: 1 and 0.25."
+      }
+     },
+     {
+      "valor": 3,
+      "fb": {
+       "pt": "Peso 1 ÷ EP (sem o quadrado) dá 3. Use 1 ÷ EP².",
+       "en": "Weight 1 ÷ SE (without squaring) gives 3. Use 1 ÷ SE²."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Pesos: 1 ÷ 1² = 1 e 1 ÷ 2² = 0,25.",
+     "en": "Weights: 1 ÷ 1² = 1 and 1 ÷ 2² = 0.25."
+    },
+    {
+     "pt": "(2 × 1 + 5 × 0,25) ÷ (1 + 0,25).",
+     "en": "(2 × 1 + 5 × 0.25) ÷ (1 + 0.25)."
+    },
+    {
+     "pt": "Exemplo resolvido: 3,25 ÷ 1,25 = **2,6**.",
+     "en": "Worked example: 3.25 ÷ 1.25 = **2.6**."
+    }
+   ],
+   "regra": {
+    "pt": "Combinado = Σ(est × peso) ÷ Σpeso, com peso = 1 ÷ EP².",
+    "en": "Combined = Σ(est × weight) ÷ Σweight, with weight = 1 ÷ SE²."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Finch nota: todos os estudos pequenos publicados mostram efeito positivo. Nenhum estudo pequeno com efeito zero ou negativo aparece. O que isso sugere?",
+     "en": "Finch notices: every small published study shows a positive effect. No small study with a zero or negative effect shows up. What does that suggest?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Que o efeito é tão claro que nenhum estudo falha",
+       "en": "That the effect is so clear no study fails"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Estudos pequenos são imprecisos: deviam espalhar para os dois lados. A falta de um lado é suspeita.",
+       "en": "Small studies are imprecise: they should scatter both ways. A missing side is suspicious."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Possível viés de publicação: estudos pequenos “sem efeito” podem estar na gaveta, e o combinado pode estar exagerado",
+       "en": "Possible publication bias: small “no effect” studies may be in the drawer, and the combination may be exaggerated"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: procure registros de estudos e relatórios não publicados antes de concluir.",
+       "en": "Right: look for study registries and unpublished reports before concluding."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Que estudos pequenos são melhores",
+       "en": "That small studies are better"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Estudos pequenos são os menos precisos e os mais sujeitos a ficar na gaveta.",
+       "en": "Small studies are the least precise and the most likely to stay in the drawer."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Estudos pequenos variam muito, para cima e para baixo.",
+     "en": "Small studies vary a lot, up and down."
+    },
+    {
+     "pt": "Se só aparecem os de cima, onde estão os outros?",
+     "en": "If only the upper ones show up, where are the others?"
+    },
+    {
+     "pt": "Exemplo resolvido: a ausência de estudos pequenos nulos é o sinal clássico de viés de publicação; o efeito verdadeiro pode ser menor que o combinado.",
+     "en": "Worked example: the absence of small null studies is the classic sign of publication bias; the true effect may be smaller than the combination."
+    }
+   ],
+   "regra": {
+    "pt": "Desconfie do que falta: viés de publicação exagera efeitos. Estudos registrados antes ajudam.",
+    "en": "Be suspicious of what's missing: publication bias exaggerates effects. Pre-registered studies help."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Um consultor testou **20 espécies** de peixe, uma por uma, a α = 0,05, e anunciou: “a mata ciliar aumenta o lambari (p = 0,04)!”. Se a mata não afetasse nenhuma espécie, qual a probabilidade de **pelo menos um** dos 20 testes dar p < 0,05 por acaso?",
+    "en": "A consultant tested **20 fish species**, one by one, at α = 0.05, and announced: “riparian forest increases the lambari (p = 0.04)!”. If the forest affected no species at all, what's the probability that **at least one** of the 20 tests gives p < 0.05 by chance?"
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "valor": 0.64,
+   "tol": 0.01,
+   "casas": 2,
+   "erros": [
+    {
+     "valor": 1,
+     "fb": {
+      "pt": "20 × 0,05 = 1 é o número esperado de falsos positivos, não a probabilidade. Use 1 − 0,95²⁰.",
+      "en": "20 × 0.05 = 1 is the expected number of false positives, not the probability. Use 1 − 0.95²⁰."
+     }
+    },
+    {
+     "valor": 0.05,
+     "fb": {
+      "pt": "0,05 é para um teste só. Com 20, as chances se acumulam.",
+      "en": "0.05 is for a single test. With 20, the chances pile up."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Chance de nenhum teste dar falso positivo: 0,95²⁰.",
+    "en": "Chance no test gives a false positive: 0.95²⁰."
+   },
+   {
+    "pt": "0,95²⁰ ≈ 0,358.",
+    "en": "0.95²⁰ ≈ 0.358."
+   },
+   {
+    "pt": "Exemplo resolvido: 1 − 0,358 ≈ **0,64**. O “achado” do lambari pode ser só o acaso de testar muito; Bonferroni pediria p < 0,0025.",
+    "en": "Worked example: 1 − 0.358 ≈ **0.64**. The lambari “finding” may be just the luck of testing a lot; Bonferroni would require p < 0.0025."
+   }
+  ],
+  "regra": {
+   "pt": "Muitos testes → algum “significativo” por acaso. Corrija (Bonferroni: α ÷ k) e relate quantos testes foram feitos.",
+   "en": "Many tests → something “significant” by chance. Correct (Bonferroni: α ÷ k) and report how many tests were run."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "atlas",
+   "pergunta": {
+    "pt": "Numa meta-análise, um estudo discorda dos outros, mas foi bem desenhado. O que fazer?",
+    "en": "In a meta-analysis, one study disagrees with the others but was well designed. What should you do?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Manter e investigar por que discorda",
+       "en": "Keep it and investigate why it disagrees"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: discordância é informação (outro lugar, outra população).",
+       "en": "Right: disagreement is information (another place, another population)."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Tirar para o resultado ficar mais limpo",
+       "en": "Remove it so the result looks cleaner"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso é escolher o resultado.",
+       "en": "That's picking the result."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": {
+    "pt": "Com 10 testes e Bonferroni, qual o novo α para cada teste (α geral 0,05)?",
+    "en": "With 10 tests and Bonferroni, what's the new α for each test (overall α 0.05)?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.005,
+    "tol": 0.0001,
+    "casas": 3
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Meta-análise: peso = 1/EP², combinado = Σ(est·peso)/Σpeso; o losango é mais preciso que cada estudo. Inclusão por qualidade do desenho, decidida antes. Viés de publicação: desconfie do que falta. Muitos testes → falsos positivos: 1 − 0,95ᵏ; corrija com α/k.",
+  "en": "Meta-analysis: weight = 1/SE², combined = Σ(est·weight)/Σweight; the diamond is more precise than each study. Inclusion by design quality, decided beforehand. Publication bias: be suspicious of what's missing. Many tests → false positives: 1 − 0.95ᵏ; correct with α/k."
+ }
+}

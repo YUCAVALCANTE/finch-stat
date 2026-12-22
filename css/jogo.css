@@ -884,3 +884,14 @@ details[open] > summary::before { transform: rotate(90deg); }
 .cor-ocre { color: var(--ocre-txt); }
 .amostra-crua { font: 500 .82rem var(--mono); color: var(--grafite-2); overflow-wrap: anywhere; min-height: 1.2em; }
 .pop-titulo { font-weight: 700; color: var(--grafite); margin: 0 0 4px; }
+.cor-ardosia { color: var(--ardosia-txt); }
+.aloc-grade { display: grid; gap: 10px; margin: 10px 0; }
+.aloc-rot { font-weight: 700; margin: 0 0 4px; }
+.aloc-linha { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+.aloc-p { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 6px; font: 600 .85rem var(--mono); border: 1.5px solid var(--linha-forte); background: var(--papel); color: var(--grafite-2); }
+.aloc-hab-0 .aloc-p { background: #e3eef3; }
+.aloc-hab-1 .aloc-p { background: #f4ead9; }
+.aloc-p.t { background: var(--verde); color: #fff; border-color: var(--verde); }
+.lotes { margin: 6px 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.bancada-estudos .chip[aria-pressed="false"] { background: var(--papel); color: var(--grafite-2); }
+.tab-dados td.quebra { white-space: normal; min-width: 12em; }

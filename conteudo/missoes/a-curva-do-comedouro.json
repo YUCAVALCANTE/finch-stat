@@ -1,0 +1,611 @@
+{
+ "id": "a-curva-do-comedouro",
+ "mundo": "13",
+ "quem": "bruma",
+ "titulo": {
+  "pt": "A curva do comedouro",
+  "en": "The feeder curve"
+ },
+ "seo": {
+  "slug": "regressao-multipla-e-residuos",
+  "titulo": {
+   "pt": "Regressão múltipla, diagnóstico de resíduos e regressão logística (aula grátis)",
+   "en": "Multiple regression, residual diagnostics and logistic regression (free lesson)"
+  },
+  "descricao": {
+   "pt": "Veja por que um R² perto de zero não prova falta de relação, leia coeficientes ajustados (“mantendo o resto fixo”), entenda multicolinearidade, intervalo de predição e o básico da regressão logística.",
+   "en": "See why an R² near zero doesn't prove there's no relationship, read adjusted coefficients (“holding the rest fixed”), understand multicollinearity, prediction intervals and the basics of logistic regression."
+  }
+ },
+ "abertura": {
+  "pt": "Bruma contou as visitas ao comedouro em cada hora depois do amanhecer. Ajustou uma reta, achou R² quase zero e escreveu “hora não importa”. Finch desconfiou: “antes de concluir, olhe os resíduos”.",
+  "en": "Bruma counted visits to the feeder in each hour after dawn. She fitted a line, got an R² of almost zero and wrote “time doesn't matter”. Finch was suspicious: “before concluding, look at the residuals”."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Toda reta tem **condições**: relação aproximadamente reta, resíduos sem padrão, espalhamento parecido. Se os resíduos formam uma curva (todos negativos nas pontas e positivos no meio), o modelo reto está errado, mesmo que haja uma relação forte.",
+    "en": "Every line has **conditions**: a roughly straight relationship, residuals with no pattern, similar spread. If the residuals form a curve (all negative at the ends and positive in the middle), the straight model is wrong, even if there's a strong relationship."
+   },
+   {
+    "pt": "Na **regressão múltipla**, cada coeficiente é uma **associação ajustada**: quanto y muda com x₁ **mantendo os outros x fixos**. Se dois x andam muito juntos (**multicolinearidade**), os coeficientes ficam instáveis. Para desfechos sim/não, a **regressão logística** prevê uma probabilidade.",
+    "en": "In **multiple regression**, each coefficient is an **adjusted association**: how much y changes with x₁ **holding the other x's fixed**. If two x's move together a lot (**multicollinearity**), the coefficients become unstable. For yes/no outcomes, **logistic regression** predicts a probability."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Associação ajustada",
+     "en": "Adjusted association"
+    },
+    "def": {
+     "pt": "O efeito de uma variável comparando casos iguais nas outras variáveis do modelo.",
+     "en": "One variable's effect comparing cases that are equal on the model's other variables."
+    },
+    "dia": {
+     "pt": "Salário por escolaridade, entre pessoas da mesma idade.",
+     "en": "Salary by schooling, among people of the same age."
+    },
+    "reserva": {
+     "pt": "Massa por asa, entre aves da mesma idade.",
+     "en": "Mass by wing, among birds of the same age."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Multicolinearidade",
+     "en": "Multicollinearity"
+    },
+    "def": {
+     "pt": "Quando preditores são muito correlacionados entre si e o modelo não consegue separar o efeito de cada um.",
+     "en": "When predictors are highly correlated with each other and the model can't separate each one's effect."
+    },
+    "dia": {
+     "pt": "Altura em cm e em polegadas no mesmo modelo.",
+     "en": "Height in cm and in inches in the same model."
+    },
+    "reserva": {
+     "pt": "Comprimento da asa e da cauda juntos.",
+     "en": "Wing length and tail length together."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Intervalo de predição",
+     "en": "Prediction interval"
+    },
+    "def": {
+     "pt": "Faixa para um caso novo; é mais largo que o intervalo de confiança da média, porque soma a variação individual.",
+     "en": "A range for one new case; wider than the confidence interval for the mean, because it adds individual variation."
+    },
+    "dia": {
+     "pt": "“Este apartamento deve custar entre…”",
+     "en": "“This flat should cost between…”"
+    },
+    "reserva": {
+     "pt": "A massa de UMA ave nova.",
+     "en": "The mass of ONE new bird."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Regressão logística",
+     "en": "Logistic regression"
+    },
+    "def": {
+     "pt": "Modelo para desfecho sim/não: prevê log-chances, que viram probabilidade por p = 1 ÷ (1 + e^(−log-chance)).",
+     "en": "A model for a yes/no outcome: it predicts log-odds, which become a probability via p = 1 ÷ (1 + e^(−log-odds))."
+    },
+    "dia": {
+     "pt": "Chance de um cliente cancelar.",
+     "en": "Chance a customer cancels."
+    },
+    "reserva": {
+     "pt": "Chance de um ninho ter filhotes.",
+     "en": "Chance a nest has chicks."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Modelo: massa (g) = 5 + 0,3·asa (mm) + 0,8·idade (anos). Uma regressão só com a asa tinha dado inclinação 0,5.",
+    "en": "Model: mass (g) = 5 + 0.3·wing (mm) + 0.8·age (years). A regression with wing alone had given a slope of 0.5."
+   },
+   "passos": [
+    {
+     "pt": "0,3: entre aves **da mesma idade**, 1 mm de asa a mais vem com 0,3 g a mais, em média.",
+     "en": "0.3: among birds **of the same age**, 1 mm more wing comes with 0.3 g more, on average."
+    },
+    {
+     "pt": "Por que caiu de 0,5 para 0,3? Aves mais velhas têm asa maior **e** são mais pesadas: parte do 0,5 era a idade.",
+     "en": "Why did it fall from 0.5 to 0.3? Older birds have bigger wings **and** are heavier: part of the 0.5 was age."
+    },
+    {
+     "pt": "Previsão para asa 60 mm e idade 2: 5 + 18 + 1,6 = **24,6 g**.",
+     "en": "Prediction for a 60 mm wing and age 2: 5 + 18 + 1.6 = **24.6 g**."
+    }
+   ],
+   "conclusao": {
+    "pt": "Ajustar pela idade separa o que é da asa do que é da idade, mas só para variáveis que entraram no modelo.",
+    "en": "Adjusting for age separates what belongs to wing from what belongs to age, but only for variables that went into the model."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Os resíduos de uma reta ficam negativos nas pontas e positivos no meio. O que isso indica?",
+    "en": "A line's residuals are negative at the ends and positive in the middle. What does that indicate?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Que a reta está ótima",
+      "en": "That the line is great"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Resíduos com padrão mostram algo que a reta não capturou.",
+      "en": "Patterned residuals show something the line missed."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Que a relação é curva e a reta não serve",
+      "en": "That the relationship is curved and the line doesn't fit"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: um modelo curvo (ou uma transformação) seria melhor.",
+      "en": "Right: a curved model (or a transformation) would be better."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "Horas depois do amanhecer × visitas por hora. Ajuste a **melhor reta** (soma dos resíduos² no máximo 10% acima da menor) e depois **olhe o desenho dos resíduos**.",
+     "en": "Hours after dawn × visits per hour. Fit the **best line** (sum of residuals² at most 10% above the smallest) and then **look at the residuals' shape**."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Se a melhor reta tiver R² perto de zero, quer dizer que hora e visitas não têm relação?",
+     "en": "If the best line has an R² near zero, does it mean hour and visits are unrelated?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, R² ≈ 0 é sem relação",
+      "en": "Yes, R² ≈ 0 means no relationship"
+     },
+     {
+      "pt": "Não necessariamente: pode haver relação curva",
+      "en": "Not necessarily: there may be a curved relationship"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "R² mede relação **reta**. Uma subida seguida de descida dá R² ≈ 0 e, ainda assim, a hora explica quase tudo.",
+     "en": "R² measures a **straight** relationship. A rise followed by a fall gives R² ≈ 0 and still the hour explains almost everything."
+    }
+   },
+   "bancada": {
+    "tipo": "reta",
+    "pts": [
+     [
+      1,
+      7.2
+     ],
+     [
+      2,
+      9.0
+     ],
+     [
+      3,
+      11.6
+     ],
+     [
+      4,
+      13.3
+     ],
+     [
+      5,
+      13.4
+     ],
+     [
+      6,
+      14.3
+     ],
+     [
+      7,
+      14.0
+     ],
+     [
+      8,
+      14.0
+     ],
+     [
+      9,
+      12.0
+     ],
+     [
+      10,
+      11.2
+     ],
+     [
+      11,
+      9.3
+     ],
+     [
+      12,
+      6.2
+     ]
+    ],
+    "xr": [
+     0,
+     13
+    ],
+    "yr": [
+     0,
+     18
+    ],
+    "eixoX": {
+     "pt": "horas depois do amanhecer",
+     "en": "hours after dawn"
+    },
+    "eixoY": {
+     "pt": "visitas por hora",
+     "en": "visits per hour"
+    },
+    "a": {
+     "min": 0,
+     "max": 20,
+     "passo": 0.1,
+     "valor": 4
+    },
+    "b": {
+     "min": -1.5,
+     "max": 1.5,
+     "passo": 0.01,
+     "valor": 1
+    },
+    "meta": [
+     {
+      "stat": "sqrRel",
+      "op": "<=",
+      "valor": 1.1
+     }
+    ],
+    "solucao": {
+     "a": 11.7,
+     "b": -0.06
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "A melhor reta é quase plana (R² = 0,01). O que os resíduos mostram?",
+     "en": "The best line is almost flat (R² = 0.01). What do the residuals show?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Nada: espalhados ao acaso, então a hora não importa",
+       "en": "Nothing: scattered at random, so the hour doesn't matter"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Olhe de novo: nas pontas todos os pontos estão abaixo da reta, e no meio todos acima.",
+       "en": "Look again: at the ends every point is below the line, and in the middle every point is above."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Um padrão: abaixo da reta nas pontas, acima no meio. A relação é curva (pico no meio da manhã)",
+       "en": "A pattern: below the line at the ends, above in the middle. The relationship is curved (a mid-morning peak)"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: R² ≈ 0 só diz que uma **reta** não serve. Os resíduos revelam a curva.",
+       "en": "Right: R² ≈ 0 only says a **line** doesn't fit. The residuals reveal the curve."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Que os dados estão errados",
+       "en": "That the data are wrong"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Os dados estão bem; o modelo reto é que não combina com eles.",
+       "en": "The data are fine; it's the straight model that doesn't match them."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Comece com a inclinação perto de zero e ajuste a altura com o intercepto.",
+     "en": "Start with the slope near zero and set the height with the intercept."
+    },
+    {
+     "pt": "Depois, olhe para que lado ficam os traços ocre em cada parte do gráfico.",
+     "en": "Then see which way the ochre segments go in each part of the chart."
+    },
+    {
+     "pt": "Exemplo resolvido: intercepto ≈ 11,7 e inclinação ≈ -0,06; resíduos −4,4 e −4,8 nas pontas, +3,0 no meio: curva em forma de morro.",
+     "en": "Worked example: intercept ≈ 11.7 and slope ≈ -0.06; residuals −4.4 and −4.8 at the ends, +3.0 in the middle: a hill-shaped curve."
+    }
+   ],
+   "regra": {
+    "pt": "Antes de confiar numa reta, olhe os resíduos: padrão neles = modelo errado. R² ≈ 0 não prova falta de relação.",
+    "en": "Before trusting a line, look at the residuals: a pattern in them = wrong model. R² ≈ 0 doesn't prove there's no relationship."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Finch ajustou um modelo com dois preditores: **massa (g) = 5 + 0,3·asa (mm) + 0,8·idade (anos)**. Qual a massa prevista para uma ave com **asa de 60 mm** e **3 anos**?",
+     "en": "Finch fitted a model with two predictors: **mass (g) = 5 + 0.3·wing (mm) + 0.8·age (years)**. What's the predicted mass for a bird with a **60 mm wing** that is **3 years** old?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 25.4,
+    "tol": 0.05,
+    "casas": 1,
+    "unidade": {
+     "pt": "g",
+     "en": "g"
+    },
+    "erros": [
+     {
+      "valor": 23,
+      "fb": {
+       "pt": "Faltou a parte da idade: + 0,8 × 3.",
+       "en": "The age part is missing: + 0.8 × 3."
+      }
+     },
+     {
+      "valor": 20.4,
+      "fb": {
+       "pt": "Faltou o intercepto (5).",
+       "en": "The intercept (5) is missing."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Substitua asa = 60 e idade = 3.",
+     "en": "Substitute wing = 60 and age = 3."
+    },
+    {
+     "pt": "0,3 × 60 = 18 e 0,8 × 3 = 2,4.",
+     "en": "0.3 × 60 = 18 and 0.8 × 3 = 2.4."
+    },
+    {
+     "pt": "Exemplo resolvido: 5 + 18 + 2,4 = **25,4 g**.",
+     "en": "Worked example: 5 + 18 + 2.4 = **25.4 g**."
+    }
+   ],
+   "regra": {
+    "pt": "Regressão múltipla prevê somando a contribuição de cada preditor: ŷ = a + b₁x₁ + b₂x₂.",
+    "en": "Multiple regression predicts by adding each predictor's contribution: ŷ = a + b₁x₁ + b₂x₂."
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "Só com a asa, a inclinação era **0,5 g/mm**. Com a idade no modelo, caiu para **0,3**. Atlas pergunta: “então qual número eu uso, e o que ele quer dizer?”",
+     "en": "With wing alone, the slope was **0.5 g/mm**. With age in the model, it fell to **0.3**. Atlas asks: “so which number do I use, and what does it mean?”"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Por que o coeficiente da asa mudou quando a idade entrou?",
+     "en": "Why did the wing coefficient change when age came in?"
+    },
+    "opcoes": [
+     {
+      "pt": "Erro de conta",
+      "en": "A calculation error"
+     },
+     {
+      "pt": "Porque idade está ligada à asa e à massa",
+      "en": "Because age is linked to both wing and mass"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Aves mais velhas têm asa maior e pesam mais. Sem a idade, a asa “levava o crédito” da idade.",
+     "en": "Older birds have bigger wings and weigh more. Without age, the wing “took the credit” for age."
+    }
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "0,3: entre aves da mesma idade, cada mm de asa vem com 0,3 g a mais, em média",
+       "en": "0.3: among birds of the same age, each mm of wing comes with 0.3 g more, on average"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: é a associação ajustada pela idade. Ainda é associação; não prova que esticar a asa engorda a ave.",
+       "en": "Right: it's the association adjusted for age. It's still an association; it doesn't prove stretching the wing fattens the bird."
+      }
+     },
+     {
+      "texto": {
+       "pt": "0,3: cada mm de asa **causa** 0,3 g a mais",
+       "en": "0.3: each mm of wing **causes** 0.3 g more"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ajustar por uma variável não transforma associação em causa: podem faltar outras no modelo.",
+       "en": "Adjusting for one variable doesn't turn association into causation: others may be missing from the model."
+      }
+     },
+     {
+      "texto": {
+       "pt": "0,5, porque é o maior",
+       "en": "0.5, because it's bigger"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O 0,5 mistura o efeito da asa com o da idade.",
+       "en": "The 0.5 mixes the wing's effect with age's."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Leia o 0,3 com a frase “mantendo a idade fixa”.",
+     "en": "Read the 0.3 with the phrase “holding age fixed”."
+    },
+    {
+     "pt": "Ajustado ≠ causal.",
+     "en": "Adjusted ≠ causal."
+    },
+    {
+     "pt": "Exemplo resolvido: “Entre aves da mesma idade, +1 mm de asa ↔ +0,3 g em média.” O 0,5 incluía a idade escondida.",
+     "en": "Worked example: “Among birds of the same age, +1 mm wing ↔ +0.3 g on average.” The 0.5 included hidden age."
+    }
+   ],
+   "regra": {
+    "pt": "Coeficiente na regressão múltipla = associação mantendo os outros preditores fixos. Continua sendo associação.",
+    "en": "A coefficient in multiple regression = association holding the other predictors fixed. It's still association."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "tilia",
+  "pergunta": [
+   {
+    "pt": "Tília modelou se um ninho tem filhotes (sim/não) com uma **regressão logística**: log-chance = −2 + 0,1·temperatura. Num dia de **30 °C**, a log-chance é 1. Qual a **probabilidade** de ter filhotes? Use p = 1 ÷ (1 + e^(−log-chance)), com e ≈ 2,718.",
+    "en": "Tília modelled whether a nest has chicks (yes/no) with a **logistic regression**: log-odds = −2 + 0.1·temperature. On a **30 °C** day, the log-odds is 1. What's the **probability** of chicks? Use p = 1 ÷ (1 + e^(−log-odds)), with e ≈ 2.718."
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "valor": 0.73,
+   "tol": 0.01,
+   "casas": 2,
+   "erros": [
+    {
+     "valor": 1,
+     "fb": {
+      "pt": "1 é a log-chance, não a probabilidade. Passe pela fórmula.",
+      "en": "1 is the log-odds, not the probability. Put it through the formula."
+     }
+    },
+    {
+     "valor": 0.27,
+     "fb": {
+      "pt": "0,27 seria com log-chance −1. Aqui e^(−1) ≈ 0,368, então p = 1 ÷ 1,368.",
+      "en": "0.27 would be for log-odds −1. Here e^(−1) ≈ 0.368, so p = 1 ÷ 1.368."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "e^(−1) = 1 ÷ 2,718 ≈ 0,368.",
+    "en": "e^(−1) = 1 ÷ 2.718 ≈ 0.368."
+   },
+   {
+    "pt": "1 + 0,368 = 1,368.",
+    "en": "1 + 0.368 = 1.368."
+   },
+   {
+    "pt": "Exemplo resolvido: p = 1 ÷ 1,368 ≈ **0,73**: uns 73% de chance de ter filhotes a 30 °C.",
+    "en": "Worked example: p = 1 ÷ 1.368 ≈ **0.73**: about a 73% chance of chicks at 30 °C."
+   }
+  ],
+  "regra": {
+   "pt": "Logística: log-chance = a + b·x; probabilidade = 1 ÷ (1 + e^(−log-chance)). Log-chance 0 ↔ 50%.",
+   "en": "Logistic: log-odds = a + b·x; probability = 1 ÷ (1 + e^(−log-odds)). Log-odds 0 ↔ 50%."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "finch",
+   "pergunta": {
+    "pt": "Para a massa de UMA ave nova (não a média), que intervalo usar?",
+    "en": "For the mass of ONE new bird (not the mean), which interval should you use?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Intervalo de predição, mais largo",
+       "en": "Prediction interval, wider"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: um caso individual varia mais que a média.",
+       "en": "Right: an individual case varies more than the mean."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Intervalo de confiança da média, mais estreito",
+       "en": "Confidence interval for the mean, narrower"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esse é para a média de todas as aves com aquelas medidas, não para uma ave.",
+       "en": "That one is for the mean of all birds with those measurements, not one bird."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": {
+    "pt": "Um modelo tem comprimento da asa em mm e também em cm. Que problema aparece?",
+    "en": "A model has wing length in mm and also in cm. What problem shows up?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Multicolinearidade: o modelo não separa um do outro",
+       "en": "Multicollinearity: the model can't separate one from the other"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: são a mesma informação; os coeficientes ficam instáveis.",
+       "en": "Right: they're the same information; the coefficients become unstable."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nenhum: mais variáveis é sempre melhor",
+       "en": "None: more variables is always better"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Preditores redundantes atrapalham a leitura dos coeficientes.",
+       "en": "Redundant predictors get in the way of reading the coefficients."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Olhe os resíduos: padrão = modelo errado; R² ≈ 0 não prova falta de relação. Regressão múltipla: cada coeficiente é a associação mantendo os outros fixos (não é causa). Multicolinearidade = preditores redundantes. Caso novo → intervalo de predição. Sim/não → logística: p = 1/(1 + e^(−log-chance)).",
+  "en": "Look at the residuals: a pattern = wrong model; R² ≈ 0 doesn't prove no relationship. Multiple regression: each coefficient is the association holding the others fixed (not causation). Multicollinearity = redundant predictors. A new case → prediction interval. Yes/no → logistic: p = 1/(1 + e^(−log-odds))."
+ }
+}

@@ -1,0 +1,527 @@
+{
+ "id": "a-chuva-que-confunde",
+ "mundo": "14",
+ "quem": "tilia",
+ "titulo": {
+  "pt": "A chuva que confunde",
+  "en": "The rain that confounds"
+ },
+ "seo": {
+  "slug": "causalidade-e-confundimento",
+  "titulo": {
+   "pt": "Correlação não é causalidade: confundimento, estudos observacionais e tamanho de amostra (aula grátis)",
+   "en": "Correlation isn't causation: confounding, observational studies and sample size (free lesson)"
+  },
+  "descricao": {
+   "pt": "Descubra como uma variável escondida cria uma associação enganosa, quando dá para falar em causa e como planejar o número de unidades de um experimento com uma simulação de poder.",
+   "en": "Discover how a hidden variable creates a misleading association, when you can talk about cause and how to plan the number of units in an experiment with a power simulation."
+  }
+ },
+ "abertura": {
+  "pt": "A associação dos ninhos artificiais comemora: onde há caixas-ninho, há **mais filhotes**. Tília lembra um detalhe: as caixas foram instaladas primeiro nas áreas **mais úmidas**, onde já havia mais insetos. Será que as caixas funcionam, ou foi a chuva?",
+  "en": "The nest-box association is celebrating: where there are nest boxes, there are **more chicks**. Tília remembers a detail: the boxes were installed first in the **wettest** areas, where there were already more insects. Do the boxes work, or was it the rain?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Num **estudo observacional**, apenas olhamos quem já tinha ou não tinha algo. Uma **variável de confundimento** influencia ao mesmo tempo a “exposição” e o desfecho, e cria uma associação mesmo sem causa.",
+    "en": "In an **observational study**, we only look at who already had something or not. A **confounding variable** influences both the “exposure” and the outcome, and creates an association even without a cause."
+   },
+   {
+    "pt": "Ajustar pelo confundidor ajuda, mas só pelos que você mediu. O caminho mais forte para causa é o **experimento randomizado**: o sorteio equilibra até o que ninguém imaginou. E antes de rodar, calcule **quantas unidades** são necessárias para ter boa chance de ver o efeito (poder).",
+    "en": "Adjusting for the confounder helps, but only for those you measured. The strongest path to cause is the **randomized experiment**: the random draw balances even what nobody imagined. And before running it, work out **how many units** are needed for a good chance of seeing the effect (power)."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Estudo observacional",
+     "en": "Observational study"
+    },
+    "def": {
+     "pt": "Os grupos já existiam; o pesquisador só observa e compara.",
+     "en": "The groups already existed; the researcher only observes and compares."
+    },
+    "dia": {
+     "pt": "Comparar quem toma café com quem não toma.",
+     "en": "Comparing coffee drinkers with non-drinkers."
+    },
+    "reserva": {
+     "pt": "Áreas que já tinham caixas-ninho.",
+     "en": "Areas that already had nest boxes."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Confundimento",
+     "en": "Confounding"
+    },
+    "def": {
+     "pt": "Quando uma terceira variável ligada à exposição e ao desfecho mistura os efeitos.",
+     "en": "When a third variable linked to both the exposure and the outcome mixes up the effects."
+    },
+    "dia": {
+     "pt": "Sorvete e afogamentos sobem juntos no verão.",
+     "en": "Ice cream and drownings rise together in summer."
+    },
+    "reserva": {
+     "pt": "Umidade → caixas e → insetos/filhotes.",
+     "en": "Humidity → boxes and → insects/chicks."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Causalidade",
+     "en": "Causation"
+    },
+    "def": {
+     "pt": "Mudar X muda Y. Exige descartar acaso, viés e confundimento; o experimento randomizado é a prova mais direta.",
+     "en": "Changing X changes Y. It requires ruling out chance, bias and confounding; the randomized experiment is the most direct proof."
+    },
+    "dia": {
+     "pt": "Ensaio clínico de um remédio.",
+     "en": "A drug's clinical trial."
+    },
+    "reserva": {
+     "pt": "Sortear quais áreas recebem caixas.",
+     "en": "Randomly choosing which areas get boxes."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Tamanho de amostra planejado",
+     "en": "Planned sample size"
+    },
+    "def": {
+     "pt": "Quantas unidades usar para ter poder suficiente (ex.: 80%) para o efeito que importa.",
+     "en": "How many units to use for enough power (e.g. 80%) for the effect that matters."
+    },
+    "dia": {
+     "pt": "Pesquisas definem n antes de ir a campo.",
+     "en": "Surveys set n before going into the field."
+    },
+    "reserva": {
+     "pt": "25 áreas por grupo para efeito de 0,8 desvio padrão.",
+     "en": "25 areas per group for an effect of 0.8 standard deviations."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Cidades com mais livrarias têm mais casos de gripe registrados.",
+    "en": "Cities with more bookshops have more recorded flu cases."
+   },
+   "passos": [
+    {
+     "pt": "Associação real nos dados.",
+     "en": "A real association in the data."
+    },
+    {
+     "pt": "Confundidor: **tamanho da população**. Cidade grande tem mais livrarias e mais gente para pegar gripe.",
+     "en": "Confounder: **population size**. A big city has more bookshops and more people to catch flu."
+    },
+    {
+     "pt": "Ajustando (casos por mil habitantes), a associação some.",
+     "en": "Adjusting (cases per thousand people), the association disappears."
+    },
+    {
+     "pt": "Fechar livrarias não reduziria a gripe: não era causa.",
+     "en": "Closing bookshops wouldn't reduce flu: it wasn't a cause."
+    }
+   ],
+   "conclusao": {
+    "pt": "Antes de dizer “X causa Y”, pergunte: o que mais pode mover X e Y juntos?",
+    "en": "Before saying “X causes Y”, ask: what else could move X and Y together?"
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Qual desenho permite a conclusão causal mais forte sobre as caixas-ninho?",
+    "en": "Which design allows the strongest causal conclusion about the nest boxes?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Comparar áreas que já têm caixas com áreas sem",
+      "en": "Comparing areas that already have boxes with areas without"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso é observacional: a umidade continua misturada.",
+      "en": "That's observational: humidity stays mixed in."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sortear quais áreas recebem caixas e comparar",
+      "en": "Randomly choosing which areas get boxes and comparing"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o sorteio equilibra umidade e o resto.",
+      "en": "Right: the random draw balances humidity and everything else."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Dados de 40 áreas: com caixas, **média de 6,1 filhotes**; sem caixas, **4,2**. Mas as áreas com caixas são, em média, bem mais úmidas, e umidade traz insetos. O que dá para concluir?",
+     "en": "Data from 40 areas: with boxes, **an average of 6.1 chicks**; without boxes, **4.2**. But areas with boxes are, on average, much wetter, and humidity brings insects. What can you conclude?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "A diferença de 1,9 filhote é o efeito das caixas?",
+     "en": "Is the 1.9-chick difference the effect of the boxes?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, é o efeito",
+      "en": "Yes, it's the effect"
+     },
+     {
+      "pt": "Não dá para saber: a umidade está misturada",
+      "en": "Can't tell: humidity is mixed in"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Parte (ou toda) a diferença pode vir da umidade. O desenho observacional não separa as duas coisas.",
+     "en": "Part (or all) of the difference may come from humidity. The observational design doesn't separate the two."
+    }
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "As caixas causam 1,9 filhote a mais",
+       "en": "The boxes cause 1.9 more chicks"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A umidade influencia onde as caixas foram postas e quantos filhotes há: é confundidora.",
+       "en": "Humidity influences where boxes were placed and how many chicks there are: it's a confounder."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Há associação, mas a umidade pode explicar parte ou toda ela; não dá para afirmar causa",
+       "en": "There's an association, but humidity may explain some or all of it; you can't claim cause"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: associação sim, causa não comprovada.",
+       "en": "Right: association yes, cause not proven."
+      }
+     },
+     {
+      "texto": {
+       "pt": "As caixas não fazem diferença nenhuma",
+       "en": "The boxes make no difference at all"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Também não dá para afirmar isso: o efeito pode existir, só está misturado.",
+       "en": "You can't claim that either: the effect may exist, it's just mixed in."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte: a umidade mexe nas caixas? E nos filhotes?",
+     "en": "Ask: does humidity affect the boxes? And the chicks?"
+    },
+    {
+     "pt": "Se mexe nos dois, é confundidora.",
+     "en": "If it affects both, it's a confounder."
+    },
+    {
+     "pt": "Exemplo resolvido: umidade → mais caixas (instaladas ali primeiro) e umidade → mais insetos → mais filhotes. A diferença de 1,9 mistura as duas coisas.",
+     "en": "Worked example: humidity → more boxes (installed there first) and humidity → more insects → more chicks. The 1.9 difference mixes both."
+    }
+   ],
+   "regra": {
+    "pt": "Confundidor: ligado à exposição e ao desfecho. Em estudo observacional, associação ≠ causa.",
+    "en": "Confounder: linked to the exposure and the outcome. In an observational study, association ≠ cause."
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "Atlas aprova um experimento: sortear áreas para receber caixas. O efeito que importa é de **0,8 desvio padrão**. Ajuste o **número de áreas por grupo** até o poder chegar a **80%** e simule 100 estudos para conferir.",
+     "en": "Atlas approves an experiment: randomly choose areas to get boxes. The effect that matters is **0.8 standard deviations**. Adjust the **number of areas per group** until power reaches **80%** and simulate 100 studies to check."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com um efeito grande (0,8), o n necessário será…",
+     "en": "With a large effect (0.8), the n needed will be…"
+    },
+    "opcoes": [
+     {
+      "pt": "maior que no Mundo 11 (64 com efeito 0,5)",
+      "en": "larger than in World 11 (64 with effect 0.5)"
+     },
+     {
+      "pt": "bem menor que 64",
+      "en": "much smaller than 64"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Efeito maior é mais fácil de ver: uns 25 por grupo bastam.",
+     "en": "A bigger effect is easier to see: about 25 per group is enough."
+    }
+   },
+   "bancada": {
+    "tipo": "poder",
+    "efeito": {
+     "min": 0.8,
+     "max": 0.8,
+     "passo": 0.1,
+     "valor": 0.8
+    },
+    "n": {
+     "min": 4,
+     "max": 60,
+     "passo": 1,
+     "valor": 8
+    },
+    "semente": 142,
+    "meta": [
+     {
+      "stat": "poder",
+      "op": ">=",
+      "valor": 0.8
+     },
+     {
+      "stat": "estudos",
+      "op": ">=",
+      "valor": 100
+     }
+    ],
+    "solucao": {
+     "n": 25
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Suba n aos poucos e olhe “Poder”.",
+     "en": "Raise n step by step and watch “Power”."
+    },
+    {
+     "pt": "Quando passar de 0,8, rode “+ 100 estudos”.",
+     "en": "Once it passes 0.8, run “+ 100 studies”."
+    },
+    {
+     "pt": "Exemplo resolvido: **n = 25** áreas por grupo dá poder ≈ 0,81.",
+     "en": "Worked example: **n = 25** areas per group gives power ≈ 0.81."
+    }
+   ],
+   "concluir": {
+    "pt": "Plano: 25 áreas com caixa e 25 sem, por sorteio. Com menos, o estudo arrisca dizer “não funciona” só por falta de dados.",
+    "en": "Plan: 25 areas with boxes and 25 without, by random draw. With fewer, the study risks saying “it doesn't work” just from lack of data."
+   },
+   "regra": {
+    "pt": "Planeje n antes: efeito relevante, α e poder (80%) definem quantas unidades.",
+    "en": "Plan n beforehand: the relevant effect, α and power (80%) set how many units."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Finch lê três manchetes. Qual delas **pode** usar a palavra “causa”?",
+     "en": "Finch reads three headlines. Which one **may** use the word “cause”?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "“Quem mora perto da mata vive mais”: comparação de bairros",
+       "en": "“People who live near the forest live longer”: a comparison of neighbourhoods"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Observacional: renda, idade e muito mais diferem entre bairros.",
+       "en": "Observational: income, age and much more differ between neighbourhoods."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Caixas-ninho aumentam filhotes”: 50 áreas sorteadas para receber ou não caixas",
+       "en": "“Nest boxes increase chicks”: 50 areas randomly assigned to get boxes or not"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: sorteio + controle permitem falar em causa (com a incerteza do intervalo).",
+       "en": "Right: random draw + control allow talking about cause (with the interval's uncertainty)."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Aves que comem mais sementes têm asas maiores”: medição de 200 aves",
+       "en": "“Birds that eat more seeds have bigger wings”: measuring 200 birds"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Associação observada; pode haver idade, espécie ou outro fator por trás.",
+       "en": "An observed association; age, species or another factor may be behind it."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Procure qual estudo sorteou quem recebe o quê.",
+     "en": "Look for which study randomly assigned who gets what."
+    },
+    {
+     "pt": "Só o sorteio equilibra o que não foi medido.",
+     "en": "Only the random draw balances what wasn't measured."
+    },
+    {
+     "pt": "Exemplo resolvido: só a manchete das caixas vem de experimento randomizado. As outras deveriam dizer “está associado a”.",
+     "en": "Worked example: only the nest-box headline comes from a randomized experiment. The others should say “is associated with”."
+    }
+   ],
+   "regra": {
+    "pt": "“Causa” exige experimento randomizado (ou argumentos muito fortes). Observacional → “associado a”.",
+    "en": "“Cause” needs a randomized experiment (or very strong arguments). Observational → “associated with”."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "bruma",
+  "pergunta": [
+   {
+    "pt": "Bruma separa as áreas por umidade. **Nas úmidas**: com caixa, 7,0 filhotes; sem caixa, 6,8. **Nas secas**: com caixa, 3,6; sem caixa, 3,4. Dentro de cada tipo de área, qual a diferença média com caixa − sem caixa?",
+    "en": "Bruma splits the areas by humidity. **In wet ones**: with a box, 7.0 chicks; without, 6.8. **In dry ones**: with a box, 3.6; without, 3.4. Within each type of area, what's the average difference with box − without?"
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "valor": 0.2,
+   "tol": 0.01,
+   "casas": 1,
+   "unidade": {
+    "pt": "filhote",
+    "en": "chick"
+   },
+   "erros": [
+    {
+     "valor": 1.9,
+     "fb": {
+      "pt": "1,9 era a diferença geral, misturada com a umidade. Compare dentro de cada tipo de área.",
+      "en": "1.9 was the overall difference, mixed with humidity. Compare within each type of area."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Úmidas: 7,0 − 6,8.",
+    "en": "Wet: 7.0 − 6.8."
+   },
+   {
+    "pt": "Secas: 3,6 − 3,4.",
+    "en": "Dry: 3.6 − 3.4."
+   },
+   {
+    "pt": "Exemplo resolvido: **0,2** nas duas. Quase toda a diferença de 1,9 era da umidade; o efeito ajustado das caixas é pequeno.",
+    "en": "Worked example: **0.2** in both. Almost all of the 1.9 difference came from humidity; the boxes' adjusted effect is small."
+   }
+  ],
+  "regra": {
+   "pt": "Comparar dentro de grupos do confundidor (estratificar) separa o efeito dele, mas só dos confundidores medidos.",
+   "en": "Comparing within groups of the confounder (stratifying) separates its effect, but only for measured confounders."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "tilia",
+   "pergunta": {
+    "pt": "Vendas de guarda-chuva e acidentes de trânsito sobem juntos. Qual a explicação mais provável?",
+    "en": "Umbrella sales and traffic accidents rise together. What's the most likely explanation?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Chuva: confundidora das duas",
+       "en": "Rain: a confounder of both"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a chuva move as duas.",
+       "en": "Right: rain moves both."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Guarda-chuvas causam acidentes",
+       "en": "Umbrellas cause accidents"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Associação não é causa; procure o que move as duas.",
+       "en": "Association isn't cause; look for what moves both."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": {
+    "pt": "Um estudo com poder de 30% não achou efeito. O que dizer?",
+    "en": "A study with 30% power found no effect. What should you say?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Inconclusivo: tinha pouca chance de ver o efeito mesmo se ele existisse",
+       "en": "Inconclusive: it had little chance of seeing the effect even if it existed"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: ausência de evidência não é evidência de ausência.",
+       "en": "Right: absence of evidence isn't evidence of absence."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Prova que não há efeito",
+       "en": "Proof there's no effect"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Com 30% de poder, 70% dos estudos perderiam um efeito real.",
+       "en": "With 30% power, 70% of studies would miss a real effect."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Observacional: associação, com risco de confundimento (algo que move exposição e desfecho). Estratificar/ajustar ajuda só pelo que foi medido. Causa → experimento randomizado com controle. Planeje n pelo poder (efeito relevante, α, 80%).",
+  "en": "Observational: association, with a risk of confounding (something that moves exposure and outcome). Stratifying/adjusting only helps for what was measured. Cause → randomized experiment with control. Plan n by power (relevant effect, α, 80%)."
+ }
+}

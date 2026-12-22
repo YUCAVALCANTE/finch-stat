@@ -14,7 +14,7 @@ const NOME_STAT = {
   iqr: () => L('IQR (Q3 − Q1)', 'IQR (Q3 − Q1)'), amplitude: () => L('Amplitude', 'Range'), q1: () => 'Q1', q3: () => 'Q3',
   'media-mediana': () => L('Média − mediana', 'Mean − median'), var: () => L('Variância', 'Variance'), prob: () => L('Probabilidade', 'Probability'),
   ajuste: () => L('Distância até os dados', 'Distance to the data'), poder: () => L('Poder', 'Power'), estudos: () => L('Estudos simulados', 'Simulated studies'), sig: () => L('Fração com p < α', 'Share with p < α'), r: () => L('r de Pearson', 'Pearson\'s r'), rho: () => L('ρ de Spearman', 'Spearman\'s ρ'),
-};
+  sqrRel: () => L('Soma dos quadrados dos resíduos (em vezes a menor possível)', 'Sum of squared residuals (times the smallest possible)'), r2: () => 'R²' };
 export const nomeStat = k => (NOME_STAT[k] || (() => k))();
 
 // Rótulo da simulação (o GDD pede simulações explicitamente rotuladas)

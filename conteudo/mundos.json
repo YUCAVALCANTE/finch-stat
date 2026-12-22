@@ -192,6 +192,70 @@
     "tres-lagoas",
     "antes-e-depois"
    ]
+  },
+  {
+   "numero": "13",
+   "nome": "Regression",
+   "tema": {
+    "pt": "Retas, resíduos e modelos",
+    "en": "Lines, residuals and models"
+   },
+   "resumo": {
+    "pt": "Ajustar e interpretar retas de regressão, diagnosticar resíduos, ler coeficientes ajustados e evitar extrapolar.",
+    "en": "Fit and interpret regression lines, diagnose residuals, read adjusted coefficients and avoid extrapolating."
+   },
+   "missoes": [
+    "o-canto-e-o-frio",
+    "a-curva-do-comedouro"
+   ]
+  },
+  {
+   "numero": "14",
+   "nome": "Experiment Design",
+   "tema": {
+    "pt": "Sorteio, blocos e causa",
+    "en": "Randomization, blocks and cause"
+   },
+   "resumo": {
+    "pt": "Planejar experimentos com sorteio, controle e blocos, contar a unidade certa e separar associação de causa.",
+    "en": "Plan experiments with randomization, control and blocks, count the right unit and separate association from cause."
+   },
+   "missoes": [
+    "a-decisao-do-conselho",
+    "a-chuva-que-confunde"
+   ]
+  },
+  {
+   "numero": "15",
+   "nome": "Bayes",
+   "tema": {
+    "pt": "Priori, dados e posteriori",
+    "en": "Prior, data and posterior"
+   },
+   "resumo": {
+    "pt": "Usar o teorema de Bayes, atualizar estimativas com dados novos e testar a sensibilidade à priori.",
+    "en": "Use Bayes' theorem, update estimates with new data and test sensitivity to the prior."
+   },
+   "missoes": [
+    "o-teste-do-fungo",
+    "a-chance-de-eclodir"
+   ]
+  },
+  {
+   "numero": "16",
+   "nome": "Evidence",
+   "tema": {
+    "pt": "Síntese, lacunas e relatório",
+    "en": "Synthesis, gaps and the report"
+   },
+   "resumo": {
+    "pt": "Combinar estudos, lidar com dados faltantes e múltiplos testes e comunicar uma decisão proporcional à evidência.",
+    "en": "Combine studies, handle missing data and multiple tests and communicate a decision proportional to the evidence."
+   },
+   "missoes": [
+    "cinco-estudos",
+    "o-relatorio-do-mirante"
+   ]
   }
  ],
  "atos": [
@@ -264,38 +328,5 @@
    ]
   }
  ],
- "futuros": [
-  {
-   "numero": "13",
-   "nome": "Regression",
-   "tema": {
-    "pt": "Regressão linear simples e múltipla, coeficientes, resíduos, R², intervalos de confiança e de predição, multicolinearidade e introdução à regressão logística.",
-    "en": "Simple and multiple linear regression, coefficients, residuals, R², confidence and prediction intervals, multicollinearity and an introduction to logistic regression."
-   }
-  },
-  {
-   "numero": "14",
-   "nome": "Experiment Design",
-   "tema": {
-    "pt": "Randomização, controle, bloqueio, replicação, fatorial introdutório, causalidade, confundimento e poder amostral.",
-    "en": "Randomization, control, blocking, replication, introductory factorial designs, causation, confounding and statistical power."
-   }
-  },
-  {
-   "numero": "15",
-   "nome": "Bayes",
-   "tema": {
-    "pt": "Probabilidade condicional, teorema de Bayes, prior, verossimilhança, posterior e intervalos de credibilidade; sensibilidade ao prior.",
-    "en": "Conditional probability, Bayes' theorem, prior, likelihood, posterior and credible intervals; sensitivity to the prior."
-   }
-  },
-  {
-   "numero": "16",
-   "nome": "Evidence",
-   "tema": {
-    "pt": "Síntese de evidências, dados faltantes, multiplicidade, transparência, comunicação da incerteza e relatório final.",
-    "en": "Evidence synthesis, missing data, multiplicity, transparency, communicating uncertainty and the final report."
-   }
-  }
- ]
+ "futuros": []
 }

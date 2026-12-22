@@ -17,8 +17,8 @@ Ele roda em três tamanhos: computador (1280 × 900), celular (iPhone 13) e uma 
 
 - Início na primeira visita e com progresso (os 16 mundos, com os futuros travados).
 - Lição em tela focada: ideia, palavra nova, exemplo resolvido, conferência com erro e certa.
-- Missão: previsão com grau de certeza, bancada depois da previsão, mapa de amostragem, pontos arrastáveis, correlação, árvore de probabilidades, ajuste de modelos, simulação repetida, laboratório de amostragem, rede de intervalos, bootstrap, permutação, simulação de valores-p, retorno de erro e acerto com o botão fixo.
-- Bancadas dos Atos II e III: a árvore tem uma lista de botões (com o produto de cada caminho) que faz o mesmo que clicar no desenho; os gráficos de simulação, modelo, amostragem, intervalos, reamostragem e poder têm descrição em texto que se atualiza (frequência, média, desvio padrão, forma) e tabelas com os números; os controles de parâmetro são deslizantes nativos com rótulo e valor lido em voz alta.
+- Missão: previsão com grau de certeza, bancada depois da previsão, mapa de amostragem, pontos arrastáveis, correlação, árvore de probabilidades, ajuste de modelos, simulação repetida, laboratório de amostragem, rede de intervalos, bootstrap, permutação, simulação de valores-p, reta de regressão, sorteio de parcelas, priori e posteriori, gráfico de floresta, retorno de erro e acerto com o botão fixo.
+- Bancadas dos Atos II a IV: a árvore tem uma lista de botões (com o produto de cada caminho) que faz o mesmo que clicar no desenho; os gráficos de simulação, modelo, amostragem, intervalos, reamostragem, poder, regressão, Bayes e floresta têm descrição em texto que se atualiza (frequência, média, desvio padrão, forma) e tabelas com os números; os controles de parâmetro são deslizantes nativos com rótulo e valor lido em voz alta.
 - Diagnóstico "Já sei um pouco": pergunta, retorno e resultado.
 - Diário de campo, revisão espaçada, certificado e a janela de ajustes.
 - Início em inglês.

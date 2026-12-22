@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Regressão linear simples: reta de mínimos quadrados, resíduos e R² (aula grátis) · Finch.stat</title>
+<meta name="description" content="Ajuste uma reta à mão até chegar na de mínimos quadrados, entenda intercepto, inclinação e resíduos, leia o R² e veja por que prever fora da faixa dos dados é arriscado.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/regressao-linear-simples/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Regressão linear simples: reta de mínimos quadrados, resíduos e R² (aula grátis)">
+<meta property="og:description" content="Ajuste uma reta à mão até chegar na de mínimos quadrados, entenda intercepto, inclinação e resíduos, leia o R² e veja por que prever fora da faixa dos dados é arriscado.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/regressao-linear-simples/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Regressão linear simples: reta de mínimos quadrados, resíduos e R² (aula grátis)",
+  "description": "Ajuste uma reta à mão até chegar na de mínimos quadrados, entenda intercepto, inclinação e resíduos, leia o R² e veja por que prever fora da faixa dos dados é arriscado.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/regressao-linear-simples/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Inclinação",
+   "Resíduo",
+   "Mínimos quadrados",
+   "R²"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Regressão linear simples",
+    "item": "https://yucavalcante.com/finch-stat/aulas/regressao-linear-simples/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/o-canto-e-o-frio">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 13 · <span lang="en">Regression</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 13 · Retas, resíduos e modelos</p>
+    <h1>Regressão linear simples: reta de mínimos quadrados, resíduos e R² (aula grátis)</h1>
+    <p class="lead">Ajuste uma reta à mão até chegar na de mínimos quadrados, entenda intercepto, inclinação e resíduos, leia o R² e veja por que prever fora da faixa dos dados é arriscado.</p>
+    <p><a class="cta" href="../../#/licao/o-canto-e-o-frio">Praticar esta aula jogando: “O canto e o frio”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Uma <strong>regressão linear</strong> resume a relação entre x e y numa reta: ŷ = a + b·x. O <strong>intercepto</strong> a é o valor previsto quando x = 0; a <strong>inclinação</strong> b diz quanto y muda, em média, a cada unidade a mais de x.</p>
+      <p>O <strong>resíduo</strong> de um ponto é observado − previsto. A reta de <strong>mínimos quadrados</strong> é a que deixa a soma dos resíduos ao quadrado a menor possível. O <strong>R²</strong> diz que fração da variação de y a reta explica. Fora da faixa dos dados, a reta é um chute sem evidência.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Inclinação</dt><dd><p>Quanto y muda, em média, quando x aumenta uma unidade.</p><p class="ex"><span>No dia a dia:</span> Cada hora extra de estudo, +3 pontos na média.</p><p class="ex"><span>Na reserva:</span> +0,49 canto por minuto a cada °C.</p></dd></div>
+        <div class="termo"><dt>Resíduo</dt><dd><p>Observado menos previsto: quanto a reta errou naquele ponto.</p><p class="ex"><span>No dia a dia:</span> O GPS previu 20 min e a viagem levou 24: resíduo de +4.</p><p class="ex"><span>Na reserva:</span> Manhã de 20 °C: 10,8 cantos observados, 11,95 previstos.</p></dd></div>
+        <div class="termo"><dt>Mínimos quadrados</dt><dd><p>O critério que escolhe a reta com a menor soma dos resíduos ao quadrado.</p><p class="ex"><span>No dia a dia:</span> A linha de tendência das planilhas.</p><p class="ex"><span>Na reserva:</span> A reta tracejada da bancada.</p></dd></div>
+        <div class="termo"><dt>R²</dt><dd><p>Fração da variação de y explicada pela reta, de 0 a 1. Na reta simples, é r ao quadrado.</p><p class="ex"><span>No dia a dia:</span> R² = 0,6: a reta explica 60% da variação.</p><p class="ex"><span>Na reserva:</span> R² = 0,94 para canto × temperatura.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Reta ajustada para altura de mudas (cm) por semana: ŷ = 3 + 2,5·semana. Na semana 4, uma muda mediu 14 cm.</p>
+      <ol>
+        <li>Inclinação: cada semana, +2,5 cm em média. Intercepto: altura prevista na semana 0 (3 cm).</li>
+        <li>Previsto na semana 4: 3 + 2,5 × 4 = <strong>13 cm</strong>.</li>
+        <li>Resíduo: 14 − 13 = <strong>+1 cm</strong> (a muda cresceu mais que a reta previu).</li>
+        <li>Se os dados foram das semanas 1 a 6, prever a semana 52 (133 cm) é extrapolar: nada garante que o crescimento continue reto.</li>
+      </ol>
+      <p class="conclusao">A reta resume a tendência dentro da faixa observada; resíduos mostram o quanto ela erra em cada ponto.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Regressão simples: ŷ = a + b·x (b = mudança média por unidade de x). Resíduo = observado − previsto; mínimos quadrados minimiza a soma dos resíduos². R² = fração da variação explicada. Não extrapole além dos dados; associação não é causa.</p>
+      <ul>
+        <li>Resíduo = observado − previsto. Mínimos quadrados = a reta com a menor soma de resíduos ao quadrado.</li>
+        <li>Prever com a reta: ŷ = a + b·x. A inclinação é a mudança média por unidade de x.</li>
+        <li>Não extrapole: a reta só tem evidência dentro da faixa de x observada.</li>
+        <li>Resíduo negativo: o ponto está abaixo da reta; positivo: acima.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/o-canto-e-o-frio">Jogar “O canto e o frio”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Simple linear regression: least-squares line, residuals and R² (free lesson)</summary>
+      <div>
+        <p>Fit a line by hand until you reach the least-squares one, understand intercept, slope and residuals, read R² and see why predicting outside the data&#x27;s range is risky.</p>
+        <p>A <strong>linear regression</strong> sums up the relationship between x and y in a line: ŷ = a + b·x. The <strong>intercept</strong> a is the predicted value when x = 0; the <strong>slope</strong> b says how much y changes, on average, for each extra unit of x.</p>
+        <p>A point&#x27;s <strong>residual</strong> is observed − predicted. The <strong>least-squares</strong> line is the one that makes the sum of squared residuals as small as possible. <strong>R²</strong> says what share of y&#x27;s variation the line explains. Outside the data&#x27;s range, the line is a guess without evidence.</p>
+        <p class="regra">Simple regression: ŷ = a + b·x (b = average change per unit of x). Residual = observed − predicted; least squares minimises the sum of residuals². R² = share of variation explained. Don&#x27;t extrapolate beyond the data; association isn&#x27;t causation.</p>
+        <p><a href="../../?lang=en#/licao/o-canto-e-o-frio">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+        <li><a href="../intervalo-de-confianca/">Mundo 09 · Intervalo de confiança</a></li>
+        <li><a href="../distribuicao-t-de-student/">Mundo 09 · Distribuição t de Student, viés e precisão</a></li>
+        <li><a href="../bootstrap/">Mundo 10 · Bootstrap</a></li>
+        <li><a href="../teste-de-permutacao/">Mundo 10 · Teste de permutação</a></li>
+        <li><a href="../valor-p-e-teste-de-hipotese/">Mundo 11 · Valor-p e teste de hipótese</a></li>
+        <li><a href="../poder-estatistico-e-tamanho-de-efeito/">Mundo 11 · Poder estatístico e tamanho de efeito</a></li>
+        <li><a href="../anova-e-comparacoes-multiplas/">Mundo 12 · ANOVA, comparações múltiplas e qui-quadrado</a></li>
+        <li><a href="../teste-t-pareado/">Mundo 12 · Teste pareado × independente</a></li>
+        <li aria-current="page"><span>Mundo 13 · Regressão linear simples</span></li>
+        <li><a href="../regressao-multipla-e-residuos/">Mundo 13 · Regressão múltipla, diagnóstico de resíduos e regressão logística (aula grátis)</a></li>
+        <li><a href="../desenho-de-experimentos/">Mundo 14 · Desenho de experimentos</a></li>
+        <li><a href="../causalidade-e-confundimento/">Mundo 14 · Correlação não é causalidade</a></li>
+        <li><a href="../teorema-de-bayes/">Mundo 15 · Teorema de Bayes com árvore de probabilidades</a></li>
+        <li><a href="../estatistica-bayesiana-priori-e-posteriori/">Mundo 15 · Estatística bayesiana</a></li>
+        <li><a href="../meta-analise-e-sintese-de-evidencias/">Mundo 16 · Meta-análise e síntese de evidências</a></li>
+        <li><a href="../dados-faltantes-e-comunicacao-da-incerteza/">Mundo 16 · Dados faltantes, relevância prática e como comunicar a incerteza num relatório (aula grátis)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

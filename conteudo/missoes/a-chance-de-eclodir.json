@@ -1,0 +1,610 @@
+{
+ "id": "a-chance-de-eclodir",
+ "mundo": "15",
+ "quem": "tilia",
+ "titulo": {
+  "pt": "A chance de eclodir",
+  "en": "The chance of hatching"
+ },
+ "seo": {
+  "slug": "estatistica-bayesiana-priori-e-posteriori",
+  "titulo": {
+   "pt": "Estatística bayesiana: priori, posteriori e intervalo de credibilidade com a Beta (aula grátis)",
+   "en": "Bayesian statistics: prior, posterior and credible interval with the Beta (free lesson)"
+  },
+  "descricao": {
+   "pt": "Atualize uma estimativa de proporção juntando dados aos poucos, compare prioris otimista, cética e neutra, veja quando a priori pesa e quando os dados dominam, e leia um intervalo de credibilidade.",
+   "en": "Update a proportion estimate by adding data bit by bit, compare optimistic, sceptical and neutral priors, see when the prior matters and when the data dominate, and read a credible interval."
+  }
+ },
+ "abertura": {
+  "pt": "Tília acompanha os ovos de um ninhal reconstruído. Três conselheiros chegam com palpites diferentes sobre a taxa de eclosão: um não tem opinião, outro aposta em uns 90%, outro desconfia de uns 30%. Em vez de discutir, Tília propõe: “vamos juntar os dados semana a semana e ver como cada palpite muda”.",
+  "en": "Tília follows the eggs in a rebuilt heronry. Three councillors arrive with different guesses about the hatch rate: one has no opinion, another bets on about 90%, another suspects about 30%. Instead of arguing, Tília suggests: “let's add the data week by week and see how each guess changes”."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Na estatística **bayesiana**, o parâmetro (a taxa de eclosão) tem uma distribuição de **plausibilidade**. A **priori** é o que se pensava antes; os dados entram pela **verossimilhança**; o resultado é a **posteriori**.",
+    "en": "In **Bayesian** statistics, the parameter (the hatch rate) has a **plausibility** distribution. The **prior** is what was believed before; the data come in through the **likelihood**; the result is the **posterior**."
+   },
+   {
+    "pt": "Para proporções, uma priori **Beta(a; b)** funciona como “a sucessos e b fracassos imaginários”. Com s sucessos e f fracassos, a posteriori é **Beta(a + s; b + f)**, com média (a + s) ÷ (a + b + s + f). Com poucos dados, a priori pesa; com muitos, os dados dominam. O **intervalo de credibilidade** de 95% diz onde a taxa está com 95% de probabilidade, **dado o modelo e a priori**.",
+    "en": "For proportions, a **Beta(a; b)** prior works like “a imaginary successes and b imaginary failures”. With s successes and f failures, the posterior is **Beta(a + s; b + f)**, with mean (a + s) ÷ (a + b + s + f). With little data, the prior matters; with a lot, the data dominate. The 95% **credible interval** says where the rate lies with 95% probability, **given the model and the prior**."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Priori",
+     "en": "Prior"
+    },
+    "def": {
+     "pt": "A distribuição de plausibilidade do parâmetro antes dos dados.",
+     "en": "The parameter's plausibility distribution before the data."
+    },
+    "dia": {
+     "pt": "O palpite do médico antes do exame.",
+     "en": "The doctor's hunch before the test."
+    },
+    "reserva": {
+     "pt": "Beta(18; 2): “acho que uns 90% eclodem”.",
+     "en": "Beta(18; 2): “I think about 90% hatch”."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Posteriori",
+     "en": "Posterior"
+    },
+    "def": {
+     "pt": "A distribuição atualizada: priori combinada com os dados.",
+     "en": "The updated distribution: prior combined with the data."
+    },
+    "dia": {
+     "pt": "A previsão do tempo revista com o radar.",
+     "en": "The forecast revised with the radar."
+    },
+    "reserva": {
+     "pt": "Beta(1 + 42; 1 + 18) depois de 60 ovos.",
+     "en": "Beta(1 + 42; 1 + 18) after 60 eggs."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Intervalo de credibilidade",
+     "en": "Credible interval"
+    },
+    "def": {
+     "pt": "Faixa que contém o parâmetro com a probabilidade dita, segundo a posteriori.",
+     "en": "A range containing the parameter with the stated probability, according to the posterior."
+    },
+    "dia": {
+     "pt": "“95% de chance de a taxa estar entre…”",
+     "en": "“95% chance the rate is between…”"
+    },
+    "reserva": {
+     "pt": "Faixa verde da bancada.",
+     "en": "The bench's green band."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Sensibilidade à priori",
+     "en": "Prior sensitivity"
+    },
+    "def": {
+     "pt": "Conferir se a conclusão muda muito com prioris diferentes e razoáveis.",
+     "en": "Checking whether the conclusion changes much with different reasonable priors."
+    },
+    "dia": {
+     "pt": "Pedir a opinião de três médicos.",
+     "en": "Asking three doctors' opinions."
+    },
+    "reserva": {
+     "pt": "Neutra, otimista e cética depois de 60 ovos.",
+     "en": "Neutral, optimistic and sceptical after 60 eggs."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Priori Beta(2; 2) para a taxa de germinação (palpite morno, centro 0,5). Das 10 sementes, 8 germinaram.",
+    "en": "Beta(2; 2) prior for the germination rate (a lukewarm guess, centred on 0.5). Of 10 seeds, 8 germinated."
+   },
+   "passos": [
+    {
+     "pt": "Posteriori: Beta(2 + 8; 2 + 2) = **Beta(10; 4)**.",
+     "en": "Posterior: Beta(2 + 8; 2 + 2) = **Beta(10; 4)**."
+    },
+    {
+     "pt": "Média: 10 ÷ 14 ≈ **0,71** (os dados sozinhos diziam 0,8; a priori puxou um pouco para 0,5).",
+     "en": "Mean: 10 ÷ 14 ≈ **0.71** (the data alone said 0.8; the prior pulled a little towards 0.5)."
+    },
+    {
+     "pt": "Com 100 sementes e 80 germinadas, a posteriori seria Beta(82; 22), média ≈ 0,79: a priori quase some.",
+     "en": "With 100 seeds and 80 germinated, the posterior would be Beta(82; 22), mean ≈ 0.79: the prior almost disappears."
+    }
+   ],
+   "conclusao": {
+    "pt": "Priori = dados imaginários; quanto mais dados reais, menos ela pesa.",
+    "en": "Prior = imaginary data; the more real data, the less it weighs."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Com pouquíssimos dados, a posteriori fica…",
+    "en": "With very little data, the posterior is…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "perto da priori",
+      "en": "close to the prior"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: poucos dados mudam pouco a crença.",
+      "en": "Right: little data changes the belief little."
+     }
+    },
+    {
+     "texto": {
+      "pt": "igual aos dados, ignorando a priori",
+      "en": "equal to the data, ignoring the prior"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso só acontece com muitos dados (ou com priori neutra).",
+      "en": "That only happens with lots of data (or a neutral prior)."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Comece com a priori **sem opinião** (Beta(1; 1), todas as taxas igualmente plausíveis). Junte os **três lotes** de dados e leia a **média da posteriori**.",
+     "en": "Start with the **no opinion** prior (Beta(1; 1), every rate equally plausible). Add the **three batches** of data and read the **posterior mean**."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com a priori neutra e 42 de 60 ovos eclodidos, a posteriori vai ficar em volta de…",
+     "en": "With the neutral prior and 42 of 60 eggs hatched, the posterior will sit around…"
+    },
+    "opcoes": [
+     {
+      "pt": "0,5",
+      "en": "0.5"
+     },
+     {
+      "pt": "0,7",
+      "en": "0.7"
+     },
+     {
+      "pt": "0,9",
+      "en": "0.9"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "A priori neutra vale só 2 ovos imaginários; os 60 reais mandam: 43 ÷ 62 ≈ 0,69.",
+     "en": "The neutral prior is worth only 2 imaginary eggs; the 60 real ones rule: 43 ÷ 62 ≈ 0.69."
+    }
+   },
+   "bancada": {
+    "tipo": "bayes",
+    "prioris": [
+     {
+      "id": "uniforme",
+      "texto": {
+       "pt": "sem opinião",
+       "en": "no opinion"
+      },
+      "a": 1,
+      "b": 1
+     },
+     {
+      "id": "otimista",
+      "texto": {
+       "pt": "otimista (~90%)",
+       "en": "optimistic (~90%)"
+      },
+      "a": 18,
+      "b": 2
+     },
+     {
+      "id": "cetica",
+      "texto": {
+       "pt": "cética (~30%)",
+       "en": "sceptical (~30%)"
+      },
+      "a": 3,
+      "b": 7
+     }
+    ],
+    "lotes": [
+     {
+      "s": 7,
+      "f": 3,
+      "texto": {
+       "pt": "1ª semana: **7** ovos eclodiram, **3** não",
+       "en": "Week 1: **7** eggs hatched, **3** didn't"
+      }
+     },
+     {
+      "s": 14,
+      "f": 6,
+      "texto": {
+       "pt": "2ª semana: **14** eclodiram, **6** não",
+       "en": "Week 2: **14** hatched, **6** didn't"
+      }
+     },
+     {
+      "s": 21,
+      "f": 9,
+      "texto": {
+       "pt": "3ª semana: **21** eclodiram, **9** não",
+       "en": "Week 3: **21** hatched, **9** didn't"
+      }
+     }
+    ],
+    "eixoX": {
+     "pt": "taxa de eclosão",
+     "en": "hatch rate"
+    },
+    "meta": {
+     "prioris": [
+      "uniforme"
+     ]
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.69,
+    "tol": 0.005,
+    "casas": 2,
+    "pergunta": {
+     "pt": "Qual a média da posteriori com a priori sem opinião e todos os dados?",
+     "en": "What is the posterior mean with the no-opinion prior and all the data?"
+    },
+    "erros": [
+     {
+      "valor": 0.7,
+      "fb": {
+       "pt": "0,70 são os dados sozinhos (42 ÷ 60). A priori Beta(1; 1) soma 1 sucesso e 1 fracasso imaginários.",
+       "en": "0.70 is the data alone (42 ÷ 60). The Beta(1; 1) prior adds 1 imaginary success and 1 imaginary failure."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Clique três vezes em “Juntar o próximo lote de dados”.",
+     "en": "Click “Add the next batch of data” three times."
+    },
+    {
+     "pt": "Posteriori: Beta(1 + 42; 1 + 18).",
+     "en": "Posterior: Beta(1 + 42; 1 + 18)."
+    },
+    {
+     "pt": "Exemplo resolvido: média = 43 ÷ 62 ≈ **0,69**.",
+     "en": "Worked example: mean = 43 ÷ 62 ≈ **0.69**."
+    }
+   ],
+   "regra": {
+    "pt": "Beta(a; b) + s sucessos e f fracassos → Beta(a + s; b + f); média = (a + s) ÷ (a + b + s + f).",
+    "en": "Beta(a; b) + s successes and f failures → Beta(a + s; b + f); mean = (a + s) ÷ (a + b + s + f)."
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "Agora troque para a priori **otimista** e depois para a **cética**, com todos os dados. Atlas quer saber se a opinião inicial de cada conselheiro ainda faz muita diferença. Experimente também **tirar os dados** e juntar só o primeiro lote.",
+     "en": "Now switch to the **optimistic** prior and then the **sceptical** one, with all the data. Atlas wants to know whether each councillor's starting opinion still makes a big difference. Also try **removing the data** and adding only the first batch."
+    }
+   ],
+   "bancada": {
+    "tipo": "bayes",
+    "prioris": [
+     {
+      "id": "uniforme",
+      "texto": {
+       "pt": "sem opinião",
+       "en": "no opinion"
+      },
+      "a": 1,
+      "b": 1
+     },
+     {
+      "id": "otimista",
+      "texto": {
+       "pt": "otimista (~90%)",
+       "en": "optimistic (~90%)"
+      },
+      "a": 18,
+      "b": 2
+     },
+     {
+      "id": "cetica",
+      "texto": {
+       "pt": "cética (~30%)",
+       "en": "sceptical (~30%)"
+      },
+      "a": 3,
+      "b": 7
+     }
+    ],
+    "lotes": [
+     {
+      "s": 7,
+      "f": 3,
+      "texto": {
+       "pt": "1ª semana: **7** ovos eclodiram, **3** não",
+       "en": "Week 1: **7** eggs hatched, **3** didn't"
+      }
+     },
+     {
+      "s": 14,
+      "f": 6,
+      "texto": {
+       "pt": "2ª semana: **14** eclodiram, **6** não",
+       "en": "Week 2: **14** hatched, **6** didn't"
+      }
+     },
+     {
+      "s": 21,
+      "f": 9,
+      "texto": {
+       "pt": "3ª semana: **21** eclodiram, **9** não",
+       "en": "Week 3: **21** hatched, **9** didn't"
+      }
+     }
+    ],
+    "eixoX": {
+     "pt": "taxa de eclosão",
+     "en": "hatch rate"
+    },
+    "meta": {
+     "prioris": [
+      "otimista",
+      "cetica"
+     ]
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que você conta para o conselho?",
+     "en": "What do you tell the council?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Com 10 ovos as prioris ainda pesam; com 60, as posterioris se aproximam muito (de ~0,64 a ~0,75), embora as prioris fossem de 0,3 a 0,9",
+       "en": "With 10 eggs the priors still matter; with 60, the posteriors get much closer (from ~0.64 to ~0.75), although the priors ran from 0.3 to 0.9"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: os dados vão vencendo as opiniões. Relatar as três é uma análise de sensibilidade honesta.",
+       "en": "Right: the data gradually win over the opinions. Reporting all three is an honest sensitivity analysis."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A priori decide tudo: cada um fica com sua opinião",
+       "en": "The prior decides everything: everyone keeps their opinion"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Compare as médias com todos os dados: a distância entre elas caiu muito.",
+       "en": "Compare the means with all the data: the gap between them shrank a lot."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A priori não importa nunca",
+       "en": "The prior never matters"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Com só o primeiro lote, a otimista e a cética dão posterioris bem diferentes.",
+       "en": "With only the first batch, the optimistic and sceptical priors give quite different posteriors."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Com todos os dados, clique em “otimista” e depois em “cética”; leia a média da posteriori.",
+     "en": "With all the data, click “optimistic” and then “sceptical”; read the posterior mean."
+    },
+    {
+     "pt": "Depois tire os dados, junte só um lote e compare de novo.",
+     "en": "Then remove the data, add only one batch and compare again."
+    },
+    {
+     "pt": "Exemplo resolvido: com 60 ovos, otimista → 60 ÷ 80 = 0,75; cética → 45 ÷ 70 ≈ 0,64; neutra ≈ 0,69. Com só 10 ovos: otimista 25 ÷ 30 ≈ 0,83 e cética 10 ÷ 20 = 0,50.",
+     "en": "Worked example: with 60 eggs, optimistic → 60 ÷ 80 = 0.75; sceptical → 45 ÷ 70 ≈ 0.64; neutral ≈ 0.69. With only 10 eggs: optimistic 25 ÷ 30 ≈ 0.83 and sceptical 10 ÷ 20 = 0.50."
+    }
+   ],
+   "regra": {
+    "pt": "Teste a sensibilidade: relate a posteriori com prioris diferentes e razoáveis. Mais dados → menos dependência da priori.",
+    "en": "Test sensitivity: report the posterior with different reasonable priors. More data → less dependence on the prior."
+   }
+  },
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Em outro ninhal, Tília usou a priori **Beta(2; 2)** e viu **8 de 10** ovos eclodirem. Qual a **média da posteriori**?",
+     "en": "In another heronry, Tília used a **Beta(2; 2)** prior and saw **8 of 10** eggs hatch. What's the **posterior mean**?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.71,
+    "tol": 0.005,
+    "casas": 2,
+    "erros": [
+     {
+      "valor": 0.8,
+      "fb": {
+       "pt": "0,8 são os dados sozinhos. Some a priori: Beta(2 + 8; 2 + 2).",
+       "en": "0.8 is the data alone. Add the prior: Beta(2 + 8; 2 + 2)."
+      }
+     },
+     {
+      "valor": 0.5,
+      "fb": {
+       "pt": "0,5 é o centro da priori; os dados puxam para cima.",
+       "en": "0.5 is the prior's centre; the data pull it up."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Posteriori: Beta(2 + 8; 2 + 2) = Beta(10; 4).",
+     "en": "Posterior: Beta(2 + 8; 2 + 2) = Beta(10; 4)."
+    },
+    {
+     "pt": "Média = a ÷ (a + b).",
+     "en": "Mean = a ÷ (a + b)."
+    },
+    {
+     "pt": "Exemplo resolvido: 10 ÷ 14 ≈ **0,71**.",
+     "en": "Worked example: 10 ÷ 14 ≈ **0.71**."
+    }
+   ],
+   "regra": {
+    "pt": "Média da posteriori fica entre o centro da priori e a proporção dos dados.",
+    "en": "The posterior mean lies between the prior's centre and the data's proportion."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "O relatório diz: “taxa de eclosão: intervalo de credibilidade de 95% de 0,57 a 0,80 (priori neutra)”. Qual leitura é correta?",
+    "en": "The report says: “hatch rate: 95% credible interval from 0.57 to 0.80 (neutral prior)”. Which reading is correct?"
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Dado o modelo, a priori e os dados, há 95% de probabilidade de a taxa estar entre 0,57 e 0,80",
+      "en": "Given the model, the prior and the data, there's a 95% probability the rate is between 0.57 and 0.80"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: no bayesiano, a probabilidade é sobre o parâmetro, condicionada às escolhas feitas.",
+      "en": "Right: in the Bayesian view, the probability is about the parameter, conditional on the choices made."
+     }
+    },
+    {
+     "texto": {
+      "pt": "95% dos ovos eclodem entre 0,57 e 0,80",
+      "en": "95% of eggs hatch between 0.57 and 0.80"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O intervalo é para a taxa, não para ovos individuais.",
+      "en": "The interval is for the rate, not individual eggs."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Se repetirmos o estudo, 95% das taxas observadas cairão aí",
+      "en": "If we repeat the study, 95% of observed rates will fall there"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Essa é outra ideia (cobertura de longo prazo, frequentista) e nem ela diz isso exatamente.",
+      "en": "That's a different idea (long-run, frequentist coverage), and not even it says exactly that."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Credibilidade fala da posteriori.",
+    "en": "Credibility talks about the posterior."
+   },
+   {
+    "pt": "Ela depende da priori escolhida.",
+    "en": "It depends on the chosen prior."
+   },
+   {
+    "pt": "Exemplo resolvido: “95% de probabilidade de a taxa estar entre 0,57 e 0,80, com a priori neutra” é a leitura direta, e a priori precisa vir junto.",
+    "en": "Worked example: “95% probability the rate is between 0.57 and 0.80, with the neutral prior” is the direct reading, and the prior must come with it."
+   }
+  ],
+  "regra": {
+   "pt": "Intervalo de credibilidade: probabilidade sobre o parâmetro, sempre informando a priori.",
+   "en": "Credible interval: a probability about the parameter, always stating the prior."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "tilia",
+   "pergunta": {
+    "pt": "Duas prioris bem diferentes levam a posterioris quase iguais. O que isso indica?",
+    "en": "Two very different priors lead to almost equal posteriors. What does that indicate?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Que há dados suficientes: a conclusão é robusta à priori",
+       "en": "That there's enough data: the conclusion is robust to the prior"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Que a conta está errada",
+       "en": "That the calculation is wrong"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É o esperado quando os dados são muitos.",
+       "en": "It's what you expect when there's lots of data."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "quem": "tilia",
+   "pergunta": {
+    "pt": "Priori Beta(1; 1), 3 sucessos e 1 fracasso. Qual a média da posteriori?",
+    "en": "Beta(1; 1) prior, 3 successes and 1 failure. What's the posterior mean?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.67,
+    "tol": 0.005,
+    "casas": 2
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Bayesiano: priori × verossimilhança → posteriori. Proporção: Beta(a; b) + (s, f) → Beta(a + s; b + f), média (a + s)/(a + b + s + f). Poucos dados → priori pesa; muitos → dados dominam. Relate a priori e teste a sensibilidade. Credibilidade 95% = probabilidade sobre o parâmetro.",
+  "en": "Bayesian: prior × likelihood → posterior. Proportion: Beta(a; b) + (s, f) → Beta(a + s; b + f), mean (a + s)/(a + b + s + f). Little data → prior matters; lots → data dominate. State the prior and test sensitivity. 95% credibility = a probability about the parameter."
+ }
+}
