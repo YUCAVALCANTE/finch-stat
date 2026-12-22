@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Meta-análise e síntese de evidências: gráfico de floresta, peso dos estudos e viés de publicação (aula grátis) · Finch.stat</title>
+<meta name="description" content="Junte vários estudos num gráfico de floresta, entenda por que estudos mais precisos pesam mais, retire um estudo com problema de desenho, e conheça viés de publicação e comparações múltiplas.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/meta-analise-e-sintese-de-evidencias/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Meta-análise e síntese de evidências: gráfico de floresta, peso dos estudos e viés de publicação (aula grátis)">
+<meta property="og:description" content="Junte vários estudos num gráfico de floresta, entenda por que estudos mais precisos pesam mais, retire um estudo com problema de desenho, e conheça viés de publicação e comparações múltiplas.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/meta-analise-e-sintese-de-evidencias/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Meta-análise e síntese de evidências: gráfico de floresta, peso dos estudos e viés de publicação (aula grátis)",
+  "description": "Junte vários estudos num gráfico de floresta, entenda por que estudos mais precisos pesam mais, retire um estudo com problema de desenho, e conheça viés de publicação e comparações múltiplas.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/meta-analise-e-sintese-de-evidencias/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Meta-análise",
+   "Gráfico de floresta",
+   "Peso por variância inversa",
+   "Viés de publicação"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Meta-análise e síntese de evidências",
+    "item": "https://yucavalcante.com/finch-stat/aulas/meta-analise-e-sintese-de-evidencias/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/cinco-estudos">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 16 · <span lang="en">Evidence</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 16 · Síntese, lacunas e relatório</p>
+    <h1>Meta-análise e síntese de evidências: gráfico de floresta, peso dos estudos e viés de publicação (aula grátis)</h1>
+    <p class="lead">Junte vários estudos num gráfico de floresta, entenda por que estudos mais precisos pesam mais, retire um estudo com problema de desenho, e conheça viés de publicação e comparações múltiplas.</p>
+    <p><a class="cta" href="../../#/licao/cinco-estudos">Praticar esta aula jogando: “Cinco estudos”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Uma <strong>meta-análise</strong> combina estudos sobre a mesma pergunta. O <strong>gráfico de floresta</strong> mostra cada estimativa com seu intervalo; a combinação dá <strong>mais peso aos estudos mais precisos</strong> (peso = 1 ÷ EP²) e termina num losango com a estimativa geral.</p>
+      <p>Combinar não conserta estudo ruim: um estudo sem controle entra puxando tudo. Também cuidado com o que <strong>não aparece</strong>: estudos pequenos com resultado nulo muitas vezes não são publicados (<strong>viés de publicação</strong>). E quem testa muitas coisas acha “efeitos” por acaso (<strong>comparações múltiplas</strong>).</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Meta-análise</dt><dd><p>Combinação estatística de vários estudos sobre a mesma pergunta.</p><p class="ex"><span>No dia a dia:</span> Juntar todos os ensaios de um remédio.</p><p class="ex"><span>Na reserva:</span> Os estudos de mata ciliar juntos.</p></dd></div>
+        <div class="termo"><dt>Gráfico de floresta</dt><dd><p>Uma linha por estudo (quadrado = estimativa, traço = IC) e um losango com a combinação.</p><p class="ex"><span>No dia a dia:</span> Aparece em revisões de saúde.</p><p class="ex"><span>Na reserva:</span> O gráfico da bancada.</p></dd></div>
+        <div class="termo"><dt>Peso por variância inversa</dt><dd><p>Cada estudo pesa 1 ÷ EP²: os mais precisos contam mais.</p><p class="ex"><span>No dia a dia:</span> Uma pesquisa com 5.000 pessoas vale mais que uma com 50.</p><p class="ex"><span>Na reserva:</span> B (EP 0,4) pesa 5 vezes mais que E (EP 0,9).</p></dd></div>
+        <div class="termo"><dt>Viés de publicação</dt><dd><p>Resultados “sem efeito” ficam na gaveta; a literatura publicada exagera o efeito.</p><p class="ex"><span>No dia a dia:</span> Só as dietas que funcionaram viram notícia.</p><p class="ex"><span>Na reserva:</span> Estudos pequenos e nulos que ninguém publicou.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Dois estudos: um estima +2 (EP 1), outro +5 (EP 2).</p>
+      <ol>
+        <li>Pesos: 1 ÷ 1² = <strong>1</strong> e 1 ÷ 2² = <strong>0,25</strong>.</li>
+        <li>Média ponderada: (2 × 1 + 5 × 0,25) ÷ 1,25 = 3,25 ÷ 1,25 = <strong>2,6</strong>.</li>
+        <li>EP combinado: √(1 ÷ 1,25) ≈ <strong>0,89</strong>, menor que o de cada estudo.</li>
+      </ol>
+      <p class="conclusao">O combinado fica mais perto do estudo mais preciso e é mais preciso que qualquer um sozinho.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Meta-análise: peso = 1/EP², combinado = Σ(est·peso)/Σpeso; o losango é mais preciso que cada estudo. Inclusão por qualidade do desenho, decidida antes. Viés de publicação: desconfie do que falta. Muitos testes → falsos positivos: 1 − 0,95ᵏ; corrija com α/k.</p>
+      <ul>
+        <li>Critério de inclusão = qualidade do desenho, definido antes. Nunca tirar estudo só porque discorda.</li>
+        <li>Combinado = Σ(est × peso) ÷ Σpeso, com peso = 1 ÷ EP².</li>
+        <li>Desconfie do que falta: viés de publicação exagera efeitos. Estudos registrados antes ajudam.</li>
+        <li>Muitos testes → algum “significativo” por acaso. Corrija (Bonferroni: α ÷ k) e relate quantos testes foram feitos.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/cinco-estudos">Jogar “Cinco estudos”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Meta-analysis and evidence synthesis: forest plots, study weights and publication bias (free lesson)</summary>
+      <div>
+        <p>Combine several studies in a forest plot, understand why more precise studies weigh more, remove a study with a design flaw, and learn about publication bias and multiple comparisons.</p>
+        <p>A <strong>meta-analysis</strong> combines studies on the same question. The <strong>forest plot</strong> shows each estimate with its interval; the combination gives <strong>more weight to more precise studies</strong> (weight = 1 ÷ SE²) and ends in a diamond with the overall estimate.</p>
+        <p>Combining doesn&#x27;t fix a bad study: a study without a control drags everything. Also watch out for what <strong>doesn&#x27;t show up</strong>: small studies with null results often go unpublished (<strong>publication bias</strong>). And whoever tests many things finds “effects” by chance (<strong>multiple comparisons</strong>).</p>
+        <p class="regra">Meta-analysis: weight = 1/SE², combined = Σ(est·weight)/Σweight; the diamond is more precise than each study. Inclusion by design quality, decided beforehand. Publication bias: be suspicious of what&#x27;s missing. Many tests → false positives: 1 − 0.95ᵏ; correct with α/k.</p>
+        <p><a href="../../?lang=en#/licao/cinco-estudos">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+        <li><a href="../intervalo-de-confianca/">Mundo 09 · Intervalo de confiança</a></li>
+        <li><a href="../distribuicao-t-de-student/">Mundo 09 · Distribuição t de Student, viés e precisão</a></li>
+        <li><a href="../bootstrap/">Mundo 10 · Bootstrap</a></li>
+        <li><a href="../teste-de-permutacao/">Mundo 10 · Teste de permutação</a></li>
+        <li><a href="../valor-p-e-teste-de-hipotese/">Mundo 11 · Valor-p e teste de hipótese</a></li>
+        <li><a href="../poder-estatistico-e-tamanho-de-efeito/">Mundo 11 · Poder estatístico e tamanho de efeito</a></li>
+        <li><a href="../anova-e-comparacoes-multiplas/">Mundo 12 · ANOVA, comparações múltiplas e qui-quadrado</a></li>
+        <li><a href="../teste-t-pareado/">Mundo 12 · Teste pareado × independente</a></li>
+        <li><a href="../regressao-linear-simples/">Mundo 13 · Regressão linear simples</a></li>
+        <li><a href="../regressao-multipla-e-residuos/">Mundo 13 · Regressão múltipla, diagnóstico de resíduos e regressão logística (aula grátis)</a></li>
+        <li><a href="../desenho-de-experimentos/">Mundo 14 · Desenho de experimentos</a></li>
+        <li><a href="../causalidade-e-confundimento/">Mundo 14 · Correlação não é causalidade</a></li>
+        <li><a href="../teorema-de-bayes/">Mundo 15 · Teorema de Bayes com árvore de probabilidades</a></li>
+        <li><a href="../estatistica-bayesiana-priori-e-posteriori/">Mundo 15 · Estatística bayesiana</a></li>
+        <li aria-current="page"><span>Mundo 16 · Meta-análise e síntese de evidências</span></li>
+        <li><a href="../dados-faltantes-e-comunicacao-da-incerteza/">Mundo 16 · Dados faltantes, relevância prática e como comunicar a incerteza num relatório (aula grátis)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

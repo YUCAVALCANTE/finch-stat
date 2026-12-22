@@ -3,7 +3,7 @@
 import { tx, L } from './i18n.js';
 import { h, s, anunciar, limpar, rico } from './ui.js';
 import * as M from './logica.js';
-import { COR, f, seloSim, escala, marcas, eixoX, eixoY, painelStats, blocoMeta } from './bancadas.js';
+import { COR, f, seloSim, escala, eixoX, eixoY, painelStats, blocoMeta, tendencia, dispersao } from './bancadas.js';
 
 let serial = 0;
 const pct = (x, c = 1) => `${f(100 * x, c)}%`;
@@ -698,4 +698,269 @@ function poder(def, ctx) {
   };
 }
 
-export const TIPOS_EXP = { simulacao, arvore, modelo, amostral, intervalos, reamostrar, poder };
+// =====================================================================
+// H. Reta de regressão: ajuste intercepto e inclinação à mão, veja resíduos, SQR e R²
+//    def: { pts: [[x, y]], xr, yr, eixoX, eixoY, a: { min, max, passo, valor }, b: { ... }, meta?: [conds] (stats: sqrRel, r2, a, b) }
+// =====================================================================
+function reta(def, ctx) {
+  const xs = def.pts.map(p => p[0]), ys = def.pts.map(p => p[1]);
+  const mq = tendencia(xs, ys);
+  const my = M.media(ys), sst = M.soma(ys.map(y => (y - my) ** 2));
+  const sqrDe = (a, b) => M.soma(def.pts.map(([x, y]) => (y - (a + b * x)) ** 2));
+  const sqrMin = sqrDe(mq.a, mq.b);
+  const pr = { a: Number(def.a.valor), b: Number(def.b.valor) };
+  let mostrarMQ = false, feita = !def.meta;
+  const area = h('div', { class: 'grafico-moldura' }), painel = h('div', {}), metaEl = h('div', {});
+  const eq = (a, b) => `y = ${f(a, 2)} ${b < 0 ? '−' : '+'} ${f(Math.abs(b), 2)}·x`;
+  const stats = () => { const sqr = sqrDe(pr.a, pr.b); return { sqr, sqrRel: sqr / sqrMin, r2: 1 - sqr / sst, r2Min: 1 - sqrMin / sst, a: pr.a, b: pr.b }; };
+  const controles = h('div', { class: 'mod-params' }, [['a', L('Intercepto a (valor de y quando x = 0)', 'Intercept a (y value when x = 0)')], ['b', L('Inclinação b (quanto y muda por unidade de x)', 'Slope b (how much y changes per unit of x)')]].map(([k, rot]) => {
+    const c = def[k], iid = `rt${++serial}`;
+    const out = h('output', { id: `${iid}-v`, for: iid, class: 'chute' }, f(pr[k], 2));
+    const inp = h('input', { type: 'range', id: iid, class: `param-${k}`, min: String(c.min), max: String(c.max), step: String(c.passo), value: String(pr[k]), 'aria-describedby': `${iid}-v` });
+    inp.addEventListener('input', () => { pr[k] = Number(inp.value); out.textContent = f(pr[k], 2); desenhar(); });
+    return h('div', { class: 'chute-linha' }, h('label', { for: iid }, rot), inp, out);
+  }));
+  function desenhar() {
+    const st = stats();
+    const d = dispersao({ pts: def.pts, xr: def.xr, yr: def.yr, eixoX: def.eixoX, eixoY: def.eixoY });
+    const g = s('g', { 'aria-hidden': 'true' });
+    def.pts.forEach(([x, y]) => g.append(s('line', { x1: d.X(x), x2: d.X(x), y1: d.Y(y), y2: d.Y(pr.a + pr.b * x), stroke: COR.ocre, 'stroke-width': 1.6, opacity: 0.8 })));
+    const [x0, x1] = def.xr;
+    if (mostrarMQ) g.append(s('line', { x1: d.X(x0), x2: d.X(x1), y1: d.Y(mq.a + mq.b * x0), y2: d.Y(mq.a + mq.b * x1), stroke: COR.ardosia, 'stroke-width': 2.4, 'stroke-dasharray': '8 5' }));
+    const clip = v => Math.max(def.yr[0], Math.min(def.yr[1], v));
+    const xa = pr.b ? Math.max(x0, Math.min(x1, (clip(pr.a + pr.b * x0) - pr.a) / pr.b)) : x0, xb = pr.b ? Math.max(x0, Math.min(x1, (clip(pr.a + pr.b * x1) - pr.a) / pr.b)) : x1;
+    g.append(s('line', { x1: d.X(xa), x2: d.X(xb), y1: d.Y(clip(pr.a + pr.b * xa)), y2: d.Y(clip(pr.a + pr.b * xb)), stroke: COR.verde, 'stroke-width': 3 }));
+    def.pts.forEach(([x, y]) => g.append(s('circle', { cx: d.X(x), cy: d.Y(y), r: 5, fill: COR.grafite, opacity: 0.85 })));
+    d.svg.append(g);
+    d.svg.setAttribute('role', 'img');
+    d.svg.setAttribute('aria-label', L(`${def.pts.length} pontos e a sua reta ${eq(pr.a, pr.b)}. Soma dos quadrados dos resíduos ${f(st.sqr, 1)}, ${f(st.sqrRel, 2)} vezes a menor possível.${mostrarMQ ? ` Reta de mínimos quadrados tracejada: ${eq(mq.a, mq.b)}.` : ''}`,
+      `${def.pts.length} points and your line ${eq(pr.a, pr.b)}. Sum of squared residuals ${f(st.sqr, 1)}, ${f(st.sqrRel, 2)} times the smallest possible.${mostrarMQ ? ` Dashed least-squares line: ${eq(mq.a, mq.b)}.` : ''}`));
+    limpar(area).append(d.svg);
+    const lista = [[L('Sua reta', 'Your line'), eq(pr.a, pr.b), 'destaque'], [L('Soma dos quadrados dos resíduos', 'Sum of squared residuals'), f(st.sqr, 1)], [L('R² da sua reta', 'Your line\'s R²'), f(st.r2, 2)]];
+    if (mostrarMQ) lista.push([L('Mínimos quadrados', 'Least squares'), `${eq(mq.a, mq.b)} · R² = ${f(st.r2Min, 2)}`]);
+    limpar(painel).append(painelStats(lista));
+    if (def.meta) limpar(metaEl).append(blocoMeta(def.meta, st));
+    if (!feita && def.meta && M.cumpreTodas(st, def.meta)) { feita = true; ctx.aoMeta(); }
+  }
+  const botaoMQ = h('button', { class: 'btn alt mini mostrar-mq', type: 'button', 'aria-pressed': 'false', onclick: () => { mostrarMQ = !mostrarMQ; botaoMQ.setAttribute('aria-pressed', String(mostrarMQ)); desenhar(); } }, L('Mostrar a reta de mínimos quadrados', 'Show the least-squares line'));
+  desenhar();
+  return {
+    el: h('div', { class: 'bancada-reta' }, seloSim(), metaEl, controles, area,
+      h('p', { class: 'legenda-mini' }, h('span', { class: 'cor-verde', 'aria-hidden': 'true' }, '— '), L('sua reta', 'your line'), '  ', h('span', { class: 'cor-ocre', 'aria-hidden': 'true' }, '| '), L('resíduos (distância de cada ponto até a reta)', 'residuals (each point\'s distance to the line)'), '  ', h('span', { class: 'cor-ardosia', 'aria-hidden': 'true' }, '- - '), L('mínimos quadrados, quando mostrada', 'least squares, when shown')),
+      h('div', { class: 'acoes esq' }, botaoMQ), painel),
+    pronta: () => feita,
+  };
+}
+
+// =====================================================================
+// I. Sorteio das parcelas: simples × em blocos, com o desequilíbrio entre habitats
+//    def: { habitats: [{ id, texto, n }], tratamento, controle, semente, meta?: { simples, blocos } }
+// =====================================================================
+function alocar(def, ctx) {
+  const r = M.rng(def.semente ?? 121);
+  const hab = def.habitats;
+  const parcelas = hab.flatMap((hb, k) => Array.from({ length: hb.n }, (_, i) => ({ k, i })));
+  const metade = parcelas.length / 2;
+  let trat = new Set(), tipo = null;
+  const hist = { simples: [], blocos: [] };
+  const meta = def.meta || null;
+  let feita = !meta;
+  const grade = h('div', { class: 'aloc-grade', role: 'img' });
+  const painel = h('div', {}), metaEl = h('div', {}), lista = h('p', { class: 'amostra-crua' });
+  const tratadosEm = k => parcelas.filter((p, j) => p.k === k && trat.has(j)).length;
+  function sortear(modo) {
+    if (modo === 'simples') trat = new Set(M.embaralhar(r, parcelas.map((_, j) => j)).slice(0, metade));
+    else { trat = new Set(); hab.forEach((hb, k) => { const ids = parcelas.map((p, j) => (p.k === k ? j : -1)).filter(j => j >= 0); M.embaralhar(r, ids).slice(0, hb.n / 2).forEach(j => trat.add(j)); }); }
+    tipo = modo;
+    hist[modo].push(tratadosEm(0));
+    desenhar();
+    anunciar(L(`Sorteio ${modo === 'simples' ? 'simples' : 'em blocos'}: ${tratadosEm(0)} de ${hab[0].n} parcelas de ${tx(hab[0].texto)} e ${tratadosEm(1)} de ${hab[1].n} de ${tx(hab[1].texto)} receberam ${tx(def.tratamento)}.`,
+      `${modo === 'simples' ? 'Simple' : 'Blocked'} draw: ${tratadosEm(0)} of ${hab[0].n} ${tx(hab[0].texto)} plots and ${tratadosEm(1)} of ${hab[1].n} ${tx(hab[1].texto)} plots got ${tx(def.tratamento)}.`));
+    if (meta && !feita && hist.simples.length >= meta.simples && hist.blocos.length >= meta.blocos) { feita = true; ctx.aoMeta(); }
+  }
+  function desenhar() {
+    limpar(grade);
+    hab.forEach((hb, k) => grade.append(h('div', { class: `aloc-hab aloc-hab-${k}` }, h('p', { class: 'aloc-rot' }, tx(hb.texto)),
+      h('div', { class: 'aloc-linha' }, parcelas.map((p, j) => (p.k !== k ? null : h('span', { class: `aloc-p${trat.has(j) ? ' t' : tipo ? ' c' : ''}` }, trat.has(j) ? 'T' : tipo ? 'C' : '·')))))));
+    grade.setAttribute('aria-label', tipo ? L(`${tx(hab[0].texto)}: ${tratadosEm(0)} tratadas e ${hab[0].n - tratadosEm(0)} controle; ${tx(hab[1].texto)}: ${tratadosEm(1)} tratadas e ${hab[1].n - tratadosEm(1)} controle.`, `${tx(hab[0].texto)}: ${tratadosEm(0)} treated and ${hab[0].n - tratadosEm(0)} control; ${tx(hab[1].texto)}: ${tratadosEm(1)} treated and ${hab[1].n - tratadosEm(1)} control.`)
+      : L(`${parcelas.length} parcelas ainda sem sorteio.`, `${parcelas.length} plots not yet assigned.`));
+    const desb = v => Math.abs(v - hab[0].n / 2) >= 2;
+    limpar(painel).append(painelStats([
+      [L('Sorteios simples', 'Simple draws'), String(hist.simples.length)],
+      [L('Simples com desequilíbrio (diferença de 2+)', 'Simple with imbalance (2+ off)'), hist.simples.length ? `${hist.simples.filter(desb).length} de ${hist.simples.length}` : '—', 'destaque'],
+      [L('Sorteios em blocos', 'Blocked draws'), String(hist.blocos.length)],
+      [L('Blocos com desequilíbrio', 'Blocked with imbalance'), hist.blocos.length ? `${hist.blocos.filter(desb).length} de ${hist.blocos.length}` : '—'],
+    ]));
+    lista.textContent = hist.simples.length ? L(`Tratadas em ${tx(hab[0].texto)} nos sorteios simples: ${hist.simples.slice(-20).join(', ')} (equilíbrio = ${hab[0].n / 2})`, `Treated in ${tx(hab[0].texto)} in simple draws: ${hist.simples.slice(-20).join(', ')} (balance = ${hab[0].n / 2})`) : '';
+    if (meta) limpar(metaEl).append(metaLista([
+      { ok: hist.simples.length >= meta.simples, t: L(`Fazer ${meta.simples} sorteios simples (${Math.min(hist.simples.length, meta.simples)}/${meta.simples})`, `Run ${meta.simples} simple draws (${Math.min(hist.simples.length, meta.simples)}/${meta.simples})`) },
+      { ok: hist.blocos.length >= meta.blocos, t: L(`Fazer ${meta.blocos} sorteio em blocos (${Math.min(hist.blocos.length, meta.blocos)}/${meta.blocos})`, `Run ${meta.blocos} blocked draw (${Math.min(hist.blocos.length, meta.blocos)}/${meta.blocos})`) }]));
+  }
+  desenhar();
+  return {
+    el: h('div', { class: 'bancada-alocar' }, metaEl,
+      h('p', { class: 'mod-dica' }, L(`T = ${tx(def.tratamento)}; C = ${tx(def.controle)}. Metade das parcelas recebe o tratamento.`, `T = ${tx(def.tratamento)}; C = ${tx(def.controle)}. Half the plots get the treatment.`)),
+      h('div', { class: 'acoes esq' },
+        h('button', { class: 'btn alt mini sorteio-simples', type: 'button', onclick: () => sortear('simples') }, L('Sorteio simples (12 de 24)', 'Simple draw (12 of 24)')),
+        h('button', { class: 'btn alt mini sorteio-blocos', type: 'button', onclick: () => sortear('blocos') }, L('Sorteio em blocos (6 em cada habitat)', 'Blocked draw (6 in each habitat)'))),
+      grade, lista, painel),
+    pronta: () => feita,
+  };
+}
+
+// =====================================================================
+// J. Bayes: priori Beta, dados de sucesso/fracasso, posteriori e intervalo de credibilidade
+//    def: { prioris: [{ id, texto, a, b }], lotes: [{ s, f, texto }], meta?: { prioris: [ids], lotes } }
+// =====================================================================
+function bayes(def, ctx) {
+  let pri = def.prioris[0], lotes = 0;
+  const vistos = new Set();
+  const meta = def.meta || null;
+  let feita = !meta;
+  const area = h('div', { class: 'grafico-moldura' }), painel = h('div', {}), metaEl = h('div', {});
+  const dados = () => def.lotes.slice(0, lotes).reduce((acc, l) => ({ s: acc.s + l.s, f: acc.f + l.f }), { s: 0, f: 0 });
+  const grade = Array.from({ length: 401 }, (_, i) => (i + 0.5) / 401);
+  function quantisBeta(a, b) {
+    const ds = grade.map(x => M.betaPdf(x, a, b)), tot = M.soma(ds);
+    let acc = 0, lo = NaN, hi = NaN;
+    ds.forEach((d, i) => { acc += d / tot; if (Number.isNaN(lo) && acc >= 0.025) lo = grade[i]; if (Number.isNaN(hi) && acc >= 0.975) hi = grade[i]; });
+    return [lo, hi];
+  }
+  const stats = () => { const d = dados(), a = pri.a + d.s, b = pri.b + d.f, [lo, hi] = quantisBeta(a, b);
+    return { a, b, media: a / (a + b), lo, hi, s: d.s, f: d.f, priMedia: pri.a / (pri.a + pri.b) }; };
+  function desenhar() {
+    const st = stats(), d = dados();
+    const W = 560, H = 280;
+    const X = escala(0, 1, 62, W - 16);
+    const fPri = grade.map(x => M.betaPdf(x, pri.a, pri.b)), fPos = grade.map(x => M.betaPdf(x, st.a, st.b));
+    const fVer = d.s + d.f ? grade.map(x => M.betaPdf(x, d.s + 1, d.f + 1)) : null;
+    const ymax = Math.max(...fPri, ...fPos, ...(fVer || [0])) * 1.1;
+    const Y = escala(0, ymax, H - 50, 14);
+    const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafico', role: 'img' });
+    const g = s('g', { 'aria-hidden': 'true' });
+    eixoX(g, X, 0, 1, H - 44, def.eixoX || L('chance (de 0 a 1)', 'chance (0 to 1)'), W + 44);
+    eixoY(g, Y, 0, ymax, 56, L('plausibilidade', 'plausibility'), 14, H - 50);
+    const caminho = fs => grade.map((x, i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(fs[i]).toFixed(1)}`).join('');
+    if (d.s + d.f) {
+      g.append(s('rect', { x: X(st.lo), y: 14, width: Math.max(0, X(st.hi) - X(st.lo)), height: H - 58, fill: COR.verde, opacity: 0.1 }));
+      g.append(s('path', { d: caminho(fVer), fill: 'none', stroke: COR.ocre, 'stroke-width': 2, 'stroke-dasharray': '2 4' }));
+    }
+    g.append(s('path', { d: caminho(fPri), fill: 'none', stroke: COR.ardosia, 'stroke-width': 2.2, 'stroke-dasharray': '8 5' }));
+    g.append(s('path', { d: caminho(fPos), fill: 'none', stroke: COR.verde, 'stroke-width': 3 }));
+    svg.append(g);
+    svg.setAttribute('aria-label', L(`Priori ${tx(pri.texto)} (tracejada, centro ${f(st.priMedia, 2)}). ${d.s + d.f ? `Com ${d.s} sucessos e ${d.f} fracassos, a posteriori (linha cheia) fica em volta de ${f(st.media, 2)}, com 95% de credibilidade entre ${f(st.lo, 2)} e ${f(st.hi, 2)}.` : 'Ainda sem dados: a posteriori é igual à priori.'}`,
+      `${tx(pri.texto)} prior (dashed, centre ${f(st.priMedia, 2)}). ${d.s + d.f ? `With ${d.s} successes and ${d.f} failures, the posterior (solid line) sits around ${f(st.media, 2)}, with 95% credibility between ${f(st.lo, 2)} and ${f(st.hi, 2)}.` : 'No data yet: the posterior equals the prior.'}`));
+    limpar(area).append(svg);
+    limpar(painel).append(painelStats([
+      [L('Dados juntados', 'Data added'), `${d.s} ✓ · ${d.f} ✗`],
+      [L('Priori', 'Prior'), `Beta(${f(pri.a, 1)}; ${f(pri.b, 1)}) · ${L('centro', 'centre')} ${f(st.priMedia, 2)}`],
+      [L('Posteriori', 'Posterior'), `Beta(${f(st.a, 1)}; ${f(st.b, 1)})`],
+      [L('Média da posteriori', 'Posterior mean'), f(st.media, 3), 'destaque'],
+      [L('Credibilidade 95%', '95% credible interval'), `[${f(st.lo, 2)}; ${f(st.hi, 2)}]`],
+    ]));
+    if (meta) limpar(metaEl).append(metaLista([
+      ...meta.prioris.map(id => { const p = def.prioris.find(x => x.id === id); return { ok: vistos.has(id), t: L(`Ver a posteriori com a priori “${tx(p.texto)}” e todos os dados`, `See the posterior with the “${tx(p.texto)}” prior and all the data`) }; })]));
+  }
+  function conferir() {
+    if (lotes >= def.lotes.length) vistos.add(pri.id);
+    desenhar();
+    if (meta && !feita && meta.prioris.every(id => vistos.has(id))) { feita = true; ctx.aoMeta(); }
+  }
+  const chips = h('div', { class: 'seletor-n', role: 'group', 'aria-label': L('Priori', 'Prior') }, h('span', {}, L('Priori:', 'Prior:')),
+    def.prioris.map(p => h('button', { class: `chip priori-${p.id}`, type: 'button', 'aria-pressed': String(p === pri), onclick: ev => {
+      pri = p; chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === ev.currentTarget))); conferir();
+    } }, tx(p.texto))));
+  const btLote = h('button', { class: 'btn alt mini juntar-dados', type: 'button', onclick: () => {
+    if (lotes < def.lotes.length) lotes++;
+    const l = def.lotes[lotes - 1];
+    anunciar(L(`Entraram ${l.s} sucessos e ${l.f} fracassos.`, `Added ${l.s} successes and ${l.f} failures.`));
+    if (lotes >= def.lotes.length) btLote.disabled = true;
+    conferir();
+  } }, L('Juntar o próximo lote de dados', 'Add the next batch of data'));
+  const btZerar = h('button', { class: 'btn mini perigo', type: 'button', onclick: () => { lotes = 0; btLote.disabled = false; desenhar(); anunciar(L('Dados retirados.', 'Data removed.')); } }, L('Tirar os dados', 'Remove the data'));
+  desenhar();
+  return {
+    el: h('div', { class: 'bancada-bayes' }, seloSim(), metaEl, chips,
+      h('ol', { class: 'lotes' }, def.lotes.map(l => h('li', {}, rico(l.texto, 'span')))),
+      h('div', { class: 'acoes esq' }, btLote, btZerar), area,
+      h('p', { class: 'legenda-mini' }, h('span', { class: 'cor-ardosia', 'aria-hidden': 'true' }, '- - '), L('priori', 'prior'), '  ', h('span', { class: 'cor-ocre', 'aria-hidden': 'true' }, '··· '), L('o que os dados dizem sozinhos', 'what the data say alone'), '  ', h('span', { class: 'cor-verde', 'aria-hidden': 'true' }, '— '), L('posteriori (faixa: 95% de credibilidade)', 'posterior (band: 95% credibility)')),
+      painel),
+    pronta: () => feita,
+  };
+}
+
+// =====================================================================
+// K. Gráfico de floresta: vários estudos, estimativa combinada por variância inversa
+//    def: { estudos: [{ id, nome, est, ep, nota? }], xr, eixoX, ref = 0, relevancia?, meta?: { fora: [ids] } }
+// =====================================================================
+function estudos(def, ctx) {
+  const dentro = new Set(def.estudos.map(e => e.id));
+  const meta = def.meta || null;
+  let feita = !meta;
+  const varios = def.estudos.length > 1;
+  const area = h('div', { class: 'grafico-moldura' }), painel = h('div', {}), metaEl = h('div', {});
+  const combinar = () => {
+    const es = def.estudos.filter(e => dentro.has(e.id));
+    if (!es.length) return null;
+    const w = es.map(e => 1 / e.ep ** 2), sw = M.soma(w);
+    const est = M.soma(es.map((e, i) => e.est * w[i])) / sw, ep = Math.sqrt(1 / sw);
+    return { est, ep, lo: est - 1.96 * ep, hi: est + 1.96 * ep, k: es.length };
+  };
+  function desenhar() {
+    const c = combinar();
+    const W = 560, LIN = 30, H = 40 + (def.estudos.length + 1) * LIN + 46;
+    const X = escala(def.xr[0], def.xr[1], 150, W - 16);
+    const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafico', role: 'img' });
+    const g = s('g', { 'aria-hidden': 'true' });
+    eixoX(g, X, def.xr[0], def.xr[1], H - 44, def.eixoX, W + 150);
+    const ref = def.ref ?? 0;
+    g.append(s('line', { x1: X(ref), x2: X(ref), y1: 10, y2: H - 44, stroke: COR.grafite, 'stroke-width': 1.4 }));
+    if (def.relevancia != null) {
+      g.append(s('line', { x1: X(def.relevancia), x2: X(def.relevancia), y1: 18, y2: H - 44, stroke: COR.ocre, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }));
+      g.append(s('text', { x: X(def.relevancia) - 6, y: 12, 'text-anchor': 'end', class: 'g-rot' }, L(`mínimo relevante = ${f(def.relevancia, 2)}`, `minimum relevant = ${f(def.relevancia, 2)}`)));
+    }
+    def.estudos.forEach((e, i) => {
+      const y = 30 + i * LIN, on = dentro.has(e.id), cor = on ? COR.verde : '#9aa5a2';
+      const lo = Math.max(def.xr[0], e.est - 1.96 * e.ep), hi = Math.min(def.xr[1], e.est + 1.96 * e.ep);
+      g.append(s('text', { x: 6, y: y + 4, class: 'g-rot-esq' }, tx(e.nome)));
+      g.append(s('line', { x1: X(lo), x2: X(hi), y1: y, y2: y, stroke: cor, 'stroke-width': 2 }));
+      const lado = Math.max(7, Math.min(16, 6 / e.ep));
+      g.append(s('rect', { x: X(e.est) - lado / 2, y: y - lado / 2, width: lado, height: lado, fill: cor }));
+    });
+    if (c && varios) {
+      const y = 30 + def.estudos.length * LIN + 6;
+      g.append(s('text', { x: 6, y: y + 4, class: 'g-rot-esq' }, L('Combinado', 'Combined')));
+      g.append(s('path', { d: `M${X(c.lo)} ${y}L${X(c.est)} ${y - 8}L${X(c.hi)} ${y}L${X(c.est)} ${y + 8}Z`, fill: COR.ocre }));
+    }
+    svg.append(g);
+    const relTxt = def.relevancia != null ? [` Linha tracejada no mínimo relevante, ${f(def.relevancia, 2)}.`, ` Dashed line at the minimum relevant value, ${f(def.relevancia, 2)}.`] : ['', ''];
+    if (!varios) { const e = def.estudos[0]; svg.setAttribute('aria-label', L(`${tx(e.nome)}: estimativa ${f(e.est, 2)}, IC 95% de ${f(e.est - 1.96 * e.ep, 2)} a ${f(e.est + 1.96 * e.ep, 2)}.${relTxt[0]}`, `${tx(e.nome)}: estimate ${f(e.est, 2)}, 95% CI from ${f(e.est - 1.96 * e.ep, 2)} to ${f(e.est + 1.96 * e.ep, 2)}.${relTxt[1]}`)); } else
+    svg.setAttribute('aria-label', L(`Gráfico de floresta com ${def.estudos.length} estudos (${dentro.size} incluídos). ${c ? `Estimativa combinada ${f(c.est, 2)}, IC 95% de ${f(c.lo, 2)} a ${f(c.hi, 2)}.` : 'Nenhum estudo incluído.'}`,
+      `Forest plot with ${def.estudos.length} studies (${dentro.size} included). ${c ? `Combined estimate ${f(c.est, 2)}, 95% CI from ${f(c.lo, 2)} to ${f(c.hi, 2)}.` : 'No study included.'}`));
+    limpar(area).append(svg);
+    if (varios) limpar(painel).append(painelStats([
+      [L('Estudos incluídos', 'Studies included'), String(dentro.size)],
+      [L('Estimativa combinada', 'Combined estimate'), c ? f(c.est, 2) : '—', 'destaque'],
+      [L('IC 95% combinado', 'Combined 95% CI'), c ? `[${f(c.lo, 2)}; ${f(c.hi, 2)}]` : '—'],
+    ]));
+    if (meta) limpar(metaEl).append(metaLista(meta.fora.map(id => { const e = def.estudos.find(x => x.id === id); return { ok: !dentro.has(id), t: L(`Tirar da análise o estudo com problema de desenho`, `Remove the study with a design problem from the analysis`) }; }).slice(0, 1)));
+    if (meta && !feita && meta.fora.every(id => !dentro.has(id)) && def.estudos.every(e => meta.fora.includes(e.id) || dentro.has(e.id))) { feita = true; ctx.aoMeta(); }
+  }
+  const tabela = h('table', { class: 'tab-dados' },
+    h('caption', {}, varios ? L('Os estudos (clique para incluir ou tirar da análise)', 'The studies (click to include or remove from the analysis)') : L('O estudo', 'The study')),
+    h('thead', {}, h('tr', {}, [L('Estudo', 'Study'), L('Estimativa [IC 95%]', 'Estimate [95% CI]'), L('Notas', 'Notes'), varios ? L('Na análise', 'In the analysis') : null].filter(Boolean).map(t0 => h('th', { scope: 'col' }, t0)))),
+    h('tbody', {}, def.estudos.map(e => h('tr', {}, h('th', { scope: 'row' }, tx(e.nome)), h('td', { class: 'num' }, `${f(e.est, 2)} [${f(e.est - 1.96 * e.ep, 2)}; ${f(e.est + 1.96 * e.ep, 2)}]`), h('td', { class: 'quebra' }, tx(e.nota) || '—'),
+      !varios ? null : h('td', {}, h('button', { class: `chip estudo-${e.id}`, type: 'button', 'aria-pressed': 'true', onclick: ev => {
+        if (dentro.has(e.id)) dentro.delete(e.id); else dentro.add(e.id);
+        ev.currentTarget.setAttribute('aria-pressed', String(dentro.has(e.id)));
+        ev.currentTarget.querySelector('.est-estado').textContent = dentro.has(e.id) ? L('incluído', 'included') : L('fora', 'out');
+        desenhar();
+      } }, h('span', { class: 'est-estado' }, L('incluído', 'included')), h('span', { class: 'visualmente-oculto' }, ` · ${tx(e.nome)}`)))))));
+  desenhar();
+  return {
+    el: h('div', { class: 'bancada-estudos' }, seloSim(), metaEl, area, h('div', { class: 'tab-rolagem', tabindex: '0', role: 'region', 'aria-label': L('Tabela dos estudos', 'Study table') }, tabela), painel),
+    pronta: () => feita,
+  };
+}
+
+export const TIPOS_EXP = { simulacao, arvore, modelo, amostral, intervalos, reamostrar, poder, reta, alocar, bayes, estudos };

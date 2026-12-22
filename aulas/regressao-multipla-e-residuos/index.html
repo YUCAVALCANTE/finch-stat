@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Regressão múltipla, diagnóstico de resíduos e regressão logística (aula grátis) · Finch.stat</title>
+<meta name="description" content="Veja por que um R² perto de zero não prova falta de relação, leia coeficientes ajustados (“mantendo o resto fixo”), entenda multicolinearidade, intervalo de predição e o básico da regressão logística.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/regressao-multipla-e-residuos/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Regressão múltipla, diagnóstico de resíduos e regressão logística (aula grátis)">
+<meta property="og:description" content="Veja por que um R² perto de zero não prova falta de relação, leia coeficientes ajustados (“mantendo o resto fixo”), entenda multicolinearidade, intervalo de predição e o básico da regressão logística.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/regressao-multipla-e-residuos/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Regressão múltipla, diagnóstico de resíduos e regressão logística (aula grátis)",
+  "description": "Veja por que um R² perto de zero não prova falta de relação, leia coeficientes ajustados (“mantendo o resto fixo”), entenda multicolinearidade, intervalo de predição e o básico da regressão logística.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/regressao-multipla-e-residuos/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Associação ajustada",
+   "Multicolinearidade",
+   "Intervalo de predição",
+   "Regressão logística"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Regressão múltipla, diagnóstico de resíduos e regressão logística (aula grátis)",
+    "item": "https://yucavalcante.com/finch-stat/aulas/regressao-multipla-e-residuos/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/a-curva-do-comedouro">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 13 · <span lang="en">Regression</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 13 · Retas, resíduos e modelos</p>
+    <h1>Regressão múltipla, diagnóstico de resíduos e regressão logística (aula grátis)</h1>
+    <p class="lead">Veja por que um R² perto de zero não prova falta de relação, leia coeficientes ajustados (“mantendo o resto fixo”), entenda multicolinearidade, intervalo de predição e o básico da regressão logística.</p>
+    <p><a class="cta" href="../../#/licao/a-curva-do-comedouro">Praticar esta aula jogando: “A curva do comedouro”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Toda reta tem <strong>condições</strong>: relação aproximadamente reta, resíduos sem padrão, espalhamento parecido. Se os resíduos formam uma curva (todos negativos nas pontas e positivos no meio), o modelo reto está errado, mesmo que haja uma relação forte.</p>
+      <p>Na <strong>regressão múltipla</strong>, cada coeficiente é uma <strong>associação ajustada</strong>: quanto y muda com x₁ <strong>mantendo os outros x fixos</strong>. Se dois x andam muito juntos (<strong>multicolinearidade</strong>), os coeficientes ficam instáveis. Para desfechos sim/não, a <strong>regressão logística</strong> prevê uma probabilidade.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Associação ajustada</dt><dd><p>O efeito de uma variável comparando casos iguais nas outras variáveis do modelo.</p><p class="ex"><span>No dia a dia:</span> Salário por escolaridade, entre pessoas da mesma idade.</p><p class="ex"><span>Na reserva:</span> Massa por asa, entre aves da mesma idade.</p></dd></div>
+        <div class="termo"><dt>Multicolinearidade</dt><dd><p>Quando preditores são muito correlacionados entre si e o modelo não consegue separar o efeito de cada um.</p><p class="ex"><span>No dia a dia:</span> Altura em cm e em polegadas no mesmo modelo.</p><p class="ex"><span>Na reserva:</span> Comprimento da asa e da cauda juntos.</p></dd></div>
+        <div class="termo"><dt>Intervalo de predição</dt><dd><p>Faixa para um caso novo; é mais largo que o intervalo de confiança da média, porque soma a variação individual.</p><p class="ex"><span>No dia a dia:</span> “Este apartamento deve custar entre…”</p><p class="ex"><span>Na reserva:</span> A massa de UMA ave nova.</p></dd></div>
+        <div class="termo"><dt>Regressão logística</dt><dd><p>Modelo para desfecho sim/não: prevê log-chances, que viram probabilidade por p = 1 ÷ (1 + e^(−log-chance)).</p><p class="ex"><span>No dia a dia:</span> Chance de um cliente cancelar.</p><p class="ex"><span>Na reserva:</span> Chance de um ninho ter filhotes.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Modelo: massa (g) = 5 + 0,3·asa (mm) + 0,8·idade (anos). Uma regressão só com a asa tinha dado inclinação 0,5.</p>
+      <ol>
+        <li>0,3: entre aves <strong>da mesma idade</strong>, 1 mm de asa a mais vem com 0,3 g a mais, em média.</li>
+        <li>Por que caiu de 0,5 para 0,3? Aves mais velhas têm asa maior <strong>e</strong> são mais pesadas: parte do 0,5 era a idade.</li>
+        <li>Previsão para asa 60 mm e idade 2: 5 + 18 + 1,6 = <strong>24,6 g</strong>.</li>
+      </ol>
+      <p class="conclusao">Ajustar pela idade separa o que é da asa do que é da idade, mas só para variáveis que entraram no modelo.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Olhe os resíduos: padrão = modelo errado; R² ≈ 0 não prova falta de relação. Regressão múltipla: cada coeficiente é a associação mantendo os outros fixos (não é causa). Multicolinearidade = preditores redundantes. Caso novo → intervalo de predição. Sim/não → logística: p = 1/(1 + e^(−log-chance)).</p>
+      <ul>
+        <li>Antes de confiar numa reta, olhe os resíduos: padrão neles = modelo errado. R² ≈ 0 não prova falta de relação.</li>
+        <li>Regressão múltipla prevê somando a contribuição de cada preditor: ŷ = a + b₁x₁ + b₂x₂.</li>
+        <li>Coeficiente na regressão múltipla = associação mantendo os outros preditores fixos. Continua sendo associação.</li>
+        <li>Logística: log-chance = a + b·x; probabilidade = 1 ÷ (1 + e^(−log-chance)). Log-chance 0 ↔ 50%.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/a-curva-do-comedouro">Jogar “A curva do comedouro”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Multiple regression, residual diagnostics and logistic regression (free lesson)</summary>
+      <div>
+        <p>See why an R² near zero doesn&#x27;t prove there&#x27;s no relationship, read adjusted coefficients (“holding the rest fixed”), understand multicollinearity, prediction intervals and the basics of logistic regression.</p>
+        <p>Every line has <strong>conditions</strong>: a roughly straight relationship, residuals with no pattern, similar spread. If the residuals form a curve (all negative at the ends and positive in the middle), the straight model is wrong, even if there&#x27;s a strong relationship.</p>
+        <p>In <strong>multiple regression</strong>, each coefficient is an <strong>adjusted association</strong>: how much y changes with x₁ <strong>holding the other x&#x27;s fixed</strong>. If two x&#x27;s move together a lot (<strong>multicollinearity</strong>), the coefficients become unstable. For yes/no outcomes, <strong>logistic regression</strong> predicts a probability.</p>
+        <p class="regra">Look at the residuals: a pattern = wrong model; R² ≈ 0 doesn&#x27;t prove no relationship. Multiple regression: each coefficient is the association holding the others fixed (not causation). Multicollinearity = redundant predictors. A new case → prediction interval. Yes/no → logistic: p = 1/(1 + e^(−log-odds)).</p>
+        <p><a href="../../?lang=en#/licao/a-curva-do-comedouro">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+        <li><a href="../intervalo-de-confianca/">Mundo 09 · Intervalo de confiança</a></li>
+        <li><a href="../distribuicao-t-de-student/">Mundo 09 · Distribuição t de Student, viés e precisão</a></li>
+        <li><a href="../bootstrap/">Mundo 10 · Bootstrap</a></li>
+        <li><a href="../teste-de-permutacao/">Mundo 10 · Teste de permutação</a></li>
+        <li><a href="../valor-p-e-teste-de-hipotese/">Mundo 11 · Valor-p e teste de hipótese</a></li>
+        <li><a href="../poder-estatistico-e-tamanho-de-efeito/">Mundo 11 · Poder estatístico e tamanho de efeito</a></li>
+        <li><a href="../anova-e-comparacoes-multiplas/">Mundo 12 · ANOVA, comparações múltiplas e qui-quadrado</a></li>
+        <li><a href="../teste-t-pareado/">Mundo 12 · Teste pareado × independente</a></li>
+        <li><a href="../regressao-linear-simples/">Mundo 13 · Regressão linear simples</a></li>
+        <li aria-current="page"><span>Mundo 13 · Regressão múltipla, diagnóstico de resíduos e regressão logística (aula grátis)</span></li>
+        <li><a href="../desenho-de-experimentos/">Mundo 14 · Desenho de experimentos</a></li>
+        <li><a href="../causalidade-e-confundimento/">Mundo 14 · Correlação não é causalidade</a></li>
+        <li><a href="../teorema-de-bayes/">Mundo 15 · Teorema de Bayes com árvore de probabilidades</a></li>
+        <li><a href="../estatistica-bayesiana-priori-e-posteriori/">Mundo 15 · Estatística bayesiana</a></li>
+        <li><a href="../meta-analise-e-sintese-de-evidencias/">Mundo 16 · Meta-análise e síntese de evidências</a></li>
+        <li><a href="../dados-faltantes-e-comunicacao-da-incerteza/">Mundo 16 · Dados faltantes, relevância prática e como comunicar a incerteza num relatório (aula grátis)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

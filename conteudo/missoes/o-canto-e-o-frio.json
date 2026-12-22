@@ -1,0 +1,617 @@
+{
+ "id": "o-canto-e-o-frio",
+ "mundo": "13",
+ "quem": "finch",
+ "titulo": {
+  "pt": "O canto e o frio",
+  "en": "Song and the cold"
+ },
+ "seo": {
+  "slug": "regressao-linear-simples",
+  "titulo": {
+   "pt": "Regressão linear simples: reta de mínimos quadrados, resíduos e R² (aula grátis)",
+   "en": "Simple linear regression: least-squares line, residuals and R² (free lesson)"
+  },
+  "descricao": {
+   "pt": "Ajuste uma reta à mão até chegar na de mínimos quadrados, entenda intercepto, inclinação e resíduos, leia o R² e veja por que prever fora da faixa dos dados é arriscado.",
+   "en": "Fit a line by hand until you reach the least-squares one, understand intercept, slope and residuals, read R² and see why predicting outside the data's range is risky."
+  }
+ },
+ "abertura": {
+  "pt": "Começa o Ato IV, no Mirante do Conselho. Aqui ninguém quer só saber se há diferença: o conselho quer **prever** e **decidir**. Finch passou doze manhãs contando os cantos do sabiá e anotando a temperatura. Dá para resumir essa relação numa reta e usá-la para prever?",
+  "en": "Act IV begins, at the Council Lookout. Here nobody just wants to know whether there's a difference: the council wants to **predict** and **decide**. Finch spent twelve mornings counting the thrush's songs and noting the temperature. Can that relationship be summed up in a line and used to predict?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Uma **regressão linear** resume a relação entre x e y numa reta: ŷ = a + b·x. O **intercepto** a é o valor previsto quando x = 0; a **inclinação** b diz quanto y muda, em média, a cada unidade a mais de x.",
+    "en": "A **linear regression** sums up the relationship between x and y in a line: ŷ = a + b·x. The **intercept** a is the predicted value when x = 0; the **slope** b says how much y changes, on average, for each extra unit of x."
+   },
+   {
+    "pt": "O **resíduo** de um ponto é observado − previsto. A reta de **mínimos quadrados** é a que deixa a soma dos resíduos ao quadrado a menor possível. O **R²** diz que fração da variação de y a reta explica. Fora da faixa dos dados, a reta é um chute sem evidência.",
+    "en": "A point's **residual** is observed − predicted. The **least-squares** line is the one that makes the sum of squared residuals as small as possible. **R²** says what share of y's variation the line explains. Outside the data's range, the line is a guess without evidence."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Inclinação",
+     "en": "Slope"
+    },
+    "def": {
+     "pt": "Quanto y muda, em média, quando x aumenta uma unidade.",
+     "en": "How much y changes, on average, when x goes up one unit."
+    },
+    "dia": {
+     "pt": "Cada hora extra de estudo, +3 pontos na média.",
+     "en": "Each extra hour of study, +3 points on average."
+    },
+    "reserva": {
+     "pt": "+0,49 canto por minuto a cada °C.",
+     "en": "+0.49 songs per minute per °C."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Resíduo",
+     "en": "Residual"
+    },
+    "def": {
+     "pt": "Observado menos previsto: quanto a reta errou naquele ponto.",
+     "en": "Observed minus predicted: how much the line missed at that point."
+    },
+    "dia": {
+     "pt": "O GPS previu 20 min e a viagem levou 24: resíduo de +4.",
+     "en": "The GPS predicted 20 min and the trip took 24: a residual of +4."
+    },
+    "reserva": {
+     "pt": "Manhã de 20 °C: 10,8 cantos observados, 11,95 previstos.",
+     "en": "A 20 °C morning: 10.8 songs observed, 11.95 predicted."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Mínimos quadrados",
+     "en": "Least squares"
+    },
+    "def": {
+     "pt": "O critério que escolhe a reta com a menor soma dos resíduos ao quadrado.",
+     "en": "The criterion that picks the line with the smallest sum of squared residuals."
+    },
+    "dia": {
+     "pt": "A linha de tendência das planilhas.",
+     "en": "The trendline in spreadsheets."
+    },
+    "reserva": {
+     "pt": "A reta tracejada da bancada.",
+     "en": "The dashed line on the bench."
+    }
+   },
+   {
+    "termo": {
+     "pt": "R²",
+     "en": "R²"
+    },
+    "def": {
+     "pt": "Fração da variação de y explicada pela reta, de 0 a 1. Na reta simples, é r ao quadrado.",
+     "en": "The share of y's variation explained by the line, from 0 to 1. In simple regression, it's r squared."
+    },
+    "dia": {
+     "pt": "R² = 0,6: a reta explica 60% da variação.",
+     "en": "R² = 0.6: the line explains 60% of the variation."
+    },
+    "reserva": {
+     "pt": "R² = 0,94 para canto × temperatura.",
+     "en": "R² = 0.94 for song × temperature."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Reta ajustada para altura de mudas (cm) por semana: ŷ = 3 + 2,5·semana. Na semana 4, uma muda mediu 14 cm.",
+    "en": "Fitted line for seedling height (cm) by week: ŷ = 3 + 2.5·week. In week 4, a seedling measured 14 cm."
+   },
+   "passos": [
+    {
+     "pt": "Inclinação: cada semana, +2,5 cm em média. Intercepto: altura prevista na semana 0 (3 cm).",
+     "en": "Slope: each week, +2.5 cm on average. Intercept: predicted height at week 0 (3 cm)."
+    },
+    {
+     "pt": "Previsto na semana 4: 3 + 2,5 × 4 = **13 cm**.",
+     "en": "Predicted at week 4: 3 + 2.5 × 4 = **13 cm**."
+    },
+    {
+     "pt": "Resíduo: 14 − 13 = **+1 cm** (a muda cresceu mais que a reta previu).",
+     "en": "Residual: 14 − 13 = **+1 cm** (the seedling grew more than the line predicted)."
+    },
+    {
+     "pt": "Se os dados foram das semanas 1 a 6, prever a semana 52 (133 cm) é extrapolar: nada garante que o crescimento continue reto.",
+     "en": "If the data came from weeks 1 to 6, predicting week 52 (133 cm) is extrapolating: nothing guarantees growth stays straight."
+    }
+   ],
+   "conclusao": {
+    "pt": "A reta resume a tendência dentro da faixa observada; resíduos mostram o quanto ela erra em cada ponto.",
+    "en": "The line sums up the trend within the observed range; residuals show how much it misses at each point."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Na reta ŷ = 3 + 2,5·semana, o que o 2,5 quer dizer?",
+    "en": "In the line ŷ = 3 + 2.5·week, what does 2.5 mean?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A altura média das mudas",
+      "en": "The seedlings' average height"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "2,5 não é uma altura: é quanto a altura muda por semana.",
+      "en": "2.5 isn't a height: it's how much height changes per week."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Quanto a altura aumenta, em média, a cada semana",
+      "en": "How much height increases, on average, each week"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: é a inclinação.",
+      "en": "Right: it's the slope."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A altura na semana 0",
+      "en": "The height at week 0"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Essa é o intercepto (3 cm).",
+      "en": "That's the intercept (3 cm)."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Os 12 pontos são as manhãs de Finch: temperatura (°C) e cantos por minuto. Mexa no **intercepto** e na **inclinação** até a soma dos resíduos ao quadrado ficar **no máximo 10% acima** da menor possível.",
+     "en": "The 12 points are Finch's mornings: temperature (°C) and songs per minute. Move the **intercept** and the **slope** until the sum of squared residuals is **at most 10% above** the smallest possible."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Se você só aumentar a inclinação, a reta…",
+     "en": "If you only increase the slope, the line…"
+    },
+    "opcoes": [
+     {
+      "pt": "sobe por igual, sem girar",
+      "en": "moves up evenly, without turning"
+     },
+     {
+      "pt": "gira, ficando mais íngreme",
+      "en": "turns, getting steeper"
+     },
+     {
+      "pt": "fica mais curta",
+      "en": "gets shorter"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "A inclinação controla o quanto a reta sobe por grau; o intercepto é que a desloca para cima ou para baixo.",
+     "en": "The slope controls how much the line rises per degree; the intercept is what shifts it up or down."
+    }
+   },
+   "bancada": {
+    "tipo": "reta",
+    "pts": [
+     [
+      8,
+      6.6
+     ],
+     [
+      10,
+      6.2
+     ],
+     [
+      11,
+      7.9
+     ],
+     [
+      13,
+      8.0
+     ],
+     [
+      14,
+      10.1
+     ],
+     [
+      16,
+      9.1
+     ],
+     [
+      17,
+      10.8
+     ],
+     [
+      19,
+      12.2
+     ],
+     [
+      20,
+      10.8
+     ],
+     [
+      22,
+      13.5
+     ],
+     [
+      24,
+      13.6
+     ],
+     [
+      26,
+      15.2
+     ]
+    ],
+    "xr": [
+     0,
+     30
+    ],
+    "yr": [
+     0,
+     20
+    ],
+    "eixoX": {
+     "pt": "temperatura da manhã (°C)",
+     "en": "morning temperature (°C)"
+    },
+    "eixoY": {
+     "pt": "cantos por minuto",
+     "en": "songs per minute"
+    },
+    "a": {
+     "min": 0,
+     "max": 8,
+     "passo": 0.1,
+     "valor": 6
+    },
+    "b": {
+     "min": 0,
+     "max": 1,
+     "passo": 0.01,
+     "valor": 0.2
+    },
+    "meta": [
+     {
+      "stat": "sqrRel",
+      "op": "<=",
+      "valor": 1.1
+     }
+    ],
+    "solucao": {
+     "a": 2.2,
+     "b": 0.49
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que a reta de mínimos quadrados faz ficar o menor possível?",
+     "en": "What does the least-squares line make as small as possible?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O número de pontos fora da reta",
+       "en": "The number of points off the line"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quase todos os pontos ficam fora de qualquer reta. O critério olha o tamanho dos erros.",
+       "en": "Almost every point lies off any line. The criterion looks at the size of the errors."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A soma dos resíduos ao quadrado",
+       "en": "The sum of squared residuals"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: os traços ocre ao quadrado, somados. Elevar ao quadrado impede que erros para cima e para baixo se cancelem.",
+       "en": "Right: the ochre segments squared and added up. Squaring stops errors up and down from cancelling out."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A inclinação",
+       "en": "The slope"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A inclinação é o que se ajusta; o que se minimiza são os erros.",
+       "en": "The slope is what gets adjusted; what gets minimised is the errors."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro gire a reta com a inclinação até acompanhar a nuvem; depois suba ou desça com o intercepto.",
+     "en": "First turn the line with the slope until it follows the cloud; then shift it up or down with the intercept."
+    },
+    {
+     "pt": "Traços ocre longos = resíduos grandes. Busque deixá-los curtos dos dois lados.",
+     "en": "Long ochre segments = large residuals. Aim to keep them short on both sides."
+    },
+    {
+     "pt": "Exemplo resolvido: intercepto ≈ 2,2 e inclinação ≈ 0,49 chegam perto da reta de mínimos quadrados (y = 2,15 + 0,49·x).",
+     "en": "Worked example: intercept ≈ 2.2 and slope ≈ 0.49 come close to the least-squares line (y = 2.15 + 0.49·x)."
+    }
+   ],
+   "concluir": {
+    "pt": "A reta de mínimos quadrados é ŷ = 2,15 + 0,49·temperatura (aperte o botão para vê-la tracejada).",
+    "en": "The least-squares line is ŷ = 2.15 + 0.49·temperature (press the button to see it dashed)."
+   },
+   "regra": {
+    "pt": "Resíduo = observado − previsto. Mínimos quadrados = a reta com a menor soma de resíduos ao quadrado.",
+    "en": "Residual = observed − predicted. Least squares = the line with the smallest sum of squared residuals."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "A reta ficou **ŷ = 2,15 + 0,49 · temperatura**. Quantos cantos por minuto ela prevê numa manhã de **18 °C**?",
+     "en": "The line is **ŷ = 2.15 + 0.49 · temperature**. How many songs per minute does it predict on an **18 °C** morning?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 10.97,
+    "tol": 0.03,
+    "casas": 2,
+    "unidade": {
+     "pt": "cantos/min",
+     "en": "songs/min"
+    },
+    "erros": [
+     {
+      "valor": 8.82,
+      "fb": {
+       "pt": "8,82 é só a inclinação vezes 18. Some o intercepto (2,15).",
+       "en": "8.82 is only the slope times 18. Add the intercept (2.15)."
+      }
+     },
+     {
+      "valor": 47.52,
+      "fb": {
+       "pt": "Só a inclinação multiplica a temperatura; o intercepto entra uma vez.",
+       "en": "Only the slope multiplies the temperature; the intercept goes in once."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Troque “temperatura” por 18.",
+     "en": "Replace “temperature” with 18."
+    },
+    {
+     "pt": "0,49 × 18 = 8,82.",
+     "en": "0.49 × 18 = 8.82."
+    },
+    {
+     "pt": "Exemplo resolvido: 2,15 + 8,82 = **10,97** cantos por minuto.",
+     "en": "Worked example: 2.15 + 8.82 = **10.97** songs per minute."
+    }
+   ],
+   "concluir": {
+    "pt": "Leitura da inclinação: cada grau a mais, uns 0,49 canto por minuto a mais, em média. É uma associação: a reta sozinha não diz que o calor causa o canto.",
+    "en": "Reading the slope: each extra degree, about 0.49 more songs per minute, on average. It's an association: the line alone doesn't say warmth causes singing."
+   },
+   "regra": {
+    "pt": "Prever com a reta: ŷ = a + b·x. A inclinação é a mudança média por unidade de x.",
+    "en": "Predicting with the line: ŷ = a + b·x. The slope is the average change per unit of x."
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "O R² da reta é 0,94. Atlas quer usá-la para prever o canto num dia de **40 °C**, que nunca aconteceu na reserva (os dados vão de 8 a 26 °C). O que você responde?",
+     "en": "The line's R² is 0.94. Atlas wants to use it to predict singing on a **40 °C** day, which has never happened in the reserve (the data run from 8 to 26 °C). What do you answer?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Um R² alto garante boas previsões em qualquer temperatura?",
+     "en": "Does a high R² guarantee good predictions at any temperature?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, R² alto vale para tudo",
+      "en": "Yes, a high R² holds for everything"
+     },
+     {
+      "pt": "Não: só vale dentro da faixa observada",
+      "en": "No: it only holds within the observed range"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O R² mede o ajuste aos dados que existem. Fora deles, o calor extremo pode até calar as aves.",
+     "en": "R² measures the fit to the data that exist. Outside them, extreme heat might even silence the birds."
+    }
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Prevejo 21,8 cantos por minuto, porque o R² é alto",
+       "en": "I predict 21.8 songs per minute, because R² is high"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso é extrapolar: a reta foi ajustada entre 8 e 26 °C. Nada nos dados diz como as aves reagem a 40 °C.",
+       "en": "That's extrapolating: the line was fitted between 8 and 26 °C. Nothing in the data says how birds react to 40 °C."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A reta não dá evidência para 40 °C: seria extrapolação; precisaríamos de dados de dias quentes",
+       "en": "The line gives no evidence for 40 °C: it would be extrapolation; we'd need data from hot days"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: dentro da faixa, a reta resume bem; fora dela, é chute.",
+       "en": "Right: within the range, the line sums things up well; outside it, it's a guess."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A reta prevê zero canto",
+       "en": "The line predicts zero song"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A reta prevê mais canto, não zero. O problema é confiar nela fora da faixa.",
+       "en": "The line predicts more song, not zero. The problem is trusting it outside the range."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Compare 40 °C com a faixa dos dados (8 a 26 °C).",
+     "en": "Compare 40 °C with the data's range (8 to 26 °C)."
+    },
+    {
+     "pt": "R² descreve o ajuste dentro da faixa observada.",
+     "en": "R² describes the fit within the observed range."
+    },
+    {
+     "pt": "Exemplo resolvido: 40 °C está 14 graus além do maior dado. Prever ali é extrapolar, e a resposta honesta é pedir dados de dias quentes.",
+     "en": "Worked example: 40 °C is 14 degrees past the largest data point. Predicting there is extrapolating, and the honest answer is to ask for data from hot days."
+    }
+   ],
+   "regra": {
+    "pt": "Não extrapole: a reta só tem evidência dentro da faixa de x observada.",
+    "en": "Don't extrapolate: the line only has evidence within the observed range of x."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "bruma",
+  "pergunta": [
+   {
+    "pt": "Bruma confere uma manhã: a **20 °C**, foram **10,8** cantos por minuto. Com a reta ŷ = 2,15 + 0,49·temperatura, qual é o **resíduo** dessa manhã?",
+    "en": "Bruma checks one morning: at **20 °C**, there were **10.8** songs per minute. With the line ŷ = 2.15 + 0.49·temperature, what is that morning's **residual**?"
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "valor": -1.15,
+   "tol": 0.02,
+   "casas": 2,
+   "erros": [
+    {
+     "valor": 1.15,
+     "fb": {
+      "pt": "O sinal ficou trocado: resíduo é observado − previsto.",
+      "en": "The sign is flipped: residual is observed − predicted."
+     }
+    },
+    {
+     "valor": 11.95,
+     "fb": {
+      "pt": "Esse é o valor previsto. Falta tirar do observado.",
+      "en": "That's the predicted value. Subtract it from the observed."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Previsto: 2,15 + 0,49 × 20.",
+    "en": "Predicted: 2.15 + 0.49 × 20."
+   },
+   {
+    "pt": "Previsto = 11,95.",
+    "en": "Predicted = 11.95."
+   },
+   {
+    "pt": "Exemplo resolvido: 10,8 − 11,95 = **−1,15**: naquela manhã, o sabiá cantou menos que a reta previa.",
+    "en": "Worked example: 10.8 − 11.95 = **−1.15**: that morning, the thrush sang less than the line predicted."
+   }
+  ],
+  "regra": {
+   "pt": "Resíduo negativo: o ponto está abaixo da reta; positivo: acima.",
+   "en": "Negative residual: the point is below the line; positive: above."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "finch",
+   "pergunta": {
+    "pt": "Uma reta tem R² = 0,81. O que isso quer dizer?",
+    "en": "A line has R² = 0.81. What does that mean?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A reta explica 81% da variação de y",
+       "en": "The line explains 81% of y's variation"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: os outros 19% ficam nos resíduos.",
+       "en": "Right: the other 19% stays in the residuals."
+      }
+     },
+     {
+      "texto": {
+       "pt": "81% dos pontos estão em cima da reta",
+       "en": "81% of the points are on the line"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "R² não conta pontos: mede quanto da variação a reta explica.",
+       "en": "R² doesn't count points: it measures how much variation the line explains."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": {
+    "pt": "Reta: ŷ = 10 − 2·x. Quanto ela prevê para x = 3?",
+    "en": "Line: ŷ = 10 − 2·x. What does it predict for x = 3?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 4,
+    "tol": 0.01,
+    "casas": 0
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Regressão simples: ŷ = a + b·x (b = mudança média por unidade de x). Resíduo = observado − previsto; mínimos quadrados minimiza a soma dos resíduos². R² = fração da variação explicada. Não extrapole além dos dados; associação não é causa.",
+  "en": "Simple regression: ŷ = a + b·x (b = average change per unit of x). Residual = observed − predicted; least squares minimises the sum of residuals². R² = share of variation explained. Don't extrapolate beyond the data; association isn't causation."
+ }
+}

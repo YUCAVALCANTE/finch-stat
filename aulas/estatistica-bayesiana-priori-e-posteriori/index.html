@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Estatística bayesiana: priori, posteriori e intervalo de credibilidade com a Beta (aula grátis) · Finch.stat</title>
+<meta name="description" content="Atualize uma estimativa de proporção juntando dados aos poucos, compare prioris otimista, cética e neutra, veja quando a priori pesa e quando os dados dominam, e leia um intervalo de credibilidade.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/estatistica-bayesiana-priori-e-posteriori/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Estatística bayesiana: priori, posteriori e intervalo de credibilidade com a Beta (aula grátis)">
+<meta property="og:description" content="Atualize uma estimativa de proporção juntando dados aos poucos, compare prioris otimista, cética e neutra, veja quando a priori pesa e quando os dados dominam, e leia um intervalo de credibilidade.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/estatistica-bayesiana-priori-e-posteriori/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Estatística bayesiana: priori, posteriori e intervalo de credibilidade com a Beta (aula grátis)",
+  "description": "Atualize uma estimativa de proporção juntando dados aos poucos, compare prioris otimista, cética e neutra, veja quando a priori pesa e quando os dados dominam, e leia um intervalo de credibilidade.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/estatistica-bayesiana-priori-e-posteriori/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Priori",
+   "Posteriori",
+   "Intervalo de credibilidade",
+   "Sensibilidade à priori"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Estatística bayesiana",
+    "item": "https://yucavalcante.com/finch-stat/aulas/estatistica-bayesiana-priori-e-posteriori/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/a-chance-de-eclodir">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 15 · <span lang="en">Bayes</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 15 · Priori, dados e posteriori</p>
+    <h1>Estatística bayesiana: priori, posteriori e intervalo de credibilidade com a Beta (aula grátis)</h1>
+    <p class="lead">Atualize uma estimativa de proporção juntando dados aos poucos, compare prioris otimista, cética e neutra, veja quando a priori pesa e quando os dados dominam, e leia um intervalo de credibilidade.</p>
+    <p><a class="cta" href="../../#/licao/a-chance-de-eclodir">Praticar esta aula jogando: “A chance de eclodir”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Na estatística <strong>bayesiana</strong>, o parâmetro (a taxa de eclosão) tem uma distribuição de <strong>plausibilidade</strong>. A <strong>priori</strong> é o que se pensava antes; os dados entram pela <strong>verossimilhança</strong>; o resultado é a <strong>posteriori</strong>.</p>
+      <p>Para proporções, uma priori <strong>Beta(a; b)</strong> funciona como “a sucessos e b fracassos imaginários”. Com s sucessos e f fracassos, a posteriori é <strong>Beta(a + s; b + f)</strong>, com média (a + s) ÷ (a + b + s + f). Com poucos dados, a priori pesa; com muitos, os dados dominam. O <strong>intervalo de credibilidade</strong> de 95% diz onde a taxa está com 95% de probabilidade, <strong>dado o modelo e a priori</strong>.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Priori</dt><dd><p>A distribuição de plausibilidade do parâmetro antes dos dados.</p><p class="ex"><span>No dia a dia:</span> O palpite do médico antes do exame.</p><p class="ex"><span>Na reserva:</span> Beta(18; 2): “acho que uns 90% eclodem”.</p></dd></div>
+        <div class="termo"><dt>Posteriori</dt><dd><p>A distribuição atualizada: priori combinada com os dados.</p><p class="ex"><span>No dia a dia:</span> A previsão do tempo revista com o radar.</p><p class="ex"><span>Na reserva:</span> Beta(1 + 42; 1 + 18) depois de 60 ovos.</p></dd></div>
+        <div class="termo"><dt>Intervalo de credibilidade</dt><dd><p>Faixa que contém o parâmetro com a probabilidade dita, segundo a posteriori.</p><p class="ex"><span>No dia a dia:</span> “95% de chance de a taxa estar entre…”</p><p class="ex"><span>Na reserva:</span> Faixa verde da bancada.</p></dd></div>
+        <div class="termo"><dt>Sensibilidade à priori</dt><dd><p>Conferir se a conclusão muda muito com prioris diferentes e razoáveis.</p><p class="ex"><span>No dia a dia:</span> Pedir a opinião de três médicos.</p><p class="ex"><span>Na reserva:</span> Neutra, otimista e cética depois de 60 ovos.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Priori Beta(2; 2) para a taxa de germinação (palpite morno, centro 0,5). Das 10 sementes, 8 germinaram.</p>
+      <ol>
+        <li>Posteriori: Beta(2 + 8; 2 + 2) = <strong>Beta(10; 4)</strong>.</li>
+        <li>Média: 10 ÷ 14 ≈ <strong>0,71</strong> (os dados sozinhos diziam 0,8; a priori puxou um pouco para 0,5).</li>
+        <li>Com 100 sementes e 80 germinadas, a posteriori seria Beta(82; 22), média ≈ 0,79: a priori quase some.</li>
+      </ol>
+      <p class="conclusao">Priori = dados imaginários; quanto mais dados reais, menos ela pesa.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Bayesiano: priori × verossimilhança → posteriori. Proporção: Beta(a; b) + (s, f) → Beta(a + s; b + f), média (a + s)/(a + b + s + f). Poucos dados → priori pesa; muitos → dados dominam. Relate a priori e teste a sensibilidade. Credibilidade 95% = probabilidade sobre o parâmetro.</p>
+      <ul>
+        <li>Beta(a; b) + s sucessos e f fracassos → Beta(a + s; b + f); média = (a + s) ÷ (a + b + s + f).</li>
+        <li>Teste a sensibilidade: relate a posteriori com prioris diferentes e razoáveis. Mais dados → menos dependência da priori.</li>
+        <li>Média da posteriori fica entre o centro da priori e a proporção dos dados.</li>
+        <li>Intervalo de credibilidade: probabilidade sobre o parâmetro, sempre informando a priori.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/a-chance-de-eclodir">Jogar “A chance de eclodir”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Bayesian statistics: prior, posterior and credible interval with the Beta (free lesson)</summary>
+      <div>
+        <p>Update a proportion estimate by adding data bit by bit, compare optimistic, sceptical and neutral priors, see when the prior matters and when the data dominate, and read a credible interval.</p>
+        <p>In <strong>Bayesian</strong> statistics, the parameter (the hatch rate) has a <strong>plausibility</strong> distribution. The <strong>prior</strong> is what was believed before; the data come in through the <strong>likelihood</strong>; the result is the <strong>posterior</strong>.</p>
+        <p>For proportions, a <strong>Beta(a; b)</strong> prior works like “a imaginary successes and b imaginary failures”. With s successes and f failures, the posterior is <strong>Beta(a + s; b + f)</strong>, with mean (a + s) ÷ (a + b + s + f). With little data, the prior matters; with a lot, the data dominate. The 95% <strong>credible interval</strong> says where the rate lies with 95% probability, <strong>given the model and the prior</strong>.</p>
+        <p class="regra">Bayesian: prior × likelihood → posterior. Proportion: Beta(a; b) + (s, f) → Beta(a + s; b + f), mean (a + s)/(a + b + s + f). Little data → prior matters; lots → data dominate. State the prior and test sensitivity. 95% credibility = a probability about the parameter.</p>
+        <p><a href="../../?lang=en#/licao/a-chance-de-eclodir">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+        <li><a href="../intervalo-de-confianca/">Mundo 09 · Intervalo de confiança</a></li>
+        <li><a href="../distribuicao-t-de-student/">Mundo 09 · Distribuição t de Student, viés e precisão</a></li>
+        <li><a href="../bootstrap/">Mundo 10 · Bootstrap</a></li>
+        <li><a href="../teste-de-permutacao/">Mundo 10 · Teste de permutação</a></li>
+        <li><a href="../valor-p-e-teste-de-hipotese/">Mundo 11 · Valor-p e teste de hipótese</a></li>
+        <li><a href="../poder-estatistico-e-tamanho-de-efeito/">Mundo 11 · Poder estatístico e tamanho de efeito</a></li>
+        <li><a href="../anova-e-comparacoes-multiplas/">Mundo 12 · ANOVA, comparações múltiplas e qui-quadrado</a></li>
+        <li><a href="../teste-t-pareado/">Mundo 12 · Teste pareado × independente</a></li>
+        <li><a href="../regressao-linear-simples/">Mundo 13 · Regressão linear simples</a></li>
+        <li><a href="../regressao-multipla-e-residuos/">Mundo 13 · Regressão múltipla, diagnóstico de resíduos e regressão logística (aula grátis)</a></li>
+        <li><a href="../desenho-de-experimentos/">Mundo 14 · Desenho de experimentos</a></li>
+        <li><a href="../causalidade-e-confundimento/">Mundo 14 · Correlação não é causalidade</a></li>
+        <li><a href="../teorema-de-bayes/">Mundo 15 · Teorema de Bayes com árvore de probabilidades</a></li>
+        <li aria-current="page"><span>Mundo 15 · Estatística bayesiana</span></li>
+        <li><a href="../meta-analise-e-sintese-de-evidencias/">Mundo 16 · Meta-análise e síntese de evidências</a></li>
+        <li><a href="../dados-faltantes-e-comunicacao-da-incerteza/">Mundo 16 · Dados faltantes, relevância prática e como comunicar a incerteza num relatório (aula grátis)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -104,6 +104,17 @@ async function cumprirBancada(p, b, chave) {
   } else if (b.tipo === 'poder') {
     for (const [k, v] of Object.entries(b.solucao || {})) await corpo.locator(`input.param-${k}`).evaluate((el, val) => { el.value = String(val); el.dispatchEvent(new Event('input')); }, v);
     await corpo.locator('.estudos-1000').click();
+  } else if (b.tipo === 'reta') {
+    for (const [k, v] of Object.entries(b.solucao)) await corpo.locator(`input.param-${k}`).evaluate((el, val) => { el.value = String(val); el.dispatchEvent(new Event('input')); }, v);
+    await corpo.locator('.mostrar-mq').click();
+  } else if (b.tipo === 'alocar' && b.meta) {
+    for (let k = 0; k < b.meta.simples; k++) await corpo.locator('.sorteio-simples').click();
+    for (let k = 0; k < b.meta.blocos; k++) await corpo.locator('.sorteio-blocos').click();
+  } else if (b.tipo === 'bayes' && b.meta) {
+    for (let k = 0; k < b.lotes.length; k++) await corpo.locator('.juntar-dados').click();
+    for (const id of b.meta.prioris) await corpo.locator(`.priori-${id}`).click();
+  } else if (b.tipo === 'estudos' && b.meta) {
+    for (const id of b.meta.fora) await corpo.locator(`.estudo-${id}`).click();
   } else if (b.tipo === 'amostral') {
     if (b.meta) for (const n of b.meta.ns) {
       await corpo.locator('.seletor-n .chip').filter({ hasText: new RegExp(`^n = ${n}$`) }).click();

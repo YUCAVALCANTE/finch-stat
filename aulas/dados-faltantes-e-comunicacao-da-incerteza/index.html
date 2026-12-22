@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Dados faltantes, relevância prática e como comunicar a incerteza num relatório (aula grátis) · Finch.stat</title>
+<meta name="description" content="Descubra quando dados faltantes enviesam a conclusão, faça uma análise de pior caso, separe resultado significativo de resultado relevante e escreva uma conclusão proporcional à evidência.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/dados-faltantes-e-comunicacao-da-incerteza/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dados faltantes, relevância prática e como comunicar a incerteza num relatório (aula grátis)">
+<meta property="og:description" content="Descubra quando dados faltantes enviesam a conclusão, faça uma análise de pior caso, separe resultado significativo de resultado relevante e escreva uma conclusão proporcional à evidência.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/dados-faltantes-e-comunicacao-da-incerteza/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Dados faltantes, relevância prática e como comunicar a incerteza num relatório (aula grátis)",
+  "description": "Descubra quando dados faltantes enviesam a conclusão, faça uma análise de pior caso, separe resultado significativo de resultado relevante e escreva uma conclusão proporcional à evidência.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/dados-faltantes-e-comunicacao-da-incerteza/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Dados faltantes ao acaso",
+   "Falta informativa",
+   "Análise de sensibilidade",
+   "Relevância prática"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Dados faltantes, relevância prática e como comunicar a incerteza num relatório (aula grátis)",
+    "item": "https://yucavalcante.com/finch-stat/aulas/dados-faltantes-e-comunicacao-da-incerteza/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/o-relatorio-do-mirante">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 16 · <span lang="en">Evidence</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 16 · Síntese, lacunas e relatório</p>
+    <h1>Dados faltantes, relevância prática e como comunicar a incerteza num relatório (aula grátis)</h1>
+    <p class="lead">Descubra quando dados faltantes enviesam a conclusão, faça uma análise de pior caso, separe resultado significativo de resultado relevante e escreva uma conclusão proporcional à evidência.</p>
+    <p><a class="cta" href="../../#/licao/o-relatorio-do-mirante">Praticar esta aula jogando: “O relatório do Mirante”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p><strong>Dados faltantes</strong> não são neutros. Se faltam ao acaso, só perdemos precisão. Se faltam <strong>por um motivo ligado ao valor</strong> (os ninhos mais altos, mais difíceis de alcançar, são os que ficaram sem medida), analisar só os completos dá <strong>viés</strong>. Uma <strong>análise de sensibilidade</strong> (pior e melhor caso) mostra o quanto a conclusão depende disso.</p>
+      <p>Na comunicação, mostre <strong>efeito + intervalo + relevância</strong>: um resultado pode ser significativo e ainda pequeno demais para importar. Escreva a conclusão <strong>proporcional à evidência</strong>, com métodos, limitações e próximos passos. Recomendar nova coleta ou nenhuma mudança também é uma conclusão válida.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Dados faltantes ao acaso</dt><dd><p>A falta não tem relação com o valor que faltou; perde-se precisão, sem viés.</p><p class="ex"><span>No dia a dia:</span> Questionários perdidos numa enchente.</p><p class="ex"><span>Na reserva:</span> Fichas molhadas pela chuva, quaisquer ninhos.</p></dd></div>
+        <div class="termo"><dt>Falta informativa</dt><dd><p>A falta depende do próprio valor; analisar só os completos enviesa.</p><p class="ex"><span>No dia a dia:</span> Quem está mais doente desiste do estudo.</p><p class="ex"><span>Na reserva:</span> Ninhos altos (diferentes) sem medida.</p></dd></div>
+        <div class="termo"><dt>Análise de sensibilidade</dt><dd><p>Refazer a conta sob suposições diferentes para ver se a conclusão se mantém.</p><p class="ex"><span>No dia a dia:</span> “E se todos os que sumiram tivessem piorado?”</p><p class="ex"><span>Na reserva:</span> Pior caso para os 20 ninhos sem medida.</p></dd></div>
+        <div class="termo"><dt>Relevância prática</dt><dd><p>Se o tamanho do efeito importa para a decisão, comparado a um limiar definido antes.</p><p class="ex"><span>No dia a dia:</span> Um remédio que baixa a pressão 0,5 mmHg.</p><p class="ex"><span>Na reserva:</span> Efeito de 0,4 quando o relevante era 1.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Uma pesquisa de satisfação teve 40% de resposta. Os insatisfeitos tendem a não responder.</p>
+      <ol>
+        <li>Os respondentes dão nota média 8.</li>
+        <li>Como a falta depende da satisfação, 8 provavelmente <strong>superestima</strong> a média de todos.</li>
+        <li>Sensibilidade: se os 60% que faltam dessem 5, a média geral seria 0,4 × 8 + 0,6 × 5 = <strong>6,2</strong>.</li>
+        <li>Relato honesto: “entre 6,2 e 8, conforme a suposição sobre quem não respondeu”.</li>
+      </ol>
+      <p class="conclusao">Quando a falta é informativa, mostre a faixa de conclusões possíveis em vez de um número só.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Dados faltantes: ao acaso → perde precisão; informativos → viés; faça pior/melhor caso. Compare o IC com 0 (há efeito?) e com o limiar (importa?). Relatório: método, efeito + intervalo, relevância, limitações, próximos passos. “Não mudar” ou “coletar mais” também são recomendações.</p>
+      <ul>
+        <li>Falta informativa → sensibilidade: refaça a conta no pior e no melhor caso e relate a faixa.</li>
+        <li>Compare o intervalo com 0 (há efeito?) e com o limiar relevante (importa?). Significativo ≠ relevante.</li>
+        <li>Conclusão proporcional: método + efeito com intervalo + relevância + limitações + próximos passos.</li>
+        <li>Antes de confiar num número: quem escolheu o tratamento? Quem ficou de fora dos dados?</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/o-relatorio-do-mirante">Jogar “O relatório do Mirante”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Missing data, practical relevance and how to communicate uncertainty in a report (free lesson)</summary>
+      <div>
+        <p>Find out when missing data bias the conclusion, run a worst-case analysis, separate a significant result from a relevant one and write a conclusion proportional to the evidence.</p>
+        <p><strong>Missing data</strong> aren&#x27;t neutral. If they&#x27;re missing at random, we only lose precision. If they&#x27;re missing <strong>for a reason linked to the value</strong> (the highest nests, hardest to reach, are the ones left unmeasured), analysing only the complete cases gives <strong>bias</strong>. A <strong>sensitivity analysis</strong> (worst and best case) shows how much the conclusion depends on it.</p>
+        <p>In communication, show <strong>effect + interval + relevance</strong>: a result can be significant and still too small to matter. Write the conclusion <strong>proportional to the evidence</strong>, with methods, limitations and next steps. Recommending more data collection or no change is also a valid conclusion.</p>
+        <p class="regra">Missing data: at random → lose precision; informative → bias; do worst/best case. Compare the CI with 0 (is there an effect?) and with the threshold (does it matter?). Report: method, effect + interval, relevance, limitations, next steps. “No change” or “collect more” are also recommendations.</p>
+        <p><a href="../../?lang=en#/licao/o-relatorio-do-mirante">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+        <li><a href="../intervalo-de-confianca/">Mundo 09 · Intervalo de confiança</a></li>
+        <li><a href="../distribuicao-t-de-student/">Mundo 09 · Distribuição t de Student, viés e precisão</a></li>
+        <li><a href="../bootstrap/">Mundo 10 · Bootstrap</a></li>
+        <li><a href="../teste-de-permutacao/">Mundo 10 · Teste de permutação</a></li>
+        <li><a href="../valor-p-e-teste-de-hipotese/">Mundo 11 · Valor-p e teste de hipótese</a></li>
+        <li><a href="../poder-estatistico-e-tamanho-de-efeito/">Mundo 11 · Poder estatístico e tamanho de efeito</a></li>
+        <li><a href="../anova-e-comparacoes-multiplas/">Mundo 12 · ANOVA, comparações múltiplas e qui-quadrado</a></li>
+        <li><a href="../teste-t-pareado/">Mundo 12 · Teste pareado × independente</a></li>
+        <li><a href="../regressao-linear-simples/">Mundo 13 · Regressão linear simples</a></li>
+        <li><a href="../regressao-multipla-e-residuos/">Mundo 13 · Regressão múltipla, diagnóstico de resíduos e regressão logística (aula grátis)</a></li>
+        <li><a href="../desenho-de-experimentos/">Mundo 14 · Desenho de experimentos</a></li>
+        <li><a href="../causalidade-e-confundimento/">Mundo 14 · Correlação não é causalidade</a></li>
+        <li><a href="../teorema-de-bayes/">Mundo 15 · Teorema de Bayes com árvore de probabilidades</a></li>
+        <li><a href="../estatistica-bayesiana-priori-e-posteriori/">Mundo 15 · Estatística bayesiana</a></li>
+        <li><a href="../meta-analise-e-sintese-de-evidencias/">Mundo 16 · Meta-análise e síntese de evidências</a></li>
+        <li aria-current="page"><span>Mundo 16 · Dados faltantes, relevância prática e como comunicar a incerteza num relatório (aula grátis)</span></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,530 @@
+{
+ "id": "a-decisao-do-conselho",
+ "mundo": "14",
+ "quem": "atlas",
+ "titulo": {
+  "pt": "A decisão do conselho",
+  "en": "The council's decision"
+ },
+ "seo": {
+  "slug": "desenho-de-experimentos",
+  "titulo": {
+   "pt": "Desenho de experimentos: randomização, controle, blocos e pseudorreplicação (aula grátis)",
+   "en": "Experimental design: randomization, control, blocking and pseudoreplication (free lesson)"
+  },
+  "descricao": {
+   "pt": "Planeje um experimento em 24 parcelas: sorteie o tratamento, compare sorteio simples e em blocos, descubra qual é a unidade experimental e evite a pseudorreplicação.",
+   "en": "Plan an experiment on 24 plots: randomly assign the treatment, compare simple and blocked randomization, find the experimental unit and avoid pseudoreplication."
+  }
+ },
+ "abertura": {
+  "pt": "O conselho quer testar um novo manejo do capim em **24 parcelas**: 12 no bosque e 12 no campo. Um conselheiro já sugeriu: “põe o manejo nas parcelas mais bonitas, que é onde vai dar certo”. Atlas chama você para desenhar o experimento antes que alguém estrague a resposta.",
+  "en": "The council wants to test a new grass management practice on **24 plots**: 12 in the woods and 12 in the field. One councillor has already suggested: “put the treatment on the nicest plots, that's where it'll work”. Atlas calls you in to design the experiment before someone ruins the answer."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Um experimento compara **tratamento** e **controle** em unidades que recebem um ou outro **por sorteio**. A **randomização** espalha ao acaso tudo o que não medimos, e é isso que permite falar em causa.",
+    "en": "An experiment compares **treatment** and **control** on units that get one or the other **by random draw**. **Randomization** spreads everything we didn't measure at random, and that's what lets us talk about cause."
+   },
+   {
+    "pt": "Se as unidades diferem muito num fator conhecido (habitat), sorteie **dentro de cada bloco**: metade de cada habitat recebe o tratamento. E conte certo: a **unidade experimental** é o que recebeu o sorteio (a parcela). Medir a mesma parcela 5 vezes não cria 5 parcelas: isso é **pseudorreplicação**.",
+    "en": "If units differ a lot on a known factor (habitat), randomize **within each block**: half of each habitat gets the treatment. And count right: the **experimental unit** is what got randomized (the plot). Measuring the same plot 5 times doesn't create 5 plots: that's **pseudoreplication**."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Randomização",
+     "en": "Randomization"
+    },
+    "def": {
+     "pt": "Decidir por sorteio quem recebe o tratamento, para que diferenças escondidas se espalhem ao acaso.",
+     "en": "Deciding by random draw who gets the treatment, so hidden differences spread at random."
+    },
+    "dia": {
+     "pt": "Ensaios de vacina sorteiam quem toma a vacina.",
+     "en": "Vaccine trials randomly assign who gets the vaccine."
+    },
+    "reserva": {
+     "pt": "Sortear 12 das 24 parcelas para o manejo.",
+     "en": "Randomly picking 12 of the 24 plots for the treatment."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Bloco",
+     "en": "Block"
+    },
+    "def": {
+     "pt": "Grupo de unidades parecidas; o sorteio é feito dentro de cada um.",
+     "en": "A group of similar units; the random draw is done within each one."
+    },
+    "dia": {
+     "pt": "Sortear tratamento dentro de cada escola.",
+     "en": "Randomizing treatment within each school."
+    },
+    "reserva": {
+     "pt": "Bosque e campo como blocos.",
+     "en": "Woods and field as blocks."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Unidade experimental",
+     "en": "Experimental unit"
+    },
+    "def": {
+     "pt": "A menor unidade que recebe o tratamento de forma independente. É ela que conta como n.",
+     "en": "The smallest unit that independently receives the treatment. It's what counts as n."
+    },
+    "dia": {
+     "pt": "Turmas sorteadas: a turma é a unidade, não o aluno.",
+     "en": "Randomized classes: the class is the unit, not the student."
+    },
+    "reserva": {
+     "pt": "A parcela, não cada medição.",
+     "en": "The plot, not each measurement."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Pseudorreplicação",
+     "en": "Pseudoreplication"
+    },
+    "def": {
+     "pt": "Tratar medições repetidas da mesma unidade como se fossem unidades independentes.",
+     "en": "Treating repeated measurements of the same unit as if they were independent units."
+    },
+    "dia": {
+     "pt": "Pesar a mesma pessoa 10 vezes e dizer n = 10.",
+     "en": "Weighing the same person 10 times and saying n = 10."
+    },
+    "reserva": {
+     "pt": "5 medições × 24 parcelas ≠ 120 parcelas.",
+     "en": "5 measurements × 24 plots ≠ 120 plots."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma escola testa um método de leitura em 8 turmas (4 de manhã, 4 à tarde), com 30 alunos cada.",
+    "en": "A school tests a reading method in 8 classes (4 morning, 4 afternoon), with 30 students each."
+   },
+   "passos": [
+    {
+     "pt": "Unidade experimental: a **turma** (o método é aplicado à turma inteira), então n = 8, não 240.",
+     "en": "Experimental unit: the **class** (the method is applied to the whole class), so n = 8, not 240."
+    },
+    {
+     "pt": "Bloco: turno. Sorteie 2 turmas da manhã e 2 da tarde para o método novo.",
+     "en": "Block: shift. Randomly pick 2 morning and 2 afternoon classes for the new method."
+    },
+    {
+     "pt": "Controle: as outras 4 seguem o método antigo, avaliadas pela mesma prova.",
+     "en": "Control: the other 4 keep the old method, assessed by the same test."
+    },
+    {
+     "pt": "Análise decidida antes de ver os resultados: comparar as médias das turmas, dentro de cada turno.",
+     "en": "Analysis decided before seeing results: compare class means, within each shift."
+    }
+   ],
+   "conclusao": {
+    "pt": "Sorteio + controle + blocos + unidade certa = comparação justa e conclusão causal.",
+    "en": "Random draw + control + blocks + right unit = a fair comparison and a causal conclusion."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Por que não deixar o conselheiro escolher as parcelas do manejo?",
+    "en": "Why not let the councillor choose the treatment plots?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porque ele pode escolher parcelas que já iam melhor, e o efeito do manejo se mistura com isso",
+      "en": "Because he might pick plots that would do better anyway, and the treatment's effect gets mixed with that"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: escolha a dedo cria confundimento; o sorteio evita.",
+      "en": "Right: hand-picking creates confounding; the random draw prevents it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não tem problema, desde que ele seja honesto",
+      "en": "No problem, as long as he's honest"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Mesmo sem má-fé, o olho escolhe parcelas diferentes das outras.",
+      "en": "Even without bad faith, the eye picks plots that differ from the rest."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "Metade das 24 parcelas recebe o manejo (T); a outra metade é controle (C). Faça **10 sorteios simples** (12 quaisquer das 24) e **1 sorteio em blocos** (6 no bosque e 6 no campo). Repare quantas vezes o sorteio simples deixa um habitat com tratamento demais.",
+     "en": "Half of the 24 plots get the treatment (T); the other half are control (C). Run **10 simple draws** (any 12 of 24) and **1 blocked draw** (6 in the woods and 6 in the field). Notice how often the simple draw leaves one habitat with too much treatment."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Em sorteios simples, com que frequência um habitat fica com 8 ou mais tratadas (ou 4 ou menos)?",
+     "en": "In simple draws, how often does one habitat end up with 8 or more treated plots (or 4 or fewer)?"
+    },
+    "opcoes": [
+     {
+      "pt": "Quase nunca",
+      "en": "Almost never"
+     },
+     {
+      "pt": "Em uns 2 de cada 10 sorteios",
+      "en": "In about 2 of every 10 draws"
+     },
+     {
+      "pt": "Na metade das vezes",
+      "en": "Half the time"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "A conta exata dá uns 22%: o acaso às vezes desequilibra. O bloco elimina esse risco num fator que já sabemos que importa.",
+     "en": "The exact calculation gives about 22%: chance sometimes unbalances. The block removes that risk for a factor we already know matters."
+    }
+   },
+   "bancada": {
+    "tipo": "alocar",
+    "habitats": [
+     {
+      "id": "bosque",
+      "texto": {
+       "pt": "Bosque",
+       "en": "Woods"
+      },
+      "n": 12
+     },
+     {
+      "id": "campo",
+      "texto": {
+       "pt": "Campo",
+       "en": "Field"
+      },
+      "n": 12
+     }
+    ],
+    "tratamento": {
+     "pt": "novo manejo",
+     "en": "new management"
+    },
+    "controle": {
+     "pt": "manejo de sempre",
+     "en": "usual management"
+    },
+    "semente": 141,
+    "meta": {
+     "simples": 10,
+     "blocos": 1
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que o sorteio em blocos garante que o simples não garante?",
+     "en": "What does the blocked draw guarantee that the simple one doesn't?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Que o manejo vai funcionar",
+       "en": "That the treatment will work"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Nenhum desenho garante o resultado; garante uma comparação justa.",
+       "en": "No design guarantees the result; it guarantees a fair comparison."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Que bosque e campo tenham sempre 6 tratadas e 6 controles, então o habitat não se mistura com o manejo",
+       "en": "That woods and field always have 6 treated and 6 controls, so habitat doesn't get mixed up with the treatment"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o bloco equilibra o fator conhecido, e o sorteio dentro dele cuida do resto.",
+       "en": "Right: the block balances the known factor, and the draw within it takes care of the rest."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Que não precisa de grupo controle",
+       "en": "That no control group is needed"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O controle continua indispensável: são 12 C.",
+       "en": "The control is still essential: there are 12 C."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Clique 10 vezes em “Sorteio simples” e leia o painel de desequilíbrio.",
+     "en": "Click “Simple draw” 10 times and read the imbalance panel."
+    },
+    {
+     "pt": "Depois, um “Sorteio em blocos”: conte os T em cada habitat.",
+     "en": "Then one “Blocked draw”: count the T's in each habitat."
+    },
+    {
+     "pt": "Exemplo resolvido: uns 2 dos 10 sorteios simples saem com 8 × 4 ou pior; em blocos, sempre 6 × 6.",
+     "en": "Worked example: about 2 of the 10 simple draws come out 8 × 4 or worse; blocked, always 6 × 6."
+    }
+   ],
+   "regra": {
+    "pt": "Fator que importa e é conhecido → bloco. Dentro do bloco → sorteio. Sempre com grupo controle.",
+    "en": "A known factor that matters → block. Within the block → random draw. Always with a control group."
+   }
+  },
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "O plano de Bruma: medir a altura do capim em **5 pontos de cada uma das 24 parcelas** (120 medições). Para a análise do manejo, qual é o **n** (número de unidades experimentais)?",
+     "en": "Bruma's plan: measure grass height at **5 points in each of the 24 plots** (120 measurements). For analysing the treatment, what is **n** (the number of experimental units)?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 24,
+    "tol": 0,
+    "casas": 0,
+    "unidade": {
+     "pt": "parcelas",
+     "en": "plots"
+    },
+    "erros": [
+     {
+      "valor": 120,
+      "fb": {
+       "pt": "120 são medições, não parcelas. Os 5 pontos da mesma parcela receberam o mesmo sorteio: contar 120 é pseudorreplicação.",
+       "en": "120 are measurements, not plots. The 5 points in the same plot got the same draw: counting 120 is pseudoreplication."
+      }
+     },
+     {
+      "valor": 12,
+      "fb": {
+       "pt": "12 é cada grupo. O total de unidades sorteadas é 24.",
+       "en": "12 is each group. The total number of randomized units is 24."
+      }
+     },
+     {
+      "valor": 5,
+      "fb": {
+       "pt": "5 são os pontos por parcela, não as unidades.",
+       "en": "5 are the points per plot, not the units."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que recebeu o sorteio: a parcela ou o ponto?",
+     "en": "What got the random draw: the plot or the point?"
+    },
+    {
+     "pt": "Os 5 pontos de uma parcela compartilham solo, sol e tratamento.",
+     "en": "The 5 points in a plot share soil, sun and treatment."
+    },
+    {
+     "pt": "Exemplo resolvido: n = **24** parcelas. Os 5 pontos viram uma média por parcela (ou entram num modelo que sabe que são da mesma parcela).",
+     "en": "Worked example: n = **24** plots. The 5 points become one mean per plot (or go into a model that knows they're from the same plot)."
+    }
+   ],
+   "regra": {
+    "pt": "n = unidades que receberam o tratamento de forma independente. Medições repetidas da mesma unidade não aumentam n.",
+    "en": "n = units that independently received the treatment. Repeated measurements of the same unit don't increase n."
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "Antes da coleta, Atlas pede o **plano de análise por escrito**. Por que decidir a análise antes de ver os dados?",
+     "en": "Before data collection, Atlas asks for the **analysis plan in writing**. Why decide the analysis before seeing the data?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Para não escolher, depois, o teste ou o recorte que dá o resultado mais bonito",
+       "en": "So as not to pick, afterwards, the test or subset that gives the nicest result"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: com muitas análises possíveis, alguma dá p < 0,05 por acaso. O plano prévio protege a conclusão.",
+       "en": "Right: with many possible analyses, one will give p < 0.05 by chance. A prior plan protects the conclusion."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Só por burocracia",
+       "en": "Just bureaucracy"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É proteção contra alarmes falsos: escolher a análise vendo os dados infla o erro tipo I.",
+       "en": "It's protection against false alarms: choosing the analysis while looking at the data inflates type I error."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque depois não dá mais para calcular",
+       "en": "Because afterwards it can't be calculated"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Dá para calcular; o problema é a liberdade de escolher o que convém.",
+       "en": "It can be calculated; the problem is the freedom to pick what suits you."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Lembre do Mundo 11: 20 testes a 5% dão, em média, 1 falso positivo.",
+     "en": "Remember World 11: 20 tests at 5% give, on average, 1 false positive."
+    },
+    {
+     "pt": "Escolher depois = testar várias vezes em silêncio.",
+     "en": "Choosing afterwards = testing many times in silence."
+    },
+    {
+     "pt": "Exemplo resolvido: o plano diz “altura média por parcela, manejo × controle, dentro de cada habitat, α = 0,05”. Assim ninguém troca de teste quando o primeiro não agrada.",
+     "en": "Worked example: the plan says “mean height per plot, treatment × control, within each habitat, α = 0.05”. That way nobody switches tests when the first one disappoints."
+    }
+   ],
+   "regra": {
+    "pt": "Desfecho, unidade e análise decididos antes da coleta (pré-registro).",
+    "en": "Outcome, unit and analysis decided before data collection (pre-registration)."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "tilia",
+  "pergunta": [
+   {
+    "pt": "Tília quer testar **dois fatores** ao mesmo tempo: manejo (novo × antigo) e adubo (com × sem), em todas as combinações. Com as 24 parcelas divididas igualmente, quantas parcelas ficam em **cada combinação**?",
+    "en": "Tília wants to test **two factors** at once: management (new × old) and fertiliser (with × without), in every combination. With the 24 plots split evenly, how many plots go in **each combination**?"
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "valor": 6,
+   "tol": 0,
+   "casas": 0,
+   "unidade": {
+    "pt": "parcelas",
+    "en": "plots"
+   },
+   "erros": [
+    {
+     "valor": 12,
+     "fb": {
+      "pt": "12 seria com um fator só (2 grupos). Dois fatores com 2 níveis dão 2 × 2 = 4 combinações.",
+      "en": "12 would be with one factor (2 groups). Two factors with 2 levels give 2 × 2 = 4 combinations."
+     }
+    },
+    {
+     "valor": 4,
+     "fb": {
+      "pt": "4 é o número de combinações. A pergunta é quantas parcelas em cada.",
+      "en": "4 is the number of combinations. The question is how many plots in each."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Combinações: novo+adubo, novo sem, antigo+adubo, antigo sem.",
+    "en": "Combinations: new+fertiliser, new without, old+fertiliser, old without."
+   },
+   {
+    "pt": "24 ÷ 4.",
+    "en": "24 ÷ 4."
+   },
+   {
+    "pt": "Exemplo resolvido: 2 × 2 = 4 combinações; 24 ÷ 4 = **6** parcelas em cada. O desenho fatorial ainda mostra se um fator muda o efeito do outro (interação).",
+    "en": "Worked example: 2 × 2 = 4 combinations; 24 ÷ 4 = **6** plots in each. The factorial design also shows whether one factor changes the other's effect (interaction)."
+   }
+  ],
+  "regra": {
+   "pt": "Fatorial: todas as combinações de níveis; testa os dois fatores e a interação no mesmo experimento.",
+   "en": "Factorial: every combination of levels; tests both factors and the interaction in the same experiment."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "atlas",
+   "pergunta": {
+    "pt": "Um estudo sorteou 4 lagoas para receber peixes e mediu 50 girinos em cada uma. Qual é a unidade experimental?",
+    "en": "A study randomly assigned 4 ponds to get fish and measured 50 tadpoles in each. What is the experimental unit?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A lagoa",
+       "en": "The pond"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o tratamento foi sorteado por lagoa.",
+       "en": "Right: the treatment was randomized by pond."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O girino",
+       "en": "The tadpole"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Os girinos da mesma lagoa compartilham o tratamento: contar 200 é pseudorreplicação.",
+       "en": "Tadpoles in the same pond share the treatment: counting 200 is pseudoreplication."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": {
+    "pt": "30 parcelas, 3 medições em cada. Quantas unidades experimentais?",
+    "en": "30 plots, 3 measurements in each. How many experimental units?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 30,
+    "tol": 0,
+    "casas": 0
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Experimento: tratamento × controle, por sorteio (randomização → causa). Fator conhecido que importa → bloco, sorteio dentro dele. n = unidades sorteadas; medições repetidas não contam (pseudorreplicação). Análise decidida antes. Fatorial: todas as combinações.",
+  "en": "Experiment: treatment × control, by random draw (randomization → cause). A known factor that matters → block, randomize within it. n = randomized units; repeated measurements don't count (pseudoreplication). Analysis decided beforehand. Factorial: every combination."
+ }
+}

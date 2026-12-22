@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Correlação não é causalidade: confundimento, estudos observacionais e tamanho de amostra (aula grátis) · Finch.stat</title>
+<meta name="description" content="Descubra como uma variável escondida cria uma associação enganosa, quando dá para falar em causa e como planejar o número de unidades de um experimento com uma simulação de poder.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/causalidade-e-confundimento/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Correlação não é causalidade: confundimento, estudos observacionais e tamanho de amostra (aula grátis)">
+<meta property="og:description" content="Descubra como uma variável escondida cria uma associação enganosa, quando dá para falar em causa e como planejar o número de unidades de um experimento com uma simulação de poder.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/causalidade-e-confundimento/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Correlação não é causalidade: confundimento, estudos observacionais e tamanho de amostra (aula grátis)",
+  "description": "Descubra como uma variável escondida cria uma associação enganosa, quando dá para falar em causa e como planejar o número de unidades de um experimento com uma simulação de poder.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/causalidade-e-confundimento/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Estudo observacional",
+   "Confundimento",
+   "Causalidade",
+   "Tamanho de amostra planejado"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Correlação não é causalidade",
+    "item": "https://yucavalcante.com/finch-stat/aulas/causalidade-e-confundimento/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/a-chuva-que-confunde">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 14 · <span lang="en">Experiment Design</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 14 · Sorteio, blocos e causa</p>
+    <h1>Correlação não é causalidade: confundimento, estudos observacionais e tamanho de amostra (aula grátis)</h1>
+    <p class="lead">Descubra como uma variável escondida cria uma associação enganosa, quando dá para falar em causa e como planejar o número de unidades de um experimento com uma simulação de poder.</p>
+    <p><a class="cta" href="../../#/licao/a-chuva-que-confunde">Praticar esta aula jogando: “A chuva que confunde”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Num <strong>estudo observacional</strong>, apenas olhamos quem já tinha ou não tinha algo. Uma <strong>variável de confundimento</strong> influencia ao mesmo tempo a “exposição” e o desfecho, e cria uma associação mesmo sem causa.</p>
+      <p>Ajustar pelo confundidor ajuda, mas só pelos que você mediu. O caminho mais forte para causa é o <strong>experimento randomizado</strong>: o sorteio equilibra até o que ninguém imaginou. E antes de rodar, calcule <strong>quantas unidades</strong> são necessárias para ter boa chance de ver o efeito (poder).</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Estudo observacional</dt><dd><p>Os grupos já existiam; o pesquisador só observa e compara.</p><p class="ex"><span>No dia a dia:</span> Comparar quem toma café com quem não toma.</p><p class="ex"><span>Na reserva:</span> Áreas que já tinham caixas-ninho.</p></dd></div>
+        <div class="termo"><dt>Confundimento</dt><dd><p>Quando uma terceira variável ligada à exposição e ao desfecho mistura os efeitos.</p><p class="ex"><span>No dia a dia:</span> Sorvete e afogamentos sobem juntos no verão.</p><p class="ex"><span>Na reserva:</span> Umidade → caixas e → insetos/filhotes.</p></dd></div>
+        <div class="termo"><dt>Causalidade</dt><dd><p>Mudar X muda Y. Exige descartar acaso, viés e confundimento; o experimento randomizado é a prova mais direta.</p><p class="ex"><span>No dia a dia:</span> Ensaio clínico de um remédio.</p><p class="ex"><span>Na reserva:</span> Sortear quais áreas recebem caixas.</p></dd></div>
+        <div class="termo"><dt>Tamanho de amostra planejado</dt><dd><p>Quantas unidades usar para ter poder suficiente (ex.: 80%) para o efeito que importa.</p><p class="ex"><span>No dia a dia:</span> Pesquisas definem n antes de ir a campo.</p><p class="ex"><span>Na reserva:</span> 25 áreas por grupo para efeito de 0,8 desvio padrão.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Cidades com mais livrarias têm mais casos de gripe registrados.</p>
+      <ol>
+        <li>Associação real nos dados.</li>
+        <li>Confundidor: <strong>tamanho da população</strong>. Cidade grande tem mais livrarias e mais gente para pegar gripe.</li>
+        <li>Ajustando (casos por mil habitantes), a associação some.</li>
+        <li>Fechar livrarias não reduziria a gripe: não era causa.</li>
+      </ol>
+      <p class="conclusao">Antes de dizer “X causa Y”, pergunte: o que mais pode mover X e Y juntos?</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Observacional: associação, com risco de confundimento (algo que move exposição e desfecho). Estratificar/ajustar ajuda só pelo que foi medido. Causa → experimento randomizado com controle. Planeje n pelo poder (efeito relevante, α, 80%).</p>
+      <ul>
+        <li>Confundidor: ligado à exposição e ao desfecho. Em estudo observacional, associação ≠ causa.</li>
+        <li>Planeje n antes: efeito relevante, α e poder (80%) definem quantas unidades.</li>
+        <li>“Causa” exige experimento randomizado (ou argumentos muito fortes). Observacional → “associado a”.</li>
+        <li>Comparar dentro de grupos do confundidor (estratificar) separa o efeito dele, mas só dos confundidores medidos.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/a-chuva-que-confunde">Jogar “A chuva que confunde”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Correlation isn&#x27;t causation: confounding, observational studies and sample size (free lesson)</summary>
+      <div>
+        <p>Discover how a hidden variable creates a misleading association, when you can talk about cause and how to plan the number of units in an experiment with a power simulation.</p>
+        <p>In an <strong>observational study</strong>, we only look at who already had something or not. A <strong>confounding variable</strong> influences both the “exposure” and the outcome, and creates an association even without a cause.</p>
+        <p>Adjusting for the confounder helps, but only for those you measured. The strongest path to cause is the <strong>randomized experiment</strong>: the random draw balances even what nobody imagined. And before running it, work out <strong>how many units</strong> are needed for a good chance of seeing the effect (power).</p>
+        <p class="regra">Observational: association, with a risk of confounding (something that moves exposure and outcome). Stratifying/adjusting only helps for what was measured. Cause → randomized experiment with control. Plan n by power (relevant effect, α, 80%).</p>
+        <p><a href="../../?lang=en#/licao/a-chuva-que-confunde">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+        <li><a href="../intervalo-de-confianca/">Mundo 09 · Intervalo de confiança</a></li>
+        <li><a href="../distribuicao-t-de-student/">Mundo 09 · Distribuição t de Student, viés e precisão</a></li>
+        <li><a href="../bootstrap/">Mundo 10 · Bootstrap</a></li>
+        <li><a href="../teste-de-permutacao/">Mundo 10 · Teste de permutação</a></li>
+        <li><a href="../valor-p-e-teste-de-hipotese/">Mundo 11 · Valor-p e teste de hipótese</a></li>
+        <li><a href="../poder-estatistico-e-tamanho-de-efeito/">Mundo 11 · Poder estatístico e tamanho de efeito</a></li>
+        <li><a href="../anova-e-comparacoes-multiplas/">Mundo 12 · ANOVA, comparações múltiplas e qui-quadrado</a></li>
+        <li><a href="../teste-t-pareado/">Mundo 12 · Teste pareado × independente</a></li>
+        <li><a href="../regressao-linear-simples/">Mundo 13 · Regressão linear simples</a></li>
+        <li><a href="../regressao-multipla-e-residuos/">Mundo 13 · Regressão múltipla, diagnóstico de resíduos e regressão logística (aula grátis)</a></li>
+        <li><a href="../desenho-de-experimentos/">Mundo 14 · Desenho de experimentos</a></li>
+        <li aria-current="page"><span>Mundo 14 · Correlação não é causalidade</span></li>
+        <li><a href="../teorema-de-bayes/">Mundo 15 · Teorema de Bayes com árvore de probabilidades</a></li>
+        <li><a href="../estatistica-bayesiana-priori-e-posteriori/">Mundo 15 · Estatística bayesiana</a></li>
+        <li><a href="../meta-analise-e-sintese-de-evidencias/">Mundo 16 · Meta-análise e síntese de evidências</a></li>
+        <li><a href="../dados-faltantes-e-comunicacao-da-incerteza/">Mundo 16 · Dados faltantes, relevância prática e como comunicar a incerteza num relatório (aula grátis)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>
