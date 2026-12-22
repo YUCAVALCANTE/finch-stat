@@ -30,7 +30,9 @@ Como nos primeiros jogos da coleção: a tela inicial tem a cena da reserva com 
 4. **Pistas em degraus**: a última é um exemplo resolvido. Nada de vidas nem cronômetro.
 5. **Regra do diário** ao fim de cada etapa e revisão espaçada (Leitner) nos dias seguintes.
 
-Os dados da reserva são simulados e isso é dito na tela. Login (Google ou GitHub) é opcional: guarda o progresso na nuvem e libera o certificado com código de validação ao concluir todas as missões jogáveis.
+Depois das 32 missões vem o **projeto final "O estado da Reserva Avelã"** (#/projeto): um dossiê de experimento e nove perguntas distribuídas nos cinco critérios da rubrica do GDD (pergunta e desenho 20, exploração e qualidade 20, inferência e método 25, interpretação 25, comunicação 10). Aprova com 80 pontos e sem erro crítico (afirmar causa sem desenho que a sustente ou ler o valor-p como probabilidade da hipótese nula); dá para revisar e reenviar. O conteúdo é gerado de ferramentas/projeto_final.py para conteudo/projeto.json.
+
+Os dados da reserva são simulados e isso é dito na tela. Login (Google ou GitHub) é opcional: guarda o progresso na nuvem e libera o certificado com código de validação ao concluir as 32 missões e ser aprovado no projeto final (o projeto aprovado entra no progresso como missoes["projeto-final"], por isso o mínimo do certificado no banco é 33).
 
 A referência oficial é o GDD conceitual v1.0, no [hub da Code Fauna](https://github.com/YUCAVALCANTE/code-fauna/tree/main/docs/gdd).
 
@@ -50,7 +52,7 @@ fontes/                    Newsreader, Atkinson Hyperlegible, IBM Plex Mono e Ca
 testes/e2e.js              testes no Chromium: conteúdo, bancada, idioma, acessibilidade, celular, 404
 docs/github/               ruleset sugerido para proteger a main
 jogar/index.html           redireciona o endereço antigo para a raiz (mantém a rota)
-                           rotas do jogo: #/ (início), #/diagnostico, #/licao/<id>, #/missao/<id>, #/diario, #/revisao, #/certificado
+                           rotas do jogo: #/ (início), #/diagnostico, #/licao/<id>, #/missao/<id>, #/diario, #/revisao, #/projeto, #/certificado
 js/jogo/                   motor, bancadas (bancadas-exp.js: as dos Atos II a IV), lógica estatística, estado, revisão, conquistas, conta, métricas, certificado;
                            floresta.js desenha a Reserva Avelã em nanquim e aquarela (cena inicial e regiões do mapa)
 css/jogo.css               visual do jogo

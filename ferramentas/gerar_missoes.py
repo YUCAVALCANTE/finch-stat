@@ -1007,6 +1007,7 @@ from missoes_ato2 import MUNDOS_ATO2, MISSOES_ATO2  # noqa: E402
 
 from missoes_ato3 import MUNDOS_ATO3, MISSOES_ATO3  # noqa: E402
 from missoes_ato4 import MUNDOS_ATO4, MISSOES_ATO4  # noqa: E402
+from projeto_final import PROJETO  # noqa: E402
 
 MUNDOS += MUNDOS_ATO2 + MUNDOS_ATO3 + MUNDOS_ATO4
 MISSOES += MISSOES_ATO2 + MISSOES_ATO3 + MISSOES_ATO4
@@ -1027,6 +1028,7 @@ def arquivos():
     out = {DEST / "mundos.json": {"versao": 1, "mundos": MUNDOS, "atos": ATOS, "futuros": FUTUROS}}
     for m in MISSOES:
         out[DEST / "missoes" / f"{m['id']}.json"] = m
+    out[DEST / "projeto.json"] = PROJETO
     return {p: json.dumps(d, ensure_ascii=False, indent=1) + "\n" for p, d in out.items()}
 
 
@@ -1041,8 +1043,9 @@ def main():
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(txt, encoding="utf-8")
     esquema = (RAIZ / "supabase" / "esquema.sql").read_text(encoding="utf-8")
-    if f"'missoes', 'concluida', {len(MISSOES)})" not in esquema:
-        ruins.append(f"supabase/esquema.sql (o mínimo do certificado deve ser {len(MISSOES)}, o número de missões)")
+    # o projeto final aprovado entra em dados.missoes como mais um item concluído: mínimo = missões + 1
+    if f"'missoes', 'concluida', {len(MISSOES) + 1})" not in esquema:
+        ruins.append(f"supabase/esquema.sql (o mínimo do certificado deve ser {len(MISSOES) + 1}: as missões e o projeto final)")
     if conferir:
         if ruins:
             print("Conteúdo desatualizado (rode python3 ferramentas/gerar_missoes.py):", *ruins, sep="\n  ")

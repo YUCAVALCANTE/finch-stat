@@ -150,6 +150,13 @@ for (const [modo, opts] of [
   await p.goto(`${BASE}?t=${Date.now()}#/diario`); await p.reload(); await p.waitForSelector('.calibracao'); await auditar(p, 'diário de campo');
   await p.goto(`${BASE}?t=${Date.now()}#/revisao`); await p.reload(); await p.waitForSelector('.rev-item, .revisao'); await auditar(p, 'revisão espaçada');
   await p.goto(`${BASE}?t=${Date.now()}#/certificado`); await p.reload(); await p.waitForSelector('.certificado, h1'); await auditar(p, 'certificado');
+  await p.evaluate(([s, ids]) => { const c = JSON.parse(JSON.stringify(s)); for (const id of ids) c.missoes[id] = { ...(c.missoes[id] || { etapas: {}, previsoes: {}, erros: [] }), concluida: true, concluidaEm: Date.now() }; localStorage.setItem('finch-stat:v1', JSON.stringify(c)); }, [S, IDS]);
+  await p.goto(`${BASE}?t=${Date.now()}#/projeto`); await p.reload(); await p.waitForSelector('.proj-pergunta, h1'); await auditar(p, 'projeto final');
+  if (await p.locator('.proj-enviar').count()) {
+    for (const g of await p.locator('.proj-pergunta [role=radiogroup]').all()) await g.locator('.opcao').first().click();
+    await p.locator('.proj-pergunta input').fill('1');
+    await p.locator('.proj-enviar').click(); await p.waitForSelector('.proj-nota'); await auditar(p, 'projeto final: nota e retornos');
+  }
   if (!(await p.locator('body.em-foco').count())) {
     await p.goto(BASE); await p.waitForSelector('.painel-jornada');
     await p.locator('.topo .botao-icone').first().click(); await p.waitForSelector('dialog[open]'); await auditar(p, 'ajustes');

@@ -895,3 +895,22 @@ details[open] > summary::before { transform: rotate(90deg); }
 .lotes { margin: 6px 0; padding-left: 1.3em; display: grid; gap: 4px; }
 .bancada-estudos .chip[aria-pressed="false"] { background: var(--papel); color: var(--grafite-2); }
 .tab-dados td.quebra { white-space: normal; min-width: 12em; }
+
+/* ---------- Projeto final: dossiê do conselho, perguntas por critério da rubrica ---------- */
+.pagina-projeto { padding-top: 18px; padding-bottom: 60px; }
+.pagina-projeto h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); margin: 4px 0 14px; }
+.dossie { background: var(--ocre-claro); border-color: rgba(133, 86, 42, .3); position: relative; }
+.dossie::before { content: ""; position: absolute; top: -9px; left: 28px; width: 90px; height: 18px; background: rgba(183, 122, 64, .35); transform: rotate(-3deg); border-radius: 2px; }
+.dossie ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.proj-criterio h2 { margin-top: 0; }
+.proj-peso { font: 500 .9rem var(--mono); color: var(--ocre-txt); }
+.proj-pergunta { border-top: 1px dashed var(--linha-forte); padding-top: 14px; margin-top: 14px; }
+.proj-pontos { font: 500 .78rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--grafite-2); margin: 0 0 4px; order: -1; }
+.proj-pergunta .pergunta-final { margin-bottom: 4px; }
+.proj-retorno:empty { display: none; }
+.proj-nota.aprovado { border: 2px solid var(--verde); background: var(--verde-palido); }
+.proj-nota.revisar { border: 2px solid rgba(133, 86, 42, .5); }
+.proj-rubrica { max-width: 420px; margin-top: 10px; }
+.projeto-cartao { border-left: 6px solid var(--ocre); }
+.projeto-cartao.feito { border-left-color: var(--verde); }
+.projeto-cartao h2 { margin-top: 0; }

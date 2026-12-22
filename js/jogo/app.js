@@ -1,6 +1,6 @@
 // Finch.stat: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço:
 // #/ (início: cena, jornada e os 16 mundos), #/diagnostico, #/diario, #/revisao, #/certificado,
-// #/licao/<missao> e #/missao/<missao> (tela focada). #/mapa e #/antes, de versões antigas, abrem o início.
+// #/projeto (projeto final), #/licao/<missao> e #/missao/<missao> (tela focada). #/mapa e #/antes, de versões antigas, abrem o início.
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, s, anunciar, limpar, retrato, rico, retorno } from './ui.js';
 import { finchAnimado, retratoVivo } from './mascote.js';
@@ -15,6 +15,7 @@ import { secaoConquistas } from './conquistas.js';
 import { iniciarConta, botaoConta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
+import { telaProjeto, carregarProjeto, projetoAprovado } from './projeto.js';
 
 const raiz = document.getElementById('app');
 const CHAVE_IDIOMA = 'code-fauna-idioma'; // a mesma da ementa e do hub: o idioma acompanha a pessoa
@@ -25,7 +26,8 @@ async function carregarConteudo() {
   const j = await (await fetch(new URL('mundos.json', base))).json();
   const ids = j.mundos.flatMap(m => m.missoes);
   const missoes = Object.fromEntries(await Promise.all(ids.map(async id => [id, await (await fetch(new URL(`missoes/${id}.json`, base))).json()])));
-  return { mundos: j.mundos, missoes, ordem: ids, atos: j.atos, futuros: j.futuros };
+  const projeto = await carregarProjeto().catch(() => null);
+  return { mundos: j.mundos, missoes, ordem: ids, atos: j.atos, futuros: j.futuros, projeto };
 }
 
 function aplicarAjustes() {
@@ -134,7 +136,9 @@ function telaInicio() {
 
   let fala;
   const ultimo = C.mundos[C.mundos.length - 1].numero, todos = C.mundos.length >= 16;
-  if (!def) fala = todos ? L('Você concluiu os 16 mundos! O certificado já está pronto.', 'You completed all 16 worlds! Your certificate is ready.')
+  const comProjeto = todos && C.projeto, projetoOk = projetoAprovado();
+  if (!def && comProjeto && !projetoOk) fala = L('Você concluiu os 16 mundos! Falta o projeto final: o conselho quer a sua recomendação sobre o manejo da reserva.', 'You completed all 16 worlds! The final project is left: the council wants your recommendation on the reserve\'s management.');
+  else if (!def) fala = todos ? L('Você concluiu os 16 mundos e o projeto final! O certificado já está pronto.', 'You completed all 16 worlds and the final project! Your certificate is ready.')
     : L(`Você concluiu os mundos 01 a ${ultimo}! O certificado já está pronto, e os próximos mundos chegam aos poucos.`, `You completed worlds 01 to ${ultimo}! Your certificate is ready, and the next worlds arrive gradually.`);
   else if (primeiraVez) fala = L('Oi! Eu sou o Finch. Os registros da reserva estão uma bagunça e preciso de ajuda para saber em quais dá para confiar. Aqui a gente aprende fazendo: você prevê, experimenta e vê se acertou.', 'Hi! I\'m Finch. The reserve\'s records are a mess and I need help finding which ones can be trusted. Here we learn by doing: you predict, experiment and see if you were right.');
   else fala = faltam > 1 ? L(`Faltam ${faltam} missões para fechar o mundo ${mundo.numero}.`, `${faltam} missions left to close world ${mundo.numero}.`) : L(`Última missão do mundo ${mundo.numero}. Vamos?`, `Last mission of world ${mundo.numero}. Shall we?`);
@@ -142,7 +146,9 @@ function telaInicio() {
   const ave = retratoVivo('inicio-ave');
   const botao = def
     ? h('a', { class: 'btn primario btn-jornada', href: destinoMissao(id), onclick: () => E.marcarAntes() }, h('span', { 'aria-hidden': 'true' }, '▶ '), primeiraVez ? L('Começar a jornada', 'Start the journey') : L('Continuar a jornada', 'Continue the journey'))
-    : h('a', { class: 'btn primario btn-jornada', href: '#/certificado' }, L('Ver o certificado', 'See the certificate'));
+    : comProjeto && !projetoOk
+      ? h('a', { class: 'btn primario btn-jornada', href: '#/projeto' }, h('span', { 'aria-hidden': 'true' }, '▶ '), L('Fazer o projeto final', 'Do the final project'))
+      : h('a', { class: 'btn primario btn-jornada', href: '#/certificado' }, L('Ver o certificado', 'See the certificate'));
   const fracNivel = nv.prox ? (total - nv.base) / (nv.prox - nv.base) : 1;
 
   const painel = h('section', { class: 'painel-jornada', 'aria-labelledby': 'jornada-t' },
@@ -218,6 +224,14 @@ function telaInicio() {
           h('h3', { class: 'ato-tit' }, h('span', { class: 'sobre' }, tx(a.no)), ' ', h('span', { lang: 'en' }, a.nome), h('span', { class: 'ato-sub' }, ` · ${tx(a.sub)}`)),
           h('p', { class: 'ato-lugar' }, LUGARES[k] || '', h('span', { class: 'ato-conta' }, ` · ${L(`${a.mundos.filter(n => jogaveis[n]?.missoes.every(x => st.missoes[x]?.concluida)).length} de ${a.mundos.length} clareiras`, `${a.mundos.filter(n => jogaveis[n]?.missoes.every(x => st.missoes[x]?.concluida)).length} of ${a.mundos.length} clearings`)}`))),
         h('div', { class: 'mundos-trilha' }, trilhaAto(), h('ol', { class: 'mundos' }, a.mundos.map(blocoMundo)))))),
+    C.projeto ? h('section', { class: `cartao projeto-cartao${projetoOk ? ' feito' : ''}`, 'aria-labelledby': 'projeto-t' },
+      h('h2', { id: 'projeto-t' }, L('Projeto final', 'Final project'), ': ', tx(C.projeto.titulo)),
+      h('p', {}, projetoOk
+        ? L(`Aprovado com ${st.missoes['projeto-final'].nota} de 100.`, `Passed with ${st.missoes['projeto-final'].nota} out of 100.`)
+        : L(`Um relatório para o conselho, avaliado numa rubrica de 100 pontos (aprovação com ${C.projeto.minimo}). Abre depois das ${C.ordem.length} missões.`, `A report for the council, marked on a 100-point rubric (pass mark ${C.projeto.minimo}). It opens after the ${C.ordem.length} missions.`)),
+      cursoCompleto(C) || C.ordem.every(x => st.missoes[x]?.concluida)
+        ? h('div', { class: 'acoes esq' }, h('a', { class: 'btn alt', href: '#/projeto' }, projetoOk ? L('Rever o projeto', 'Review the project') : L('Abrir o projeto final', 'Open the final project')))
+        : h('p', { class: 'em-breve' }, h('span', { 'aria-hidden': 'true' }, '🔒 '), L(`${C.ordem.filter(x => st.missoes[x]?.concluida).length} de ${C.ordem.length} missões concluídas`, `${C.ordem.filter(x => st.missoes[x]?.concluida).length} of ${C.ordem.length} missions complete`))) : null,
     secaoConquistas(C, st),
     h('details', { class: 'cartao como-funciona' }, h('summary', {}, t('antesComo')),
       h('ol', { class: 'ciclo-lista' }, ['antes1', 'antes2', 'antes3', 'antes4', 'antes5'].map(n => h('li', {}, t(n)))),
@@ -375,6 +389,9 @@ function rota() {
   } else if (tela === 'diagnostico') {
     document.title = `${L('Diagnóstico', 'Diagnostic')} · Finch.stat`;
     telaDiagnostico();
+  } else if (tela === 'projeto' && C.projeto) {
+    document.title = `${L('Projeto final', 'Final project')} · Finch.stat`;
+    telaProjeto(C, C.projeto, raiz);
   } else if (tela === 'certificado') {
     document.title = `${L('Certificado', 'Certificate')} · Finch.stat`;
     telaCertificado(C, raiz);
