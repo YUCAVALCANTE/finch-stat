@@ -228,6 +228,34 @@ async function jogarMissao(p, id) {
 
   await p.goto(BASE);
   await p.waitForSelector('.painel-jornada');
+  ok((await p.locator('.btn-jornada').getAttribute('href')) === '#/projeto', 'missões concluídas levam ao projeto final');
+  ok(await p.locator('.projeto-cartao').count() === 1, 'cartão do projeto final no início');
+
+  // projeto final: rubrica de 100 pontos, 80 para aprovar, erro crítico reprova
+  const PROJ = ler('conteudo/projeto.json');
+  const responderProjeto = async (pp, escolher) => {
+    for (const q of PROJ.perguntas) {
+      const bloco = pp.locator(`.proj-pergunta[data-q="${q.id}"]`);
+      if (q.resposta.tipo === 'escolha') await bloco.locator(`.proj-op-${escolher(q)}`).click();
+      else await bloco.locator('input').fill(String(q.resposta.valor).replace('.', ','));
+    }
+    await pp.locator('.proj-enviar').click();
+    await pp.waitForSelector('.proj-nota');
+  };
+  await p.goto(`${BASE}#/certificado`);
+  await p.waitForSelector('h1');
+  ok(/projeto final/i.test(await p.locator('.pagina-cert').innerText()), 'certificado espera o projeto final');
+  await p.goto(`${BASE}#/projeto`);
+  await p.waitForSelector('.proj-pergunta');
+  ok(await p.locator('.proj-pergunta').count() === PROJ.perguntas.length && await p.locator('.proj-criterio').count() === 5, 'projeto com as perguntas nos 5 critérios da rubrica');
+  // tudo certo, menos o valor-p lido como P(H0): nota 90, mas reprova pelo erro crítico
+  await responderProjeto(p, q => q.id === 'valorp' ? q.resposta.opcoes.findIndex(o => o.critico) : q.resposta.opcoes.findIndex(o => o.ok));
+  ok(/Ainda não: 90 de 100/.test(await p.locator('.proj-nota h2').innerText()) && /erro crítico/i.test(await p.locator('.proj-nota').innerText()), 'erro crítico reprova mesmo com 90 pontos');
+  ok(await p.locator('.proj-pergunta[data-q="valorp"] .retorno').count() === 1, 'retorno na pergunta com erro crítico');
+  await responderProjeto(p, q => q.resposta.opcoes.findIndex(o => o.ok));
+  ok(/Aprovado: 100 de 100/.test(await p.locator('.proj-nota h2').innerText()), 'revisar e reenviar aprova');
+  await p.goto(BASE);
+  await p.waitForSelector('.painel-jornada');
   ok((await p.locator('.btn-jornada').getAttribute('href')) === '#/certificado', 'jornada concluída leva ao certificado');
   ok(await p.locator('.missao-link.concluida').count() === IDS.length, 'mapa mostra as missões concluídas');
   ok(!/Nível 1\b/.test(await p.locator('.nivel-linha').innerText()), 'nível sobe com o XP');
@@ -241,6 +269,7 @@ async function jogarMissao(p, id) {
   await p.goto(`${BASE}#/certificado`);
   await p.waitForSelector('.certificado');
   ok(new RegExp(`${IDS.length} missões`).test(await p.locator('.certificado').innerText()), `certificado cita as ${IDS.length} missões`);
+  ok(/projeto final/.test(await p.locator('.certificado').innerText()), 'certificado cita o projeto final');
 
   // revisão: um dia depois, as perguntas vencem
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('finch-stat:v1')); for (const r of Object.values(s.missoes)) r.concluidaEm -= 2 * 86400000; localStorage.setItem('finch-stat:v1', JSON.stringify(s)); });
@@ -300,7 +329,7 @@ async function jogarMissao(p, id) {
     const salvo = await p.evaluate(() => localStorage.getItem('finch-stat:v1'));
     await actx.addInitScript(v => { if (!localStorage.getItem('finch-stat:v1')) localStorage.setItem('finch-stat:v1', v); }, salvo);
     const pa = await actx.newPage();
-    for (const url of ['', '#/diario', '#/licao/o-centro-que-engana', '#/missao/censo-ou-amostra', '#/diagnostico', '#/certificado']) {
+    for (const url of ['', '#/diario', '#/licao/o-centro-que-engana', '#/missao/censo-ou-amostra', '#/diagnostico', '#/projeto', '#/certificado']) {
       await pa.goto(BASE + url); await pa.waitForTimeout(500);
       await pa.addScriptTag({ content: AXE });
       const r = await pa.evaluate(() => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } }));

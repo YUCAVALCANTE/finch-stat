@@ -7,7 +7,8 @@ import * as E from './estado.js';
 import { usuario, nomeUsuario, abrirConta, emitirCertificado, carregarAjudanteCert } from './conta.js';
 import { calcularConquistas, seloSVG } from './conquistas.js';
 
-export const cursoCompleto = C => C.ordem.every(id => E.estado().missoes[id]?.concluida);
+// O curso fecha com todas as missões e, se o conteúdo tiver projeto final, com ele aprovado (missoes['projeto-final'])
+export const cursoCompleto = C => C.ordem.every(id => E.estado().missoes[id]?.concluida) && (!C.projeto || !!E.estado().missoes[C.projeto.id]?.concluida);
 const dataLonga = ms => new Intl.DateTimeFormat(getLang() === 'en' ? 'en-GB' : 'pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(ms));
 
 const MOTIVOS = {
@@ -24,16 +25,25 @@ export function telaCertificado(C, raiz) {
   const voltar = h('a', { class: 'voltar', href: '#/' }, '← ', t('voltarMapa'));
   const titulo = L('Certificado', 'Certificate');
 
+  const projetoFalta = C.projeto && !st.missoes[C.projeto.id]?.concluida;
+  if (feitas === total && projetoFalta) {
+    limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
+      h('p', { class: 'sobre' }, 'Finch.stat'), h('h1', { tabindex: '-1' }, titulo),
+      h('p', { class: 'lead' }, L(`Você concluiu as ${total} missões. Falta o projeto final, aprovado com ${C.projeto.minimo} de 100 pontos.`, `You've completed all ${total} missions. The final project is left, passed with ${C.projeto.minimo} out of 100 points.`)),
+      h('div', { class: 'acoes esq' }, h('a', { class: 'btn primario', href: '#/projeto' }, L('Fazer o projeto final', 'Do the final project')))));
+    return;
+  }
   if (feitas < total) {
     limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
       h('p', { class: 'sobre' }, 'Finch.stat'), h('h1', { tabindex: '-1' }, titulo),
-      h('p', { class: 'lead' }, L(`Você concluiu ${feitas} de ${total} missões. O certificado sai quando as ${total} estiverem concluídas.`, `You have completed ${feitas} of ${total} missions. The certificate is available once all ${total} are complete.`)),
+      h('p', { class: 'lead' }, L(`Você concluiu ${feitas} de ${total} missões. O certificado sai quando as ${total} estiverem concluídas${C.projeto ? ' e o projeto final for aprovado' : ''}.`, `You have completed ${feitas} of ${total} missions. The certificate is available once all ${total} are complete${C.projeto ? ' and the final project is passed' : ''}.`)),
       h('p', { class: 'small' }, L('Com a conta Code Fauna, ele vem com um código e um QR code que qualquer pessoa pode conferir.', 'With a Code Fauna account, it comes with a code and a QR code anyone can verify.')),
       h('div', { class: 'acoes esq' }, h('a', { class: 'btn primario', href: '#/' }, L('Seguir a jornada', 'Continue the journey')))));
     return;
   }
 
-  const quando = Math.max(...C.ordem.map(id => st.missoes[id].concluidaEm || Date.now()));
+  const quando = Math.max(...[...C.ordem, ...(C.projeto ? [C.projeto.id] : [])].map(id => st.missoes[id].concluidaEm || Date.now()));
+  const notaProjeto = C.projeto ? st.missoes[C.projeto.id]?.nota : null;
   const nomeTxt = h('span', { class: 'cert-nome' });
   const nomeAtual = () => (st.ajustes.nome?.trim() || nomeUsuario() || '').slice(0, 80);
   const pintarNome = () => { nomeTxt.textContent = st.certificado?.nome || nomeAtual() || L('(seu nome)', '(your name)'); };
@@ -79,7 +89,7 @@ export function telaCertificado(C, raiz) {
   const blocoEmitir = usuario()
     ? h('section', { class: 'cartao cert-emitir' },
         h('h2', {}, L('Certificado com código de validação', 'Certificate with verification code')),
-        h('p', {}, L(`O banco confere no progresso salvo na sua conta se as ${total} missões foram concluídas e gera um código único, com QR code.`, `The database checks the progress saved in your account for all ${total} missions and generates a unique code, with a QR code.`)),
+        h('p', {}, L(`O banco confere no progresso salvo na sua conta se as ${total} missões${C.projeto ? ' e o projeto final' : ''} foram concluídos e gera um código único, com QR code.`, `The database checks the progress saved in your account for all ${total} missions${C.projeto ? ' and the final project' : ''} and generates a unique code, with a QR code.`)),
         h('p', { class: 'cert-campo' }, h('label', { for: 'cert-nome' }, L('Nome no certificado', 'Name on the certificate')), campo,
           h('small', {}, L('Pode ser diferente do nome da conta. Emitir de novo corrige o nome e mantém o código.', 'It can differ from the account name. Issuing again fixes the name and keeps the code.'))),
         h('div', { class: 'acoes esq' }, emitir), status)
@@ -96,7 +106,8 @@ export function telaCertificado(C, raiz) {
     h('p', { class: 'cert-marca' }, 'Code Fauna · Finch.stat'),
     h('h2', { id: 'cert-h' }, L('Certificado de conclusão', 'Certificate of completion')),
     h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
-      L(`concluiu as ${total} missões dos quatro primeiros mundos de Finch.stat · Estatística, prevendo antes de ver, coletando amostras simuladas, lendo distribuições e relações e resolvendo cada caso novo.`, `completed all ${total} missions in the first four worlds of Finch.stat · Statistics, predicting before looking, collecting simulated samples, reading distributions and relationships and solving each new case.`)),
+      L(`concluiu as ${total} missões dos ${C.mundos.length} mundos de Finch.stat · Estatística, da amostragem e da descrição à probabilidade, à inferência, à regressão, ao desenho de experimentos, a Bayes e à síntese de evidências, prevendo antes de ver e resolvendo cada caso novo${notaProjeto != null ? `, e teve o projeto final “${tx(C.projeto.titulo)}” aprovado com ${notaProjeto} de 100 pontos` : ''}.`,
+        `completed all ${total} missions across the ${C.mundos.length} worlds of Finch.stat · Statistics, from sampling and description to probability, inference, regression, experimental design, Bayes and evidence synthesis, predicting before looking and solving each new case${notaProjeto != null ? `, and passed the final project “${tx(C.projeto.titulo)}” with ${notaProjeto} out of 100 points` : ''}.`)),
     h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', h('span', { lang: 'en' }, m.nome), ` · ${tx(m.tema)}`))),
     carga,
     conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, seloSVG(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,

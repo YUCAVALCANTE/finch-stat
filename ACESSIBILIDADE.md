@@ -84,3 +84,4 @@ node testes/acessibilidade.mjs http://localhost:8000/
 ```
 
 O CI roda essa auditoria em todo PR, e o PR só entra com zero problemas.
+- Projeto final: cada pergunta é um grupo de opções (radiogroup) rotulado pelo próprio enunciado, o número tem rótulo; a nota é anunciada, recebe o foco e a rubrica vem numa tabela; o retorno aparece junto de cada pergunta a revisar. A auditoria cobre a tela do projeto e a nota com retornos.
