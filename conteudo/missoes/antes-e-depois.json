@@ -1,0 +1,640 @@
+{
+ "id": "antes-e-depois",
+ "mundo": "12",
+ "quem": "atlas",
+ "titulo": {
+  "pt": "Antes e depois",
+  "en": "Before and after"
+ },
+ "seo": {
+  "slug": "teste-t-pareado",
+  "titulo": {
+   "pt": "Teste pareado × independente: como escolher o teste certo (aula grátis)",
+   "en": "Paired × independent test: how to choose the right test (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda quando os dados são pareados (as mesmas unidades medidas duas vezes), por que analisar as diferenças tira o ruído entre indivíduos, o teste de troca de sinais e como escolher entre t pareado, t independente, ANOVA, qui-quadrado e testes não paramétricos.",
+   "en": "Learn when data are paired (the same units measured twice), why analysing the differences removes between-individual noise, the sign-flip test and how to choose between paired t, independent t, ANOVA, chi-square and non-parametric tests."
+  }
+ },
+ "abertura": {
+  "pt": "Instalaram uma barreira de som entre a estrada e a mata. Bruma gravou as **mesmas 8 aves** antes e depois. Algumas aves cantam muito, outras pouco, de qualquer jeito. Atlas quer saber se a barreira ajudou e, antes disso, qual é o teste certo para dados assim.",
+  "en": "A sound barrier was installed between the road and the forest. Bruma recorded the **same 8 birds** before and after. Some birds sing a lot, others little, regardless. Atlas wants to know whether the barrier helped and, before that, which test is right for data like these."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Dados são **pareados** quando cada valor de um grupo tem um par natural no outro: a mesma ave antes e depois, o mesmo visitante avaliando duas trilhas. Aí o certo é analisar as **diferenças** dentro de cada par, porque elas tiram do caminho a variação entre indivíduos.",
+    "en": "Data are **paired** when each value in one group has a natural partner in the other: the same bird before and after, the same visitor rating two trails. Then the right move is to analyse the **differences** within each pair, because they clear away the variation between individuals."
+   },
+   {
+    "pt": "Escolher o teste é perguntar: que tipo de dado (medida ou contagem)? Quantos grupos? Pareados ou independentes? Medidas com dois grupos independentes → **t independente** (ou permutação); pareados → **t pareado** (ou troca de sinais); três ou mais grupos → **ANOVA**; contagens em categorias → **qui-quadrado**. Com amostras pequenas e muito tortas, os **não paramétricos** (baseados em postos) são mais seguros.",
+    "en": "Choosing the test means asking: what kind of data (measurement or count)? How many groups? Paired or independent? Measurements with two independent groups → **independent t** (or permutation); paired → **paired t** (or sign flip); three or more groups → **ANOVA**; counts in categories → **chi-square**. With small, very skewed samples, **non-parametric** tests (based on ranks) are safer."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Dados pareados",
+     "en": "Paired data"
+    },
+    "def": {
+     "pt": "Cada observação de um grupo tem um par natural no outro grupo.",
+     "en": "Each observation in one group has a natural partner in the other group."
+    },
+    "dia": {
+     "pt": "Pressão de cada paciente antes e depois do remédio.",
+     "en": "Each patient's blood pressure before and after the drug."
+    },
+    "reserva": {
+     "pt": "Cada ave antes e depois da barreira.",
+     "en": "Each bird before and after the barrier."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Teste t pareado",
+     "en": "Paired t-test"
+    },
+    "def": {
+     "pt": "Teste t aplicado às diferenças dos pares: média das diferenças ÷ erro padrão das diferenças.",
+     "en": "A t-test on the pairs' differences: mean of differences ÷ standard error of differences."
+    },
+    "dia": {
+     "pt": "Ver se uma dieta mudou o peso das mesmas pessoas.",
+     "en": "Checking whether a diet changed the same people's weight."
+    },
+    "reserva": {
+     "pt": "Diferença depois − antes das 8 aves.",
+     "en": "After − before difference for the 8 birds."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Não paramétrico",
+     "en": "Non-parametric"
+    },
+    "def": {
+     "pt": "Testes que usam a ordem (postos) dos dados, sem supor uma distribuição normal. Bons para amostras pequenas e tortas.",
+     "en": "Tests that use the order (ranks) of the data, without assuming a normal distribution. Good for small, skewed samples."
+    },
+    "dia": {
+     "pt": "Comparar quem chegou antes numa corrida, sem olhar os tempos.",
+     "en": "Comparing who finished first in a race, without looking at times."
+    },
+    "reserva": {
+     "pt": "Mann–Whitney para tempos de espera muito tortos.",
+     "en": "Mann–Whitney for very skewed waiting times."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "5 alunos fazem uma prova antes e depois de um curso: diferenças +2, +3, +1, +2, +2.",
+    "en": "5 students take a test before and after a course: differences +2, +3, +1, +2, +2."
+   },
+   "passos": [
+    {
+     "pt": "Média das diferenças = 2; desvio das diferenças ≈ 0,71.",
+     "en": "Mean of differences = 2; SD of differences ≈ 0.71."
+    },
+    {
+     "pt": "EP = 0,71 ÷ √5 ≈ 0,32; t = 2 ÷ 0,32 ≈ 6,3: evidência fortíssima.",
+     "en": "SE = 0.71 ÷ √5 ≈ 0.32; t = 2 ÷ 0.32 ≈ 6.3: very strong evidence."
+    },
+    {
+     "pt": "Se tratasse como dois grupos independentes, a enorme diferença entre alunos (uns tiram 3, outros 9) esconderia esse ganho de 2 pontos.",
+     "en": "Treating them as two independent groups, the huge differences between students (some score 3, others 9) would hide this 2-point gain."
+    }
+   ],
+   "conclusao": {
+    "pt": "Parear transforma cada indivíduo no seu próprio controle.",
+    "en": "Pairing makes each individual their own control."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O mesmo grupo de 20 visitantes deu nota para a trilha A e para a trilha B. Os dados são…",
+    "en": "The same group of 20 visitors rated trail A and trail B. The data are…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "pareados",
+      "en": "paired"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: cada visitante tem duas notas.",
+      "en": "Right: each visitor has two ratings."
+     }
+    },
+    {
+     "texto": {
+      "pt": "independentes",
+      "en": "independent"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Seriam independentes se cada trilha tivesse visitantes diferentes.",
+      "en": "They'd be independent if each trail had different visitors."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "Estas são as gravações das 8 aves. Qual tipo de comparação os dados pedem?",
+     "en": "These are the 8 birds' recordings. What kind of comparison do the data call for?"
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "Cantos por minuto das mesmas 8 aves, antes e depois da barreira de som",
+     "en": "Songs per minute of the same 8 birds, before and after the sound barrier"
+    },
+    "colunas": [
+     {
+      "pt": "ave",
+      "en": "bird"
+     },
+     {
+      "pt": "antes",
+      "en": "before"
+     },
+     {
+      "pt": "depois",
+      "en": "after"
+     },
+     {
+      "pt": "diferença",
+      "en": "difference"
+     }
+    ],
+    "linhas": [
+     [
+      "S-01",
+      4.2,
+      4.8,
+      0.6
+     ],
+     [
+      "S-02",
+      3.8,
+      4.7,
+      0.9
+     ],
+     [
+      "S-03",
+      5.1,
+      4.9,
+      -0.2
+     ],
+     [
+      "S-04",
+      4.6,
+      5.1,
+      0.5
+     ],
+     [
+      "S-05",
+      3.9,
+      5.0,
+      1.1
+     ],
+     [
+      "S-06",
+      4.4,
+      4.7,
+      0.3
+     ],
+     [
+      "S-07",
+      5.0,
+      5.7,
+      0.7
+     ],
+     [
+      "S-08",
+      4.1,
+      4.5,
+      0.4
+     ]
+    ]
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Dois grupos independentes: antes × depois",
+       "en": "Two independent groups: before × after"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "As 8 aves são as mesmas nos dois momentos: cada “antes” tem o seu “depois”.",
+       "en": "The 8 birds are the same at both times: each “before” has its “after”."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Pareados: analisar a diferença de cada ave",
+       "en": "Paired: analyse each bird's difference"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a diferença tira o nível de canto de cada ave da conta.",
+       "en": "Right: the difference takes each bird's singing level out of the equation."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Qui-quadrado",
+       "en": "Chi-square"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Qui-quadrado é para contagens em categorias; aqui são medidas (cantos por minuto).",
+       "en": "Chi-square is for counts in categories; these are measurements (songs per minute)."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A primeira coluna identifica a ave. Ela se repete nos dois momentos?",
+     "en": "The first column identifies the bird. Is it the same at both times?"
+    },
+    {
+     "pt": "Mesmas unidades medidas duas vezes = pares.",
+     "en": "Same units measured twice = pairs."
+    },
+    {
+     "pt": "Exemplo resolvido: S-01 tem 4,2 antes e 4,8 depois. A análise usa +0,6, a diferença dela.",
+     "en": "Worked example: S-01 has 4.2 before and 4.8 after. The analysis uses +0.6, its difference."
+    }
+   ],
+   "regra": {
+    "pt": "Mesmas unidades medidas duas vezes → dados pareados → analise as diferenças.",
+    "en": "Same units measured twice → paired data → analyse the differences."
+   }
+  },
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "Se a barreira não fizesse nada, cada diferença teria a mesma chance de ser + ou −. Rode **1000 trocas de sinal** e estime o valor-p.",
+     "en": "If the barrier did nothing, each difference would be equally likely to be + or −. Run **1000 sign flips** and estimate the p-value."
+    }
+   ],
+   "bancada": {
+    "tipo": "reamostrar",
+    "modo": "pareado",
+    "pares": [
+     [
+      4.2,
+      4.8
+     ],
+     [
+      3.8,
+      4.7
+     ],
+     [
+      5.1,
+      4.9
+     ],
+     [
+      4.6,
+      5.1
+     ],
+     [
+      3.9,
+      5.0
+     ],
+     [
+      4.4,
+      4.7
+     ],
+     [
+      5.0,
+      5.7
+     ],
+     [
+      4.1,
+      4.5
+     ]
+    ],
+    "semente": 106,
+    "xr": [
+     -0.8,
+     0.8
+    ],
+    "faixas": 32,
+    "eixoX": {
+     "pt": "média das diferenças (cantos/min)",
+     "en": "mean of differences (songs/min)"
+    },
+    "unidade": {
+     "pt": "cantos/min",
+     "en": "songs/min"
+    },
+    "meta": {
+     "n": 1000
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.016,
+    "tol": 0.012,
+    "casas": 3,
+    "pergunta": {
+     "pt": "Valor-p (pelo painel):",
+     "en": "P-value (from the panel):"
+    },
+    "erros": [
+     {
+      "valor": 0.537,
+      "fb": {
+       "pt": "Essa é a média das diferenças, o tamanho do efeito. O valor-p está no painel.",
+       "en": "That's the mean difference, the effect size. The p-value is in the panel."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Clique em “+ 1000” e leia o valor-p no painel.",
+     "en": "Click “+ 1000” and read the p-value in the panel."
+    },
+    {
+     "pt": "Com 8 pares, há só 256 combinações de sinais possíveis.",
+     "en": "With 8 pairs, there are only 256 possible sign combinations."
+    },
+    {
+     "pt": "Exemplo resolvido: o valor exato é 4 em 256 = **0,016**. Só a combinação real e mais três são tão extremas.",
+     "en": "Worked example: the exact value is 4 in 256 = **0.016**. Only the real combination and three others are as extreme."
+    }
+   ],
+   "concluir": {
+    "pt": "p ≈ 0,016 com só 8 aves: o pareamento tirou do caminho a diferença entre aves que cantam muito e pouco.",
+    "en": "p ≈ 0.016 with only 8 birds: pairing cleared away the difference between birds that sing a lot and a little."
+   },
+   "regra": {
+    "pt": "Teste pareado: trabalha com as diferenças; sob H0, cada sinal é cara ou coroa.",
+    "en": "Paired test: works with the differences; under H0, each sign is heads or tails."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Por que o teste pareado achou evidência com só 8 aves, quando um teste de grupos independentes com os mesmos números provavelmente não acharia?",
+     "en": "Why did the paired test find evidence with only 8 birds, when an independent-groups test on the same numbers probably wouldn't?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Porque o teste pareado sempre dá p menor",
+       "en": "Because the paired test always gives a smaller p"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não é sempre: se o pareamento for falso (aves diferentes), ele nem deveria ser usado.",
+       "en": "Not always: if the pairing is false (different birds), it shouldn't even be used."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque a diferença dentro de cada ave tira a variação entre aves, que é bem maior que o efeito",
+       "en": "Because the difference within each bird removes the variation between birds, which is much larger than the effect"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: as aves variam de 3,8 a 5,1 cantos/min; o efeito é de uns 0,5. Sem parear, o efeito se perde nesse ruído.",
+       "en": "Right: birds range from 3.8 to 5.1 songs/min; the effect is about 0.5. Without pairing, the effect gets lost in that noise."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque 8 é um número grande",
+       "en": "Because 8 is a large number"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "8 é pouco. O ganho veio do desenho, não do tamanho.",
+       "en": "8 is small. The gain came from the design, not the size."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Compare a variação entre aves (coluna “antes”) com o tamanho das diferenças.",
+     "en": "Compare the variation between birds (the “before” column) with the size of the differences."
+    },
+    {
+     "pt": "No teste independente, o ruído é a variação entre aves.",
+     "en": "In the independent test, the noise is the between-bird variation."
+    },
+    {
+     "pt": "Exemplo resolvido: entre aves, ±0,5; efeito, +0,5. Parear zera a primeira parte e deixa o efeito à vista.",
+     "en": "Worked example: between birds, ±0.5; effect, +0.5. Pairing zeroes the first part and leaves the effect in sight."
+    }
+   ],
+   "regra": {
+    "pt": "Parear (cada unidade como o próprio controle) aumenta o poder ao tirar a variação entre unidades.",
+    "en": "Pairing (each unit as its own control) raises power by removing between-unit variation."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Para fechar o Ato III: escolha o teste para cada pergunta do conselho.",
+    "en": "To close Act III: choose the test for each of the council's questions."
+   }
+  ],
+  "bancada": {
+   "tipo": "classificar",
+   "titulo": {
+    "pt": "Qual teste?",
+    "en": "Which test?"
+   },
+   "categorias": [
+    {
+     "id": "tp",
+     "texto": {
+      "pt": "t pareado",
+      "en": "Paired t"
+     }
+    },
+    {
+     "id": "ti",
+     "texto": {
+      "pt": "t independente ou permutação",
+      "en": "Independent t or permutation"
+     }
+    },
+    {
+     "id": "an",
+     "texto": {
+      "pt": "ANOVA",
+      "en": "ANOVA"
+     }
+    },
+    {
+     "id": "qq",
+     "texto": {
+      "pt": "Qui-quadrado",
+      "en": "Chi-square"
+     }
+    },
+    {
+     "id": "np",
+     "texto": {
+      "pt": "Não paramétrico",
+      "en": "Non-parametric"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "Massa das **mesmas 15 aves** antes e depois do inverno",
+      "en": "Mass of the **same 15 birds** before and after winter"
+     },
+     "certa": "tp",
+     "fb": {
+      "pt": "Mesmas aves, duas medidas: pareado.",
+      "en": "Same birds, two measurements: paired."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Massa de aves de **duas lagoas** diferentes",
+      "en": "Mass of birds from **two different ponds**"
+     },
+     "certa": "ti",
+     "fb": {
+      "pt": "Duas amostras sem pares, medida contínua.",
+      "en": "Two samples with no pairs, continuous measurement."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Massa de aves em **quatro trilhas**",
+      "en": "Mass of birds on **four trails**"
+     },
+     "certa": "an",
+     "fb": {
+      "pt": "Mais de dois grupos de medidas: ANOVA.",
+      "en": "More than two groups of measurements: ANOVA."
+     }
+    },
+    {
+     "texto": {
+      "pt": "**Espécie × habitat** em contagens de avistamentos",
+      "en": "**Species × habitat** in sighting counts"
+     },
+     "certa": "qq",
+     "fb": {
+      "pt": "Contagens em categorias cruzadas.",
+      "en": "Counts in crossed categories."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Tempo até a primeira ave em **6 pontos de cada trilha**, muito torto e com valores extremos",
+      "en": "Time to the first bird at **6 points per trail**, very skewed with extreme values"
+     },
+     "certa": "np",
+     "fb": {
+      "pt": "Amostra pequena e muito torta: postos são mais seguros que médias.",
+      "en": "Small and very skewed sample: ranks are safer than means."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Notas de **20 visitantes** para a trilha A e a trilha B (cada um avaliou as duas)",
+      "en": "Ratings from **20 visitors** for trail A and trail B (each rated both)"
+     },
+     "certa": "tp",
+     "fb": {
+      "pt": "Cada visitante é o próprio par.",
+      "en": "Each visitor is their own pair."
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Pergunte em ordem: contagem ou medida? Quantos grupos? Pareados?",
+    "en": "Ask in order: count or measurement? How many groups? Paired?"
+   },
+   {
+    "pt": "Amostra pequena e muito torta: desconfie da média.",
+    "en": "Small, very skewed sample: be wary of the mean."
+   },
+   {
+    "pt": "Exemplo resolvido: mesmas aves e mesmos visitantes → pareado; duas lagoas → independente; quatro trilhas → ANOVA; espécie × habitat → qui-quadrado; tempos tortos → não paramétrico.",
+    "en": "Worked example: same birds and same visitors → paired; two ponds → independent; four trails → ANOVA; species × habitat → chi-square; skewed times → non-parametric."
+   }
+  ],
+  "regra": {
+   "pt": "Escolha do teste: tipo de dado → número de grupos → pareado ou não → forma da distribuição.",
+   "en": "Choosing the test: kind of data → number of groups → paired or not → shape of the distribution."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "atlas",
+   "pergunta": {
+    "pt": "Cada um de 12 jardins foi dividido ao meio: uma metade com adubo, a outra sem. Que análise usar?",
+    "en": "Each of 12 gardens was split in half: one half with fertiliser, the other without. Which analysis should be used?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Pareada, com a diferença dentro de cada jardim",
+       "en": "Paired, with the difference within each garden"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: cada jardim é o próprio controle.",
+       "en": "Right: each garden is its own control."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Dois grupos independentes de 12 metades",
+       "en": "Two independent groups of 12 halves"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "As metades do mesmo jardim têm o mesmo solo e sol: são pares.",
+       "en": "The halves of the same garden share soil and sun: they're pairs."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Mesmas unidades medidas duas vezes → pareado: analise as diferenças (t pareado ou troca de sinais); tira a variação entre unidades. Dois grupos independentes → t independente ou permutação; 3+ grupos → ANOVA; contagens → qui-quadrado; pequeno e torto → não paramétrico.",
+  "en": "Same units measured twice → paired: analyse the differences (paired t or sign flip); it removes between-unit variation. Two independent groups → independent t or permutation; 3+ groups → ANOVA; counts → chi-square; small and skewed → non-parametric."
+ }
+}

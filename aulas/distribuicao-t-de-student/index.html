@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Distribuição t de Student, viés e precisão: intervalo com amostras pequenas (aula grátis) · Finch.stat</title>
+<meta name="description" content="Veja em simulação por que, com amostra pequena e desvio padrão estimado, o multiplicador 1,96 erra para menos e o t de Student corrige. Entenda também a diferença entre viés (erro sistemático) e imprecisão (erro aleatório).">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/distribuicao-t-de-student/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Distribuição t de Student, viés e precisão: intervalo com amostras pequenas (aula grátis)">
+<meta property="og:description" content="Veja em simulação por que, com amostra pequena e desvio padrão estimado, o multiplicador 1,96 erra para menos e o t de Student corrige. Entenda também a diferença entre viés (erro sistemático) e imprecisão (erro aleatório).">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/distribuicao-t-de-student/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Distribuição t de Student, viés e precisão: intervalo com amostras pequenas (aula grátis)",
+  "description": "Veja em simulação por que, com amostra pequena e desvio padrão estimado, o multiplicador 1,96 erra para menos e o t de Student corrige. Entenda também a diferença entre viés (erro sistemático) e imprecisão (erro aleatório).",
+  "url": "https://yucavalcante.com/finch-stat/aulas/distribuicao-t-de-student/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "t de Student",
+   "Graus de liberdade",
+   "Viés",
+   "Imprecisão"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Distribuição t de Student, viés e precisão",
+    "item": "https://yucavalcante.com/finch-stat/aulas/distribuicao-t-de-student/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/poucos-ninhos">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 09 · <span lang="en">Estimate</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 09 · Intervalos de confiança, t e viés</p>
+    <h1>Distribuição t de Student, viés e precisão: intervalo com amostras pequenas (aula grátis)</h1>
+    <p class="lead">Veja em simulação por que, com amostra pequena e desvio padrão estimado, o multiplicador 1,96 erra para menos e o t de Student corrige. Entenda também a diferença entre viés (erro sistemático) e imprecisão (erro aleatório).</p>
+    <p><a class="cta" href="../../#/licao/poucos-ninhos">Praticar esta aula jogando: “Poucos ninhos”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Quando σ é desconhecido, usamos o <strong>s</strong> da amostra. Com amostra pequena, s erra bastante (às vezes sai pequeno demais), e os intervalos com 1,96 ficam curtos demais. A <strong>distribuição t de Student</strong> corrige isso com um multiplicador maior, que depende dos <strong>graus de liberdade</strong> (n − 1).</p>
+      <p>E dois tipos de erro que não se confundem: <strong>viés</strong> é erro sistemático, que puxa sempre para o mesmo lado e não some com mais dados; <strong>imprecisão</strong> é erro aleatório, que diminui quando n cresce.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>t de Student</dt><dd><p>Distribuição parecida com a normal, mas com caudas mais pesadas, usada quando σ é estimado por s. Com n grande, vira a normal.</p><p class="ex"><span>No dia a dia:</span> Usada em quase todo estudo com amostra pequena.</p><p class="ex"><span>Na reserva:</span> t = 2,306 com 9 ninhos (8 graus de liberdade).</p></dd></div>
+        <div class="termo"><dt>Graus de liberdade</dt><dd><p>Aqui, n − 1: quanto mais, mais a t se parece com a normal e menor o multiplicador.</p><p class="ex"><span>No dia a dia:</span> Com 5 dados, 4 graus de liberdade.</p><p class="ex"><span>Na reserva:</span> 9 ninhos → 8 graus de liberdade.</p></dd></div>
+        <div class="termo"><dt>Viés</dt><dd><p>Erro sistemático: a estimativa erra sempre para o mesmo lado. Mais dados não resolvem.</p><p class="ex"><span>No dia a dia:</span> Uma balança que marca 2 kg a mais.</p><p class="ex"><span>Na reserva:</span> Medir só ninhos perto da trilha.</p></dd></div>
+        <div class="termo"><dt>Imprecisão</dt><dd><p>Erro aleatório: a estimativa varia em volta do valor certo. Diminui com n maior.</p><p class="ex"><span>No dia a dia:</span> Pesquisas pequenas dão resultados mais espalhados.</p><p class="ex"><span>Na reserva:</span> 9 ninhos sorteados: média honesta, mas instável.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>n = 16 caramujos, média 20 mm, s = 4 mm. Com 15 graus de liberdade, t = 2,131.</p>
+      <ol>
+        <li>EP = s ÷ √n = 4 ÷ 4 = <strong>1 mm</strong>.</li>
+        <li>Margem = 2,131 × 1 = <strong>2,131 mm</strong> (com 1,96 seria 1,96 mm: curto demais).</li>
+        <li>IC 95%: [17,87; 22,13] mm.</li>
+        <li>Condições: caramujos independentes e sem assimetria forte nem valores muito fora da curva (com n pequeno, isso importa).</li>
+      </ol>
+      <p class="conclusao">σ desconhecido + n pequeno → t. Com n grande, t e 1,96 quase coincidem.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">σ desconhecido: use s e o multiplicador t com n − 1 graus de liberdade (maior que 1,96 com n pequeno). Condições: independência e sem assimetria forte. Viés é sistemático e não cai com n; imprecisão é aleatória e cai. O IC só mede imprecisão.</p>
+      <ul>
+        <li>σ desconhecido e n pequeno: use o multiplicador t com n − 1 graus de liberdade.</li>
+        <li>Sem σ, o erro padrão usa s: s ÷ √n.</li>
+        <li>IC com t: média ± t(n − 1) × s ÷ √n. Confira as condições: independência e sem assimetria forte com n pequeno.</li>
+        <li>Viés não diminui com n; imprecisão sim. O intervalo de confiança só mede a imprecisão.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/poucos-ninhos">Jogar “Poucos ninhos”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Student&#x27;s t distribution, bias and precision: intervals with small samples (free lesson)</summary>
+      <div>
+        <p>See in simulation why, with a small sample and an estimated standard deviation, the 1.96 multiplier falls short and Student&#x27;s t fixes it. Also understand the difference between bias (systematic error) and imprecision (random error).</p>
+        <p>When σ is unknown, we use the sample&#x27;s <strong>s</strong>. With a small sample, s is quite unreliable (sometimes too small), and intervals with 1.96 come out too short. <strong>Student&#x27;s t distribution</strong> fixes this with a bigger multiplier that depends on the <strong>degrees of freedom</strong> (n − 1).</p>
+        <p>And two kinds of error not to confuse: <strong>bias</strong> is systematic error that always pulls the same way and doesn&#x27;t go away with more data; <strong>imprecision</strong> is random error, which shrinks as n grows.</p>
+        <p class="regra">Unknown σ: use s and the t multiplier with n − 1 degrees of freedom (bigger than 1.96 with small n). Conditions: independence and no strong skew. Bias is systematic and doesn&#x27;t fall with n; imprecision is random and does. The CI only measures imprecision.</p>
+        <p><a href="../../?lang=en#/licao/poucos-ninhos">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+        <li><a href="../intervalo-de-confianca/">Mundo 09 · Intervalo de confiança</a></li>
+        <li aria-current="page"><span>Mundo 09 · Distribuição t de Student, viés e precisão</span></li>
+        <li><a href="../bootstrap/">Mundo 10 · Bootstrap</a></li>
+        <li><a href="../teste-de-permutacao/">Mundo 10 · Teste de permutação</a></li>
+        <li><a href="../valor-p-e-teste-de-hipotese/">Mundo 11 · Valor-p e teste de hipótese</a></li>
+        <li><a href="../poder-estatistico-e-tamanho-de-efeito/">Mundo 11 · Poder estatístico e tamanho de efeito</a></li>
+        <li><a href="../anova-e-comparacoes-multiplas/">Mundo 12 · ANOVA, comparações múltiplas e qui-quadrado</a></li>
+        <li><a href="../teste-t-pareado/">Mundo 12 · Teste pareado × independente</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

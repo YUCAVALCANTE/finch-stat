@@ -1,7 +1,7 @@
 // Finch.stat: bancadas do Ato II em diante (chance, modelos, repetição e distribuições amostrais).
 // Cada bancada devolve { el, pronta(), resumo? } como as de bancadas.js; ctx.aoMeta() avisa quando a meta é cumprida.
 import { tx, L } from './i18n.js';
-import { h, s, anunciar, limpar } from './ui.js';
+import { h, s, anunciar, limpar, rico } from './ui.js';
 import * as M from './logica.js';
 import { COR, f, seloSim, escala, marcas, eixoX, eixoY, painelStats, blocoMeta } from './bancadas.js';
 
@@ -435,4 +435,267 @@ function amostral(def, ctx) {
   };
 }
 
-export const TIPOS_EXP = { simulacao, arvore, modelo, amostral };
+// Histograma simples (contagens) com linhas verticais marcadas; usado pelas bancadas do Ato III
+function histo({ valores, xa, xb, faixas = 30, H = 240, cor = COR.verde, rotuloX, linhas = [], destacar }) {
+  const W = 560;
+  const cont = M.histograma(valores, xa, xb, faixas), w = (xb - xa) / faixas;
+  const ymax = Math.max(1, ...cont) * 1.12;
+  const X = escala(xa, xb, 62, W - 16), Y = escala(0, ymax, H - 50, 14);
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafico', role: 'img' });
+  const g = s('g', { 'aria-hidden': 'true' });
+  eixoX(g, X, xa, xb, H - 44, rotuloX, W + 44);
+  eixoY(g, Y, 0, ymax, 56, L('quantas', 'how many'), 14, H - 50);
+  cont.forEach((c, i) => {
+    if (!c) return;
+    const meio = xa + (i + 0.5) * w;
+    g.append(s('rect', { x: X(xa + i * w) + 0.5, y: Y(c), width: Math.max(0, X(xa + w) - X(xa) - 1), height: Math.max(0, H - 44 - Y(c)), fill: destacar && destacar(meio) ? COR.ocre : cor, opacity: 0.82 }));
+  });
+  linhas.forEach(([x, c, t, lado]) => {
+    if (x < xa || x > xb) return;
+    g.append(s('line', { x1: X(x), x2: X(x), y1: 14, y2: H - 44, stroke: c, 'stroke-width': 2.2, 'stroke-dasharray': '6 4' }));
+    if (t) g.append(s('text', { x: X(x) + (lado === 'e' ? -6 : 6), y: 26, 'text-anchor': lado === 'e' ? 'end' : 'start', class: 'g-rot' }, t));
+  });
+  svg.append(g);
+  return svg;
+}
+const metaLista = conds => h('ul', { class: 'metas' }, conds.map(c => h('li', { class: c.ok ? 'ok' : '' }, h('span', { 'aria-hidden': 'true' }, c.ok ? '✓ ' : '○ '), c.t)));
+
+// =====================================================================
+// E. Rede de intervalos: muitas amostras de uma população conhecida, cada uma vira um intervalo de confiança
+//    def: { pop: { mu, sigma }, ns: [..], niveis: [90, 95, 99], metodos?: ['z', 't'], semente, unidade, eixoX, xr,
+//           meta?: [{ n, nivel, metodo, qtd }] }
+//    Sem "metodos": σ conhecido (média ± z·σ/√n). Com metodos: z usa o s da amostra com 1,96 (atalho) e t usa s com o multiplicador t.
+// =====================================================================
+function intervalos(def, ctx) {
+  const { mu, sigma } = def.pop;
+  const ns = def.ns || [25], niveis = def.niveis || [95], metodos = def.metodos || null;
+  const r = M.rng(def.semente ?? 91);
+  let n = ns[0], nivel = niveis.includes(95) ? 95 : niveis[0], metodo = metodos ? metodos[0] : 'sigma';
+  const reg = {}; // chave n|nivel|metodo → { qtd, pegou, larg }
+  let ultimos = [];
+  const meta = def.meta || null;
+  let feita = !meta;
+  const chave = () => `${n}|${nivel}|${metodo}`;
+  const W = 560, H = 300;
+  const [xa, xb] = def.xr || [mu - 4 * sigma / Math.sqrt(Math.min(...ns)), mu + 4 * sigma / Math.sqrt(Math.min(...ns))];
+  const area = h('div', { class: 'grafico-moldura' });
+  const painel = h('div', {}), tabela = h('div', {}), metaEl = h('div', {});
+  const un = tx(def.unidade) || '';
+  const mult = () => {
+    const p = 1 - (1 - nivel / 100) / 2;
+    return metodo === 't' ? M.tQuantil(p, n - 1) : M.normalQuantil(p);
+  };
+  function sortear(k) {
+    const m = mult();
+    for (let i = 0; i < k; i++) {
+      const am = Array.from({ length: n }, () => mu + sigma * M.normal(r));
+      const media = M.media(am), sd = metodo === 'sigma' ? sigma : M.dp(am);
+      const ep = sd / Math.sqrt(n), a = media - m * ep, b = media + m * ep, pegou = a <= mu && mu <= b;
+      const rg = reg[chave()] || (reg[chave()] = { qtd: 0, pegou: 0, larg: 0 });
+      rg.qtd++; if (pegou) rg.pegou++; rg.larg += b - a;
+      ultimos.push({ a, b, media, pegou });
+    }
+    ultimos = ultimos.slice(-40);
+    desenhar();
+    const rg = reg[chave()];
+    anunciar(L(`${rg.qtd} intervalos de ${nivel}% com n = ${n}; ${rg.pegou} pegaram a média verdadeira (${pct(rg.pegou / rg.qtd)}).`,
+      `${rg.qtd} intervals at ${nivel}% with n = ${n}; ${rg.pegou} caught the true mean (${pct(rg.pegou / rg.qtd)}).`));
+    if (meta && !feita && meta.every(c => (reg[`${c.n}|${c.nivel}|${c.metodo || 'sigma'}`]?.qtd || 0) >= c.qtd)) { feita = true; ctx.aoMeta(); }
+  }
+  function desenhar() {
+    const X = escala(xa, xb, 62, W - 16);
+    const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafico', role: 'img' });
+    const g = s('g', { 'aria-hidden': 'true' });
+    eixoX(g, X, xa, xb, H - 44, def.eixoX, W + 44);
+    g.append(s('line', { x1: X(mu), x2: X(mu), y1: 8, y2: H - 44, stroke: COR.grafite, 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
+    g.append(s('text', { x: X(mu) + 6, y: 18, class: 'g-rot' }, L(`média verdadeira μ = ${f(mu, 1)}`, `true mean μ = ${f(mu, 1)}`)));
+    const passo = (H - 74) / 40;
+    ultimos.forEach((it, i) => {
+      const y = 28 + i * passo, cor = it.pegou ? COR.verde : COR.ocre;
+      g.append(s('line', { x1: X(Math.max(xa, it.a)), x2: X(Math.min(xb, it.b)), y1: y, y2: y, stroke: cor, 'stroke-width': it.pegou ? 2.4 : 3.4 }));
+      g.append(s('circle', { cx: X(Math.min(xb, Math.max(xa, it.media))), cy: y, r: 2.6, fill: cor }));
+    });
+    svg.append(g);
+    const perdidos = ultimos.filter(it => !it.pegou).length;
+    svg.setAttribute('aria-label', ultimos.length ? L(`Os últimos ${ultimos.length} intervalos: ${ultimos.length - perdidos} pegam a média verdadeira (linhas verdes) e ${perdidos} não pegam (linhas ocre, mais grossas).`,
+      `The last ${ultimos.length} intervals: ${ultimos.length - perdidos} catch the true mean (green lines) and ${perdidos} miss it (thicker ochre lines).`) : L('Ainda nenhum intervalo: sorteie amostras.', 'No intervals yet: draw samples.'));
+    limpar(area).append(svg);
+    const rg = reg[chave()];
+    const ult = ultimos[ultimos.length - 1];
+    limpar(painel).append(painelStats([
+      [L('Intervalos nesta configuração', 'Intervals in this setting'), String(rg?.qtd || 0)],
+      [L('Pegaram a média verdadeira', 'Caught the true mean'), rg ? pct(rg.pegou / rg.qtd) : '—', 'destaque'],
+      [L('Largura média', 'Average width'), rg ? `${f(rg.larg / rg.qtd, 2)} ${un}` : '—'],
+      [L('Último intervalo', 'Last interval'), ult ? `[${f(ult.a, 2)}; ${f(ult.b, 2)}]` : '—'],
+    ]));
+    const linhas = Object.entries(reg);
+    limpar(tabela).append(linhas.length ? h('table', { class: 'tab-dados' },
+      h('caption', {}, L('Cobertura por configuração', 'Coverage by setting')),
+      h('thead', {}, h('tr', {}, ['n', L('nível', 'level'), metodos ? L('método', 'method') : null, L('intervalos', 'intervals'), L('pegaram μ', 'caught μ'), L('largura média', 'avg. width')].filter(Boolean).map(c => h('th', { scope: 'col' }, c)))),
+      h('tbody', {}, linhas.map(([k, v]) => { const [kn, kl, km] = k.split('|');
+        return h('tr', { class: k === chave() ? 'em-foco' : null }, h('th', { scope: 'row' }, kn), h('td', { class: 'num' }, `${kl}%`), metodos ? h('td', {}, km === 't' ? 't' : 'z') : null,
+          h('td', { class: 'num' }, String(v.qtd)), h('td', { class: 'num' }, pct(v.pegou / v.qtd)), h('td', { class: 'num' }, f(v.larg / v.qtd, 2))); }))) : '');
+    if (meta) limpar(metaEl).append(metaLista(meta.map(c => { const q = reg[`${c.n}|${c.nivel}|${c.metodo || 'sigma'}`]?.qtd || 0;
+      return { ok: q >= c.qtd, t: L(`${c.qtd} intervalos com n = ${c.n}, ${c.nivel}%${c.metodo ? `, método ${c.metodo}` : ''} (${Math.min(q, c.qtd)}/${c.qtd})`, `${c.qtd} intervals with n = ${c.n}, ${c.nivel}%${c.metodo ? `, ${c.metodo} method` : ''} (${Math.min(q, c.qtd)}/${c.qtd})`) }; })));
+  }
+  const grupo = (rot, lista, atual, nome, fmtx, aoEscolher) => lista.length < 2 ? null : h('div', { class: 'seletor-n', role: 'group', 'aria-label': rot },
+    h('span', {}, `${rot}:`), lista.map(v => h('button', { class: `chip ${nome}-${v}`, type: 'button', 'aria-pressed': String(v === atual), onclick: ev => {
+      aoEscolher(v); ev.currentTarget.parentElement.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === ev.currentTarget))); ultimos = []; desenhar();
+    } }, fmtx(v))));
+  desenhar();
+  return {
+    el: h('div', { class: 'bancada-intervalos' }, seloSim(),
+      h('p', { class: 'pop-titulo' }, L(`População: μ = ${f(mu, 1)} ${un}, σ = ${f(sigma, 1)} ${un}. Cada amostra vira um intervalo: média ± multiplicador × erro padrão.`, `Population: μ = ${f(mu, 1)} ${un}, σ = ${f(sigma, 1)} ${un}. Each sample becomes an interval: mean ± multiplier × standard error.`)),
+      metaEl,
+      grupo(L('Tamanho da amostra', 'Sample size'), ns, n, 'n', v => `n = ${v}`, v => { n = v; }),
+      grupo(L('Nível de confiança', 'Confidence level'), niveis, nivel, 'nivel', v => `${v}%`, v => { nivel = v; }),
+      metodos ? grupo(L('Multiplicador', 'Multiplier'), metodos, metodo, 'metodo', v => (v === 't' ? L('t de Student (com s)', 'Student\'s t (with s)') : L('z = 1,96 (com s)', 'z = 1.96 (with s)')), v => { metodo = v; }) : null,
+      h('div', { class: 'acoes esq' },
+        h('button', { class: 'btn alt mini int-1', type: 'button', onclick: () => sortear(1) }, L('1 amostra', '1 sample')),
+        h('button', { class: 'btn alt mini int-100', type: 'button', onclick: () => sortear(100) }, L('+ 100 amostras', '+ 100 samples'))),
+      area, painel, tabela),
+    pronta: () => feita,
+  };
+}
+
+// =====================================================================
+// F. Reamostragem: bootstrap (um grupo), permutação (dois grupos) ou troca de sinal (pares)
+//    def: { modo: 'bootstrap' | 'permutacao' | 'pareado', dados | grupos | pares, stat: 'media' | 'mediana', semente,
+//           nivel = 95, xr?, eixoX, unidade, meta?: { n } }
+// =====================================================================
+function reamostrar(def, ctx) {
+  const modo = def.modo || 'bootstrap';
+  const r = M.rng(def.semente ?? 101);
+  const est = v => (def.stat === 'mediana' ? M.mediana(v) : M.media(v));
+  const nomeEst = def.stat === 'mediana' ? L('mediana', 'median') : L('média', 'mean');
+  let obs, gerar, descricao;
+  if (modo === 'bootstrap') {
+    obs = est(def.dados);
+    gerar = () => { const a = M.amostraCom(r, def.dados, def.dados.length); return { v: est(a), txt: a.map(x => f(x, 1)).join('; ') }; };
+    descricao = L(`Cada reamostragem sorteia ${def.dados.length} valores **com reposição** dos dados originais e calcula a ${nomeEst}.`, `Each resample draws ${def.dados.length} values **with replacement** from the original data and computes the ${nomeEst}.`);
+  } else if (modo === 'permutacao') {
+    const [A, B] = def.grupos, todos = [...A.valores, ...B.valores], na = A.valores.length;
+    obs = est(A.valores) - est(B.valores);
+    gerar = () => { const e = M.embaralhar(r, todos); return { v: est(e.slice(0, na)) - est(e.slice(na)), txt: L(`${tx(A.rotulo)}: ${e.slice(0, na).map(x => f(x, 1)).join('; ')} | ${tx(B.rotulo)}: ${e.slice(na).map(x => f(x, 1)).join('; ')}`, `${tx(A.rotulo)}: ${e.slice(0, na).map(x => f(x, 1)).join('; ')} | ${tx(B.rotulo)}: ${e.slice(na).map(x => f(x, 1)).join('; ')}`) }; };
+    descricao = L(`Se o grupo não importasse, os rótulos “${tx(A.rotulo)}” e “${tx(B.rotulo)}” seriam trocáveis. Cada embaralhamento redistribui os ${todos.length} valores ao acaso e calcula a diferença de ${nomeEst}s.`,
+      `If the group didn't matter, the labels “${tx(A.rotulo)}” and “${tx(B.rotulo)}” would be interchangeable. Each shuffle redistributes the ${todos.length} values at random and computes the difference in ${nomeEst}s.`);
+  } else {
+    const dif = def.pares.map(([a, b]) => b - a);
+    obs = M.media(dif);
+    gerar = () => { const d = dif.map(x => (r() < 0.5 ? -x : x)); return { v: M.media(d), txt: d.map(x => f(x, 1)).join('; ') }; };
+    descricao = L(`Se não houvesse efeito, cada diferença (depois − antes) teria a mesma chance de ser positiva ou negativa. Cada rodada troca o sinal de cada par ao acaso e calcula a média das diferenças.`,
+      `If there were no effect, each difference (after − before) would be equally likely to be positive or negative. Each round flips each pair's sign at random and averages the differences.`);
+  }
+  const res = [];
+  let ultimo = null;
+  const meta = def.meta || null;
+  let feita = !meta;
+  const nivel = def.nivel ?? 95;
+  const area = h('div', { class: 'grafico-moldura' }), painel = h('div', {}), metaEl = h('div', {});
+  const crua = h('p', { class: 'amostra-crua' });
+  const unid = tx(def.unidade) || '';
+  function calcula() {
+    const out = { n: res.length };
+    if (!res.length) return out;
+    out.ep = res.length > 1 ? M.dp(res) : NaN;
+    if (modo === 'bootstrap') { out.a = M.quantil(res, (1 - nivel / 100) / 2); out.b = M.quantil(res, 1 - (1 - nivel / 100) / 2); }
+    else out.p = res.filter(v => Math.abs(v) >= Math.abs(obs) - 1e-9).length / res.length;
+    return out;
+  }
+  function rodar(k) {
+    for (let i = 0; i < k; i++) { ultimo = gerar(); res.push(ultimo.v); }
+    desenhar();
+    const c = calcula();
+    anunciar(modo === 'bootstrap' ? L(`${c.n} reamostragens; intervalo percentil de ${nivel}%: ${f(c.a, 2)} a ${f(c.b, 2)}.`, `${c.n} resamples; ${nivel}% percentile interval: ${f(c.a, 2)} to ${f(c.b, 2)}.`)
+      : L(`${c.n} rodadas; proporção tão ou mais extrema que a observada: ${f(c.p, 3)}.`, `${c.n} rounds; proportion as or more extreme than observed: ${f(c.p, 3)}.`));
+    if (meta && !feita && res.length >= meta.n) { feita = true; ctx.aoMeta(); }
+  }
+  function desenhar() {
+    const c = calcula();
+    const [xa, xb] = def.xr || (modo === 'bootstrap' ? [obs - 4 * (M.dp(def.dados) / Math.sqrt(def.dados.length)), obs + 4 * (M.dp(def.dados) / Math.sqrt(def.dados.length))] : [-2 * Math.abs(obs) - 1, 2 * Math.abs(obs) + 1]);
+    const linhas = [[obs, COR.grafite, L(`observado ${f(obs, 2)}`, `observed ${f(obs, 2)}`)]];
+    if (modo === 'bootstrap' && res.length >= 100) linhas.push([c.a, COR.ocre, `${f(c.a, 2)}`, 'e'], [c.b, COR.ocre, `${f(c.b, 2)}`]);
+    if (modo !== 'bootstrap') linhas.push([-obs, COR.grafite, '', 'e']);
+    const svg = histo({ valores: res, xa, xb, faixas: def.faixas || 36, rotuloX: def.eixoX, linhas,
+      destacar: modo === 'bootstrap' ? null : x => Math.abs(x) >= Math.abs(obs) });
+    svg.setAttribute('aria-label', !res.length ? L('Ainda nenhuma reamostragem.', 'No resamples yet.')
+      : modo === 'bootstrap' ? L(`${res.length} ${nomeEst}s reamostradas, em volta de ${f(M.media(res), 2)}; ${res.length >= 100 ? `95% do meio ficam entre ${f(c.a, 2)} e ${f(c.b, 2)}` : 'ainda poucas para o intervalo'}.`, `${res.length} resampled ${nomeEst}s, around ${f(M.media(res), 2)}; ${res.length >= 100 ? `the middle 95% lie between ${f(c.a, 2)} and ${f(c.b, 2)}` : 'still too few for the interval'}.`)
+        : L(`${res.length} diferenças sob “nenhum efeito”, centradas em zero; ${f(100 * c.p, 1)}% são tão ou mais extremas que a observada (${f(obs, 2)}), barras ocre.`, `${res.length} differences under “no effect”, centred on zero; ${f(100 * c.p, 1)}% are as or more extreme than the observed one (${f(obs, 2)}), ochre bars.`));
+    limpar(area).append(svg);
+    crua.textContent = ultimo ? L(`Última rodada: ${ultimo.txt} → ${f(ultimo.v, 2)}`, `Last round: ${ultimo.txt} → ${f(ultimo.v, 2)}`) : '';
+    const lista = [[L('Rodadas', 'Rounds'), String(res.length)], [modo === 'bootstrap' ? L(`${nomeEst} observada`, `observed ${nomeEst}`) : L('Diferença observada', 'Observed difference'), `${f(obs, 2)} ${unid}`]];
+    if (modo === 'bootstrap') lista.push([L('Erro padrão (bootstrap)', 'Standard error (bootstrap)'), res.length > 1 ? f(c.ep, 2) : '—'], [L(`Intervalo percentil ${nivel}%`, `${nivel}% percentile interval`), res.length >= 100 ? `[${f(c.a, 2)}; ${f(c.b, 2)}]` : '—', 'destaque']);
+    else lista.push([L('Proporção tão ou mais extrema (valor-p)', 'Proportion as or more extreme (p-value)'), res.length ? f(c.p, 3) : '—', 'destaque']);
+    limpar(painel).append(painelStats(lista));
+    if (meta) limpar(metaEl).append(metaLista([{ ok: res.length >= meta.n, t: L(`Fazer pelo menos ${meta.n} rodadas (${Math.min(res.length, meta.n)}/${meta.n})`, `Run at least ${meta.n} rounds (${Math.min(res.length, meta.n)}/${meta.n})`) }]));
+  }
+  desenhar();
+  const original = modo === 'bootstrap' ? h('p', { class: 'amostra-crua' }, L('Dados originais: ', 'Original data: '), def.dados.map(x => f(x, 1)).join('; '))
+    : modo === 'permutacao' ? h('div', {}, def.grupos.map(g => h('p', { class: 'amostra-crua' }, h('b', {}, `${tx(g.rotulo)}: `), g.valores.map(x => f(x, 1)).join('; '), ` → ${nomeEst} ${f(est(g.valores), 2)}`)))
+      : h('p', { class: 'amostra-crua' }, L('Diferenças (depois − antes): ', 'Differences (after − before): '), def.pares.map(([a, b]) => f(b - a, 1)).join('; '));
+  return {
+    el: h('div', { class: 'bancada-reamostrar' }, seloSim(), rico(descricao, 'p', { class: 'mod-dica' }), original, metaEl,
+      h('div', { class: 'acoes esq' },
+        h('button', { class: 'btn alt mini ream-1', type: 'button', onclick: () => rodar(1) }, L('1 rodada', '1 round')),
+        h('button', { class: 'btn alt mini ream-100', type: 'button', onclick: () => rodar(100) }, L('+ 100', '+ 100')),
+        h('button', { class: 'btn alt mini ream-1000', type: 'button', onclick: () => rodar(1000) }, L('+ 1000', '+ 1000'))),
+      crua, area, painel),
+    pronta: () => feita,
+    resumo: () => calcula(),
+  };
+}
+
+// =====================================================================
+// G. Poder: simula muitos estudos de dois grupos e conta quantos dão p < α
+//    def: { efeito: { min, max, passo, valor }, n: { ... }, alfa = 0.05, semente, meta?: [conds] (stats: poder, estudos, sig) }
+//    A média de n valores N(μ, 1) é N(μ, 1/n): sorteamos a diferença de médias direto, sem gerar cada valor.
+// =====================================================================
+function poder(def, ctx) {
+  const alfa = def.alfa ?? 0.05;
+  const r = M.rng(def.semente ?? 111);
+  const pr = { efeito: Number(def.efeito.valor), n: Number(def.n.valor) };
+  let ps = [];
+  let feita = !def.meta;
+  const area = h('div', { class: 'grafico-moldura' }), painel = h('div', {}), metaEl = h('div', {});
+  const controles = h('div', { class: 'mod-params' }, [['efeito', L('Efeito verdadeiro (em desvios padrão)', 'True effect (in standard deviations)')], ['n', L('Aves por grupo (n)', 'Birds per group (n)')]].map(([k, rot]) => {
+    const c = def[k], iid = `pd${++serial}`;
+    const out = h('output', { id: `${iid}-v`, for: iid, class: 'chute' }, f(pr[k], 2));
+    if (c.min === c.max) return h('p', { class: 'chute-linha' }, h('b', {}, `${rot}: `), f(pr[k], 2));
+    const inp = h('input', { type: 'range', id: iid, class: `param-${k}`, min: String(c.min), max: String(c.max), step: String(c.passo), value: String(pr[k]), 'aria-describedby': `${iid}-v` });
+    inp.addEventListener('input', () => { pr[k] = Number(inp.value); out.textContent = f(pr[k], 2); ps = []; desenhar(); });
+    return h('div', { class: 'chute-linha' }, h('label', { for: iid }, rot), inp, out);
+  }));
+  const stats = () => ({ poder: M.poderZ(pr.efeito, pr.n, alfa), estudos: ps.length, sig: ps.length ? ps.filter(p => p < alfa).length / ps.length : NaN, efeito: pr.efeito, n: pr.n });
+  function rodar(k) {
+    const ep = Math.sqrt(2 / pr.n);
+    for (let i = 0; i < k; i++) { const z = (pr.efeito + ep * M.normal(r)) / ep; ps.push(2 * (1 - M.normalCdf(Math.abs(z)))); }
+    desenhar();
+    const st = stats();
+    anunciar(L(`${st.estudos} estudos simulados; ${pct(st.sig)} deram p < ${f(alfa, 2)}.`, `${st.estudos} simulated studies; ${pct(st.sig)} gave p < ${f(alfa, 2)}.`));
+  }
+  function desenhar() {
+    const st = stats();
+    const svg = histo({ valores: ps, xa: 0, xb: 1, faixas: 20, rotuloX: L('valor-p de cada estudo', 'p-value of each study'), linhas: [[alfa, COR.ocre, `α = ${f(alfa, 2)}`]], destacar: x => x < alfa });
+    svg.setAttribute('aria-label', ps.length ? L(`${ps.length} valores-p simulados com efeito ${f(pr.efeito, 2)} e n = ${pr.n} por grupo; ${pct(st.sig)} ficam abaixo de ${f(alfa, 2)} (barra ocre).`, `${ps.length} simulated p-values with effect ${f(pr.efeito, 2)} and n = ${pr.n} per group; ${pct(st.sig)} fall below ${f(alfa, 2)} (ochre bar).`)
+      : L('Ainda nenhum estudo simulado.', 'No simulated studies yet.'));
+    limpar(area).append(svg);
+    limpar(painel).append(painelStats([
+      [L('Estudos simulados', 'Simulated studies'), String(ps.length)],
+      [L(`Deram p < ${f(alfa, 2)}`, `Gave p < ${f(alfa, 2)}`), ps.length ? pct(st.sig) : '—', 'destaque'],
+      [pr.efeito === 0 ? L('Taxa de erro tipo I esperada', 'Expected type I error rate') : L('Poder (calculado)', 'Power (calculated)'), pct(st.poder)],
+    ]));
+    if (def.meta) limpar(metaEl).append(blocoMeta(def.meta, st));
+    if (!feita && def.meta && M.cumpreTodas(st, def.meta)) { feita = true; ctx.aoMeta(); }
+  }
+  desenhar();
+  return {
+    el: h('div', { class: 'bancada-poder' }, seloSim(), metaEl, controles,
+      h('div', { class: 'acoes esq' },
+        h('button', { class: 'btn alt mini estudos-100', type: 'button', onclick: () => rodar(100) }, L('+ 100 estudos', '+ 100 studies')),
+        h('button', { class: 'btn alt mini estudos-1000', type: 'button', onclick: () => rodar(1000) }, L('+ 1000 estudos', '+ 1000 studies'))),
+      area, painel),
+    pronta: () => feita,
+  };
+}
+
+export const TIPOS_EXP = { simulacao, arvore, modelo, amostral, intervalos, reamostrar, poder };

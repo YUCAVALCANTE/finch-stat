@@ -1,0 +1,463 @@
+{
+ "id": "o-poder-do-estudo",
+ "mundo": "11",
+ "quem": "tilia",
+ "titulo": {
+  "pt": "O poder do estudo",
+  "en": "The study's power"
+ },
+ "seo": {
+  "slug": "poder-estatistico-e-tamanho-de-efeito",
+  "titulo": {
+   "pt": "Poder estatístico e tamanho de efeito: quantos dados o estudo precisa (aula grátis)",
+   "en": "Statistical power and effect size: how much data a study needs (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda o que é poder estatístico (a chance de detectar um efeito que existe), o tamanho de efeito padronizado (d de Cohen) e como escolher n para ter 80% de poder, com simulação de milhares de estudos.",
+   "en": "Learn what statistical power is (the chance of detecting an effect that exists), the standardised effect size (Cohen's d) and how to choose n for 80% power, with a simulation of thousands of studies."
+  }
+ },
+ "abertura": {
+  "pt": "Tília quer testar se aves alimentadas no inverno ficam mais pesadas. Ela acha que o ganho é moderado, uns 3 g, com variação de 6 g entre aves. Antes de capturar qualquer ave, uma pergunta de planejamento: quantas aves por grupo para o estudo ter boa chance de enxergar esse efeito?",
+  "en": "Tília wants to test whether birds fed in winter get heavier. She thinks the gain is moderate, about 3 g, with 6 g of variation between birds. Before catching any bird, a planning question: how many birds per group for the study to have a good chance of seeing that effect?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "**Poder** é a chance de um estudo dar significativo **quando o efeito existe**: 1 − P(erro tipo II). Depende de três coisas: o **tamanho do efeito**, o **n** e o **α**. Efeito maior, mais dados ou α mais folgado → mais poder.",
+    "en": "**Power** is the chance a study comes out significant **when the effect exists**: 1 − P(type II error). It depends on three things: the **effect size**, **n** and **α**. A bigger effect, more data or a looser α → more power."
+   },
+   {
+    "pt": "O tamanho de efeito costuma ser **padronizado**: diferença ÷ desvio padrão (o **d de Cohen**). Planejar com 80% de poder é o costume. E um estudo de pouco poder que dá “não significativo” quase não diz nada: o efeito pode estar lá, escondido no ruído.",
+    "en": "Effect size is usually **standardised**: difference ÷ standard deviation (**Cohen's d**). Planning for 80% power is the custom. And a low-power study that comes out “not significant” says almost nothing: the effect may be there, hidden in the noise."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Poder",
+     "en": "Power"
+    },
+    "def": {
+     "pt": "A chance de detectar um efeito que existe (dar p < α quando H1 é verdadeira).",
+     "en": "The chance of detecting an effect that exists (getting p < α when H1 is true)."
+    },
+    "dia": {
+     "pt": "Uma lupa forte enxerga letras pequenas; uma fraca, não.",
+     "en": "A strong magnifier sees small print; a weak one doesn't."
+    },
+    "reserva": {
+     "pt": "80% dos estudos com 64 aves por grupo detectam d = 0,5.",
+     "en": "80% of studies with 64 birds per group detect d = 0.5."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Tamanho de efeito (d)",
+     "en": "Effect size (d)"
+    },
+    "def": {
+     "pt": "A diferença em unidades de desvio padrão: d = diferença ÷ desvio padrão.",
+     "en": "The difference in standard deviation units: d = difference ÷ standard deviation."
+    },
+    "dia": {
+     "pt": "Ganhar 5 cm de altura numa turma em que a altura varia 10 cm: d = 0,5.",
+     "en": "Gaining 5 cm of height in a class where height varies by 10 cm: d = 0.5."
+    },
+    "reserva": {
+     "pt": "3 g a mais com variação de 6 g: d = 0,5.",
+     "en": "3 g more with 6 g of variation: d = 0.5."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Cálculo de tamanho de amostra",
+     "en": "Sample size calculation"
+    },
+    "def": {
+     "pt": "Escolher n antes do estudo para atingir o poder desejado num efeito que importa.",
+     "en": "Choosing n before the study to reach the desired power for an effect that matters."
+    },
+    "dia": {
+     "pt": "Quantas pessoas entrevistar para a margem de erro caber no orçamento.",
+     "en": "How many people to interview for the margin of error to fit the budget."
+    },
+    "reserva": {
+     "pt": "Quantas aves capturar por grupo.",
+     "en": "How many birds to catch per group."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Dois tipos de ração; espera-se diferença de 4 kg com desvio padrão de 8 kg entre animais.",
+    "en": "Two kinds of feed; a 4 kg difference is expected with an 8 kg standard deviation between animals."
+   },
+   "passos": [
+    {
+     "pt": "d = 4 ÷ 8 = **0,5** (efeito “médio”).",
+     "en": "d = 4 ÷ 8 = **0.5** (a “medium” effect)."
+    },
+    {
+     "pt": "Com 20 animais por grupo, o poder fica em torno de 35%: o estudo perderia o efeito quase 2 vezes em 3.",
+     "en": "With 20 animals per group, power is around 35%: the study would miss the effect almost 2 times in 3."
+    },
+    {
+     "pt": "Com uns 64 por grupo, o poder chega a 80%.",
+     "en": "With about 64 per group, power reaches 80%."
+    }
+   ],
+   "conclusao": {
+    "pt": "Poder se planeja antes. Depois do estudo, ele explica por que um resultado “não significativo” pode não querer dizer nada.",
+    "en": "Power is planned in advance. After the study, it explains why a “not significant” result may mean nothing."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Para aumentar o poder de um estudo, sem mudar o efeito, o mais direto é…",
+    "en": "To raise a study's power without changing the effect, the most direct way is…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "aumentar n",
+      "en": "increase n"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: mais dados, erro padrão menor, efeito mais fácil de ver.",
+      "en": "Right: more data, smaller standard error, effect easier to see."
+     }
+    },
+    {
+     "texto": {
+      "pt": "baixar α para 0,01",
+      "en": "lower α to 0.01"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "α mais rígido reduz alarmes falsos, mas também reduz o poder.",
+      "en": "A stricter α reduces false alarms but also reduces power."
+     }
+    },
+    {
+     "texto": {
+      "pt": "olhar os dados e decidir o teste depois",
+      "en": "look at the data and choose the test afterwards"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso infla o erro tipo I; não é poder, é trapaça involuntária.",
+      "en": "That inflates the type I error; it's not power, it's accidental cheating."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "O efeito esperado é **d = 0,5**. Mexa no número de aves por grupo até o **poder chegar a 80%**, e rode pelo menos 100 estudos para conferir na simulação.",
+     "en": "The expected effect is **d = 0.5**. Move the number of birds per group until **power reaches 80%**, and run at least 100 studies to check it in the simulation."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com 20 aves por grupo e d = 0,5, o poder é…",
+     "en": "With 20 birds per group and d = 0.5, the power is…"
+    },
+    "opcoes": [
+     {
+      "pt": "mais de 80%",
+      "en": "over 80%"
+     },
+     {
+      "pt": "perto de 35%",
+      "en": "about 35%"
+     },
+     {
+      "pt": "perto de 5%",
+      "en": "about 5%"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Com 20 por grupo, só uns 35% dos estudos detectam d = 0,5. É preciso uns 64 por grupo para 80%.",
+     "en": "With 20 per group, only about 35% of studies detect d = 0.5. You need about 64 per group for 80%."
+    }
+   },
+   "bancada": {
+    "tipo": "poder",
+    "efeito": {
+     "min": 0.5,
+     "max": 0.5,
+     "passo": 0.1,
+     "valor": 0.5
+    },
+    "n": {
+     "min": 10,
+     "max": 100,
+     "passo": 2,
+     "valor": 20
+    },
+    "semente": 112,
+    "meta": [
+     {
+      "stat": "poder",
+      "op": ">=",
+      "valor": 0.8
+     },
+     {
+      "stat": "estudos",
+      "op": ">=",
+      "valor": 100
+     }
+    ],
+    "solucao": {
+     "n": 64
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Vá subindo n e olhe “Poder (calculado)”.",
+     "en": "Raise n step by step and watch “Power (calculated)”."
+    },
+    {
+     "pt": "Depois de chegar a 80%, rode “+ 100 estudos” para ver a fração na prática.",
+     "en": "Once you hit 80%, run “+ 100 studies” to see the share in practice."
+    },
+    {
+     "pt": "Exemplo resolvido: **n = 64** por grupo dá poder ≈ 0,81; a simulação mostra uns 80% de estudos com p < 0,05.",
+     "en": "Worked example: **n = 64** per group gives power ≈ 0.81; the simulation shows about 80% of studies with p < 0.05."
+    }
+   ],
+   "concluir": {
+    "pt": "128 aves no total. Se o orçamento só der 40, o estudo tem dois terços de chance de não ver o efeito: melhor saber disso antes.",
+    "en": "128 birds in total. If the budget only covers 40, the study has a two-thirds chance of missing the effect: better to know that beforehand."
+   },
+   "regra": {
+    "pt": "Planeje n para ~80% de poder no menor efeito que importa. Efeito médio (d = 0,5) pede ~64 por grupo.",
+    "en": "Plan n for ~80% power at the smallest effect that matters. A medium effect (d = 0.5) needs ~64 per group."
+   }
+  },
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "De onde veio o d = 0,5? Tília espera **3 g** de ganho, e as aves variam com **desvio padrão de 6 g**. Calcule o tamanho de efeito padronizado.",
+     "en": "Where did d = 0.5 come from? Tília expects a **3 g** gain, and birds vary with a **6 g standard deviation**. Work out the standardised effect size."
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.5,
+    "tol": 0.005,
+    "casas": 2,
+    "erros": [
+     {
+      "valor": 2,
+      "fb": {
+       "pt": "6 ÷ 3 inverteu a conta: é diferença ÷ desvio padrão.",
+       "en": "6 ÷ 3 flipped the calculation: it's difference ÷ standard deviation."
+      }
+     },
+     {
+      "valor": 3,
+      "fb": {
+       "pt": "3 g é a diferença bruta. O d divide pelo desvio padrão.",
+       "en": "3 g is the raw difference. d divides by the standard deviation."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "d = diferença ÷ desvio padrão.",
+     "en": "d = difference ÷ standard deviation."
+    },
+    {
+     "pt": "3 ÷ 6.",
+     "en": "3 ÷ 6."
+    },
+    {
+     "pt": "Exemplo resolvido: d = 3 ÷ 6 = **0,5**: o ganho é meio desvio padrão.",
+     "en": "Worked example: d = 3 ÷ 6 = **0.5**: the gain is half a standard deviation."
+    }
+   ],
+   "regra": {
+    "pt": "d = diferença ÷ desvio padrão. Permite comparar efeitos medidos em unidades diferentes.",
+    "en": "d = difference ÷ standard deviation. It lets you compare effects measured in different units."
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "Um estudo antigo, com **10 aves por grupo**, testou a alimentação de inverno e deu **p = 0,40**. O autor concluiu: “a alimentação não faz efeito”.",
+     "en": "An old study, with **10 birds per group**, tested winter feeding and gave **p = 0.40**. The author concluded: “feeding has no effect”."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Ele está certo: p = 0,40 é bem alto",
+       "en": "He's right: p = 0.40 is quite high"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Com 10 por grupo, o poder para d = 0,5 é uns 20%: o estudo perderia um efeito real 4 vezes em 5.",
+       "en": "With 10 per group, power for d = 0.5 is about 20%: the study would miss a real effect 4 times in 5."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não dá para concluir isso: com tão pouco poder, um efeito moderado passaria despercebido na maioria das vezes",
+       "en": "That can't be concluded: with so little power, a moderate effect would go unnoticed most of the time"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: “não significativo” num estudo fraco é falta de evidência, não evidência de ausência.",
+       "en": "Right: “not significant” in a weak study is lack of evidence, not evidence of absence."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O correto é dizer que a alimentação piora o peso",
+       "en": "The right thing is to say feeding lowers weight"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Nada nos dados aponta isso; p = 0,40 só diz que não há evidência clara.",
+       "en": "Nothing in the data points that way; p = 0.40 only says there's no clear evidence."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Na bancada anterior, ponha n = 10: qual o poder?",
+     "en": "On the previous bench, set n = 10: what's the power?"
+    },
+    {
+     "pt": "Poder baixo = alta chance de erro tipo II.",
+     "en": "Low power = high chance of a type II error."
+    },
+    {
+     "pt": "Exemplo resolvido: n = 10 dá poder ≈ 0,2. Um p alto vindo de um estudo assim é quase o esperado, mesmo com efeito.",
+     "en": "Worked example: n = 10 gives power ≈ 0.2. A high p from a study like that is almost expected, even with an effect."
+    }
+   ],
+   "regra": {
+    "pt": "Estudo com pouco poder + “não significativo” = inconclusivo, não “sem efeito”.",
+    "en": "Low-power study + “not significant” = inconclusive, not “no effect”."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Um estudo planejado tem **poder de 0,8** para o efeito que importa. Se o efeito existir mesmo, qual a chance de o estudo cometer um **erro tipo II**?",
+    "en": "A planned study has **0.8 power** for the effect that matters. If the effect really exists, what's the chance the study makes a **type II error**?"
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "valor": 0.2,
+   "tol": 0.005,
+   "casas": 2,
+   "erros": [
+    {
+     "valor": 0.05,
+     "fb": {
+      "pt": "0,05 é α, a chance de erro tipo I (quando não há efeito).",
+      "en": "0.05 is α, the type I error chance (when there's no effect)."
+     }
+    },
+    {
+     "valor": 0.8,
+     "fb": {
+      "pt": "0,8 é o poder, a chance de acertar. O erro tipo II é o que sobra.",
+      "en": "0.8 is the power, the chance of getting it right. Type II error is what's left."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Poder = 1 − P(erro tipo II).",
+    "en": "Power = 1 − P(type II error)."
+   },
+   {
+    "pt": "1 − 0,8.",
+    "en": "1 − 0.8."
+   },
+   {
+    "pt": "Exemplo resolvido: P(erro tipo II) = 1 − 0,8 = **0,2**: um em cada cinco estudos assim perderia o efeito.",
+    "en": "Worked example: P(type II error) = 1 − 0.8 = **0.2**: one in every five such studies would miss the effect."
+   }
+  ],
+  "regra": {
+   "pt": "Poder = 1 − P(erro tipo II). α controla o erro tipo I; n e o tamanho do efeito controlam o tipo II.",
+   "en": "Power = 1 − P(type II error). α controls type I error; n and the effect size control type II."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "tilia",
+   "pergunta": {
+    "pt": "Dobrar o número de aves por grupo, mantendo o efeito, faz o poder…",
+    "en": "Doubling the number of birds per group, keeping the effect, makes power…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "subir",
+       "en": "go up"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: erro padrão menor, efeito mais visível.",
+       "en": "Right: smaller standard error, more visible effect."
+      }
+     },
+     {
+      "texto": {
+       "pt": "cair",
+       "en": "go down"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Mais dados nunca deixam o efeito mais difícil de ver.",
+       "en": "More data never makes the effect harder to see."
+      }
+     },
+     {
+      "texto": {
+       "pt": "ficar igual",
+       "en": "stay the same"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O poder depende de n.",
+       "en": "Power depends on n."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Poder = chance de detectar um efeito que existe = 1 − P(erro II). Sobe com efeito maior, n maior e α maior. d = diferença ÷ desvio padrão. Planeje ~80% de poder antes (d = 0,5 → ~64 por grupo). Pouco poder + p alto = inconclusivo.",
+  "en": "Power = chance of detecting an effect that exists = 1 − P(type II). It rises with a bigger effect, bigger n and bigger α. d = difference ÷ standard deviation. Plan ~80% power in advance (d = 0.5 → ~64 per group). Low power + high p = inconclusive."
+ }
+}

@@ -1005,8 +1005,10 @@ MISSOES = [fichas, pergunta, censo, mil, centro, estacoes, correl, chuva]
 
 from missoes_ato2 import MUNDOS_ATO2, MISSOES_ATO2  # noqa: E402
 
-MUNDOS += MUNDOS_ATO2
-MISSOES += MISSOES_ATO2
+from missoes_ato3 import MUNDOS_ATO3, MISSOES_ATO3  # noqa: E402
+
+MUNDOS += MUNDOS_ATO2 + MUNDOS_ATO3
+MISSOES += MISSOES_ATO2 + MISSOES_ATO3
 
 
 # Os 16 mundos do GDD, para o mapa do jogo mostrar a jornada inteira (05 a 16 aparecem travados, "em breve").

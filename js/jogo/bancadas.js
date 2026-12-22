@@ -13,7 +13,7 @@ const NOME_STAT = {
   media: () => L('Média', 'Mean'), mediana: () => L('Mediana', 'Median'), dp: () => L('Desvio padrão', 'Standard deviation'),
   iqr: () => L('IQR (Q3 − Q1)', 'IQR (Q3 − Q1)'), amplitude: () => L('Amplitude', 'Range'), q1: () => 'Q1', q3: () => 'Q3',
   'media-mediana': () => L('Média − mediana', 'Mean − median'), var: () => L('Variância', 'Variance'), prob: () => L('Probabilidade', 'Probability'),
-  ajuste: () => L('Distância até os dados', 'Distance to the data'), r: () => L('r de Pearson', 'Pearson\'s r'), rho: () => L('ρ de Spearman', 'Spearman\'s ρ'),
+  ajuste: () => L('Distância até os dados', 'Distance to the data'), poder: () => L('Poder', 'Power'), estudos: () => L('Estudos simulados', 'Simulated studies'), sig: () => L('Fração com p < α', 'Share with p < α'), r: () => L('r de Pearson', 'Pearson\'s r'), rho: () => L('ρ de Spearman', 'Spearman\'s ρ'),
 };
 export const nomeStat = k => (NOME_STAT[k] || (() => k))();
 

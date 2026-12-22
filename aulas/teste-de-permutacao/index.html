@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Teste de permutação: valor-p embaralhando rótulos (aula grátis) · Finch.stat</title>
+<meta name="description" content="Entenda o teste de permutação: se o grupo não importa, os rótulos são trocáveis; embaralhe muitas vezes, compare com a diferença observada e obtenha o valor-p. Inclui intercambiabilidade e o cuidado com dados pareados.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/teste-de-permutacao/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Teste de permutação: valor-p embaralhando rótulos (aula grátis)">
+<meta property="og:description" content="Entenda o teste de permutação: se o grupo não importa, os rótulos são trocáveis; embaralhe muitas vezes, compare com a diferença observada e obtenha o valor-p. Inclui intercambiabilidade e o cuidado com dados pareados.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/teste-de-permutacao/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Teste de permutação: valor-p embaralhando rótulos (aula grátis)",
+  "description": "Entenda o teste de permutação: se o grupo não importa, os rótulos são trocáveis; embaralhe muitas vezes, compare com a diferença observada e obtenha o valor-p. Inclui intercambiabilidade e o cuidado com dados pareados.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/teste-de-permutacao/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Teste de permutação",
+   "Valor-p",
+   "Intercambiabilidade"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Teste de permutação",
+    "item": "https://yucavalcante.com/finch-stat/aulas/teste-de-permutacao/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/o-ruido-da-estrada">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 10 · <span lang="en">Resample</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 10 · Bootstrap e permutação</p>
+    <h1>Teste de permutação: valor-p embaralhando rótulos (aula grátis)</h1>
+    <p class="lead">Entenda o teste de permutação: se o grupo não importa, os rótulos são trocáveis; embaralhe muitas vezes, compare com a diferença observada e obtenha o valor-p. Inclui intercambiabilidade e o cuidado com dados pareados.</p>
+    <p><a class="cta" href="../../#/licao/o-ruido-da-estrada">Praticar esta aula jogando: “O ruído da estrada”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Comece supondo que <strong>não há efeito</strong>: a estrada não muda nada. Se isso fosse verdade, os rótulos “perto” e “longe” seriam só etiquetas, e qualquer outra divisão dos 16 valores seria igualmente possível (os rótulos são <strong>intercambiáveis</strong>).</p>
+      <p>O <strong>teste de permutação</strong> embaralha os rótulos muitas vezes e calcula a diferença a cada vez. A fração de embaralhamentos com diferença <strong>tão ou mais extrema</strong> que a observada é o <strong>valor-p</strong>. Se é pequena, a diferença real seria rara “por sorte”: evidência contra o “nenhum efeito”.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Teste de permutação</dt><dd><p>Comparar a diferença observada com as diferenças que surgem embaralhando os rótulos dos grupos.</p><p class="ex"><span>No dia a dia:</span> Sortear de novo quem é “time A” e quem é “time B” para ver se a vitória foi sorte.</p><p class="ex"><span>Na reserva:</span> Embaralhar “perto” e “longe” entre os 16 pontos.</p></dd></div>
+        <div class="termo"><dt>Valor-p</dt><dd><p>Supondo nenhum efeito, a chance de ver uma diferença tão ou mais extrema que a observada.</p><p class="ex"><span>No dia a dia:</span> Se a moeda fosse honesta, quão raro seria tirar 9 caras em 10?</p><p class="ex"><span>Na reserva:</span> 3% dos embaralhamentos tão extremos quanto o real.</p></dd></div>
+        <div class="termo"><dt>Intercambiabilidade</dt><dd><p>Sob “nenhum efeito”, trocar os rótulos entre as unidades não muda nada. É a condição do teste de permutação.</p><p class="ex"><span>No dia a dia:</span> Cartas iguais de baralho: tanto faz em que mão caem.</p><p class="ex"><span>Na reserva:</span> Pontos de escuta comparáveis, exceto pela distância.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Grupo A: 3, 5. Grupo B: 1, 3. Diferença A − B = 4 − 2 = 2.</p>
+      <ol>
+        <li>Os 4 valores (1, 3, 3, 5) podem ser divididos em 2 + 2 de 6 jeitos.</li>
+        <li>Diferenças possíveis: 2, 0, 2 (com sinais trocados: −2, 0, −2).</li>
+        <li>Tão ou mais extremas que |2|: 4 de 6. Valor-p = <strong>0,67</strong>: nada raro. Com tão poucos dados, não há evidência de diferença.</li>
+      </ol>
+      <p class="conclusao">O valor-p compara o que aconteceu com o que o acaso faria sozinho.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Teste de permutação: sob “nenhum efeito”, os rótulos são trocáveis; embaralhe muitas vezes e conte as diferenças tão ou mais extremas → valor-p. Valor-p não é P(H0). Pequeno = raro por acaso; grande = sem evidência (não prova igualdade). Pares: troque só dentro do par.</p>
+      <ul>
+        <li>Valor-p = supondo nenhum efeito, a chance de algo tão ou mais extremo que o observado. Não é a chance de H0 ser verdadeira.</li>
+        <li>Valor-p pequeno = resultado raro sob “nenhum efeito”. Causa exige desenho (sorteio), não só valor-p.</li>
+        <li>Embaralhe só o que seria trocável sem efeito. Em dados pareados, troque dentro do par.</li>
+        <li>Valor-p grande = sem evidência de diferença. Não é prova de que os grupos são iguais.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/o-ruido-da-estrada">Jogar “O ruído da estrada”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Permutation test: p-value by shuffling labels (free lesson)</summary>
+      <div>
+        <p>Understand the permutation test: if the group doesn&#x27;t matter, the labels are interchangeable; shuffle many times, compare with the observed difference and get the p-value. Includes exchangeability and care with paired data.</p>
+        <p>Start by assuming <strong>there&#x27;s no effect</strong>: the road changes nothing. If that were true, the labels “near” and “far” would be mere tags, and any other split of the 16 values would be just as possible (the labels are <strong>exchangeable</strong>).</p>
+        <p>The <strong>permutation test</strong> shuffles the labels many times and computes the difference each time. The share of shuffles with a difference <strong>as or more extreme</strong> than the observed one is the <strong>p-value</strong>. If it&#x27;s small, the real difference would be rare “by luck”: evidence against “no effect”.</p>
+        <p class="regra">Permutation test: under “no effect”, the labels are exchangeable; shuffle many times and count differences as or more extreme → p-value. The p-value isn&#x27;t P(H0). Small = rare by chance; large = no evidence (doesn&#x27;t prove equality). Pairs: swap only within the pair.</p>
+        <p><a href="../../?lang=en#/licao/o-ruido-da-estrada">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+        <li><a href="../intervalo-de-confianca/">Mundo 09 · Intervalo de confiança</a></li>
+        <li><a href="../distribuicao-t-de-student/">Mundo 09 · Distribuição t de Student, viés e precisão</a></li>
+        <li><a href="../bootstrap/">Mundo 10 · Bootstrap</a></li>
+        <li aria-current="page"><span>Mundo 10 · Teste de permutação</span></li>
+        <li><a href="../valor-p-e-teste-de-hipotese/">Mundo 11 · Valor-p e teste de hipótese</a></li>
+        <li><a href="../poder-estatistico-e-tamanho-de-efeito/">Mundo 11 · Poder estatístico e tamanho de efeito</a></li>
+        <li><a href="../anova-e-comparacoes-multiplas/">Mundo 12 · ANOVA, comparações múltiplas e qui-quadrado</a></li>
+        <li><a href="../teste-t-pareado/">Mundo 12 · Teste pareado × independente</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,562 @@
+{
+ "id": "tres-lagoas",
+ "mundo": "12",
+ "quem": "bruma",
+ "titulo": {
+  "pt": "Três lagoas",
+  "en": "Three ponds"
+ },
+ "seo": {
+  "slug": "anova-e-comparacoes-multiplas",
+  "titulo": {
+   "pt": "ANOVA, comparações múltiplas e qui-quadrado: comparar vários grupos (aula grátis)",
+   "en": "ANOVA, multiple comparisons and chi-square: comparing several groups (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda a ideia da ANOVA (variação entre grupos contra variação dentro dos grupos), por que fazer muitos testes infla os alarmes falsos, a correção de Bonferroni e as contagens esperadas do teste qui-quadrado.",
+   "en": "Understand the idea of ANOVA (variation between groups against variation within groups), why running many tests inflates false alarms, the Bonferroni correction and the expected counts of the chi-square test."
+  }
+ },
+ "abertura": {
+  "pt": "A reserva tem três lagoas: Norte, Central e Sul. Bruma mediu o comprimento de 8 rãs em cada uma. As médias são diferentes, mas sempre são um pouco. A pergunta do conselho: as lagoas abrigam rãs de tamanhos realmente diferentes, ou isso é variação normal de amostra?",
+  "en": "The reserve has three ponds: North, Central and South. Bruma measured the length of 8 frogs in each. The averages differ, but they always differ a little. The council's question: do the ponds really hold frogs of different sizes, or is this ordinary sample variation?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Com três ou mais grupos, a **ANOVA** faz uma pergunta só: as médias diferem mais do que se esperaria pela variação **dentro** de cada grupo? Ela compara a variação **entre** as médias com a variação **dentro** dos grupos (a estatística F).",
+    "en": "With three or more groups, **ANOVA** asks a single question: do the means differ more than you'd expect from the variation **within** each group? It compares the variation **between** the means with the variation **within** the groups (the F statistic)."
+   },
+   {
+    "pt": "Por que não fazer um teste para cada par? Porque cada teste tem α de chance de alarme falso, e as chances se somam: com muitos testes, algum “significativo” aparece quase certamente. A **correção de Bonferroni** divide α pelo número de testes. Para contagens em categorias, o **qui-quadrado** compara o observado com o **esperado** se não houvesse associação.",
+    "en": "Why not run one test per pair? Because each test has an α chance of a false alarm, and the chances add up: with many tests, some “significant” result almost certainly shows up. The **Bonferroni correction** divides α by the number of tests. For counts in categories, the **chi-square** compares observed with **expected** counts if there were no association."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "ANOVA",
+     "en": "ANOVA"
+    },
+    "def": {
+     "pt": "Análise de variância: testa se várias médias são iguais comparando a variação entre grupos com a variação dentro deles.",
+     "en": "Analysis of variance: tests whether several means are equal by comparing variation between groups with variation within them."
+    },
+    "dia": {
+     "pt": "Comparar a nota média de cinco escolas de uma vez.",
+     "en": "Comparing five schools' average grades at once."
+    },
+    "reserva": {
+     "pt": "Comprimento das rãs nas três lagoas.",
+     "en": "Frog length in the three ponds."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Comparações múltiplas",
+     "en": "Multiple comparisons"
+    },
+    "def": {
+     "pt": "Fazer muitos testes aumenta a chance de pelo menos um alarme falso: 1 − (1 − α)^k.",
+     "en": "Running many tests raises the chance of at least one false alarm: 1 − (1 − α)^k."
+    },
+    "dia": {
+     "pt": "Comprar 20 bilhetes aumenta a chance de ganhar algum prêmio.",
+     "en": "Buying 20 tickets raises the chance of winning some prize."
+    },
+    "reserva": {
+     "pt": "3 pares de lagoas = 3 testes.",
+     "en": "3 pairs of ponds = 3 tests."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Bonferroni",
+     "en": "Bonferroni"
+    },
+    "def": {
+     "pt": "Usar α ÷ k em cada um de k testes, para manter o total de alarmes falsos perto de α.",
+     "en": "Using α ÷ k in each of k tests, to keep the overall false alarm rate near α."
+    },
+    "dia": {
+     "pt": "Dividir um orçamento de erro entre várias tentativas.",
+     "en": "Splitting an error budget across several tries."
+    },
+    "reserva": {
+     "pt": "0,05 ÷ 3 ≈ 0,0167 por comparação.",
+     "en": "0.05 ÷ 3 ≈ 0.0167 per comparison."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Qui-quadrado",
+     "en": "Chi-square"
+    },
+    "def": {
+     "pt": "Teste para tabelas de contagens: soma (observado − esperado)² ÷ esperado. Esperado = total da linha × total da coluna ÷ total geral.",
+     "en": "Test for count tables: sum of (observed − expected)² ÷ expected. Expected = row total × column total ÷ grand total."
+    },
+    "dia": {
+     "pt": "Preferência de sabor por idade.",
+     "en": "Flavour preference by age."
+    },
+    "reserva": {
+     "pt": "Espécie avistada por habitat.",
+     "en": "Species sighted by habitat."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Duas situações com as mesmas médias (10, 12, 14) em três grupos.",
+    "en": "Two situations with the same means (10, 12, 14) in three groups."
+   },
+   "passos": [
+    {
+     "pt": "Situação A: dentro de cada grupo, os valores variam ± 0,5. As médias ficam muito separadas em relação a isso: F grande, evidência de diferença.",
+     "en": "Situation A: within each group, values vary ± 0.5. The means are far apart relative to that: large F, evidence of a difference."
+    },
+    {
+     "pt": "Situação B: dentro de cada grupo, variam ± 10. As médias quase se perdem no meio: F pequeno, sem evidência.",
+     "en": "Situation B: within each group, they vary ± 10. The means almost get lost in the spread: small F, no evidence."
+    },
+    {
+     "pt": "Mesmas médias, conclusões opostas: o que decide é a variação dentro dos grupos.",
+     "en": "Same means, opposite conclusions: what decides is the variation within groups."
+    }
+   ],
+   "conclusao": {
+    "pt": "Diferença entre médias só significa algo comparada com o ruído dentro dos grupos.",
+    "en": "A difference between means only means something compared with the noise within groups."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Fazer 20 testes com α = 0,05 onde não existe efeito nenhum. A chance de pelo menos um dar “significativo” é…",
+    "en": "Running 20 tests with α = 0.05 where there's no effect at all. The chance of at least one coming out “significant” is…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "0,05",
+      "en": "0.05"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "0,05 é por teste. Com 20 testes, as chances se acumulam.",
+      "en": "0.05 is per test. With 20 tests, the chances accumulate."
+     }
+    },
+    {
+     "texto": {
+      "pt": "cerca de 0,64",
+      "en": "about 0.64"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: 1 − 0,95²⁰ ≈ 0,64. É quase certo achar algum alarme falso.",
+      "en": "Right: 1 − 0.95²⁰ ≈ 0.64. Finding some false alarm is nearly certain."
+     }
+    },
+    {
+     "texto": {
+      "pt": "1",
+      "en": "1"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não é garantido, mas é mais provável do que não.",
+      "en": "It's not guaranteed, but it's more likely than not."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "Compare as rãs das três lagoas. Olhe as médias, mas também o quanto as rãs variam dentro de cada lagoa.",
+     "en": "Compare the frogs from the three ponds. Look at the means, but also how much frogs vary within each pond."
+    }
+   ],
+   "bancada": {
+    "tipo": "comparar",
+    "titulo": {
+     "pt": "Rãs das três lagoas",
+     "en": "Frogs of the three ponds"
+    },
+    "eixo": {
+     "pt": "comprimento (mm)",
+     "en": "length (mm)"
+    },
+    "min": 17,
+    "max": 24,
+    "campos": [
+     "media",
+     "dp",
+     "amplitude"
+    ],
+    "grupos": [
+     {
+      "rotulo": {
+       "pt": "Norte",
+       "en": "North"
+      },
+      "valores": [
+       18.2,
+       19.5,
+       17.8,
+       20.1,
+       18.9,
+       19.3,
+       18.4,
+       19.8
+      ]
+     },
+     {
+      "rotulo": {
+       "pt": "Central",
+       "en": "Central"
+      },
+      "valores": [
+       19.0,
+       20.4,
+       19.6,
+       21.2,
+       20.0,
+       19.4,
+       20.8,
+       20.2
+      ]
+     },
+     {
+      "rotulo": {
+       "pt": "Sul",
+       "en": "South"
+      },
+      "valores": [
+       21.5,
+       22.4,
+       20.9,
+       23.0,
+       21.8,
+       22.6,
+       21.2,
+       22.0
+      ]
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Há evidência de que as lagoas diferem?",
+     "en": "Is there evidence that the ponds differ?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Sim: a distância entre as médias (uns 3 mm de Norte a Sul) é grande perto da variação dentro de cada lagoa (desvio ≈ 0,8 mm)",
+       "en": "Yes: the distance between means (about 3 mm from North to South) is large next to the variation within each pond (SD ≈ 0.8 mm)"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: é a lógica da ANOVA. Aqui o F seria enorme.",
+       "en": "Right: that's ANOVA's logic. Here F would be huge."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não: as médias sempre diferem um pouco",
+       "en": "No: means always differ a little"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Diferem, mas aqui as nuvens de pontos quase não se sobrepõem: a diferença é muito maior que o ruído.",
+       "en": "They do, but here the dot clouds barely overlap: the difference is much bigger than the noise."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não dá para saber sem olhar só as médias",
+       "en": "Can't tell without looking at the means alone"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É o contrário: só as médias não bastam; é a comparação com a variação dentro dos grupos que decide.",
+       "en": "It's the opposite: the means alone aren't enough; it's the comparison with within-group variation that decides."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Compare a distância entre as médias com o desvio padrão de cada lagoa.",
+     "en": "Compare the distance between means with each pond's standard deviation."
+    },
+    {
+     "pt": "As nuvens de pontos se sobrepõem muito?",
+     "en": "Do the dot clouds overlap much?"
+    },
+    {
+     "pt": "Exemplo resolvido: médias 19,0, 20,1 e 21,9 mm; desvios ≈ 0,8 mm. A diferença entre grupos é várias vezes o ruído: evidência forte.",
+     "en": "Worked example: means 19.0, 20.1 and 21.9 mm; SDs ≈ 0.8 mm. The difference between groups is several times the noise: strong evidence."
+    }
+   ],
+   "regra": {
+    "pt": "ANOVA: compare a variação entre médias com a variação dentro dos grupos (F = entre ÷ dentro).",
+    "en": "ANOVA: compare variation between means with variation within groups (F = between ÷ within)."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Depois da ANOVA, quer-se saber **quais** lagoas diferem: Norte × Central, Norte × Sul e Central × Sul. São **3 testes** com α = 0,05. Se nenhuma diferença fosse real, qual a chance de **pelo menos um** alarme falso?",
+     "en": "After the ANOVA, you want to know **which** ponds differ: North × Central, North × South and Central × South. That's **3 tests** at α = 0.05. If no difference were real, what's the chance of **at least one** false alarm?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com 3 testes, a chance de algum alarme falso fica…",
+     "en": "With 3 tests, the chance of some false alarm becomes…"
+    },
+    "opcoes": [
+     {
+      "pt": "em 0,05",
+      "en": "0.05"
+     },
+     {
+      "pt": "perto de 0,14",
+      "en": "about 0.14"
+     },
+     {
+      "pt": "em 0,5",
+      "en": "0.5"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "1 − 0,95³ ≈ 0,143: quase o triplo de α.",
+     "en": "1 − 0.95³ ≈ 0.143: almost triple α."
+    }
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.143,
+    "tol": 0.003,
+    "casas": 3,
+    "erros": [
+     {
+      "valor": 0.15,
+      "fb": {
+       "pt": "3 × 0,05 = 0,15 é uma aproximação (por cima). A conta exata é 1 − 0,95³.",
+       "en": "3 × 0.05 = 0.15 is an (upper) approximation. The exact calculation is 1 − 0.95³."
+      }
+     },
+     {
+      "valor": 0.05,
+      "fb": {
+       "pt": "0,05 vale para um teste só.",
+       "en": "0.05 holds for a single test."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Chance de nenhum alarme falso em 3 testes independentes: 0,95³.",
+     "en": "Chance of no false alarm in 3 independent tests: 0.95³."
+    },
+    {
+     "pt": "0,95³ ≈ 0,857.",
+     "en": "0.95³ ≈ 0.857."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 − 0,857 = **0,143**.",
+     "en": "Worked example: 1 − 0.857 = **0.143**."
+    }
+   ],
+   "regra": {
+    "pt": "k testes: P(algum alarme falso) = 1 − (1 − α)^k. Cresce rápido.",
+    "en": "k tests: P(some false alarm) = 1 − (1 − α)^k. It grows fast."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Com a **correção de Bonferroni**, que α usar em **cada uma** das 3 comparações para manter o total perto de 0,05?",
+     "en": "With the **Bonferroni correction**, what α should be used in **each** of the 3 comparisons to keep the total near 0.05?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.0167,
+    "tol": 0.0005,
+    "casas": 4,
+    "erros": [
+     {
+      "valor": 0.15,
+      "fb": {
+       "pt": "Multiplicar deixa cada teste mais folgado. Bonferroni divide.",
+       "en": "Multiplying makes each test looser. Bonferroni divides."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Bonferroni: α ÷ número de testes.",
+     "en": "Bonferroni: α ÷ number of tests."
+    },
+    {
+     "pt": "0,05 ÷ 3.",
+     "en": "0.05 ÷ 3."
+    },
+    {
+     "pt": "Exemplo resolvido: 0,05 ÷ 3 ≈ **0,0167**. Só p abaixo disso conta como diferença em cada par.",
+     "en": "Worked example: 0.05 ÷ 3 ≈ **0.0167**. Only p below that counts as a difference for each pair."
+    }
+   ],
+   "regra": {
+    "pt": "Bonferroni: cada um dos k testes usa α ÷ k. Simples e conservador.",
+    "en": "Bonferroni: each of the k tests uses α ÷ k. Simple and conservative."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Outro tipo de comparação: **contagens**. 100 avistamentos de sabiá e tico-tico, na mata e no campo. Ligue as porcentagens e calcule a **contagem esperada** de sabiás na mata se espécie e habitat não tivessem relação.",
+    "en": "Another kind of comparison: **counts**. 100 sightings of thrush and sparrow, in forest and field. Switch on the percentages and work out the **expected count** of thrushes in the forest if species and habitat were unrelated."
+   }
+  ],
+  "bancada": {
+   "tipo": "contingencia",
+   "legenda": {
+    "pt": "Avistamentos por habitat · 100 registros",
+    "en": "Sightings by habitat · 100 records"
+   },
+   "colunas": [
+    {
+     "pt": "sabiá",
+     "en": "thrush"
+    },
+    {
+     "pt": "tico-tico",
+     "en": "sparrow"
+    }
+   ],
+   "linhas": [
+    {
+     "pt": "mata",
+     "en": "forest"
+    },
+    {
+     "pt": "campo",
+     "en": "field"
+    }
+   ],
+   "contagens": [
+    [
+     30,
+     20
+    ],
+    [
+     10,
+     40
+    ]
+   ],
+   "meta": true
+  },
+  "esperarMeta": true,
+  "resposta": {
+   "tipo": "numero",
+   "valor": 20,
+   "tol": 0.01,
+   "casas": 0,
+   "pergunta": {
+    "pt": "Contagem esperada de sabiás na mata (sem associação):",
+    "en": "Expected count of thrushes in the forest (no association):"
+   },
+   "erros": [
+    {
+     "valor": 30,
+     "fb": {
+      "pt": "30 é a contagem observada. A esperada vem dos totais: linha × coluna ÷ total.",
+      "en": "30 is the observed count. The expected one comes from the totals: row × column ÷ total."
+     }
+    },
+    {
+     "valor": 25,
+     "fb": {
+      "pt": "25 seria dividir a mata por igual entre as espécies; mas só 40% dos avistamentos são de sabiá.",
+      "en": "25 would split the forest evenly between species; but only 40% of sightings are thrushes."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Total da linha “mata”: 50. Total da coluna “sabiá”: 40. Total geral: 100.",
+    "en": "Row total “forest”: 50. Column total “thrush”: 40. Grand total: 100."
+   },
+   {
+    "pt": "Esperado = 50 × 40 ÷ 100.",
+    "en": "Expected = 50 × 40 ÷ 100."
+   },
+   {
+    "pt": "Exemplo resolvido: **20** esperados contra 30 observados; essa distância, somada nas 4 células, forma o qui-quadrado.",
+    "en": "Worked example: **20** expected against 30 observed; that gap, added across the 4 cells, forms the chi-square."
+   }
+  ],
+  "regra": {
+   "pt": "Qui-quadrado: esperado = total da linha × total da coluna ÷ total geral; compare com o observado.",
+   "en": "Chi-square: expected = row total × column total ÷ grand total; compare with observed."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bruma",
+   "pergunta": {
+    "pt": "Um pesquisador testou 40 espécies e relatou só as 2 com p < 0,05. O que pensar?",
+    "en": "A researcher tested 40 species and reported only the 2 with p < 0.05. What to think?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "São duas descobertas firmes",
+       "en": "They're two solid discoveries"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Com 40 testes, uns 2 alarmes falsos são esperados mesmo sem efeito nenhum.",
+       "en": "With 40 tests, about 2 false alarms are expected even with no effect."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Podem ser só alarmes falsos de comparações múltiplas; é preciso corrigir e relatar os 40 testes",
+       "en": "They may just be multiple-comparison false alarms; correction is needed and all 40 tests should be reported"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: transparência sobre quantos testes foram feitos.",
+       "en": "Right: transparency about how many tests were run."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Vários grupos: ANOVA compara variação entre médias com variação dentro (F). Muitos testes inflam o erro I: 1 − (1 − α)^k; Bonferroni usa α ÷ k. Contagens em tabela: qui-quadrado, com esperado = linha × coluna ÷ total. Relate todos os testes feitos.",
+  "en": "Several groups: ANOVA compares variation between means with variation within (F). Many tests inflate type I error: 1 − (1 − α)^k; Bonferroni uses α ÷ k. Counts in a table: chi-square, with expected = row × column ÷ total. Report every test you ran."
+ }
+}

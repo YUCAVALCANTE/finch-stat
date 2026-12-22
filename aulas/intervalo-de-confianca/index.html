@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Intervalo de confiança: o que 95% quer dizer, com simulação (aula grátis) · Finch.stat</title>
+<meta name="description" content="Construa intervalos de confiança para a média (média ± 1,96 × erro padrão), veja em simulação que cerca de 95% deles pegam a média verdadeira e entenda por que 99% de confiança deixa o intervalo mais largo.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/intervalo-de-confianca/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Intervalo de confiança: o que 95% quer dizer, com simulação (aula grátis)">
+<meta property="og:description" content="Construa intervalos de confiança para a média (média ± 1,96 × erro padrão), veja em simulação que cerca de 95% deles pegam a média verdadeira e entenda por que 99% de confiança deixa o intervalo mais largo.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/intervalo-de-confianca/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Intervalo de confiança: o que 95% quer dizer, com simulação (aula grátis)",
+  "description": "Construa intervalos de confiança para a média (média ± 1,96 × erro padrão), veja em simulação que cerca de 95% deles pegam a média verdadeira e entenda por que 99% de confiança deixa o intervalo mais largo.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/intervalo-de-confianca/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Estimativa pontual",
+   "Intervalo de confiança",
+   "Nível de confiança",
+   "Margem de erro"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Intervalo de confiança",
+    "item": "https://yucavalcante.com/finch-stat/aulas/intervalo-de-confianca/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/a-rede-de-intervalos">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 09 · <span lang="en">Estimate</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 09 · Intervalos de confiança, t e viés</p>
+    <h1>Intervalo de confiança: o que 95% quer dizer, com simulação (aula grátis)</h1>
+    <p class="lead">Construa intervalos de confiança para a média (média ± 1,96 × erro padrão), veja em simulação que cerca de 95% deles pegam a média verdadeira e entenda por que 99% de confiança deixa o intervalo mais largo.</p>
+    <p><a class="cta" href="../../#/licao/a-rede-de-intervalos">Praticar esta aula jogando: “A rede de intervalos”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Uma <strong>estimativa pontual</strong> é um número só (a média da amostra). Um <strong>intervalo de confiança</strong> acrescenta a margem: estimativa ± multiplicador × erro padrão. Para 95%, o multiplicador é 1,96.</p>
+      <p>“95% de confiança” fala do <strong>método</strong>: se você repetisse a coleta muitas vezes, uns 95% dos intervalos construídos assim pegariam o valor verdadeiro. Um intervalo específico pegou ou não pegou; você só não sabe qual dos dois. Mais confiança (99%) exige um intervalo mais largo.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Estimativa pontual</dt><dd><p>Um único número calculado da amostra para chutar o parâmetro.</p><p class="ex"><span>No dia a dia:</span> “Uns 30% dos alunos vêm de ônibus.”</p><p class="ex"><span>Na reserva:</span> Média de 50 mm nas asas da amostra.</p></dd></div>
+        <div class="termo"><dt>Intervalo de confiança</dt><dd><p>Faixa de valores plausíveis para o parâmetro: estimativa ± margem de erro.</p><p class="ex"><span>No dia a dia:</span> Pesquisa: 30% ± 3 pontos.</p><p class="ex"><span>Na reserva:</span> Asa média entre 46,08 e 53,92 mm.</p></dd></div>
+        <div class="termo"><dt>Nível de confiança</dt><dd><p>A porcentagem de intervalos que pegariam o valor verdadeiro se o estudo fosse repetido muitas vezes.</p><p class="ex"><span>No dia a dia:</span> Uma rede que pega o peixe em 95 de cada 100 lançamentos.</p><p class="ex"><span>Na reserva:</span> 95 de 100 intervalos simulados pegando μ.</p></dd></div>
+        <div class="termo"><dt>Margem de erro</dt><dd><p>A metade da largura do intervalo: multiplicador × erro padrão.</p><p class="ex"><span>No dia a dia:</span> Os “± 3 pontos” da pesquisa.</p><p class="ex"><span>Na reserva:</span> 1,96 × 2 = 3,92 mm.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Pacotes de sementes: σ = 12 g, amostra de n = 36 pacotes com média 250 g. Qual o intervalo de 95%?</p>
+      <ol>
+        <li>Erro padrão = 12 ÷ √36 = 12 ÷ 6 = <strong>2 g</strong>.</li>
+        <li>Margem = 1,96 × 2 = <strong>3,92 g</strong>.</li>
+        <li>Intervalo: 250 ± 3,92 → <strong>[246,08; 253,92] g</strong>.</li>
+        <li>Interpretação: o método usado pega a média verdadeira em uns 95% das amostras. Não quer dizer que 95% dos pacotes estão nessa faixa.</li>
+      </ol>
+      <p class="conclusao">O intervalo é sobre a média, não sobre cada pacote; e a confiança é sobre o método, não sobre este intervalo.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Estimativa pontual + margem = intervalo. IC 95% da média: média ± 1,96·σ/√n; de proporção: p̂ ± 1,96·√(p̂(1−p̂)/n). A confiança é do método (~95% dos intervalos pegam o valor verdadeiro), não de um intervalo específico. Mais confiança → mais largo; mais n → mais estreito.</p>
+      <ul>
+        <li>Confiança de 95% = o método acerta em ~95% das amostras. Cada intervalo, sozinho, pegou ou não pegou.</li>
+        <li>IC 95% da média = média ± 1,96 × σ ÷ √n.</li>
+        <li>Mais confiança, intervalo mais largo. Para estreitar sem perder confiança, aumente n.</li>
+        <li>IC de proporção: p̂ ± 1,96 × √(p̂·(1 − p̂) ÷ n).</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/a-rede-de-intervalos">Jogar “A rede de intervalos”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Confidence interval: what 95% means, with simulation (free lesson)</summary>
+      <div>
+        <p>Build confidence intervals for the mean (mean ± 1.96 × standard error), see in simulation that about 95% of them catch the true mean and understand why 99% confidence makes the interval wider.</p>
+        <p>A <strong>point estimate</strong> is a single number (the sample mean). A <strong>confidence interval</strong> adds the margin: estimate ± multiplier × standard error. For 95%, the multiplier is 1.96.</p>
+        <p>“95% confidence” is about the <strong>method</strong>: if you repeated the data collection many times, about 95% of the intervals built this way would catch the true value. One specific interval either caught it or didn&#x27;t; you just don&#x27;t know which. More confidence (99%) needs a wider interval.</p>
+        <p class="regra">Point estimate + margin = interval. 95% CI for a mean: mean ± 1.96·σ/√n; for a proportion: p̂ ± 1.96·√(p̂(1−p̂)/n). The confidence belongs to the method (~95% of intervals catch the true value), not to one interval. More confidence → wider; more n → narrower.</p>
+        <p><a href="../../?lang=en#/licao/a-rede-de-intervalos">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+        <li aria-current="page"><span>Mundo 09 · Intervalo de confiança</span></li>
+        <li><a href="../distribuicao-t-de-student/">Mundo 09 · Distribuição t de Student, viés e precisão</a></li>
+        <li><a href="../bootstrap/">Mundo 10 · Bootstrap</a></li>
+        <li><a href="../teste-de-permutacao/">Mundo 10 · Teste de permutação</a></li>
+        <li><a href="../valor-p-e-teste-de-hipotese/">Mundo 11 · Valor-p e teste de hipótese</a></li>
+        <li><a href="../poder-estatistico-e-tamanho-de-efeito/">Mundo 11 · Poder estatístico e tamanho de efeito</a></li>
+        <li><a href="../anova-e-comparacoes-multiplas/">Mundo 12 · ANOVA, comparações múltiplas e qui-quadrado</a></li>
+        <li><a href="../teste-t-pareado/">Mundo 12 · Teste pareado × independente</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

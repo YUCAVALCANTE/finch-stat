@@ -1,0 +1,580 @@
+{
+ "id": "poucos-ninhos",
+ "mundo": "09",
+ "quem": "bruma",
+ "titulo": {
+  "pt": "Poucos ninhos",
+  "en": "Few nests"
+ },
+ "seo": {
+  "slug": "distribuicao-t-de-student",
+  "titulo": {
+   "pt": "Distribuição t de Student, viés e precisão: intervalo com amostras pequenas (aula grátis)",
+   "en": "Student's t distribution, bias and precision: intervals with small samples (free lesson)"
+  },
+  "descricao": {
+   "pt": "Veja em simulação por que, com amostra pequena e desvio padrão estimado, o multiplicador 1,96 erra para menos e o t de Student corrige. Entenda também a diferença entre viés (erro sistemático) e imprecisão (erro aleatório).",
+   "en": "See in simulation why, with a small sample and an estimated standard deviation, the 1.96 multiplier falls short and Student's t fixes it. Also understand the difference between bias (systematic error) and imprecision (random error)."
+  }
+ },
+ "abertura": {
+  "pt": "Bruma só conseguiu medir 9 ninhos de beija-flor nesta temporada: subir nas árvores é caro e arriscado. Ninguém sabe o σ verdadeiro, então ela vai usar o desvio padrão da própria amostra. Com tão poucos dados, a receita “± 1,96 erros padrão” ainda serve?",
+  "en": "Bruma only managed to measure 9 hummingbird nests this season: climbing trees is costly and risky. Nobody knows the true σ, so she'll use the sample's own standard deviation. With so little data, does the “± 1.96 standard errors” recipe still work?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Quando σ é desconhecido, usamos o **s** da amostra. Com amostra pequena, s erra bastante (às vezes sai pequeno demais), e os intervalos com 1,96 ficam curtos demais. A **distribuição t de Student** corrige isso com um multiplicador maior, que depende dos **graus de liberdade** (n − 1).",
+    "en": "When σ is unknown, we use the sample's **s**. With a small sample, s is quite unreliable (sometimes too small), and intervals with 1.96 come out too short. **Student's t distribution** fixes this with a bigger multiplier that depends on the **degrees of freedom** (n − 1)."
+   },
+   {
+    "pt": "E dois tipos de erro que não se confundem: **viés** é erro sistemático, que puxa sempre para o mesmo lado e não some com mais dados; **imprecisão** é erro aleatório, que diminui quando n cresce.",
+    "en": "And two kinds of error not to confuse: **bias** is systematic error that always pulls the same way and doesn't go away with more data; **imprecision** is random error, which shrinks as n grows."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "t de Student",
+     "en": "Student's t"
+    },
+    "def": {
+     "pt": "Distribuição parecida com a normal, mas com caudas mais pesadas, usada quando σ é estimado por s. Com n grande, vira a normal.",
+     "en": "A distribution like the normal but with heavier tails, used when σ is estimated by s. With large n, it becomes the normal."
+    },
+    "dia": {
+     "pt": "Usada em quase todo estudo com amostra pequena.",
+     "en": "Used in almost every small-sample study."
+    },
+    "reserva": {
+     "pt": "t = 2,306 com 9 ninhos (8 graus de liberdade).",
+     "en": "t = 2.306 with 9 nests (8 degrees of freedom)."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Graus de liberdade",
+     "en": "Degrees of freedom"
+    },
+    "def": {
+     "pt": "Aqui, n − 1: quanto mais, mais a t se parece com a normal e menor o multiplicador.",
+     "en": "Here, n − 1: the more, the closer t is to the normal and the smaller the multiplier."
+    },
+    "dia": {
+     "pt": "Com 5 dados, 4 graus de liberdade.",
+     "en": "With 5 data points, 4 degrees of freedom."
+    },
+    "reserva": {
+     "pt": "9 ninhos → 8 graus de liberdade.",
+     "en": "9 nests → 8 degrees of freedom."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Viés",
+     "en": "Bias"
+    },
+    "def": {
+     "pt": "Erro sistemático: a estimativa erra sempre para o mesmo lado. Mais dados não resolvem.",
+     "en": "Systematic error: the estimate always misses the same way. More data doesn't fix it."
+    },
+    "dia": {
+     "pt": "Uma balança que marca 2 kg a mais.",
+     "en": "A scale that reads 2 kg too high."
+    },
+    "reserva": {
+     "pt": "Medir só ninhos perto da trilha.",
+     "en": "Measuring only nests near the trail."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Imprecisão",
+     "en": "Imprecision"
+    },
+    "def": {
+     "pt": "Erro aleatório: a estimativa varia em volta do valor certo. Diminui com n maior.",
+     "en": "Random error: the estimate varies around the right value. It shrinks with a larger n."
+    },
+    "dia": {
+     "pt": "Pesquisas pequenas dão resultados mais espalhados.",
+     "en": "Small polls give more scattered results."
+    },
+    "reserva": {
+     "pt": "9 ninhos sorteados: média honesta, mas instável.",
+     "en": "9 randomly picked nests: an honest but unstable mean."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "n = 16 caramujos, média 20 mm, s = 4 mm. Com 15 graus de liberdade, t = 2,131.",
+    "en": "n = 16 snails, mean 20 mm, s = 4 mm. With 15 degrees of freedom, t = 2.131."
+   },
+   "passos": [
+    {
+     "pt": "EP = s ÷ √n = 4 ÷ 4 = **1 mm**.",
+     "en": "SE = s ÷ √n = 4 ÷ 4 = **1 mm**."
+    },
+    {
+     "pt": "Margem = 2,131 × 1 = **2,131 mm** (com 1,96 seria 1,96 mm: curto demais).",
+     "en": "Margin = 2.131 × 1 = **2.131 mm** (with 1.96 it would be 1.96 mm: too short)."
+    },
+    {
+     "pt": "IC 95%: [17,87; 22,13] mm.",
+     "en": "95% CI: [17.87; 22.13] mm."
+    },
+    {
+     "pt": "Condições: caramujos independentes e sem assimetria forte nem valores muito fora da curva (com n pequeno, isso importa).",
+     "en": "Conditions: independent snails with no strong skew or extreme outliers (with small n, that matters)."
+    }
+   ],
+   "conclusao": {
+    "pt": "σ desconhecido + n pequeno → t. Com n grande, t e 1,96 quase coincidem.",
+    "en": "Unknown σ + small n → t. With large n, t and 1.96 nearly coincide."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Aumentar o tamanho da amostra resolve o viés de medir só ninhos perto da trilha?",
+    "en": "Does increasing the sample size fix the bias of measuring only nests near the trail?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim, com mais ninhos tudo se acerta",
+      "en": "Yes, with more nests everything evens out"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Mais ninhos perto da trilha só dão uma estimativa mais precisa do lugar errado.",
+      "en": "More nests near the trail just give a more precise estimate of the wrong place."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não: viés é sistemático; é preciso mudar o jeito de escolher os ninhos",
+      "en": "No: bias is systematic; you have to change how nests are chosen"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: n maior combate imprecisão, não viés.",
+      "en": "Right: a bigger n fights imprecision, not bias."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "A bancada simula amostras de só **5 ninhos**, sem conhecer σ. Compare dois jeitos de fazer o intervalo de 95% com o s da amostra: **z = 1,96** e **t de Student**. Gere 200 de cada.",
+     "en": "The bench simulates samples of only **5 nests**, without knowing σ. Compare two ways to build the 95% interval with the sample's s: **z = 1.96** and **Student's t**. Generate 200 of each."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com n = 5 e o multiplicador 1,96, os intervalos vão pegar μ…",
+     "en": "With n = 5 and the 1.96 multiplier, the intervals will catch μ…"
+    },
+    "opcoes": [
+     {
+      "pt": "em uns 95% das vezes",
+      "en": "about 95% of the time"
+     },
+     {
+      "pt": "em bem menos que 95%",
+      "en": "well under 95% of the time"
+     },
+     {
+      "pt": "em mais que 95%",
+      "en": "more than 95% of the time"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Com 5 dados, s às vezes sai pequeno demais e o intervalo encolhe: a cobertura cai para perto de 88%. O t (2,776 com 4 graus de liberdade) devolve os 95%.",
+     "en": "With 5 data points, s sometimes comes out too small and the interval shrinks: coverage drops to about 88%. The t (2.776 with 4 degrees of freedom) restores 95%."
+    }
+   },
+   "bancada": {
+    "tipo": "intervalos",
+    "pop": {
+     "mu": 12,
+     "sigma": 3
+    },
+    "ns": [
+     5
+    ],
+    "niveis": [
+     95
+    ],
+    "metodos": [
+     "z",
+     "t"
+    ],
+    "semente": 93,
+    "xr": [
+     4,
+     20
+    ],
+    "eixoX": {
+     "pt": "diâmetro do ninho (cm)",
+     "en": "nest diameter (cm)"
+    },
+    "unidade": {
+     "pt": "cm",
+     "en": "cm"
+    },
+    "meta": [
+     {
+      "n": 5,
+      "nivel": 95,
+      "metodo": "z",
+      "qtd": 200
+     },
+     {
+      "n": 5,
+      "nivel": 95,
+      "metodo": "t",
+      "qtd": 200
+     }
+    ]
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que a tabela mostra?",
+     "en": "What does the table show?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Com z = 1,96 a cobertura fica abaixo de 95%; com t ela volta para perto de 95%",
+       "en": "With z = 1.96 coverage falls below 95%; with t it comes back to about 95%"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: com amostra pequena e s estimado, o t é o multiplicador honesto.",
+       "en": "Right: with a small sample and estimated s, t is the honest multiplier."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os dois cobrem 95%, então tanto faz",
+       "en": "Both cover 95%, so it doesn't matter"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Compare a coluna “pegaram μ”: o z fica visivelmente abaixo.",
+       "en": "Compare the “caught μ” column: z is visibly lower."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O t cobre menos porque é mais largo",
+       "en": "t covers less because it's wider"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Mais largo pega mais vezes, não menos.",
+       "en": "Wider catches more often, not less."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Escolha “z = 1,96”, gere 200; depois “t de Student”, gere 200.",
+     "en": "Choose “z = 1.96”, generate 200; then “Student's t”, generate 200."
+    },
+    {
+     "pt": "Compare as duas linhas da tabela.",
+     "en": "Compare the two table rows."
+    },
+    {
+     "pt": "Exemplo resolvido: z cobre perto de 88%; t, perto de 95%, com intervalos um pouco mais largos.",
+     "en": "Worked example: z covers about 88%; t, about 95%, with slightly wider intervals."
+    }
+   ],
+   "regra": {
+    "pt": "σ desconhecido e n pequeno: use o multiplicador t com n − 1 graus de liberdade.",
+    "en": "Unknown σ and small n: use the t multiplier with n − 1 degrees of freedom."
+   }
+  },
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "Os 9 ninhos de verdade deram diâmetro médio de **12 cm** com **s = 3 cm**. Qual o **erro padrão** da média?",
+     "en": "The 9 real nests gave a mean diameter of **12 cm** with **s = 3 cm**. What's the **standard error** of the mean?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 1,
+    "tol": 0.01,
+    "casas": 2,
+    "unidade": {
+     "pt": "cm",
+     "en": "cm"
+    },
+    "erros": [
+     {
+      "valor": 3,
+      "fb": {
+       "pt": "3 é o desvio padrão dos ninhos. Divida por √9.",
+       "en": "3 is the nests' standard deviation. Divide by √9."
+      }
+     },
+     {
+      "valor": 0.33,
+      "fb": {
+       "pt": "3 ÷ 9 divide por n. O erro padrão divide por √n = 3.",
+       "en": "3 ÷ 9 divides by n. The standard error divides by √n = 3."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "EP = s ÷ √n.",
+     "en": "SE = s ÷ √n."
+    },
+    {
+     "pt": "√9 = 3.",
+     "en": "√9 = 3."
+    },
+    {
+     "pt": "Exemplo resolvido: 3 ÷ 3 = **1 cm**.",
+     "en": "Worked example: 3 ÷ 3 = **1 cm**."
+    }
+   ],
+   "regra": {
+    "pt": "Sem σ, o erro padrão usa s: s ÷ √n.",
+    "en": "Without σ, the standard error uses s: s ÷ √n."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Com 9 ninhos são **8 graus de liberdade**, e o t de 95% vale **2,306**. Qual o **limite de cima** do intervalo de 95%?",
+     "en": "With 9 nests there are **8 degrees of freedom**, and the 95% t is **2.306**. What is the **upper limit** of the 95% interval?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 14.306,
+    "tol": 0.01,
+    "casas": 2,
+    "unidade": {
+     "pt": "cm",
+     "en": "cm"
+    },
+    "erros": [
+     {
+      "valor": 13.96,
+      "fb": {
+       "pt": "12 + 1,96 usou o multiplicador da normal. Com 9 ninhos e s estimado, use t = 2,306.",
+       "en": "12 + 1.96 used the normal multiplier. With 9 nests and estimated s, use t = 2.306."
+      }
+     },
+     {
+      "valor": 18.92,
+      "fb": {
+       "pt": "12 + 2,306 × 3 usou s em vez do erro padrão (1).",
+       "en": "12 + 2.306 × 3 used s instead of the standard error (1)."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Limite de cima = média + t × EP.",
+     "en": "Upper limit = mean + t × SE."
+    },
+    {
+     "pt": "12 + 2,306 × 1.",
+     "en": "12 + 2.306 × 1."
+    },
+    {
+     "pt": "Exemplo resolvido: 12 + 2,306 = **14,31 cm**; o intervalo é [9,69; 14,31] cm.",
+     "en": "Worked example: 12 + 2.306 = **14.31 cm**; the interval is [9.69; 14.31] cm."
+    }
+   ],
+   "concluir": {
+    "pt": "Com 1,96, o intervalo seria [10,04; 13,96]: estreito demais para tão poucos ninhos.",
+    "en": "With 1.96, the interval would be [10.04; 13.96]: too narrow for so few nests."
+   },
+   "regra": {
+    "pt": "IC com t: média ± t(n − 1) × s ÷ √n. Confira as condições: independência e sem assimetria forte com n pequeno.",
+    "en": "t interval: mean ± t(n − 1) × s ÷ √n. Check the conditions: independence and no strong skew with small n."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "O conselho listou problemas de outros estudos. Cada um é **viés** (erro sistemático) ou **imprecisão** (erro aleatório que cai com n)?",
+    "en": "The council listed problems from other studies. Is each one **bias** (systematic error) or **imprecision** (random error that falls with n)?"
+   }
+  ],
+  "bancada": {
+   "tipo": "classificar",
+   "titulo": {
+    "pt": "Viés ou imprecisão?",
+    "en": "Bias or imprecision?"
+   },
+   "categorias": [
+    {
+     "id": "vi",
+     "texto": {
+      "pt": "Viés",
+      "en": "Bias"
+     }
+    },
+    {
+     "id": "im",
+     "texto": {
+      "pt": "Imprecisão",
+      "en": "Imprecision"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "A balança marca sempre **2 g a mais**",
+      "en": "The scale always reads **2 g too high**"
+     },
+     "certa": "vi",
+     "fb": {
+      "pt": "Erra sempre para cima: sistemático.",
+      "en": "Always errs upwards: systematic."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só **5 ninhos sorteados** foram medidos",
+      "en": "Only **5 randomly picked nests** were measured"
+     },
+     "certa": "im",
+     "fb": {
+      "pt": "Sorteio honesto, mas pouco dado: a média varia muito.",
+      "en": "Fair draw, but little data: the mean varies a lot."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Questionário respondido **só por quem voltou** à reserva",
+      "en": "Questionnaire answered **only by those who came back** to the reserve"
+     },
+     "certa": "vi",
+     "fb": {
+      "pt": "Quem volta tende a gostar mais: puxa sempre para o mesmo lado.",
+      "en": "Those who return tend to like it more: always pulls the same way."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Contagem de aves em **3 manhãs sorteadas**",
+      "en": "Bird count on **3 randomly picked mornings**"
+     },
+     "certa": "im",
+     "fb": {
+      "pt": "Sorteadas, mas poucas: estimativa instável.",
+      "en": "Random but few: an unstable estimate."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Medir só os ninhos **visíveis da trilha**",
+      "en": "Measuring only nests **visible from the trail**"
+     },
+     "certa": "vi",
+     "fb": {
+      "pt": "Ninhos escondidos podem ser diferentes: sistemático.",
+      "en": "Hidden nests may differ: systematic."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Régua precisa, mas **só 4 aves** medidas",
+      "en": "Precise ruler, but **only 4 birds** measured"
+     },
+     "certa": "im",
+     "fb": {
+      "pt": "O instrumento é bom; o problema é a amostra pequena.",
+      "en": "The instrument is fine; the problem is the small sample."
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Pergunte: com mil vezes mais dados, o problema some?",
+    "en": "Ask: with a thousand times more data, would the problem go away?"
+   },
+   {
+    "pt": "Se some, é imprecisão. Se continua puxando para um lado, é viés.",
+    "en": "If it goes away, it's imprecision. If it keeps pulling one way, it's bias."
+   },
+   {
+    "pt": "Exemplo resolvido: balança, questionário de quem voltou e ninhos da trilha → viés; 5 ninhos, 3 manhãs e 4 aves → imprecisão.",
+    "en": "Worked example: scale, returners' questionnaire and trail nests → bias; 5 nests, 3 mornings and 4 birds → imprecision."
+   }
+  ],
+  "regra": {
+   "pt": "Viés não diminui com n; imprecisão sim. O intervalo de confiança só mede a imprecisão.",
+   "en": "Bias doesn't shrink with n; imprecision does. The confidence interval only measures imprecision."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bruma",
+   "pergunta": {
+    "pt": "Com 4 dados e σ desconhecido, qual multiplicador usar no IC de 95%?",
+    "en": "With 4 data points and unknown σ, which multiplier should the 95% CI use?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "1,96, como sempre",
+       "en": "1.96, as always"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Com n tão pequeno e s estimado, 1,96 dá intervalos curtos demais.",
+       "en": "With such a small n and estimated s, 1.96 gives intervals that are too short."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O t com 3 graus de liberdade (3,182)",
+       "en": "The t with 3 degrees of freedom (3.182)"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: n − 1 = 3 graus de liberdade.",
+       "en": "Right: n − 1 = 3 degrees of freedom."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "σ desconhecido: use s e o multiplicador t com n − 1 graus de liberdade (maior que 1,96 com n pequeno). Condições: independência e sem assimetria forte. Viés é sistemático e não cai com n; imprecisão é aleatória e cai. O IC só mede imprecisão.",
+  "en": "Unknown σ: use s and the t multiplier with n − 1 degrees of freedom (bigger than 1.96 with small n). Conditions: independence and no strong skew. Bias is systematic and doesn't fall with n; imprecision is random and does. The CI only measures imprecision."
+ }
+}
