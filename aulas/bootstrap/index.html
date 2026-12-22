@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Bootstrap: reamostragem com reposição para medir incerteza (aula grátis) · Finch.stat</title>
+<meta name="description" content="Aprenda o bootstrap: sortear da própria amostra, com reposição, para imitar novas coletas, calcular erro padrão e intervalo percentil sem fórmula, inclusive para a mediana, e escolher a unidade certa de reamostragem.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/bootstrap/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bootstrap: reamostragem com reposição para medir incerteza (aula grátis)">
+<meta property="og:description" content="Aprenda o bootstrap: sortear da própria amostra, com reposição, para imitar novas coletas, calcular erro padrão e intervalo percentil sem fórmula, inclusive para a mediana, e escolher a unidade certa de reamostragem.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/bootstrap/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Bootstrap: reamostragem com reposição para medir incerteza (aula grátis)",
+  "description": "Aprenda o bootstrap: sortear da própria amostra, com reposição, para imitar novas coletas, calcular erro padrão e intervalo percentil sem fórmula, inclusive para a mediana, e escolher a unidade certa de reamostragem.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/bootstrap/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Reamostragem com reposição",
+   "Bootstrap",
+   "Intervalo percentil",
+   "Unidade de reamostragem"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Bootstrap",
+    "item": "https://yucavalcante.com/finch-stat/aulas/bootstrap/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/o-bootstrap-dos-filhotes">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 10 · <span lang="en">Resample</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 10 · Bootstrap e permutação</p>
+    <h1>Bootstrap: reamostragem com reposição para medir incerteza (aula grátis)</h1>
+    <p class="lead">Aprenda o bootstrap: sortear da própria amostra, com reposição, para imitar novas coletas, calcular erro padrão e intervalo percentil sem fórmula, inclusive para a mediana, e escolher a unidade certa de reamostragem.</p>
+    <p><a class="cta" href="../../#/licao/o-bootstrap-dos-filhotes">Praticar esta aula jogando: “O bootstrap dos filhotes”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>O <strong>bootstrap</strong> imita “coletar de novo” sorteando da amostra <strong>com reposição</strong>, do mesmo tamanho. Cada reamostragem dá uma estatística um pouco diferente; o espalhamento delas estima o <strong>erro padrão</strong>, e os percentis 2,5% e 97,5% formam um <strong>intervalo de 95%</strong>.</p>
+      <p>Funciona para quase qualquer estatística (média, mediana, correlação) sem fórmula, mas tem regras: a amostra precisa representar a população, e é preciso reamostrar a <strong>unidade independente</strong>. Se os dados vêm em grupos (ninhos com vários filhotes), sorteia-se o ninho inteiro.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Reamostragem com reposição</dt><dd><p>Sortear da amostra devolvendo cada valor depois de sorteá-lo: um mesmo valor pode sair duas vezes e outro nenhuma.</p><p class="ex"><span>No dia a dia:</span> Tirar um papel do chapéu, anotar e devolver.</p><p class="ex"><span>Na reserva:</span> Sortear 12 massas entre as 12 dos filhotes.</p></dd></div>
+        <div class="termo"><dt>Bootstrap</dt><dd><p>Repetir a reamostragem muitas vezes e usar a variação da estatística para medir a incerteza.</p><p class="ex"><span>No dia a dia:</span> Como imaginar muitas turmas a partir de uma só.</p><p class="ex"><span>Na reserva:</span> 1000 médias reamostradas dos filhotes.</p></dd></div>
+        <div class="termo"><dt>Intervalo percentil</dt><dd><p>Os valores que deixam 2,5% das estatísticas reamostradas abaixo e 2,5% acima.</p><p class="ex"><span>No dia a dia:</span> Cortar as pontas de uma fila ordenada.</p><p class="ex"><span>Na reserva:</span> As linhas ocre no histograma da bancada.</p></dd></div>
+        <div class="termo"><dt>Unidade de reamostragem</dt><dd><p>O que se sorteia: deve ser a unidade independente dos dados.</p><p class="ex"><span>No dia a dia:</span> Sortear turmas inteiras, se os alunos de uma turma se parecem.</p><p class="ex"><span>Na reserva:</span> Ninhos inteiros, não filhotes soltos.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Amostra: 2, 5, 8. Média 5.</p>
+      <ol>
+        <li>Reamostragem 1: 5, 5, 8 → média 6.</li>
+        <li>Reamostragem 2: 2, 2, 5 → média 3. Reamostragem 3: 8, 2, 5 → média 5.</li>
+        <li>Depois de milhares, ordene as médias: as que ficam nos 2,5% de cada ponta marcam o intervalo de 95%.</li>
+      </ol>
+      <p class="conclusao">A amostra faz o papel da população; a variação entre reamostragens imita a variação entre coletas.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Bootstrap: reamostre com reposição, do mesmo tamanho, muitas vezes. Erro padrão = desvio das estatísticas reamostradas; IC percentil = cortes de 2,5% em cada ponta. Serve para qualquer estatística. Reamostre a unidade independente (ninho, turma), e lembre: não cria informação nova.</p>
+      <ul>
+        <li>Bootstrap: reamostre com reposição, do mesmo tamanho; a variação das estatísticas imita a variação entre coletas.</li>
+        <li>Erro padrão bootstrap = desvio padrão das estatísticas reamostradas.</li>
+        <li>Reamostre a unidade independente: ninhos, turmas, parcelas. Reamostrar o que é dependente subestima a incerteza.</li>
+        <li>O bootstrap serve para estatísticas sem fórmula de erro padrão (mediana, razões, correlações).</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/o-bootstrap-dos-filhotes">Jogar “O bootstrap dos filhotes”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Bootstrap: resampling with replacement to measure uncertainty (free lesson)</summary>
+      <div>
+        <p>Learn the bootstrap: drawing from your own sample, with replacement, to imitate new collections, compute the standard error and a percentile interval without formulas, even for the median, and choose the right resampling unit.</p>
+        <p>The <strong>bootstrap</strong> imitates “collecting again” by drawing from the sample <strong>with replacement</strong>, at the same size. Each resample gives a slightly different statistic; their spread estimates the <strong>standard error</strong>, and the 2.5% and 97.5% percentiles form a <strong>95% interval</strong>.</p>
+        <p>It works for almost any statistic (mean, median, correlation) without a formula, but it has rules: the sample must represent the population, and you must resample the <strong>independent unit</strong>. If data come in clusters (nests with several chicks), you draw whole nests.</p>
+        <p class="regra">Bootstrap: resample with replacement, at the same size, many times. Standard error = deviation of the resampled statistics; percentile CI = 2.5% cuts at each end. Works for any statistic. Resample the independent unit (nest, class), and remember: it creates no new information.</p>
+        <p><a href="../../?lang=en#/licao/o-bootstrap-dos-filhotes">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+        <li><a href="../intervalo-de-confianca/">Mundo 09 · Intervalo de confiança</a></li>
+        <li><a href="../distribuicao-t-de-student/">Mundo 09 · Distribuição t de Student, viés e precisão</a></li>
+        <li aria-current="page"><span>Mundo 10 · Bootstrap</span></li>
+        <li><a href="../teste-de-permutacao/">Mundo 10 · Teste de permutação</a></li>
+        <li><a href="../valor-p-e-teste-de-hipotese/">Mundo 11 · Valor-p e teste de hipótese</a></li>
+        <li><a href="../poder-estatistico-e-tamanho-de-efeito/">Mundo 11 · Poder estatístico e tamanho de efeito</a></li>
+        <li><a href="../anova-e-comparacoes-multiplas/">Mundo 12 · ANOVA, comparações múltiplas e qui-quadrado</a></li>
+        <li><a href="../teste-t-pareado/">Mundo 12 · Teste pareado × independente</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

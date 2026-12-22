@@ -1,0 +1,603 @@
+{
+ "id": "a-rede-de-intervalos",
+ "mundo": "09",
+ "quem": "tilia",
+ "titulo": {
+  "pt": "A rede de intervalos",
+  "en": "The net of intervals"
+ },
+ "seo": {
+  "slug": "intervalo-de-confianca",
+  "titulo": {
+   "pt": "Intervalo de confiança: o que 95% quer dizer, com simulação (aula grátis)",
+   "en": "Confidence interval: what 95% means, with simulation (free lesson)"
+  },
+  "descricao": {
+   "pt": "Construa intervalos de confiança para a média (média ± 1,96 × erro padrão), veja em simulação que cerca de 95% deles pegam a média verdadeira e entenda por que 99% de confiança deixa o intervalo mais largo.",
+   "en": "Build confidence intervals for the mean (mean ± 1.96 × standard error), see in simulation that about 95% of them catch the true mean and understand why 99% confidence makes the interval wider."
+  }
+ },
+ "abertura": {
+  "pt": "Começa o Ato III, na Mata Fechada. O conselho não quer mais só a média das asas: quer saber **o quanto confiar** nela. Tília explica que uma estimativa sem margem é como um mapa sem escala. A ferramenta para isso é o intervalo de confiança, e ela quer mostrar o que ele promete (e o que não promete).",
+  "en": "Act III begins, in the Deep Woods. The council no longer wants just the average wing: it wants to know **how far to trust** it. Tília explains that an estimate without a margin is like a map without a scale. The tool for that is the confidence interval, and she wants to show what it promises (and what it doesn't)."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Uma **estimativa pontual** é um número só (a média da amostra). Um **intervalo de confiança** acrescenta a margem: estimativa ± multiplicador × erro padrão. Para 95%, o multiplicador é 1,96.",
+    "en": "A **point estimate** is a single number (the sample mean). A **confidence interval** adds the margin: estimate ± multiplier × standard error. For 95%, the multiplier is 1.96."
+   },
+   {
+    "pt": "“95% de confiança” fala do **método**: se você repetisse a coleta muitas vezes, uns 95% dos intervalos construídos assim pegariam o valor verdadeiro. Um intervalo específico pegou ou não pegou; você só não sabe qual dos dois. Mais confiança (99%) exige um intervalo mais largo.",
+    "en": "“95% confidence” is about the **method**: if you repeated the data collection many times, about 95% of the intervals built this way would catch the true value. One specific interval either caught it or didn't; you just don't know which. More confidence (99%) needs a wider interval."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Estimativa pontual",
+     "en": "Point estimate"
+    },
+    "def": {
+     "pt": "Um único número calculado da amostra para chutar o parâmetro.",
+     "en": "A single number computed from the sample to estimate the parameter."
+    },
+    "dia": {
+     "pt": "“Uns 30% dos alunos vêm de ônibus.”",
+     "en": "“About 30% of students come by bus.”"
+    },
+    "reserva": {
+     "pt": "Média de 50 mm nas asas da amostra.",
+     "en": "A 50 mm average wing in the sample."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Intervalo de confiança",
+     "en": "Confidence interval"
+    },
+    "def": {
+     "pt": "Faixa de valores plausíveis para o parâmetro: estimativa ± margem de erro.",
+     "en": "A range of plausible values for the parameter: estimate ± margin of error."
+    },
+    "dia": {
+     "pt": "Pesquisa: 30% ± 3 pontos.",
+     "en": "Poll: 30% ± 3 points."
+    },
+    "reserva": {
+     "pt": "Asa média entre 46,08 e 53,92 mm.",
+     "en": "Average wing between 46.08 and 53.92 mm."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Nível de confiança",
+     "en": "Confidence level"
+    },
+    "def": {
+     "pt": "A porcentagem de intervalos que pegariam o valor verdadeiro se o estudo fosse repetido muitas vezes.",
+     "en": "The percentage of intervals that would catch the true value if the study were repeated many times."
+    },
+    "dia": {
+     "pt": "Uma rede que pega o peixe em 95 de cada 100 lançamentos.",
+     "en": "A net that catches the fish in 95 of every 100 casts."
+    },
+    "reserva": {
+     "pt": "95 de 100 intervalos simulados pegando μ.",
+     "en": "95 of 100 simulated intervals catching μ."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Margem de erro",
+     "en": "Margin of error"
+    },
+    "def": {
+     "pt": "A metade da largura do intervalo: multiplicador × erro padrão.",
+     "en": "Half the interval's width: multiplier × standard error."
+    },
+    "dia": {
+     "pt": "Os “± 3 pontos” da pesquisa.",
+     "en": "The poll's “± 3 points”."
+    },
+    "reserva": {
+     "pt": "1,96 × 2 = 3,92 mm.",
+     "en": "1.96 × 2 = 3.92 mm."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Pacotes de sementes: σ = 12 g, amostra de n = 36 pacotes com média 250 g. Qual o intervalo de 95%?",
+    "en": "Seed packets: σ = 12 g, a sample of n = 36 packets with mean 250 g. What's the 95% interval?"
+   },
+   "passos": [
+    {
+     "pt": "Erro padrão = 12 ÷ √36 = 12 ÷ 6 = **2 g**.",
+     "en": "Standard error = 12 ÷ √36 = 12 ÷ 6 = **2 g**."
+    },
+    {
+     "pt": "Margem = 1,96 × 2 = **3,92 g**.",
+     "en": "Margin = 1.96 × 2 = **3.92 g**."
+    },
+    {
+     "pt": "Intervalo: 250 ± 3,92 → **[246,08; 253,92] g**.",
+     "en": "Interval: 250 ± 3.92 → **[246.08; 253.92] g**."
+    },
+    {
+     "pt": "Interpretação: o método usado pega a média verdadeira em uns 95% das amostras. Não quer dizer que 95% dos pacotes estão nessa faixa.",
+     "en": "Interpretation: the method catches the true mean in about 95% of samples. It doesn't mean 95% of packets fall in that range."
+    }
+   ],
+   "conclusao": {
+    "pt": "O intervalo é sobre a média, não sobre cada pacote; e a confiança é sobre o método, não sobre este intervalo.",
+    "en": "The interval is about the mean, not each packet; and the confidence is about the method, not this one interval."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Um intervalo de 95% para a altura média foi [1,60; 1,70] m. Isso quer dizer que…",
+    "en": "A 95% interval for average height was [1.60; 1.70] m. That means…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "95% das pessoas têm altura entre 1,60 e 1,70 m",
+      "en": "95% of people are between 1.60 and 1.70 m tall"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O intervalo é para a **média**, não para cada pessoa. As alturas variam bem mais.",
+      "en": "The interval is for the **mean**, not each person. Heights vary much more."
+     }
+    },
+    {
+     "texto": {
+      "pt": "o método usado pega a média verdadeira em cerca de 95% das amostras",
+      "en": "the method used catches the true mean in about 95% of samples"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a confiança é do procedimento.",
+      "en": "Right: the confidence belongs to the procedure."
+     }
+    },
+    {
+     "texto": {
+      "pt": "a média verdadeira muda e fica nessa faixa 95% do tempo",
+      "en": "the true mean changes and stays in that range 95% of the time"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A média verdadeira é fixa; quem varia de amostra para amostra é o intervalo.",
+      "en": "The true mean is fixed; what varies from sample to sample is the interval."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "A bancada conhece a verdade (μ = 50 mm, σ = 10 mm), coisa que na vida real ninguém sabe. Cada amostra de 25 asas vira um intervalo de 95%. Gere **100 intervalos** e conte quantos pegam a linha da média verdadeira.",
+     "en": "The bench knows the truth (μ = 50 mm, σ = 10 mm), something nobody knows in real life. Each sample of 25 wings becomes a 95% interval. Generate **100 intervals** and count how many catch the true-mean line."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "De 100 intervalos de 95%, quantos devem pegar a média verdadeira?",
+     "en": "Of 100 intervals at 95%, how many should catch the true mean?"
+    },
+    "opcoes": [
+     {
+      "pt": "Uns 95, alguns a mais ou a menos",
+      "en": "About 95, give or take a few"
+     },
+     {
+      "pt": "Todos os 100",
+      "en": "All 100"
+     },
+     {
+      "pt": "Uns 50",
+      "en": "About 50"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "95% é a taxa de acerto do método: em 100 tentativas, algo como 92 a 98 pegam, e uns poucos (em ocre) escapam.",
+     "en": "95% is the method's hit rate: in 100 tries, something like 92 to 98 catch it, and a few (in ochre) miss."
+    }
+   },
+   "bancada": {
+    "tipo": "intervalos",
+    "pop": {
+     "mu": 50,
+     "sigma": 10
+    },
+    "ns": [
+     25
+    ],
+    "niveis": [
+     95
+    ],
+    "semente": 91,
+    "xr": [
+     40,
+     60
+    ],
+    "eixoX": {
+     "pt": "asa (mm)",
+     "en": "wing (mm)"
+    },
+    "unidade": {
+     "pt": "mm",
+     "en": "mm"
+    },
+    "meta": [
+     {
+      "n": 25,
+      "nivel": 95,
+      "qtd": 100
+     }
+    ]
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Então, o que quer dizer “95% de confiança”?",
+     "en": "So what does “95% confidence” mean?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Que 95% das asas ficam dentro do intervalo",
+       "en": "That 95% of wings fall inside the interval"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Os intervalos têm uns 8 mm de largura; as asas variam de 30 a 70 mm. O intervalo é para a média.",
+       "en": "The intervals are about 8 mm wide; wings range from 30 to 70 mm. The interval is for the mean."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Que o método pega a média verdadeira em cerca de 95% das amostras",
+       "en": "That the method catches the true mean in about 95% of samples"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: foi o que você viu, uns 95 de 100 intervalos em verde.",
+       "en": "Right: that's what you saw, about 95 of 100 intervals in green."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Que a média verdadeira está dentro de todos os intervalos",
+       "en": "That the true mean is inside every interval"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Os intervalos em ocre não pegaram: uns 5 em 100 escapam.",
+       "en": "The ochre intervals missed: about 5 in 100 get away."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Clique em “+ 100 amostras” e leia o painel “Pegaram a média verdadeira”.",
+     "en": "Click “+ 100 samples” and read the “Caught the true mean” panel."
+    },
+    {
+     "pt": "Linhas verdes cruzam a linha de μ; as ocre ficam todas de um lado.",
+     "en": "Green lines cross the μ line; ochre ones lie entirely to one side."
+    },
+    {
+     "pt": "Exemplo resolvido: uns 95 de 100 intervalos pegam μ. A confiança é a taxa de acerto do método.",
+     "en": "Worked example: about 95 of 100 intervals catch μ. Confidence is the method's hit rate."
+    }
+   ],
+   "regra": {
+    "pt": "Confiança de 95% = o método acerta em ~95% das amostras. Cada intervalo, sozinho, pegou ou não pegou.",
+    "en": "95% confidence = the method succeeds in ~95% of samples. Each interval on its own either caught it or didn't."
+   }
+  },
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Agora na vida real: uma amostra de **n = 25** asas deu **média 50 mm**, e sabemos que **σ = 10 mm**. Qual é o **limite de baixo** do intervalo de 95%?",
+     "en": "Now in real life: a sample of **n = 25** wings gave a **mean of 50 mm**, and we know **σ = 10 mm**. What is the **lower limit** of the 95% interval?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 46.08,
+    "tol": 0.02,
+    "casas": 2,
+    "unidade": {
+     "pt": "mm",
+     "en": "mm"
+    },
+    "erros": [
+     {
+      "valor": 48,
+      "fb": {
+       "pt": "48 = 50 − 2 tira só um erro padrão. Para 95%, multiplique o erro padrão por 1,96.",
+       "en": "48 = 50 − 2 subtracts just one standard error. For 95%, multiply the standard error by 1.96."
+      }
+     },
+     {
+      "valor": 30.4,
+      "fb": {
+       "pt": "50 − 1,96 × 10 usou σ, não o erro padrão. Divida σ por √n primeiro.",
+       "en": "50 − 1.96 × 10 used σ, not the standard error. Divide σ by √n first."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Erro padrão = σ ÷ √n = 10 ÷ 5.",
+     "en": "Standard error = σ ÷ √n = 10 ÷ 5."
+    },
+    {
+     "pt": "Margem = 1,96 × 2.",
+     "en": "Margin = 1.96 × 2."
+    },
+    {
+     "pt": "Exemplo resolvido: EP = 2; margem = 3,92; intervalo = [**46,08**; 53,92] mm.",
+     "en": "Worked example: SE = 2; margin = 3.92; interval = [**46.08**; 53.92] mm."
+    }
+   ],
+   "concluir": {
+    "pt": "Relato completo: “asa média de 50 mm (IC 95%: 46,08 a 53,92 mm; n = 25)”.",
+    "en": "Full report: “average wing 50 mm (95% CI: 46.08 to 53.92 mm; n = 25)”."
+   },
+   "regra": {
+    "pt": "IC 95% da média = média ± 1,96 × σ ÷ √n.",
+    "en": "95% CI for the mean = mean ± 1.96 × σ ÷ √n."
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "O conselho quer “mais certeza”: 99%. Gere **100 intervalos de 90%** e **100 de 99%** e compare a cobertura e a largura média.",
+     "en": "The council wants “more certainty”: 99%. Generate **100 intervals at 90%** and **100 at 99%** and compare coverage and average width."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Intervalos de 99% em relação aos de 90% serão…",
+     "en": "Intervals at 99% compared with 90% will be…"
+    },
+    "opcoes": [
+     {
+      "pt": "mais estreitos, porque são mais confiáveis",
+      "en": "narrower, because they're more reliable"
+     },
+     {
+      "pt": "mais largos",
+      "en": "wider"
+     },
+     {
+      "pt": "da mesma largura",
+      "en": "the same width"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Para pegar μ mais vezes, a rede precisa ser maior: o multiplicador sobe de 1,645 para 2,576.",
+     "en": "To catch μ more often, the net has to be bigger: the multiplier rises from 1.645 to 2.576."
+    }
+   },
+   "bancada": {
+    "tipo": "intervalos",
+    "pop": {
+     "mu": 50,
+     "sigma": 10
+    },
+    "ns": [
+     25
+    ],
+    "niveis": [
+     90,
+     95,
+     99
+    ],
+    "semente": 92,
+    "xr": [
+     40,
+     60
+    ],
+    "eixoX": {
+     "pt": "asa (mm)",
+     "en": "wing (mm)"
+    },
+    "unidade": {
+     "pt": "mm",
+     "en": "mm"
+    },
+    "meta": [
+     {
+      "n": 25,
+      "nivel": 90,
+      "qtd": 100
+     },
+     {
+      "n": 25,
+      "nivel": 99,
+      "qtd": 100
+     }
+    ]
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Qual é o preço de subir de 90% para 99%?",
+     "en": "What's the price of going from 90% to 99%?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Nenhum: 99% é melhor em tudo",
+       "en": "None: 99% is better in every way"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Compare a largura média na tabela: o intervalo de 99% é bem mais largo.",
+       "en": "Compare the average width in the table: the 99% interval is much wider."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Intervalos mais largos, menos precisos",
+       "en": "Wider, less precise intervals"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: mais confiança custa largura. Para ter as duas coisas, só aumentando n.",
+       "en": "Right: more confidence costs width. To have both, you need a bigger n."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Pegam μ menos vezes",
+       "en": "They catch μ less often"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É o contrário: os de 99% pegam quase sempre.",
+       "en": "It's the opposite: the 99% ones almost always catch it."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Escolha 90%, gere 100; depois 99%, gere 100.",
+     "en": "Choose 90%, generate 100; then 99%, generate 100."
+    },
+    {
+     "pt": "Olhe as colunas “pegaram μ” e “largura média”.",
+     "en": "Look at the “caught μ” and “average width” columns."
+    },
+    {
+     "pt": "Exemplo resolvido: 90% → largura ≈ 6,6 mm, cobre ~90%; 99% → largura ≈ 10,3 mm, cobre ~99%.",
+     "en": "Worked example: 90% → width ≈ 6.6 mm, covers ~90%; 99% → width ≈ 10.3 mm, covers ~99%."
+    }
+   ],
+   "regra": {
+    "pt": "Mais confiança, intervalo mais largo. Para estreitar sem perder confiança, aumente n.",
+    "en": "More confidence, wider interval. To narrow it without losing confidence, increase n."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Na pesquisa da portaria, **40 de 100** visitantes disseram que voltariam. Para proporções, o erro padrão é √(p̂·(1 − p̂) ÷ n). Qual a **margem de erro** de 95%?",
+    "en": "In the gate survey, **40 of 100** visitors said they'd come back. For proportions, the standard error is √(p̂·(1 − p̂) ÷ n). What's the 95% **margin of error**?"
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "valor": 0.096,
+   "tol": 0.002,
+   "casas": 3,
+   "erros": [
+    {
+     "valor": 0.049,
+     "fb": {
+      "pt": "0,049 é o erro padrão. A margem multiplica por 1,96.",
+      "en": "0.049 is the standard error. The margin multiplies by 1.96."
+     }
+    },
+    {
+     "valor": 0.0047,
+     "fb": {
+      "pt": "Faltou a raiz: √(0,24 ÷ 100) = 0,049.",
+      "en": "The square root is missing: √(0.24 ÷ 100) = 0.049."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "p̂ = 0,4 e n = 100.",
+    "en": "p̂ = 0.4 and n = 100."
+   },
+   {
+    "pt": "EP = √(0,4 × 0,6 ÷ 100) = √0,0024 ≈ 0,049.",
+    "en": "SE = √(0.4 × 0.6 ÷ 100) = √0.0024 ≈ 0.049."
+   },
+   {
+    "pt": "Exemplo resolvido: margem = 1,96 × 0,049 ≈ **0,096**, ou seja, 40% ± 9,6 pontos: de 30,4% a 49,6%.",
+    "en": "Worked example: margin = 1.96 × 0.049 ≈ **0.096**, that is, 40% ± 9.6 points: from 30.4% to 49.6%."
+   }
+  ],
+  "regra": {
+   "pt": "IC de proporção: p̂ ± 1,96 × √(p̂·(1 − p̂) ÷ n).",
+   "en": "CI for a proportion: p̂ ± 1.96 × √(p̂·(1 − p̂) ÷ n)."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "tilia",
+   "pergunta": {
+    "pt": "Um intervalo de 95% para a média deu [12; 18]. Qual frase está certa?",
+    "en": "A 95% interval for the mean came out [12; 18]. Which statement is right?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "95% dos dados estão entre 12 e 18",
+       "en": "95% of the data lie between 12 and 18"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O intervalo é para a média, não para os dados.",
+       "en": "The interval is for the mean, not the data."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Intervalos feitos desse jeito pegam a média verdadeira em uns 95% das amostras",
+       "en": "Intervals built this way catch the true mean in about 95% of samples"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: confiança é a taxa de acerto do método.",
+       "en": "Right: confidence is the method's hit rate."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "quem": "tilia",
+   "pergunta": {
+    "pt": "σ = 20 e n = 100. Qual a margem de erro de 95% da média?",
+    "en": "σ = 20 and n = 100. What's the 95% margin of error for the mean?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 3.92,
+    "tol": 0.01,
+    "casas": 2
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Estimativa pontual + margem = intervalo. IC 95% da média: média ± 1,96·σ/√n; de proporção: p̂ ± 1,96·√(p̂(1−p̂)/n). A confiança é do método (~95% dos intervalos pegam o valor verdadeiro), não de um intervalo específico. Mais confiança → mais largo; mais n → mais estreito.",
+  "en": "Point estimate + margin = interval. 95% CI for a mean: mean ± 1.96·σ/√n; for a proportion: p̂ ± 1.96·√(p̂(1−p̂)/n). The confidence belongs to the method (~95% of intervals catch the true value), not to one interval. More confidence → wider; more n → narrower."
+ }
+}

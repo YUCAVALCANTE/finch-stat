@@ -1,0 +1,627 @@
+{
+ "id": "o-valor-p-sem-mito",
+ "mundo": "11",
+ "quem": "atlas",
+ "titulo": {
+  "pt": "O valor-p sem mito",
+  "en": "The p-value without myths"
+ },
+ "seo": {
+  "slug": "valor-p-e-teste-de-hipotese",
+  "titulo": {
+   "pt": "Valor-p e teste de hipótese: H0, significância, erros tipo I e II (aula grátis)",
+   "en": "P-value and hypothesis testing: H0, significance, type I and II errors (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda hipótese nula e alternativa, o que o valor-p é e o que não é, por que 5% dos testes sem efeito dão “significativo”, a diferença entre significância estatística e relevância prática e os erros tipo I e tipo II.",
+   "en": "Understand null and alternative hypotheses, what the p-value is and isn't, why 5% of tests with no effect come out “significant”, the difference between statistical significance and practical relevance and type I and type II errors."
+  }
+ },
+ "abertura": {
+  "pt": "Atlas recebe todo mês relatórios com a frase “o resultado foi significativo (p < 0,05)”. Alguns propõem gastar o orçamento inteiro por causa disso. Antes de votar, ele quer que a equipe entenda o que esse número promete, e principalmente o que ele não promete.",
+  "en": "Every month Atlas receives reports with the line “the result was significant (p < 0.05)”. Some propose spending the whole budget because of it. Before voting, he wants the team to understand what that number promises, and above all what it doesn't."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Um teste começa com duas hipóteses: **H0** (nula: nenhum efeito, nenhuma diferença) e **H1** (alternativa: existe efeito). Antes de olhar os dados, escolhe-se o **nível de significância α** (em geral 0,05). Se o valor-p fica abaixo de α, diz-se que o resultado é **significativo** e rejeita-se H0.",
+    "en": "A test starts with two hypotheses: **H0** (null: no effect, no difference) and **H1** (alternative: there is an effect). Before looking at the data, you choose the **significance level α** (usually 0.05). If the p-value falls below α, the result is called **significant** and H0 is rejected."
+   },
+   {
+    "pt": "Dois erros são possíveis: **tipo I** (rejeitar H0 quando ela é verdadeira, um alarme falso, com chance α) e **tipo II** (não rejeitar H0 quando há efeito, um efeito perdido). E “significativo” não quer dizer “grande” nem “importante”: para isso, olhe o **tamanho do efeito** e o intervalo de confiança.",
+    "en": "Two errors are possible: **type I** (rejecting H0 when it's true, a false alarm, with chance α) and **type II** (not rejecting H0 when there is an effect, a missed effect). And “significant” doesn't mean “large” or “important”: for that, look at the **effect size** and the confidence interval."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "H0 e H1",
+     "en": "H0 and H1"
+    },
+    "def": {
+     "pt": "H0: nenhum efeito (a hipótese que o teste tenta derrubar). H1: existe efeito.",
+     "en": "H0: no effect (the hypothesis the test tries to knock down). H1: there is an effect."
+    },
+    "dia": {
+     "pt": "H0: o remédio não muda nada. H1: muda.",
+     "en": "H0: the drug changes nothing. H1: it does."
+    },
+    "reserva": {
+     "pt": "H0: o adubo não muda o crescimento.",
+     "en": "H0: the fertiliser doesn't change growth."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Nível de significância (α)",
+     "en": "Significance level (α)"
+    },
+    "def": {
+     "pt": "O limite para o valor-p, decidido antes; também é a chance de erro tipo I.",
+     "en": "The threshold for the p-value, set in advance; it's also the chance of a type I error."
+    },
+    "dia": {
+     "pt": "Combinar antes do jogo a regra do pênalti.",
+     "en": "Agreeing the penalty rule before the match."
+    },
+    "reserva": {
+     "pt": "α = 0,05.",
+     "en": "α = 0.05."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Erro tipo I e tipo II",
+     "en": "Type I and type II error"
+    },
+    "def": {
+     "pt": "**Tipo I**: alarme falso (rejeita H0 verdadeira). **Tipo II**: efeito perdido (não rejeita H0 falsa).",
+     "en": "**Type I**: false alarm (rejects a true H0). **Type II**: missed effect (fails to reject a false H0)."
+    },
+    "dia": {
+     "pt": "Alarme de incêndio sem fogo (I); fogo sem alarme (II).",
+     "en": "Fire alarm with no fire (I); fire with no alarm (II)."
+    },
+    "reserva": {
+     "pt": "Achar efeito do adubo que não existe (I).",
+     "en": "Finding a fertiliser effect that doesn't exist (I)."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Relevância prática",
+     "en": "Practical relevance"
+    },
+    "def": {
+     "pt": "Se o efeito é grande o bastante para importar na vida real. Decide-se pelo tamanho do efeito e pelo intervalo, não pelo valor-p.",
+     "en": "Whether the effect is big enough to matter in real life. Judged by the effect size and the interval, not the p-value."
+    },
+    "dia": {
+     "pt": "Um remédio que baixa a febre 0,01 °C pode ser “significativo” e inútil.",
+     "en": "A drug that lowers fever by 0.01 °C can be “significant” and useless."
+    },
+    "reserva": {
+     "pt": "Crescimento extra de 0,4 cm quando só 1 cm importa.",
+     "en": "Extra growth of 0.4 cm when only 1 cm matters."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma moeda deu 9 caras em 10 jogadas. H0: a moeda é honesta.",
+    "en": "A coin gave 9 heads in 10 tosses. H0: the coin is fair."
+   },
+   "passos": [
+    {
+     "pt": "Se H0 for verdadeira, 9 ou mais caras (ou 9 ou mais coroas) saem com chance ≈ 0,021.",
+     "en": "If H0 is true, 9 or more heads (or 9 or more tails) happen with chance ≈ 0.021."
+    },
+    {
+     "pt": "Valor-p = 0,021 < 0,05: resultado significativo; rejeita-se H0.",
+     "en": "P-value = 0.021 < 0.05: significant result; H0 is rejected."
+    },
+    {
+     "pt": "Não quer dizer “2,1% de chance de a moeda ser honesta”. Quer dizer: uma moeda honesta raramente faria isso.",
+     "en": "It doesn't mean “2.1% chance the coin is fair”. It means: a fair coin would rarely do this."
+    }
+   ],
+   "conclusao": {
+    "pt": "O valor-p olha os dados supondo H0; não olha H0 supondo os dados.",
+    "en": "The p-value looks at the data assuming H0; it doesn't look at H0 assuming the data."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Com α = 0,05, se você fizer 100 testes em que **não existe efeito nenhum**, quantos devem dar “significativo”?",
+    "en": "With α = 0.05, if you run 100 tests where **there's no effect at all**, how many should come out “significant”?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Nenhum",
+      "en": "None"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "α é justamente a taxa de alarmes falsos: uns 5 em 100.",
+      "en": "α is precisely the false alarm rate: about 5 in 100."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uns 5",
+      "en": "About 5"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: α = 0,05 é a chance de erro tipo I em cada teste.",
+      "en": "Right: α = 0.05 is the type I error chance in each test."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uns 50",
+      "en": "About 50"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso seria um teste que acerta no cara ou coroa. Com α = 0,05, são uns 5.",
+      "en": "That would be a coin-flip test. With α = 0.05, it's about 5."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "A bancada simula estudos de adubo em que o efeito verdadeiro é **zero**: H0 é verdadeira em todos. Rode **1000 estudos** e veja quantos dão p < 0,05 mesmo assim.",
+     "en": "The bench simulates fertiliser studies where the true effect is **zero**: H0 is true in all of them. Run **1000 studies** and see how many give p < 0.05 anyway."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Sem efeito nenhum, a fração de estudos “significativos” será…",
+     "en": "With no effect at all, the share of “significant” studies will be…"
+    },
+    "opcoes": [
+     {
+      "pt": "zero",
+      "en": "zero"
+     },
+     {
+      "pt": "perto de 5%",
+      "en": "about 5%"
+     },
+     {
+      "pt": "perto de 50%",
+      "en": "about 50%"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Sob H0, o valor-p se espalha por igual entre 0 e 1: a faixa abaixo de 0,05 recebe 5% dos estudos. São os alarmes falsos.",
+     "en": "Under H0, the p-value spreads evenly between 0 and 1: the band below 0.05 gets 5% of studies. Those are the false alarms."
+    }
+   },
+   "bancada": {
+    "tipo": "poder",
+    "efeito": {
+     "min": 0,
+     "max": 0,
+     "passo": 0.1,
+     "valor": 0
+    },
+    "n": {
+     "min": 20,
+     "max": 20,
+     "passo": 1,
+     "valor": 20
+    },
+    "semente": 111,
+    "meta": [
+     {
+      "stat": "estudos",
+      "op": ">=",
+      "valor": 1000
+     }
+    ]
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que esses “significativos” são?",
+     "en": "What are these “significant” results?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Descobertas reais do adubo",
+       "en": "Real fertiliser discoveries"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O efeito verdadeiro é zero em todos os estudos. Nenhum desses é descoberta.",
+       "en": "The true effect is zero in every study. None of these is a discovery."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Erros tipo I: alarmes falsos, uns 5% como α promete",
+       "en": "Type I errors: false alarms, about 5% as α promises"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: é por isso que um único “p < 0,05” isolado merece cautela.",
+       "en": "Right: that's why a single isolated “p < 0.05” deserves caution."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Erros de conta da simulação",
+       "en": "Calculation errors in the simulation"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "As contas estão certas: o acaso sozinho produz p pequenos de vez em quando.",
+       "en": "The calculations are right: chance alone produces small p-values now and then."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Clique em “+ 1000 estudos”.",
+     "en": "Click “+ 1000 studies”."
+    },
+    {
+     "pt": "Olhe a barra ocre (p < 0,05) e o painel.",
+     "en": "Look at the ochre bar (p < 0.05) and the panel."
+    },
+    {
+     "pt": "Exemplo resolvido: uns 50 de 1000 estudos dão p < 0,05 sem efeito nenhum: a taxa de erro tipo I é α.",
+     "en": "Worked example: about 50 of 1000 studies give p < 0.05 with no effect at all: the type I error rate is α."
+    }
+   ],
+   "regra": {
+    "pt": "Com α = 0,05, 1 em cada 20 testes sem efeito dá “significativo”: é o erro tipo I.",
+    "en": "With α = 0.05, 1 in every 20 tests with no effect comes out “significant”: that's the type I error."
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "Atlas juntou frases tiradas de relatórios. Quais estão **certas** e quais estão **erradas**?",
+     "en": "Atlas collected sentences from reports. Which are **right** and which are **wrong**?"
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "O que o valor-p diz",
+     "en": "What the p-value says"
+    },
+    "categorias": [
+     {
+      "id": "ce",
+      "texto": {
+       "pt": "Certa",
+       "en": "Right"
+      }
+     },
+     {
+      "id": "er",
+      "texto": {
+       "pt": "Errada",
+       "en": "Wrong"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "“p = 0,03: há 3% de chance de H0 ser verdadeira.”",
+       "en": "“p = 0.03: there's a 3% chance H0 is true.”"
+      },
+      "certa": "er",
+      "fb": {
+       "pt": "O valor-p supõe H0 verdadeira; não calcula a chance dela.",
+       "en": "The p-value assumes H0 is true; it doesn't calculate its chance."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“p = 0,03: se H0 fosse verdadeira, resultados tão extremos sairiam em cerca de 3% dos estudos.”",
+       "en": "“p = 0.03: if H0 were true, results this extreme would come up in about 3% of studies.”"
+      },
+      "certa": "ce",
+      "fb": {
+       "pt": "Essa é a definição.",
+       "en": "That's the definition."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“p muito pequeno prova que o efeito é grande.”",
+       "en": "“A very small p proves the effect is large.”"
+      },
+      "certa": "er",
+      "fb": {
+       "pt": "Com n enorme, efeitos minúsculos dão p minúsculo. Tamanho se mede com o efeito e o intervalo.",
+       "en": "With a huge n, tiny effects give tiny p-values. Size is measured with the effect and the interval."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“p = 0,40 prova que não há efeito.”",
+       "en": "“p = 0.40 proves there's no effect.”"
+      },
+      "certa": "er",
+      "fb": {
+       "pt": "Só diz que estes dados não mostram evidência. O estudo pode ter tido pouco poder.",
+       "en": "It only says these data show no evidence. The study may have had little power."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“α deve ser escolhido antes de olhar os dados.”",
+       "en": "“α should be chosen before looking at the data.”"
+      },
+      "certa": "ce",
+      "fb": {
+       "pt": "Escolher depois permite ajustar a regra ao resultado.",
+       "en": "Choosing afterwards lets the rule be bent to fit the result."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "O valor-p é calculado supondo H0. Pode ele medir a chance de H0?",
+     "en": "The p-value is computed assuming H0. Can it measure H0's chance?"
+    },
+    {
+     "pt": "Valor-p e tamanho de efeito são coisas diferentes.",
+     "en": "P-value and effect size are different things."
+    },
+    {
+     "pt": "Exemplo resolvido: certas = a definição (“se H0 fosse verdadeira…”) e α escolhido antes; o resto está errado.",
+     "en": "Worked example: right = the definition (“if H0 were true…”) and α chosen in advance; the rest is wrong."
+    }
+   ],
+   "regra": {
+    "pt": "Valor-p: chance de dados tão extremos SE H0 for verdadeira. Não é P(H0), não mede tamanho, não prova ausência.",
+    "en": "P-value: chance of data this extreme IF H0 is true. It isn't P(H0), doesn't measure size, doesn't prove absence."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Relatório do adubo novo: as mudas cresceram **0,4 cm a mais**, **p = 0,03**, intervalo de 95% **[0,04; 0,76] cm**. Os viveiristas dizem que só vale a pena mudar de adubo se o ganho for de **pelo menos 1 cm**.",
+     "en": "New fertiliser report: seedlings grew **0.4 cm more**, **p = 0.03**, 95% interval **[0.04; 0.76] cm**. The nursery staff say switching fertiliser is only worth it if the gain is **at least 1 cm**."
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Trocar de adubo: o resultado é significativo",
+       "en": "Switch fertiliser: the result is significant"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Significativo diz que o efeito provavelmente não é zero; não diz que é grande o bastante.",
+       "en": "Significant says the effect probably isn't zero; it doesn't say it's big enough."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Há evidência de efeito, mas o intervalo inteiro fica abaixo de 1 cm: provavelmente não vale a pena trocar",
+       "en": "There's evidence of an effect, but the whole interval sits below 1 cm: switching probably isn't worth it"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: estatisticamente significativo, praticamente irrelevante. O intervalo responde as duas perguntas.",
+       "en": "Right: statistically significant, practically irrelevant. The interval answers both questions."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O adubo não funciona, porque 0,4 é pouco",
+       "en": "The fertiliser doesn't work, because 0.4 is small"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Funciona um pouco: o intervalo não inclui zero. Só não chega ao ganho que importa.",
+       "en": "It works a little: the interval doesn't include zero. It just doesn't reach the gain that matters."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O intervalo inclui zero? Então há evidência de efeito ou não?",
+     "en": "Does the interval include zero? So is there evidence of an effect or not?"
+    },
+    {
+     "pt": "O intervalo chega a 1 cm?",
+     "en": "Does the interval reach 1 cm?"
+    },
+    {
+     "pt": "Exemplo resolvido: [0,04; 0,76] exclui 0 (há efeito) e fica todo abaixo de 1 (efeito pequeno demais). Significativo, mas sem relevância prática.",
+     "en": "Worked example: [0.04; 0.76] excludes 0 (there is an effect) and lies entirely below 1 (too small an effect). Significant, but not practically relevant."
+    }
+   ],
+   "regra": {
+    "pt": "Significância estatística ≠ relevância prática. Compare o intervalo com o menor efeito que importa.",
+    "en": "Statistical significance ≠ practical relevance. Compare the interval with the smallest effect that matters."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Situações de outros projetos (a verdade só foi descoberta depois). Cada uma é **erro tipo I**, **erro tipo II** ou **decisão certa**?",
+    "en": "Situations from other projects (the truth was only found out later). Is each a **type I error**, a **type II error** or a **correct decision**?"
+   }
+  ],
+  "bancada": {
+   "tipo": "classificar",
+   "titulo": {
+    "pt": "Que tipo de decisão?",
+    "en": "What kind of decision?"
+   },
+   "categorias": [
+    {
+     "id": "t1",
+     "texto": {
+      "pt": "Erro tipo I",
+      "en": "Type I error"
+     }
+    },
+    {
+     "id": "t2",
+     "texto": {
+      "pt": "Erro tipo II",
+      "en": "Type II error"
+     }
+    },
+    {
+     "id": "ok",
+     "texto": {
+      "pt": "Decisão certa",
+      "en": "Correct decision"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "O teste disse que a isca atrai mais aves, mas depois se viu que **não atrai**",
+      "en": "The test said the lure attracts more birds, but it later turned out **it doesn't**"
+     },
+     "certa": "t1",
+     "fb": {
+      "pt": "Rejeitou H0 verdadeira: alarme falso.",
+      "en": "Rejected a true H0: false alarm."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O teste não achou efeito da poluição, mas ela **reduzia** os ninhos",
+      "en": "The test found no pollution effect, but it **did reduce** nests"
+     },
+     "certa": "t2",
+     "fb": {
+      "pt": "Não rejeitou H0 falsa: efeito perdido.",
+      "en": "Failed to reject a false H0: missed effect."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O teste achou efeito do sombreamento, e ele **existia**",
+      "en": "The test found a shading effect, and it **did exist**"
+     },
+     "certa": "ok",
+     "fb": {
+      "pt": "Rejeitou H0 falsa: acerto.",
+      "en": "Rejected a false H0: correct."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O teste não achou diferença entre trilhas, e de fato **não havia**",
+      "en": "The test found no difference between trails, and indeed **there was none**"
+     },
+     "certa": "ok",
+     "fb": {
+      "pt": "Não rejeitou H0 verdadeira: acerto.",
+      "en": "Didn't reject a true H0: correct."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Estudo pequeno não viu efeito do ruído, que **existia** mas era moderado",
+      "en": "A small study didn't see the noise effect, which **existed** but was moderate"
+     },
+     "certa": "t2",
+     "fb": {
+      "pt": "Clássico de baixo poder: o efeito estava lá e o estudo não viu.",
+      "en": "A low-power classic: the effect was there and the study missed it."
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Primeiro: havia efeito de verdade? Depois: o teste disse que havia?",
+    "en": "First: was there really an effect? Then: did the test say there was?"
+   },
+   {
+    "pt": "Tipo I = disse que sim, era não. Tipo II = disse que não, era sim.",
+    "en": "Type I = said yes, was no. Type II = said no, was yes."
+   },
+   {
+    "pt": "Exemplo resolvido: isca → I; poluição e ruído → II; sombreamento e trilhas → certas.",
+    "en": "Worked example: lure → I; pollution and noise → II; shading and trails → correct."
+   }
+  ],
+  "regra": {
+   "pt": "Tipo I: efeito que não existe (chance α). Tipo II: efeito que existe e passou batido (cai com mais poder).",
+   "en": "Type I: an effect that doesn't exist (chance α). Type II: an effect that exists and was missed (falls with more power)."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "atlas",
+   "pergunta": {
+    "pt": "Um estudo com 1 milhão de pessoas deu p = 0,0001 para um efeito de 0,1% no sono. O que concluir?",
+    "en": "A study with 1 million people gave p = 0.0001 for a 0.1% effect on sleep. What to conclude?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O efeito é enorme, porque p é minúsculo",
+       "en": "The effect is huge, because p is tiny"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Com n gigante, até efeitos minúsculos dão p minúsculo.",
+       "en": "With a giant n, even tiny effects give tiny p-values."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Há evidência de efeito, mas ele é pequeno demais para importar",
+       "en": "There's evidence of an effect, but it's too small to matter"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: significância não é tamanho.",
+       "en": "Right: significance isn't size."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "H0 = nenhum efeito; α decidido antes. Valor-p = chance de dados tão extremos se H0 for verdadeira (não é P(H0)). Erro I = alarme falso (taxa α); erro II = efeito perdido. Significativo ≠ importante: compare o intervalo com o menor efeito que importa.",
+  "en": "H0 = no effect; α set in advance. P-value = chance of data this extreme if H0 is true (it isn't P(H0)). Type I = false alarm (rate α); type II = missed effect. Significant ≠ important: compare the interval with the smallest effect that matters."
+ }
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Poder estatístico e tamanho de efeito: quantos dados o estudo precisa (aula grátis) · Finch.stat</title>
+<meta name="description" content="Aprenda o que é poder estatístico (a chance de detectar um efeito que existe), o tamanho de efeito padronizado (d de Cohen) e como escolher n para ter 80% de poder, com simulação de milhares de estudos.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/poder-estatistico-e-tamanho-de-efeito/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Poder estatístico e tamanho de efeito: quantos dados o estudo precisa (aula grátis)">
+<meta property="og:description" content="Aprenda o que é poder estatístico (a chance de detectar um efeito que existe), o tamanho de efeito padronizado (d de Cohen) e como escolher n para ter 80% de poder, com simulação de milhares de estudos.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/poder-estatistico-e-tamanho-de-efeito/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Poder estatístico e tamanho de efeito: quantos dados o estudo precisa (aula grátis)",
+  "description": "Aprenda o que é poder estatístico (a chance de detectar um efeito que existe), o tamanho de efeito padronizado (d de Cohen) e como escolher n para ter 80% de poder, com simulação de milhares de estudos.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/poder-estatistico-e-tamanho-de-efeito/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Poder",
+   "Tamanho de efeito (d)",
+   "Cálculo de tamanho de amostra"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Poder estatístico e tamanho de efeito",
+    "item": "https://yucavalcante.com/finch-stat/aulas/poder-estatistico-e-tamanho-de-efeito/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/o-poder-do-estudo">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 11 · <span lang="en">Hypotheses</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 11 · Valor-p, erros e poder</p>
+    <h1>Poder estatístico e tamanho de efeito: quantos dados o estudo precisa (aula grátis)</h1>
+    <p class="lead">Aprenda o que é poder estatístico (a chance de detectar um efeito que existe), o tamanho de efeito padronizado (d de Cohen) e como escolher n para ter 80% de poder, com simulação de milhares de estudos.</p>
+    <p><a class="cta" href="../../#/licao/o-poder-do-estudo">Praticar esta aula jogando: “O poder do estudo”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p><strong>Poder</strong> é a chance de um estudo dar significativo <strong>quando o efeito existe</strong>: 1 − P(erro tipo II). Depende de três coisas: o <strong>tamanho do efeito</strong>, o <strong>n</strong> e o <strong>α</strong>. Efeito maior, mais dados ou α mais folgado → mais poder.</p>
+      <p>O tamanho de efeito costuma ser <strong>padronizado</strong>: diferença ÷ desvio padrão (o <strong>d de Cohen</strong>). Planejar com 80% de poder é o costume. E um estudo de pouco poder que dá “não significativo” quase não diz nada: o efeito pode estar lá, escondido no ruído.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Poder</dt><dd><p>A chance de detectar um efeito que existe (dar p &lt; α quando H1 é verdadeira).</p><p class="ex"><span>No dia a dia:</span> Uma lupa forte enxerga letras pequenas; uma fraca, não.</p><p class="ex"><span>Na reserva:</span> 80% dos estudos com 64 aves por grupo detectam d = 0,5.</p></dd></div>
+        <div class="termo"><dt>Tamanho de efeito (d)</dt><dd><p>A diferença em unidades de desvio padrão: d = diferença ÷ desvio padrão.</p><p class="ex"><span>No dia a dia:</span> Ganhar 5 cm de altura numa turma em que a altura varia 10 cm: d = 0,5.</p><p class="ex"><span>Na reserva:</span> 3 g a mais com variação de 6 g: d = 0,5.</p></dd></div>
+        <div class="termo"><dt>Cálculo de tamanho de amostra</dt><dd><p>Escolher n antes do estudo para atingir o poder desejado num efeito que importa.</p><p class="ex"><span>No dia a dia:</span> Quantas pessoas entrevistar para a margem de erro caber no orçamento.</p><p class="ex"><span>Na reserva:</span> Quantas aves capturar por grupo.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Dois tipos de ração; espera-se diferença de 4 kg com desvio padrão de 8 kg entre animais.</p>
+      <ol>
+        <li>d = 4 ÷ 8 = <strong>0,5</strong> (efeito “médio”).</li>
+        <li>Com 20 animais por grupo, o poder fica em torno de 35%: o estudo perderia o efeito quase 2 vezes em 3.</li>
+        <li>Com uns 64 por grupo, o poder chega a 80%.</li>
+      </ol>
+      <p class="conclusao">Poder se planeja antes. Depois do estudo, ele explica por que um resultado “não significativo” pode não querer dizer nada.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Poder = chance de detectar um efeito que existe = 1 − P(erro II). Sobe com efeito maior, n maior e α maior. d = diferença ÷ desvio padrão. Planeje ~80% de poder antes (d = 0,5 → ~64 por grupo). Pouco poder + p alto = inconclusivo.</p>
+      <ul>
+        <li>Planeje n para ~80% de poder no menor efeito que importa. Efeito médio (d = 0,5) pede ~64 por grupo.</li>
+        <li>d = diferença ÷ desvio padrão. Permite comparar efeitos medidos em unidades diferentes.</li>
+        <li>Estudo com pouco poder + “não significativo” = inconclusivo, não “sem efeito”.</li>
+        <li>Poder = 1 − P(erro tipo II). α controla o erro tipo I; n e o tamanho do efeito controlam o tipo II.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/o-poder-do-estudo">Jogar “O poder do estudo”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Statistical power and effect size: how much data a study needs (free lesson)</summary>
+      <div>
+        <p>Learn what statistical power is (the chance of detecting an effect that exists), the standardised effect size (Cohen&#x27;s d) and how to choose n for 80% power, with a simulation of thousands of studies.</p>
+        <p><strong>Power</strong> is the chance a study comes out significant <strong>when the effect exists</strong>: 1 − P(type II error). It depends on three things: the <strong>effect size</strong>, <strong>n</strong> and <strong>α</strong>. A bigger effect, more data or a looser α → more power.</p>
+        <p>Effect size is usually <strong>standardised</strong>: difference ÷ standard deviation (<strong>Cohen&#x27;s d</strong>). Planning for 80% power is the custom. And a low-power study that comes out “not significant” says almost nothing: the effect may be there, hidden in the noise.</p>
+        <p class="regra">Power = chance of detecting an effect that exists = 1 − P(type II). It rises with a bigger effect, bigger n and bigger α. d = difference ÷ standard deviation. Plan ~80% power in advance (d = 0.5 → ~64 per group). Low power + high p = inconclusive.</p>
+        <p><a href="../../?lang=en#/licao/o-poder-do-estudo">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+        <li><a href="../intervalo-de-confianca/">Mundo 09 · Intervalo de confiança</a></li>
+        <li><a href="../distribuicao-t-de-student/">Mundo 09 · Distribuição t de Student, viés e precisão</a></li>
+        <li><a href="../bootstrap/">Mundo 10 · Bootstrap</a></li>
+        <li><a href="../teste-de-permutacao/">Mundo 10 · Teste de permutação</a></li>
+        <li><a href="../valor-p-e-teste-de-hipotese/">Mundo 11 · Valor-p e teste de hipótese</a></li>
+        <li aria-current="page"><span>Mundo 11 · Poder estatístico e tamanho de efeito</span></li>
+        <li><a href="../anova-e-comparacoes-multiplas/">Mundo 12 · ANOVA, comparações múltiplas e qui-quadrado</a></li>
+        <li><a href="../teste-t-pareado/">Mundo 12 · Teste pareado × independente</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -92,6 +92,18 @@ async function cumprirBancada(p, b, chave) {
       if (k === 'modelo') continue;
       await corpo.locator(`input.param-${k}`).evaluate((el, val) => { el.value = String(val); el.dispatchEvent(new Event('input')); }, v);
     }
+  } else if (b.tipo === 'intervalos' && b.meta) {
+    for (const c of b.meta) {
+      if (b.ns.length > 1) await corpo.locator(`.n-${c.n}`).click();
+      if ((b.niveis || []).length > 1) await corpo.locator(`.nivel-${c.nivel}`).click();
+      if (b.metodos) await corpo.locator(`.metodo-${c.metodo}`).click();
+      for (let k = 0; k < Math.ceil(c.qtd / 100); k++) await corpo.locator('.int-100').click();
+    }
+  } else if (b.tipo === 'reamostrar') {
+    await corpo.locator('.ream-1000').click();
+  } else if (b.tipo === 'poder') {
+    for (const [k, v] of Object.entries(b.solucao || {})) await corpo.locator(`input.param-${k}`).evaluate((el, val) => { el.value = String(val); el.dispatchEvent(new Event('input')); }, v);
+    await corpo.locator('.estudos-1000').click();
   } else if (b.tipo === 'amostral') {
     if (b.meta) for (const n of b.meta.ns) {
       await corpo.locator('.seletor-n .chip').filter({ hasText: new RegExp(`^n = ${n}$`) }).click();

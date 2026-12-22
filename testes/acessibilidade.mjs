@@ -110,7 +110,11 @@ for (const [modo, opts] of [
     ['duas-cameras', 'árvore de probabilidades', async () => p.locator('.arv-folha').first().click()],
     ['ovos-que-eclodem', 'bancada de modelos'],
     ['mil-manhas', 'simulação repetida', async () => { await p.locator('.lote-10').click(); await p.locator('.lote-1000').click(); }],
-    ['a-media-que-se-acalma', 'laboratório de amostragem', async () => { await p.locator('.sortear-1').click(); await p.locator('.sortear-100').click(); }]]) {
+    ['a-media-que-se-acalma', 'laboratório de amostragem', async () => { await p.locator('.sortear-1').click(); await p.locator('.sortear-100').click(); }],
+    ['a-rede-de-intervalos', 'rede de intervalos', async () => { await p.locator('.int-100').click(); }],
+    ['o-bootstrap-dos-filhotes', 'bootstrap', async () => { await p.locator('.ream-1').click(); await p.locator('.ream-1000').click(); }],
+    ['o-ruido-da-estrada', 'teste de permutação', async () => { await p.locator('.ream-1000').click(); }],
+    ['o-valor-p-sem-mito', 'simulação de valores-p', async () => { await p.locator('.estudos-1000').click(); }]]) {
     await p.evaluate(([s, id, ids]) => { const t = JSON.parse(JSON.stringify(s)); ids.slice(0, ids.indexOf(id)).forEach(x => { t.missoes[x] = t.missoes[x] || { etapas: {}, transf: null, concluida: false, passo: 0, previsoes: {}, erros: [], pulada: true }; }); t.licoes[id] = true; t.missoes[id] = { etapas: {}, transf: null, concluida: false, passo: 0, previsoes: { 0: { op: 0, conf: 2, certa: false } }, erros: [] }; localStorage.setItem('finch-stat:v1', JSON.stringify(t)); }, [S, id, IDS]);
     await p.goto(`${BASE}?t=${Date.now()}#/missao/${id}`); await p.reload(); await p.waitForSelector('.etapa-rotulo');
     if (mexer) await mexer();

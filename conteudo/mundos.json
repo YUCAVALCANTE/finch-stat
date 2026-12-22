@@ -128,6 +128,70 @@
     "a-media-que-se-acalma",
     "o-teste-do-riacho"
    ]
+  },
+  {
+   "numero": "09",
+   "nome": "Estimate",
+   "tema": {
+    "pt": "Intervalos de confiança, t e viés",
+    "en": "Confidence intervals, t and bias"
+   },
+   "resumo": {
+    "pt": "Construir e interpretar intervalos de confiança, usar o t com amostras pequenas e separar viés de imprecisão.",
+    "en": "Build and interpret confidence intervals, use t with small samples and separate bias from imprecision."
+   },
+   "missoes": [
+    "a-rede-de-intervalos",
+    "poucos-ninhos"
+   ]
+  },
+  {
+   "numero": "10",
+   "nome": "Resample",
+   "tema": {
+    "pt": "Bootstrap e permutação",
+    "en": "Bootstrap and permutation"
+   },
+   "resumo": {
+    "pt": "Reamostrar para medir incerteza sem fórmula e testar diferenças embaralhando rótulos, respeitando a unidade independente.",
+    "en": "Resample to measure uncertainty without formulas and test differences by shuffling labels, respecting the independent unit."
+   },
+   "missoes": [
+    "o-bootstrap-dos-filhotes",
+    "o-ruido-da-estrada"
+   ]
+  },
+  {
+   "numero": "11",
+   "nome": "Hypotheses",
+   "tema": {
+    "pt": "Valor-p, erros e poder",
+    "en": "P-values, errors and power"
+   },
+   "resumo": {
+    "pt": "Ler o valor-p sem mitos, separar significância de relevância e planejar o poder de um estudo.",
+    "en": "Read the p-value without myths, separate significance from relevance and plan a study's power."
+   },
+   "missoes": [
+    "o-valor-p-sem-mito",
+    "o-poder-do-estudo"
+   ]
+  },
+  {
+   "numero": "12",
+   "nome": "Compare",
+   "tema": {
+    "pt": "ANOVA, qui-quadrado e pareamento",
+    "en": "ANOVA, chi-square and pairing"
+   },
+   "resumo": {
+    "pt": "Comparar vários grupos sem inflar alarmes falsos, analisar contagens e escolher o teste certo para cada desenho.",
+    "en": "Compare several groups without inflating false alarms, analyse counts and choose the right test for each design."
+   },
+   "missoes": [
+    "tres-lagoas",
+    "antes-e-depois"
+   ]
   }
  ],
  "atos": [
@@ -201,38 +265,6 @@
   }
  ],
  "futuros": [
-  {
-   "numero": "09",
-   "nome": "Estimate",
-   "tema": {
-    "pt": "Estimativas pontuais, viés, erro padrão, intervalos de confiança para médias e proporções; t de Student e suas condições.",
-    "en": "Point estimates, bias, standard error, confidence intervals for means and proportions; Student's t and its conditions."
-   }
-  },
-  {
-   "numero": "10",
-   "nome": "Resample",
-   "tema": {
-    "pt": "Bootstrap, distribuições de reamostragem, testes por permutação, intercambiabilidade e limites em amostras dependentes.",
-    "en": "Bootstrap, resampling distributions, permutation tests, exchangeability and limits with dependent samples."
-   }
-  },
-  {
-   "numero": "11",
-   "nome": "Hypotheses",
-   "tema": {
-    "pt": "Hipóteses nula e alternativa, estatística de teste, p-valor, significância, erros tipo I e II, poder e tamanho de efeito.",
-    "en": "Null and alternative hypotheses, test statistic, p-value, significance, type I and II errors, power and effect size."
-   }
-  },
-  {
-   "numero": "12",
-   "nome": "Compare",
-   "tema": {
-    "pt": "Comparação de médias e proporções; testes t pareado e independente, qui-quadrado, ANOVA, comparações múltiplas e alternativas não paramétricas.",
-    "en": "Comparing means and proportions; paired and independent t-tests, chi-square, ANOVA, multiple comparisons and non-parametric alternatives."
-   }
-  },
   {
    "numero": "13",
    "nome": "Regression",

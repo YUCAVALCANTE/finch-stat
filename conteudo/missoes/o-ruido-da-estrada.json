@@ -1,0 +1,581 @@
+{
+ "id": "o-ruido-da-estrada",
+ "mundo": "10",
+ "quem": "bruma",
+ "titulo": {
+  "pt": "O ruído da estrada",
+  "en": "The road noise"
+ },
+ "seo": {
+  "slug": "teste-de-permutacao",
+  "titulo": {
+   "pt": "Teste de permutação: valor-p embaralhando rótulos (aula grátis)",
+   "en": "Permutation test: p-value by shuffling labels (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda o teste de permutação: se o grupo não importa, os rótulos são trocáveis; embaralhe muitas vezes, compare com a diferença observada e obtenha o valor-p. Inclui intercambiabilidade e o cuidado com dados pareados.",
+   "en": "Understand the permutation test: if the group doesn't matter, the labels are interchangeable; shuffle many times, compare with the observed difference and get the p-value. Includes exchangeability and care with paired data."
+  }
+ },
+ "abertura": {
+  "pt": "A estrada nova passa a 100 metros da borda da reserva. Bruma gravou cantos de pássaros em 8 pontos perto da estrada e 8 pontos longe. Perto, a média foi quase um canto por minuto a menos. Mas 8 contra 8 é pouco: e se essa diferença for só sorte de quais pontos caíram em cada grupo?",
+  "en": "The new road runs 100 metres from the reserve's edge. Bruma recorded birdsong at 8 points near the road and 8 far away. Near the road, the average was almost one song per minute lower. But 8 against 8 is little: what if the difference is just luck in which points landed in each group?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Comece supondo que **não há efeito**: a estrada não muda nada. Se isso fosse verdade, os rótulos “perto” e “longe” seriam só etiquetas, e qualquer outra divisão dos 16 valores seria igualmente possível (os rótulos são **intercambiáveis**).",
+    "en": "Start by assuming **there's no effect**: the road changes nothing. If that were true, the labels “near” and “far” would be mere tags, and any other split of the 16 values would be just as possible (the labels are **exchangeable**)."
+   },
+   {
+    "pt": "O **teste de permutação** embaralha os rótulos muitas vezes e calcula a diferença a cada vez. A fração de embaralhamentos com diferença **tão ou mais extrema** que a observada é o **valor-p**. Se é pequena, a diferença real seria rara “por sorte”: evidência contra o “nenhum efeito”.",
+    "en": "The **permutation test** shuffles the labels many times and computes the difference each time. The share of shuffles with a difference **as or more extreme** than the observed one is the **p-value**. If it's small, the real difference would be rare “by luck”: evidence against “no effect”."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Teste de permutação",
+     "en": "Permutation test"
+    },
+    "def": {
+     "pt": "Comparar a diferença observada com as diferenças que surgem embaralhando os rótulos dos grupos.",
+     "en": "Comparing the observed difference with the differences that arise from shuffling the group labels."
+    },
+    "dia": {
+     "pt": "Sortear de novo quem é “time A” e quem é “time B” para ver se a vitória foi sorte.",
+     "en": "Redrawing who's “team A” and who's “team B” to see whether the win was luck."
+    },
+    "reserva": {
+     "pt": "Embaralhar “perto” e “longe” entre os 16 pontos.",
+     "en": "Shuffling “near” and “far” among the 16 points."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Valor-p",
+     "en": "P-value"
+    },
+    "def": {
+     "pt": "Supondo nenhum efeito, a chance de ver uma diferença tão ou mais extrema que a observada.",
+     "en": "Assuming no effect, the chance of seeing a difference as or more extreme than the observed one."
+    },
+    "dia": {
+     "pt": "Se a moeda fosse honesta, quão raro seria tirar 9 caras em 10?",
+     "en": "If the coin were fair, how rare would 9 heads in 10 be?"
+    },
+    "reserva": {
+     "pt": "3% dos embaralhamentos tão extremos quanto o real.",
+     "en": "3% of shuffles as extreme as the real one."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Intercambiabilidade",
+     "en": "Exchangeability"
+    },
+    "def": {
+     "pt": "Sob “nenhum efeito”, trocar os rótulos entre as unidades não muda nada. É a condição do teste de permutação.",
+     "en": "Under “no effect”, swapping labels between units changes nothing. It's the permutation test's condition."
+    },
+    "dia": {
+     "pt": "Cartas iguais de baralho: tanto faz em que mão caem.",
+     "en": "Identical playing cards: it doesn't matter which hand they land in."
+    },
+    "reserva": {
+     "pt": "Pontos de escuta comparáveis, exceto pela distância.",
+     "en": "Listening points comparable except for distance."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Grupo A: 3, 5. Grupo B: 1, 3. Diferença A − B = 4 − 2 = 2.",
+    "en": "Group A: 3, 5. Group B: 1, 3. Difference A − B = 4 − 2 = 2."
+   },
+   "passos": [
+    {
+     "pt": "Os 4 valores (1, 3, 3, 5) podem ser divididos em 2 + 2 de 6 jeitos.",
+     "en": "The 4 values (1, 3, 3, 5) can be split 2 + 2 in 6 ways."
+    },
+    {
+     "pt": "Diferenças possíveis: 2, 0, 2 (com sinais trocados: −2, 0, −2).",
+     "en": "Possible differences: 2, 0, 2 (with swapped signs: −2, 0, −2)."
+    },
+    {
+     "pt": "Tão ou mais extremas que |2|: 4 de 6. Valor-p = **0,67**: nada raro. Com tão poucos dados, não há evidência de diferença.",
+     "en": "As or more extreme than |2|: 4 of 6. P-value = **0.67**: not rare at all. With so little data, there's no evidence of a difference."
+    }
+   ],
+   "conclusao": {
+    "pt": "O valor-p compara o que aconteceu com o que o acaso faria sozinho.",
+    "en": "The p-value compares what happened with what chance would do on its own."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "No teste de permutação, o que se embaralha?",
+    "en": "In a permutation test, what gets shuffled?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Os rótulos dos grupos entre os valores observados",
+      "en": "The group labels among the observed values"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: os valores ficam; quem muda é o rótulo.",
+      "en": "Right: the values stay; the labels move."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Os valores são trocados por números novos inventados",
+      "en": "The values are swapped for newly invented numbers"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nada é inventado: são sempre os mesmos 16 valores, redistribuídos.",
+      "en": "Nothing is invented: it's always the same 16 values, redistributed."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "Faça **1000 embaralhamentos** dos rótulos “perto” e “longe” e veja onde a diferença real cai no meio das diferenças do acaso.",
+     "en": "Run **1000 shuffles** of the “near” and “far” labels and see where the real difference falls among chance's differences."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Se a estrada não fizesse diferença, as diferenças embaralhadas ficariam em volta de…",
+     "en": "If the road made no difference, the shuffled differences would centre on…"
+    },
+    "opcoes": [
+     {
+      "pt": "zero",
+      "en": "zero"
+     },
+     {
+      "pt": "−0,95, a diferença observada",
+      "en": "−0.95, the observed difference"
+     },
+     {
+      "pt": "5, a média geral",
+      "en": "5, the overall mean"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "Embaralhando ao acaso, ora um grupo fica maior, ora o outro: o centro é zero. A pergunta é se −0,95 fica longe desse centro.",
+     "en": "Shuffling at random, sometimes one group comes out bigger, sometimes the other: the centre is zero. The question is whether −0.95 lies far from it."
+    }
+   },
+   "bancada": {
+    "tipo": "reamostrar",
+    "modo": "permutacao",
+    "grupos": [
+     {
+      "rotulo": {
+       "pt": "perto",
+       "en": "near"
+      },
+      "valores": [
+       4.4,
+       5.4,
+       3.9,
+       5.1,
+       6.0,
+       4.2,
+       4.9,
+       5.5
+      ]
+     },
+     {
+      "rotulo": {
+       "pt": "longe",
+       "en": "far"
+      },
+      "valores": [
+       5.9,
+       6.3,
+       4.9,
+       6.8,
+       5.4,
+       7.1,
+       5.0,
+       5.6
+      ]
+     }
+    ],
+    "semente": 104,
+    "xr": [
+     -1.6,
+     1.6
+    ],
+    "faixas": 32,
+    "eixoX": {
+     "pt": "diferença de médias (perto − longe)",
+     "en": "difference in means (near − far)"
+    },
+    "unidade": {
+     "pt": "cantos/min",
+     "en": "songs/min"
+    },
+    "meta": {
+     "n": 1000
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que é a proporção mostrada no painel?",
+     "en": "What is the proportion shown in the panel?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A chance de a estrada não ter efeito nenhum",
+       "en": "The chance that the road has no effect at all"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esse é o mito mais comum. O valor-p **supõe** nenhum efeito; não mede a chance de ele ser verdade.",
+       "en": "That's the most common myth. The p-value **assumes** no effect; it doesn't measure the chance of that being true."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Supondo nenhum efeito, a fração de embaralhamentos com diferença tão ou mais extrema que a observada",
+       "en": "Assuming no effect, the share of shuffles with a difference as or more extreme than the observed one"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: é o valor-p do teste de permutação.",
+       "en": "Right: that's the permutation test's p-value."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O tamanho do efeito da estrada",
+       "en": "The size of the road's effect"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O tamanho do efeito é a diferença (−0,95 canto/min). O valor-p diz quão rara ela seria por acaso.",
+       "en": "The effect size is the difference (−0.95 songs/min). The p-value says how rare it would be by chance."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Clique em “+ 1000” e olhe as barras ocre.",
+     "en": "Click “+ 1000” and look at the ochre bars."
+    },
+    {
+     "pt": "Barras ocre = embaralhamentos tão ou mais extremos que −0,95 (para os dois lados).",
+     "en": "Ochre bars = shuffles as or more extreme than −0.95 (in both directions)."
+    },
+    {
+     "pt": "Exemplo resolvido: só uns 3% das divisões ao acaso dão uma diferença assim; é o valor-p.",
+     "en": "Worked example: only about 3% of random splits give a difference like that; that's the p-value."
+    }
+   ],
+   "regra": {
+    "pt": "Valor-p = supondo nenhum efeito, a chance de algo tão ou mais extremo que o observado. Não é a chance de H0 ser verdadeira.",
+    "en": "P-value = assuming no effect, the chance of something as or more extreme than observed. It's not the chance that H0 is true."
+   }
+  },
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "Contando **todas** as divisões possíveis dos 16 pontos (são 12.870), qual é o valor-p exato? Use a sua simulação como estimativa.",
+     "en": "Counting **all** possible splits of the 16 points (there are 12,870), what's the exact p-value? Use your simulation as an estimate."
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.03,
+    "tol": 0.015,
+    "casas": 3,
+    "erros": [
+     {
+      "valor": 0.95,
+      "fb": {
+       "pt": "0,95 é a diferença de médias, não o valor-p.",
+       "en": "0.95 is the difference in means, not the p-value."
+      }
+     },
+     {
+      "valor": 0.97,
+      "fb": {
+       "pt": "0,97 seria a fração **menos** extrema. O valor-p conta as tão ou mais extremas.",
+       "en": "0.97 would be the share that's **less** extreme. The p-value counts those as or more extreme."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O painel da etapa anterior mostrava essa proporção.",
+     "en": "The previous step's panel showed this proportion."
+    },
+    {
+     "pt": "Com 1000 embaralhamentos, a estimativa fica a um ou dois centésimos do valor exato.",
+     "en": "With 1000 shuffles, the estimate lands within a hundredth or two of the exact value."
+    },
+    {
+     "pt": "Exemplo resolvido: o valor exato é **0,030** (390 das 12.870 divisões são tão ou mais extremas).",
+     "en": "Worked example: the exact value is **0.030** (390 of the 12,870 splits are as or more extreme)."
+    }
+   ],
+   "concluir": {
+    "pt": "Uns 3%: se a estrada não fizesse nada, uma diferença dessas seria rara. Isso é evidência de diferença, não prova de causa: os pontos perto da estrada podem diferir em outras coisas (como a mata mais rala).",
+    "en": "About 3%: if the road did nothing, a difference like this would be rare. That's evidence of a difference, not proof of cause: points near the road may differ in other ways (like thinner forest)."
+   },
+   "regra": {
+    "pt": "Valor-p pequeno = resultado raro sob “nenhum efeito”. Causa exige desenho (sorteio), não só valor-p.",
+    "en": "Small p-value = result rare under “no effect”. Cause requires design (randomisation), not just a p-value."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Bruma quer repetir o estudo com as **mesmas 8 aves**, gravando cada uma antes e depois da instalação de uma barreira de som. Como embaralhar nesse caso?",
+     "en": "Bruma wants to repeat the study with the **same 8 birds**, recording each one before and after a sound barrier is installed. How should the shuffling work in that case?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Embaralhar os 16 valores livremente, como antes",
+       "en": "Shuffle all 16 values freely, as before"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Assim um valor de uma ave poderia ir parar no par de outra. As medidas da mesma ave não são intercambiáveis com as de outras.",
+       "en": "That way one bird's value could end up paired with another's. Measurements from the same bird aren't exchangeable with others'."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Só trocar “antes” e “depois” dentro de cada ave",
+       "en": "Only swap “before” and “after” within each bird"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: sob nenhum efeito, só a ordem dentro do par é trocável. Equivale a trocar o sinal de cada diferença.",
+       "en": "Right: under no effect, only the order within the pair is exchangeable. That's equivalent to flipping each difference's sign."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não dá para testar dados pareados",
+       "en": "Paired data can't be tested"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Dá, e com mais poder: o par remove a diferença entre aves. Volta no mundo 12.",
+       "en": "It can, and with more power: pairing removes the difference between birds. It comes back in world 12."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que é trocável se a barreira não fizer nada?",
+     "en": "What's exchangeable if the barrier does nothing?"
+    },
+    {
+     "pt": "Cada ave tem o seu próprio nível de canto.",
+     "en": "Each bird has its own singing level."
+    },
+    {
+     "pt": "Exemplo resolvido: dentro de cada ave, “antes” e “depois” podem trocar; entre aves, não.",
+     "en": "Worked example: within each bird, “before” and “after” may swap; between birds, they can't."
+    }
+   ],
+   "regra": {
+    "pt": "Embaralhe só o que seria trocável sem efeito. Em dados pareados, troque dentro do par.",
+    "en": "Shuffle only what would be exchangeable with no effect. In paired data, swap within the pair."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Dois modelos de comedouro, 8 dias cada: o de bambu teve média um pouco maior de sementes consumidas. Faça 1000 embaralhamentos e decida o que dizer ao conselho.",
+    "en": "Two feeder models, 8 days each: the bamboo one had a slightly higher average of seeds eaten. Run 1000 shuffles and decide what to tell the council."
+   }
+  ],
+  "bancada": {
+   "tipo": "reamostrar",
+   "modo": "permutacao",
+   "grupos": [
+    {
+     "rotulo": {
+      "pt": "bambu",
+      "en": "bamboo"
+     },
+     "valores": [
+      12,
+      15,
+      9,
+      14,
+      11,
+      13,
+      10,
+      16
+     ]
+    },
+    {
+     "rotulo": {
+      "pt": "garrafa",
+      "en": "bottle"
+     },
+     "valores": [
+      11,
+      12,
+      13,
+      11,
+      14,
+      10,
+      12,
+      11
+     ]
+    }
+   ],
+   "semente": 105,
+   "xr": [
+    -3,
+    3
+   ],
+   "faixas": 30,
+   "eixoX": {
+    "pt": "diferença de médias (bambu − garrafa)",
+    "en": "difference in means (bamboo − bottle)"
+   },
+   "unidade": {
+    "pt": "g",
+    "en": "g"
+   },
+   "meta": {
+    "n": 1000
+   }
+  },
+  "esperarMeta": true,
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O valor-p ficou perto de 0,53. O que dizer?",
+    "en": "The p-value came out near 0.53. What should be said?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Os comedouros são iguais",
+      "en": "The feeders are the same"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Valor-p grande não prova igualdade: só diz que estes dados não mostram diferença clara.",
+      "en": "A large p-value doesn't prove equality: it only says these data show no clear difference."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não há evidência de diferença com estes dados; pode haver uma diferença pequena que 8 dias não detectam",
+      "en": "There's no evidence of a difference with these data; there may be a small difference 8 days can't detect"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: ausência de evidência não é evidência de ausência.",
+      "en": "Right: absence of evidence isn't evidence of absence."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O bambu é melhor, porque a média foi maior",
+      "en": "Bamboo is better, because its mean was higher"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Uma diferença assim aparece por acaso com muita frequência (barras ocre).",
+      "en": "A difference like this shows up by chance very often (ochre bars)."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Rode “+ 1000” e veja quantas barras ficaram ocre.",
+    "en": "Run “+ 1000” and see how many bars turned ochre."
+   },
+   {
+    "pt": "Valor-p grande: o observado é comum sob “nenhum efeito”.",
+    "en": "Large p-value: what was observed is common under “no effect”."
+   },
+   {
+    "pt": "Exemplo resolvido: mais de 40% dos embaralhamentos são tão extremos. Conclusão: sem evidência de diferença, o que não prova que são iguais.",
+    "en": "Worked example: over 40% of shuffles are as extreme. Conclusion: no evidence of a difference, which doesn't prove they're equal."
+   }
+  ],
+  "regra": {
+   "pt": "Valor-p grande = sem evidência de diferença. Não é prova de que os grupos são iguais.",
+   "en": "Large p-value = no evidence of a difference. It's not proof the groups are equal."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bruma",
+   "pergunta": {
+    "pt": "Um estudo deu p = 0,02. Qual leitura está certa?",
+    "en": "A study gave p = 0.02. Which reading is right?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Há 2% de chance de não haver efeito",
+       "en": "There's a 2% chance there's no effect"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O valor-p supõe nenhum efeito; não mede a chance disso.",
+       "en": "The p-value assumes no effect; it doesn't measure the chance of that."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Se não houvesse efeito, resultados tão extremos apareceriam em cerca de 2% dos estudos",
+       "en": "If there were no effect, results this extreme would appear in about 2% of studies"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso.",
+       "en": "Right."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Teste de permutação: sob “nenhum efeito”, os rótulos são trocáveis; embaralhe muitas vezes e conte as diferenças tão ou mais extremas → valor-p. Valor-p não é P(H0). Pequeno = raro por acaso; grande = sem evidência (não prova igualdade). Pares: troque só dentro do par.",
+  "en": "Permutation test: under “no effect”, the labels are exchangeable; shuffle many times and count differences as or more extreme → p-value. The p-value isn't P(H0). Small = rare by chance; large = no evidence (doesn't prove equality). Pairs: swap only within the pair."
+ }
+}

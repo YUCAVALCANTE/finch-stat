@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>ANOVA, comparações múltiplas e qui-quadrado: comparar vários grupos (aula grátis) · Finch.stat</title>
+<meta name="description" content="Entenda a ideia da ANOVA (variação entre grupos contra variação dentro dos grupos), por que fazer muitos testes infla os alarmes falsos, a correção de Bonferroni e as contagens esperadas do teste qui-quadrado.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/anova-e-comparacoes-multiplas/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ANOVA, comparações múltiplas e qui-quadrado: comparar vários grupos (aula grátis)">
+<meta property="og:description" content="Entenda a ideia da ANOVA (variação entre grupos contra variação dentro dos grupos), por que fazer muitos testes infla os alarmes falsos, a correção de Bonferroni e as contagens esperadas do teste qui-quadrado.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/anova-e-comparacoes-multiplas/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "ANOVA, comparações múltiplas e qui-quadrado: comparar vários grupos (aula grátis)",
+  "description": "Entenda a ideia da ANOVA (variação entre grupos contra variação dentro dos grupos), por que fazer muitos testes infla os alarmes falsos, a correção de Bonferroni e as contagens esperadas do teste qui-quadrado.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/anova-e-comparacoes-multiplas/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "ANOVA",
+   "Comparações múltiplas",
+   "Bonferroni",
+   "Qui-quadrado"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "ANOVA, comparações múltiplas e qui-quadrado",
+    "item": "https://yucavalcante.com/finch-stat/aulas/anova-e-comparacoes-multiplas/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/tres-lagoas">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 12 · <span lang="en">Compare</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 12 · ANOVA, qui-quadrado e pareamento</p>
+    <h1>ANOVA, comparações múltiplas e qui-quadrado: comparar vários grupos (aula grátis)</h1>
+    <p class="lead">Entenda a ideia da ANOVA (variação entre grupos contra variação dentro dos grupos), por que fazer muitos testes infla os alarmes falsos, a correção de Bonferroni e as contagens esperadas do teste qui-quadrado.</p>
+    <p><a class="cta" href="../../#/licao/tres-lagoas">Praticar esta aula jogando: “Três lagoas”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Com três ou mais grupos, a <strong>ANOVA</strong> faz uma pergunta só: as médias diferem mais do que se esperaria pela variação <strong>dentro</strong> de cada grupo? Ela compara a variação <strong>entre</strong> as médias com a variação <strong>dentro</strong> dos grupos (a estatística F).</p>
+      <p>Por que não fazer um teste para cada par? Porque cada teste tem α de chance de alarme falso, e as chances se somam: com muitos testes, algum “significativo” aparece quase certamente. A <strong>correção de Bonferroni</strong> divide α pelo número de testes. Para contagens em categorias, o <strong>qui-quadrado</strong> compara o observado com o <strong>esperado</strong> se não houvesse associação.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>ANOVA</dt><dd><p>Análise de variância: testa se várias médias são iguais comparando a variação entre grupos com a variação dentro deles.</p><p class="ex"><span>No dia a dia:</span> Comparar a nota média de cinco escolas de uma vez.</p><p class="ex"><span>Na reserva:</span> Comprimento das rãs nas três lagoas.</p></dd></div>
+        <div class="termo"><dt>Comparações múltiplas</dt><dd><p>Fazer muitos testes aumenta a chance de pelo menos um alarme falso: 1 − (1 − α)^k.</p><p class="ex"><span>No dia a dia:</span> Comprar 20 bilhetes aumenta a chance de ganhar algum prêmio.</p><p class="ex"><span>Na reserva:</span> 3 pares de lagoas = 3 testes.</p></dd></div>
+        <div class="termo"><dt>Bonferroni</dt><dd><p>Usar α ÷ k em cada um de k testes, para manter o total de alarmes falsos perto de α.</p><p class="ex"><span>No dia a dia:</span> Dividir um orçamento de erro entre várias tentativas.</p><p class="ex"><span>Na reserva:</span> 0,05 ÷ 3 ≈ 0,0167 por comparação.</p></dd></div>
+        <div class="termo"><dt>Qui-quadrado</dt><dd><p>Teste para tabelas de contagens: soma (observado − esperado)² ÷ esperado. Esperado = total da linha × total da coluna ÷ total geral.</p><p class="ex"><span>No dia a dia:</span> Preferência de sabor por idade.</p><p class="ex"><span>Na reserva:</span> Espécie avistada por habitat.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Duas situações com as mesmas médias (10, 12, 14) em três grupos.</p>
+      <ol>
+        <li>Situação A: dentro de cada grupo, os valores variam ± 0,5. As médias ficam muito separadas em relação a isso: F grande, evidência de diferença.</li>
+        <li>Situação B: dentro de cada grupo, variam ± 10. As médias quase se perdem no meio: F pequeno, sem evidência.</li>
+        <li>Mesmas médias, conclusões opostas: o que decide é a variação dentro dos grupos.</li>
+      </ol>
+      <p class="conclusao">Diferença entre médias só significa algo comparada com o ruído dentro dos grupos.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Vários grupos: ANOVA compara variação entre médias com variação dentro (F). Muitos testes inflam o erro I: 1 − (1 − α)^k; Bonferroni usa α ÷ k. Contagens em tabela: qui-quadrado, com esperado = linha × coluna ÷ total. Relate todos os testes feitos.</p>
+      <ul>
+        <li>ANOVA: compare a variação entre médias com a variação dentro dos grupos (F = entre ÷ dentro).</li>
+        <li>k testes: P(algum alarme falso) = 1 − (1 − α)^k. Cresce rápido.</li>
+        <li>Bonferroni: cada um dos k testes usa α ÷ k. Simples e conservador.</li>
+        <li>Qui-quadrado: esperado = total da linha × total da coluna ÷ total geral; compare com o observado.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/tres-lagoas">Jogar “Três lagoas”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: ANOVA, multiple comparisons and chi-square: comparing several groups (free lesson)</summary>
+      <div>
+        <p>Understand the idea of ANOVA (variation between groups against variation within groups), why running many tests inflates false alarms, the Bonferroni correction and the expected counts of the chi-square test.</p>
+        <p>With three or more groups, <strong>ANOVA</strong> asks a single question: do the means differ more than you&#x27;d expect from the variation <strong>within</strong> each group? It compares the variation <strong>between</strong> the means with the variation <strong>within</strong> the groups (the F statistic).</p>
+        <p>Why not run one test per pair? Because each test has an α chance of a false alarm, and the chances add up: with many tests, some “significant” result almost certainly shows up. The <strong>Bonferroni correction</strong> divides α by the number of tests. For counts in categories, the <strong>chi-square</strong> compares observed with <strong>expected</strong> counts if there were no association.</p>
+        <p class="regra">Several groups: ANOVA compares variation between means with variation within (F). Many tests inflate type I error: 1 − (1 − α)^k; Bonferroni uses α ÷ k. Counts in a table: chi-square, with expected = row × column ÷ total. Report every test you ran.</p>
+        <p><a href="../../?lang=en#/licao/tres-lagoas">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+        <li><a href="../intervalo-de-confianca/">Mundo 09 · Intervalo de confiança</a></li>
+        <li><a href="../distribuicao-t-de-student/">Mundo 09 · Distribuição t de Student, viés e precisão</a></li>
+        <li><a href="../bootstrap/">Mundo 10 · Bootstrap</a></li>
+        <li><a href="../teste-de-permutacao/">Mundo 10 · Teste de permutação</a></li>
+        <li><a href="../valor-p-e-teste-de-hipotese/">Mundo 11 · Valor-p e teste de hipótese</a></li>
+        <li><a href="../poder-estatistico-e-tamanho-de-efeito/">Mundo 11 · Poder estatístico e tamanho de efeito</a></li>
+        <li aria-current="page"><span>Mundo 12 · ANOVA, comparações múltiplas e qui-quadrado</span></li>
+        <li><a href="../teste-t-pareado/">Mundo 12 · Teste pareado × independente</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

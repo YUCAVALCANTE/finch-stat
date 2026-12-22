@@ -1,0 +1,586 @@
+{
+ "id": "o-bootstrap-dos-filhotes",
+ "mundo": "10",
+ "quem": "tilia",
+ "titulo": {
+  "pt": "O bootstrap dos filhotes",
+  "en": "The chicks' bootstrap"
+ },
+ "seo": {
+  "slug": "bootstrap",
+  "titulo": {
+   "pt": "Bootstrap: reamostragem com reposição para medir incerteza (aula grátis)",
+   "en": "Bootstrap: resampling with replacement to measure uncertainty (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda o bootstrap: sortear da própria amostra, com reposição, para imitar novas coletas, calcular erro padrão e intervalo percentil sem fórmula, inclusive para a mediana, e escolher a unidade certa de reamostragem.",
+   "en": "Learn the bootstrap: drawing from your own sample, with replacement, to imitate new collections, compute the standard error and a percentile interval without formulas, even for the median, and choose the right resampling unit."
+  }
+ },
+ "abertura": {
+  "pt": "Tília pesou 12 filhotes de sabiá no quinto dia de vida. Ela quer um intervalo para a massa média, mas não existe uma segunda temporada para comparar, e a fórmula do erro padrão não serve para tudo (para a mediana, por exemplo). A saída é engenhosa: usar a própria amostra como se fosse a população.",
+  "en": "Tília weighed 12 thrush chicks on their fifth day. She wants an interval for the average mass, but there's no second season to compare with, and the standard error formula doesn't work for everything (the median, for instance). The way out is clever: use the sample itself as if it were the population."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "O **bootstrap** imita “coletar de novo” sorteando da amostra **com reposição**, do mesmo tamanho. Cada reamostragem dá uma estatística um pouco diferente; o espalhamento delas estima o **erro padrão**, e os percentis 2,5% e 97,5% formam um **intervalo de 95%**.",
+    "en": "The **bootstrap** imitates “collecting again” by drawing from the sample **with replacement**, at the same size. Each resample gives a slightly different statistic; their spread estimates the **standard error**, and the 2.5% and 97.5% percentiles form a **95% interval**."
+   },
+   {
+    "pt": "Funciona para quase qualquer estatística (média, mediana, correlação) sem fórmula, mas tem regras: a amostra precisa representar a população, e é preciso reamostrar a **unidade independente**. Se os dados vêm em grupos (ninhos com vários filhotes), sorteia-se o ninho inteiro.",
+    "en": "It works for almost any statistic (mean, median, correlation) without a formula, but it has rules: the sample must represent the population, and you must resample the **independent unit**. If data come in clusters (nests with several chicks), you draw whole nests."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Reamostragem com reposição",
+     "en": "Resampling with replacement"
+    },
+    "def": {
+     "pt": "Sortear da amostra devolvendo cada valor depois de sorteá-lo: um mesmo valor pode sair duas vezes e outro nenhuma.",
+     "en": "Drawing from the sample and putting each value back: the same value may come out twice and another not at all."
+    },
+    "dia": {
+     "pt": "Tirar um papel do chapéu, anotar e devolver.",
+     "en": "Pulling a slip from a hat, noting it and putting it back."
+    },
+    "reserva": {
+     "pt": "Sortear 12 massas entre as 12 dos filhotes.",
+     "en": "Drawing 12 masses from the chicks' 12."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Bootstrap",
+     "en": "Bootstrap"
+    },
+    "def": {
+     "pt": "Repetir a reamostragem muitas vezes e usar a variação da estatística para medir a incerteza.",
+     "en": "Repeating the resampling many times and using the statistic's variation to measure uncertainty."
+    },
+    "dia": {
+     "pt": "Como imaginar muitas turmas a partir de uma só.",
+     "en": "Like imagining many classes from just one."
+    },
+    "reserva": {
+     "pt": "1000 médias reamostradas dos filhotes.",
+     "en": "1000 resampled means of the chicks."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Intervalo percentil",
+     "en": "Percentile interval"
+    },
+    "def": {
+     "pt": "Os valores que deixam 2,5% das estatísticas reamostradas abaixo e 2,5% acima.",
+     "en": "The values leaving 2.5% of the resampled statistics below and 2.5% above."
+    },
+    "dia": {
+     "pt": "Cortar as pontas de uma fila ordenada.",
+     "en": "Trimming both ends of a sorted line."
+    },
+    "reserva": {
+     "pt": "As linhas ocre no histograma da bancada.",
+     "en": "The ochre lines on the bench histogram."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Unidade de reamostragem",
+     "en": "Resampling unit"
+    },
+    "def": {
+     "pt": "O que se sorteia: deve ser a unidade independente dos dados.",
+     "en": "What gets drawn: it must be the data's independent unit."
+    },
+    "dia": {
+     "pt": "Sortear turmas inteiras, se os alunos de uma turma se parecem.",
+     "en": "Drawing whole classes, if students in a class are alike."
+    },
+    "reserva": {
+     "pt": "Ninhos inteiros, não filhotes soltos.",
+     "en": "Whole nests, not individual chicks."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Amostra: 2, 5, 8. Média 5.",
+    "en": "Sample: 2, 5, 8. Mean 5."
+   },
+   "passos": [
+    {
+     "pt": "Reamostragem 1: 5, 5, 8 → média 6.",
+     "en": "Resample 1: 5, 5, 8 → mean 6."
+    },
+    {
+     "pt": "Reamostragem 2: 2, 2, 5 → média 3. Reamostragem 3: 8, 2, 5 → média 5.",
+     "en": "Resample 2: 2, 2, 5 → mean 3. Resample 3: 8, 2, 5 → mean 5."
+    },
+    {
+     "pt": "Depois de milhares, ordene as médias: as que ficam nos 2,5% de cada ponta marcam o intervalo de 95%.",
+     "en": "After thousands, sort the means: those at the 2.5% of each end mark the 95% interval."
+    }
+   ],
+   "conclusao": {
+    "pt": "A amostra faz o papel da população; a variação entre reamostragens imita a variação entre coletas.",
+    "en": "The sample plays the population; the variation between resamples imitates the variation between collections."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Por que o bootstrap sorteia **com reposição**?",
+    "en": "Why does the bootstrap draw **with replacement**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Para cada reamostragem ser diferente; sem reposição, sairia sempre a mesma amostra embaralhada",
+      "en": "So each resample differs; without replacement, you'd always get the same sample shuffled"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: sem reposição, as 12 massas voltariam todas e a média seria sempre igual.",
+      "en": "Right: without replacement, all 12 masses would come back and the mean would always be the same."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Para aumentar o tamanho da amostra",
+      "en": "To increase the sample size"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Cada reamostragem tem o mesmo tamanho da original. Bootstrap não cria informação nova.",
+      "en": "Each resample is the same size as the original. The bootstrap doesn't create new information."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Faça **1000 reamostragens** da massa dos 12 filhotes e olhe o histograma das médias.",
+     "en": "Run **1000 resamples** of the 12 chicks' mass and look at the histogram of means."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "As médias reamostradas vão ficar em volta de…",
+     "en": "The resampled means will cluster around…"
+    },
+    "opcoes": [
+     {
+      "pt": "a média da amostra original",
+      "en": "the original sample's mean"
+     },
+     {
+      "pt": "zero",
+      "en": "zero"
+     },
+     {
+      "pt": "o maior valor da amostra",
+      "en": "the sample's largest value"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "Cada reamostragem vem da mesma amostra, então as médias giram em volta da média original (4,23 g).",
+     "en": "Every resample comes from the same sample, so the means revolve around the original mean (4.23 g)."
+    }
+   },
+   "bancada": {
+    "tipo": "reamostrar",
+    "modo": "bootstrap",
+    "dados": [
+     3.2,
+     4.5,
+     2.1,
+     6.8,
+     3.9,
+     5.0,
+     2.7,
+     4.1,
+     7.5,
+     3.3,
+     4.8,
+     2.9
+    ],
+    "semente": 101,
+    "xr": [
+     2.5,
+     6
+    ],
+    "eixoX": {
+     "pt": "média reamostrada (g)",
+     "en": "resampled mean (g)"
+    },
+    "unidade": {
+     "pt": "g",
+     "en": "g"
+    },
+    "meta": {
+     "n": 1000
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que o histograma das médias reamostradas representa?",
+     "en": "What does the histogram of resampled means represent?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A massa de cada filhote",
+       "en": "Each chick's mass"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "As massas individuais vão de 2,1 a 7,5 g; o histograma é de médias, bem mais estreito.",
+       "en": "Individual masses range from 2.1 to 7.5 g; the histogram is of means, much narrower."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Quanto a média variaria se a coleta fosse repetida",
+       "en": "How much the mean would vary if the collection were repeated"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: é uma estimativa da distribuição amostral da média, feita só com os dados que temos.",
+       "en": "Right: it estimates the sampling distribution of the mean, using only the data we have."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A população verdadeira de filhotes",
+       "en": "The true population of chicks"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O bootstrap não conhece a população; ele só imita novas coletas a partir da amostra.",
+       "en": "The bootstrap doesn't know the population; it only imitates new collections from the sample."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Clique em “+ 1000”.",
+     "en": "Click “+ 1000”."
+    },
+    {
+     "pt": "Compare a largura do histograma com a lista de massas originais.",
+     "en": "Compare the histogram's width with the list of original masses."
+    },
+    {
+     "pt": "Exemplo resolvido: as médias ficam entre uns 3,4 e 5,2 g, em volta de 4,23 g: é a variação esperada da média, não dos filhotes.",
+     "en": "Worked example: the means sit between about 3.4 and 5.2 g, around 4.23 g: that's the mean's expected variation, not the chicks'."
+    }
+   ],
+   "regra": {
+    "pt": "Bootstrap: reamostre com reposição, do mesmo tamanho; a variação das estatísticas imita a variação entre coletas.",
+    "en": "Bootstrap: resample with replacement, at the same size; the statistics' variation imitates variation between collections."
+   }
+  },
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Pelo painel da bancada, qual é o **erro padrão bootstrap** da massa média? (O desvio padrão das 1000 médias reamostradas.)",
+     "en": "From the bench panel, what is the **bootstrap standard error** of the mean mass? (The standard deviation of the 1000 resampled means.)"
+    }
+   ],
+   "bancada": {
+    "tipo": "reamostrar",
+    "modo": "bootstrap",
+    "dados": [
+     3.2,
+     4.5,
+     2.1,
+     6.8,
+     3.9,
+     5.0,
+     2.7,
+     4.1,
+     7.5,
+     3.3,
+     4.8,
+     2.9
+    ],
+    "semente": 102,
+    "xr": [
+     2.5,
+     6
+    ],
+    "eixoX": {
+     "pt": "média reamostrada (g)",
+     "en": "resampled mean (g)"
+    },
+    "unidade": {
+     "pt": "g",
+     "en": "g"
+    }
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.45,
+    "tol": 0.06,
+    "casas": 2,
+    "unidade": {
+     "pt": "g",
+     "en": "g"
+    },
+    "erros": [
+     {
+      "valor": 1.62,
+      "fb": {
+       "pt": "Esse é o desvio padrão das massas. O erro padrão é o desvio das **médias** reamostradas, bem menor.",
+       "en": "That's the masses' standard deviation. The standard error is the deviation of the resampled **means**, much smaller."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Rode pelo menos 1000 reamostragens nesta bancada.",
+     "en": "Run at least 1000 resamples on this bench."
+    },
+    {
+     "pt": "Leia “Erro padrão (bootstrap)” no painel.",
+     "en": "Read “Standard error (bootstrap)” in the panel."
+    },
+    {
+     "pt": "Exemplo resolvido: fica perto de **0,45 g**, parecido com s ÷ √n = 0,47 g: o bootstrap concorda com a fórmula quando ela existe.",
+     "en": "Worked example: it's about **0.45 g**, close to s ÷ √n = 0.47 g: the bootstrap agrees with the formula when one exists."
+    }
+   ],
+   "regra": {
+    "pt": "Erro padrão bootstrap = desvio padrão das estatísticas reamostradas.",
+    "en": "Bootstrap standard error = standard deviation of the resampled statistics."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Nova coleta: **4 ninhos**, com **3 filhotes pesados em cada um**. Filhotes do mesmo ninho comem a mesma comida e se parecem. Na hora do bootstrap, o que sortear?",
+     "en": "New collection: **4 nests**, with **3 chicks weighed in each**. Chicks from the same nest eat the same food and are alike. When bootstrapping, what should be drawn?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Os 12 filhotes soltos, como antes",
+       "en": "The 12 chicks individually, as before"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Assim o bootstrap finge 12 informações independentes, quando na verdade são 4 ninhos. O intervalo sai estreito demais.",
+       "en": "That makes the bootstrap pretend there are 12 independent pieces of information when really there are 4 nests. The interval comes out too narrow."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os ninhos inteiros (com seus 3 filhotes juntos)",
+       "en": "Whole nests (with their 3 chicks together)"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a unidade independente é o ninho. Sorteia-se o ninho e levam-se os filhotes dele.",
+       "en": "Right: the independent unit is the nest. You draw the nest and take its chicks along."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Só um filhote de cada ninho, e descarta os outros",
+       "en": "Just one chick per nest, discarding the rest"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Funcionaria, mas joga informação fora. Sortear ninhos inteiros usa tudo e respeita a dependência.",
+       "en": "It would work, but throws information away. Drawing whole nests uses everything and respects the dependence."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte: o que é independente de quê aqui?",
+     "en": "Ask: what is independent of what here?"
+    },
+    {
+     "pt": "Filhotes do mesmo ninho não são independentes entre si.",
+     "en": "Chicks in the same nest aren't independent of each other."
+    },
+    {
+     "pt": "Exemplo resolvido: sortear 4 ninhos com reposição (um ninho pode sair duas vezes) e usar os 3 filhotes de cada.",
+     "en": "Worked example: draw 4 nests with replacement (a nest may come out twice) and use each one's 3 chicks."
+    }
+   ],
+   "regra": {
+    "pt": "Reamostre a unidade independente: ninhos, turmas, parcelas. Reamostrar o que é dependente subestima a incerteza.",
+    "en": "Resample the independent unit: nests, classes, plots. Resampling dependent items underestimates uncertainty."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Tempo até a primeira ave em 15 pontos (muito torto, com dois pontos demorados). O conselho quer um intervalo para a **mediana**, que não tem fórmula simples. Faça 1000 reamostragens da mediana.",
+    "en": "Time to the first bird at 15 points (very lopsided, with two slow points). The council wants an interval for the **median**, which has no simple formula. Run 1000 resamples of the median."
+   }
+  ],
+  "bancada": {
+   "tipo": "reamostrar",
+   "modo": "bootstrap",
+   "stat": "mediana",
+   "dados": [
+    1.2,
+    0.8,
+    3.5,
+    2.1,
+    0.4,
+    9.8,
+    1.6,
+    2.7,
+    0.9,
+    14.2,
+    1.1,
+    4.3,
+    0.6,
+    2.2,
+    6.5
+   ],
+   "semente": 103,
+   "xr": [
+    0,
+    6
+   ],
+   "faixas": 30,
+   "eixoX": {
+    "pt": "mediana reamostrada (min)",
+    "en": "resampled median (min)"
+   },
+   "unidade": {
+    "pt": "min",
+    "en": "min"
+   },
+   "meta": {
+    "n": 1000
+   }
+  },
+  "esperarMeta": true,
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual é a vantagem do bootstrap aqui?",
+    "en": "What's the bootstrap's advantage here?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Dá um intervalo para a mediana sem precisar de fórmula",
+      "en": "It gives an interval for the median with no formula needed"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a mesma receita serve para qualquer estatística.",
+      "en": "Right: the same recipe works for any statistic."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Transforma os tempos em dados normais",
+      "en": "It turns the times into normal data"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O bootstrap não muda os dados; só sorteia deles.",
+      "en": "The bootstrap doesn't change the data; it only draws from them."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Cria novos pontos de observação",
+      "en": "It creates new observation points"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nenhum ponto novo: só os 15 originais, sorteados com reposição.",
+      "en": "No new points: only the original 15, drawn with replacement."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Clique em “+ 1000” e veja o intervalo percentil no painel.",
+    "en": "Click “+ 1000” and see the percentile interval in the panel."
+   },
+   {
+    "pt": "Existe fórmula simples de erro padrão para a mediana?",
+    "en": "Is there a simple standard error formula for the median?"
+   },
+   {
+    "pt": "Exemplo resolvido: o intervalo percentil da mediana sai direto das 1000 medianas reamostradas, sem fórmula.",
+    "en": "Worked example: the median's percentile interval comes straight from the 1000 resampled medians, no formula."
+   }
+  ],
+  "regra": {
+   "pt": "O bootstrap serve para estatísticas sem fórmula de erro padrão (mediana, razões, correlações).",
+   "en": "The bootstrap works for statistics with no standard error formula (median, ratios, correlations)."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "tilia",
+   "pergunta": {
+    "pt": "Dados de 30 alunos, de 6 turmas (5 por turma). No bootstrap, o que se sorteia?",
+    "en": "Data from 30 students, from 6 classes (5 per class). In the bootstrap, what gets drawn?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Os 30 alunos soltos",
+       "en": "The 30 students individually"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Alunos da mesma turma se parecem; sorteá-los soltos finge mais independência do que existe.",
+       "en": "Students in the same class are alike; drawing them individually pretends more independence than exists."
+      }
+     },
+     {
+      "texto": {
+       "pt": "As 6 turmas inteiras",
+       "en": "The 6 whole classes"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a turma é a unidade independente.",
+       "en": "Right: the class is the independent unit."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Bootstrap: reamostre com reposição, do mesmo tamanho, muitas vezes. Erro padrão = desvio das estatísticas reamostradas; IC percentil = cortes de 2,5% em cada ponta. Serve para qualquer estatística. Reamostre a unidade independente (ninho, turma), e lembre: não cria informação nova.",
+  "en": "Bootstrap: resample with replacement, at the same size, many times. Standard error = deviation of the resampled statistics; percentile CI = 2.5% cuts at each end. Works for any statistic. Resample the independent unit (nest, class), and remember: it creates no new information."
+ }
+}

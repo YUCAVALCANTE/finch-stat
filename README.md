@@ -3,7 +3,7 @@
 **Observe. Question. Infer.**
 Jogo educacional gratuito e open source da [Code Fauna](https://yucavalcante.com/code-fauna/): estatística do zero, em português e inglês.
 
-Jogo: **https://yucavalcante.com/finch-stat/** (mundos 01 a 08) · Ementa: **https://yucavalcante.com/finch-stat/ementa/**
+Jogo: **https://yucavalcante.com/finch-stat/** (mundos 01 a 12) · Ementa: **https://yucavalcante.com/finch-stat/ementa/**
 
 ## O jogo
 
@@ -16,17 +16,17 @@ Na Reserva Avelã, um conselho científico precisa decidir como proteger bosques
 | III · Infer | 09 Estimate, 10 Resample, 11 Hypotheses, 12 Compare |
 | IV · Advise | 13 Regression, 14 Experiment Design, 15 Bayes, 16 Evidence |
 
-Cada investigação segue seis etapas: perguntar, coletar, explorar, inferir, comunicar e revisar. Os mundos 01 a 08 (Atos I e II) estão jogáveis, com diário de campo, mapa da reserva e bancadas de experimento. Não exige programação: só a aritmética da escola.
+Cada investigação segue seis etapas: perguntar, coletar, explorar, inferir, comunicar e revisar. Os mundos 01 a 12 (Atos I, II e III) estão jogáveis, com diário de campo, mapa da reserva e bancadas de experimento. Não exige programação: só a aritmética da escola.
 
-## Como se joga (mundos 01 a 08)
+## Como se joga (mundos 01 a 12)
 
-São 16 missões, duas por mundo. Cada uma tem três etapas e um caso novo no fim (transferência):
+São 24 missões, duas por mundo. Cada uma tem três etapas e um caso novo no fim (transferência):
 
-Como nos primeiros jogos da coleção: a tela inicial tem a cena da reserva com o Finch, o botão "Começar a jornada", nível, XP e sequência de dias, e os 16 mundos (09 a 16 travados, "em breve"). As missões abrem em ordem; o diagnóstico "Já sei um pouco" libera as que você já domina e para no ato em que você erra duas perguntas. Lição e missão abrem em tela focada: um passo por vez, barra de progresso no topo e botão fixo embaixo.
+Como nos primeiros jogos da coleção: a tela inicial tem a cena da reserva com o Finch, o botão "Começar a jornada", nível, XP e sequência de dias, e os 16 mundos (13 a 16 travados, "em breve"). As missões abrem em ordem; o diagnóstico "Já sei um pouco" libera as que você já domina e para no ato em que você erra duas perguntas. Lição e missão abrem em tela focada: um passo por vez, barra de progresso no topo e botão fixo embaixo.
 
 1. **Lição curta** antes da missão: a ideia, os termos com exemplo do dia a dia e um exemplo resolvido.
 2. **Previsão com grau de certeza** (chute, acho, tenho certeza) antes de cada experimento. Errar com certeza não tira ponto: a surpresa é o que fixa a ideia, e o Diário de campo mostra a sua calibração.
-3. **Bancada**: um experimento com meta, não um formulário. São 15 tipos: no Ato I, classificar fichas, amostrar parcelas no mapa e repetir o plano 200 vezes, arrastar pontos de uma distribuição, desenhar o boxplot à mão, adivinhar a correlação, mover um ponto atípico, separar grupos, tabela de contingência e outros; no Ato II, árvore de probabilidades, simulação repetida (frequência rumo à probabilidade, sequências), ajuste de modelos binomial/Poisson/normal/uniforme aos dados e laboratório de amostragem (centenas de amostras, erro padrão e TCL).
+3. **Bancada**: um experimento com meta, não um formulário. São 18 tipos: no Ato I, classificar fichas, amostrar parcelas no mapa e repetir o plano 200 vezes, arrastar pontos de uma distribuição, desenhar o boxplot à mão, adivinhar a correlação, mover um ponto atípico, separar grupos, tabela de contingência e outros; no Ato II, árvore de probabilidades, simulação repetida (frequência rumo à probabilidade, sequências), ajuste de modelos binomial/Poisson/normal/uniforme aos dados e laboratório de amostragem (centenas de amostras, erro padrão e TCL); no Ato III, rede de intervalos de confiança (cobertura, nível, z × t), reamostragem (bootstrap, permutação e troca de sinais em pares) e simulação de poder (valores-p de milhares de estudos).
 4. **Pistas em degraus**: a última é um exemplo resolvido. Nada de vidas nem cronômetro.
 5. **Regra do diário** ao fim de cada etapa e revisão espaçada (Leitner) nos dias seguintes.
 
@@ -51,10 +51,10 @@ testes/e2e.js              testes no Chromium: conteúdo, bancada, idioma, acess
 docs/github/               ruleset sugerido para proteger a main
 jogar/index.html           redireciona o endereço antigo para a raiz (mantém a rota)
                            rotas do jogo: #/ (início), #/diagnostico, #/licao/<id>, #/missao/<id>, #/diario, #/revisao, #/certificado
-js/jogo/                   motor, bancadas (bancadas-exp.js: as do Ato II), lógica estatística, estado, revisão, conquistas, conta, métricas, certificado;
+js/jogo/                   motor, bancadas (bancadas-exp.js: as dos Atos II e III), lógica estatística, estado, revisão, conquistas, conta, métricas, certificado;
                            floresta.js desenha a Reserva Avelã em nanquim e aquarela (cena inicial e regiões do mapa)
 css/jogo.css               visual do jogo
-ferramentas/gerar_missoes.py   FONTE das missões (PT/EN): Ato I no próprio arquivo, Ato II em missoes_ato2.py;
+ferramentas/gerar_missoes.py   FONTE das missões (PT/EN): Ato I no próprio arquivo, Atos II e III em missoes_ato2.py e missoes_ato3.py;
                                gera conteudo/mundos.json e conteudo/missoes/*.json
 ferramentas/gerar_aulas.py     gera as páginas de aula aulas/<slug>/ (SEO) a partir das missões
 supabase/esquema.sql       tabela progresso_stat, certificado FST e métricas 'stat' (rodar no SQL Editor)
