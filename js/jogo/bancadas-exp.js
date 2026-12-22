@@ -1,0 +1,438 @@
+// Finch.stat: bancadas do Ato II em diante (chance, modelos, repetição e distribuições amostrais).
+// Cada bancada devolve { el, pronta(), resumo? } como as de bancadas.js; ctx.aoMeta() avisa quando a meta é cumprida.
+import { tx, L } from './i18n.js';
+import { h, s, anunciar, limpar } from './ui.js';
+import * as M from './logica.js';
+import { COR, f, seloSim, escala, marcas, eixoX, eixoY, painelStats, blocoMeta } from './bancadas.js';
+
+let serial = 0;
+const pct = (x, c = 1) => `${f(100 * x, c)}%`;
+
+// Eixo X em escala logarítmica (1, 10, 100, 1000...): mostra o começo agitado e o fim calmo na mesma figura
+function eixoLog(g, X, max, y, rotulo, W) {
+  g.append(s('line', { x1: X(1), x2: X(max), y1: y, y2: y, stroke: COR.grafite, 'stroke-width': 1.2 }));
+  for (let v = 1; v <= max + 1e-9; v *= 10) {
+    g.append(s('line', { x1: X(v), x2: X(v), y1: y, y2: y + 5, stroke: COR.grafite }));
+    g.append(s('text', { x: X(v), y: y + 18, 'text-anchor': 'middle', class: 'g-num' }, v >= 1000 ? f(v, 0).replace(/\B(?=(\d{3})+(?!\d))/g, L('.', ',')) : String(v)));
+  }
+  if (rotulo) g.append(s('text', { x: W / 2, y: y + 36, 'text-anchor': 'middle', class: 'g-rot' }, rotulo));
+}
+
+// =====================================================================
+// A. Simulação: repete um experimento aleatório e acompanha a frequência relativa
+//    def: { semente, resultados: [{ id, texto, p }], foco: id | [ids], rotuloFoco, unidade,
+//           mostrarP = true, lotes = [1, 10, 100, 1000], sequencia?: { apos: k }, meta?: { n, apos? } }
+// =====================================================================
+function simulacao(def, ctx) {
+  const id = `sm${++serial}`;
+  const res = def.resultados;
+  const foco = new Set([].concat(def.foco ?? res[0].id));
+  const pFoco = M.soma(res.filter(r => foco.has(r.id)).map(r => r.p));
+  const mostrarP = def.mostrarP !== false;
+  const lotes = def.lotes || [1, 10, 100, 1000];
+  const meta = def.meta || null;
+  const apos = def.sequencia?.apos ?? 0;
+  let r, cont, n, acertos, trilha, seq, casosApos, acertosApos, ultimos, feita = !meta, rodada = 0;
+  function zerar() {
+    r = M.rng((def.semente ?? 7) + 101 * rodada);
+    cont = Object.fromEntries(res.map(x => [x.id, 0]));
+    n = 0; acertos = 0; trilha = []; seq = 0; casosApos = 0; acertosApos = 0; ultimos = [];
+  }
+  zerar();
+  const sorteia = () => {
+    let u = r(), acc = 0;
+    for (const x of res) { acc += x.p; if (u < acc) return x.id; }
+    return res[res.length - 1].id;
+  };
+  function rodar(k) {
+    for (let i = 0; i < k; i++) {
+      const o = sorteia(), sim = foco.has(o);
+      if (apos && seq >= apos) { casosApos++; if (sim) acertosApos++; }
+      seq = sim ? 0 : seq + 1;
+      cont[o]++; n++; if (sim) acertos++;
+      trilha.push(acertos / n);
+      ultimos.push(sim);
+      if (ultimos.length > 20) ultimos.shift();
+    }
+    desenhar();
+    anunciar(L(`${n} ${tx(def.unidade) || 'tentativas'}. Frequência de ${tx(def.rotuloFoco)}: ${pct(acertos / n)}.`,
+      `${n} ${tx(def.unidade) || 'trials'}. Frequency of ${tx(def.rotuloFoco)}: ${pct(acertos / n)}.`));
+    if (meta && !feita && n >= (meta.n || 0) && casosApos >= (meta.apos || 0)) { feita = true; ctx.aoMeta(); }
+  }
+  const W = 560, H = 270;
+  const area = h('div', { class: 'grafico-moldura' });
+  const tabelaEl = h('div', {});
+  const painel = h('div', {});
+  const fita = h('p', { class: 'sim-fita', 'aria-hidden': 'true' });
+  const metaEl = h('div', {});
+  function desenhar() {
+    const max = Math.max(10, 10 ** Math.ceil(Math.log10(Math.max(n, 1) + 1e-9)));
+    const X = x => escala(0, Math.log10(max), 62, W - 34)(Math.log10(Math.max(1, x)));
+    const Y = escala(0, 1, H - 50, 14);
+    const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafico', role: 'img',
+      'aria-label': n ? L(`Frequência relativa de ${tx(def.rotuloFoco)} ao longo de ${n} repetições; agora em ${pct(acertos / n)}${mostrarP ? `, probabilidade ${pct(pFoco)}` : ''}.`,
+        `Relative frequency of ${tx(def.rotuloFoco)} over ${n} repetitions; now at ${pct(acertos / n)}${mostrarP ? `, probability ${pct(pFoco)}` : ''}.`)
+        : L('Gráfico vazio: ainda nenhuma repetição.', 'Empty chart: no repetitions yet.') });
+    const g = s('g', { 'aria-hidden': 'true' });
+    eixoLog(g, X, max, H - 44, L('repetições (escala 1, 10, 100...)', 'repetitions (scale 1, 10, 100...)'), W + 44);
+    eixoY(g, Y, 0, 1, 56, L('frequência', 'frequency'), 14, H - 50);
+    if (mostrarP) {
+      g.append(s('line', { x1: X(1), x2: X(max), y1: Y(pFoco), y2: Y(pFoco), stroke: COR.ocre, 'stroke-width': 2, 'stroke-dasharray': '7 5' }));
+      g.append(s('text', { x: W - 20, y: Y(pFoco) - 6, 'text-anchor': 'end', class: 'g-rot' }, `p = ${f(pFoco, 2)}`));
+    }
+    if (trilha.length) {
+      // no máximo ~300 pontos, espaçados em escala log
+      const idx = new Set();
+      for (let i = 0; i < trilha.length; i++) if (i < 60 || i === trilha.length - 1) idx.add(i);
+      for (let k = 0; k < 260; k++) idx.add(Math.min(trilha.length - 1, Math.round(10 ** (Math.log10(trilha.length) * k / 259)) - 1));
+      const d = [...idx].sort((a, b) => a - b).map((i, j) => `${j ? 'L' : 'M'}${X(i + 1).toFixed(1)} ${Y(trilha[i]).toFixed(1)}`).join('');
+      g.append(s('path', { d, fill: 'none', stroke: COR.verde, 'stroke-width': 2.4 }));
+      g.append(s('circle', { cx: X(n), cy: Y(acertos / n), r: 5, fill: COR.verde }));
+    }
+    svg.append(g);
+    limpar(area).append(svg);
+    limpar(tabelaEl).append(h('table', { class: 'tab-dados' },
+      h('caption', {}, L('Contagem de cada resultado', 'Count of each outcome')),
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, L('Resultado', 'Outcome')), h('th', { scope: 'col' }, L('Vezes', 'Times')), h('th', { scope: 'col' }, L('Frequência', 'Frequency')), mostrarP ? h('th', { scope: 'col' }, L('Probabilidade', 'Probability')) : null)),
+      h('tbody', {}, res.map(x => h('tr', { class: foco.has(x.id) ? 'em-foco' : null }, h('th', { scope: 'row' }, tx(x.texto)), h('td', { class: 'num' }, String(cont[x.id])), h('td', { class: 'num' }, n ? pct(cont[x.id] / n) : '—'), mostrarP ? h('td', { class: 'num' }, pct(x.p)) : null)))));
+    const lista = [[L('Repetições', 'Repetitions'), String(n)], [L(`Frequência: ${tx(def.rotuloFoco)}`, `Frequency: ${tx(def.rotuloFoco)}`), n ? pct(acertos / n) : '—', 'destaque']];
+    if (mostrarP) lista.push([L('Probabilidade', 'Probability'), pct(pFoco)]);
+    if (apos) lista.push([L(`Logo após ${apos} falhas seguidas`, `Right after ${apos} misses in a row`), casosApos ? `${pct(acertosApos / casosApos)} (${acertosApos}/${casosApos})` : '—']);
+    limpar(painel).append(painelStats(lista));
+    fita.textContent = ultimos.map(v => (v ? '●' : '○')).join(' ');
+    if (meta) {
+      const conds = [{ ok: n >= meta.n, t: L(`Repetir pelo menos ${meta.n} vezes (${Math.min(n, meta.n)}/${meta.n})`, `Repeat at least ${meta.n} times (${Math.min(n, meta.n)}/${meta.n})`) }];
+      if (meta.apos) conds.push({ ok: casosApos >= meta.apos, t: L(`Ver pelo menos ${meta.apos} casos logo após ${apos} falhas (${Math.min(casosApos, meta.apos)}/${meta.apos})`, `See at least ${meta.apos} cases right after ${apos} misses (${Math.min(casosApos, meta.apos)}/${meta.apos})`) });
+      limpar(metaEl).append(h('ul', { class: 'metas' }, conds.map(c => h('li', { class: c.ok ? 'ok' : '' }, h('span', { 'aria-hidden': 'true' }, c.ok ? '✓ ' : '○ '), c.t))));
+    }
+  }
+  const botoes = lotes.map(k => h('button', { class: `btn alt sim-lote lote-${k}`, type: 'button', onclick: () => rodar(k) },
+    k === 1 ? L('Repetir 1 vez', 'Repeat once') : L(`+ ${k} vezes`, `+ ${k} times`)));
+  const recomecar = h('button', { class: 'btn mini perigo sim-zerar', type: 'button', onclick: () => { rodada++; zerar(); desenhar(); anunciar(L('Recomeçou do zero.', 'Started over.')); } }, L('Recomeçar', 'Start over'));
+  desenhar();
+  return {
+    el: h('div', { class: 'bancada-simulacao', id }, seloSim(), metaEl, h('div', { class: 'acoes esq' }, botoes, recomecar), area, fita, painel, tabelaEl),
+    pronta: () => feita,
+    resumo: () => ({ n, freq: n ? acertos / n : NaN, freqApos: casosApos ? acertosApos / casosApos : NaN }),
+  };
+}
+
+// =====================================================================
+// B. Árvore de probabilidades: dois estágios; o jogador marca as folhas que formam o evento
+//    def: { raiz, ramos: [{ texto, p, filhos: [{ texto, p }] }], evento, meta?: { folhas: ['0-1', ...] } }
+// =====================================================================
+function arvore(def, ctx) {
+  const folhas = [];
+  def.ramos.forEach((ra, i) => ra.filhos.forEach((fi, j) => folhas.push({ chave: `${i}-${j}`, i, j, ra, fi, p: ra.p * fi.p })));
+  const marcadas = new Set();
+  let feita = !def.meta;
+  const W = 560, linhas = folhas.length, H = Math.max(200, linhas * 46 + 20);
+  const yF = k => 24 + k * ((H - 48) / Math.max(1, linhas - 1));
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafico arvore-svg', 'aria-hidden': 'true' });
+  const nos = [];
+  function desenhar() {
+    limpar(svg);
+    const x0 = 30, x1 = 200, x2 = 380;
+    const y0 = H / 2;
+    let k = 0;
+    def.ramos.forEach((ra, i) => {
+      const ks = ra.filhos.map(() => k++);
+      const y1 = (yF(ks[0]) + yF(ks[ks.length - 1])) / 2;
+      svg.append(s('line', { x1: x0, y1: y0, x2: x1, y2: y1, stroke: COR.grafite, 'stroke-width': 1.5 }));
+      svg.append(s('text', { x: (x0 + x1) / 2, y: (y0 + y1) / 2 + (i ? 20 : -8), 'text-anchor': 'middle', class: 'g-num' }, f(ra.p, 2)));
+      svg.append(s('text', { x: x1 - 10, y: y1 + (i ? 22 : -12), 'text-anchor': 'end', class: 'g-rot' }, tx(ra.texto)));
+      ra.filhos.forEach((fi, j) => {
+        const fo = folhas.find(z => z.i === i && z.j === j), on = marcadas.has(fo.chave), yy = yF(ks[j]);
+        svg.append(s('line', { x1: x1, y1: y1, x2: x2, y2: yy, stroke: on ? COR.ocre : COR.grafite, 'stroke-width': on ? 3 : 1.5 }));
+        svg.append(s('text', { x: (x1 + x2) / 2 + 10, y: (y1 + yy) / 2 - 6, 'text-anchor': 'middle', class: 'g-num' }, f(fi.p, 2)));
+        svg.append(s('circle', { cx: x2, cy: yy, r: 6, fill: on ? COR.ocre : COR.marfim, stroke: COR.grafite, 'stroke-width': 1.5 }));
+        svg.append(s('text', { x: x2 + 12, y: yy + 4, class: 'g-num' }, `${tx(fi.texto)} · ${f(fo.p, 3)}`));
+      });
+      svg.append(s('circle', { cx: x1, cy: y1, r: 5, fill: COR.verde }));
+    });
+    svg.append(s('circle', { cx: x0, cy: y0, r: 6, fill: COR.grafite }));
+  }
+  const soma = h('output', { class: 'arv-soma', 'aria-live': 'polite' });
+  const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' });
+  function atualizar() {
+    desenhar();
+    const p = M.soma(folhas.filter(z => marcadas.has(z.chave)).map(z => z.p));
+    const partes = folhas.filter(z => marcadas.has(z.chave)).map(z => f(z.p, 3));
+    soma.textContent = marcadas.size ? `P(${tx(def.evento)}) = ${partes.length > 1 ? `${partes.join(' + ')} = ` : ''}${f(p, 3)}` : L('Nenhum caminho marcado ainda.', 'No path marked yet.');
+    if (def.meta && !feita) {
+      const alvo = new Set(def.meta.folhas);
+      if (alvo.size === marcadas.size && [...alvo].every(c => marcadas.has(c))) {
+        feita = true;
+        limpar(ret).append(h('p', { class: 'ok' }, L('Esses são exatamente os caminhos do evento.', 'Those are exactly the paths of the event.')));
+        ctx.aoMeta();
+      }
+    }
+  }
+  const lista = h('ul', { class: 'arv-folhas' }, folhas.map(z => {
+    const b = h('button', { class: 'chip arv-folha', type: 'button', 'aria-pressed': 'false', 'data-folha': z.chave, onclick: () => {
+      if (marcadas.has(z.chave)) marcadas.delete(z.chave); else marcadas.add(z.chave);
+      b.setAttribute('aria-pressed', String(marcadas.has(z.chave)));
+      atualizar();
+    } }, `${tx(z.ra.texto)} → ${tx(z.fi.texto)}: ${f(z.ra.p, 2)} × ${f(z.fi.p, 2)} = ${f(z.p, 3)}`);
+    return h('li', {}, b);
+  }));
+  atualizar();
+  return {
+    el: h('div', { class: 'bancada-arvore' },
+      h('div', { class: 'grafico-moldura' }, svg),
+      h('p', { class: 'arv-instr' }, def.meta ? L(`Marque os caminhos que formam o evento “${tx(def.evento)}”. Cada caminho multiplica as probabilidades dos galhos.`, `Mark the paths that make up the event “${tx(def.evento)}”. Each path multiplies the probabilities along its branches.`)
+        : L('Cada caminho multiplica as probabilidades dos galhos; marque caminhos para somar.', 'Each path multiplies the probabilities along its branches; mark paths to add them up.')),
+      lista, soma, ret),
+    pronta: () => feita,
+  };
+}
+
+// =====================================================================
+// C. Modelos: escolha uma distribuição, ajuste os parâmetros e compare com os dados
+//    def: { escolher?: ['binomial', 'poisson', ...], modelo, params: { nome: { min, max, passo, valor } },
+//           dados?: [valores], xr?: [min, max], faixa?: { de, ate, texto }, meta?: [conds], metaModelo?, unidade? }
+//    stats: media, var, dp, prob (da faixa), ajuste (distância entre dados e modelo, 0 = igual, 1 = nada a ver)
+// =====================================================================
+const NOME_MODELO = {
+  binomial: () => L('Binomial', 'Binomial'), poisson: () => L('Poisson', 'Poisson'), normal: () => L('Normal', 'Normal'), uniforme: () => L('Uniforme', 'Uniform'),
+};
+const PARAMS = { binomial: ['n', 'p'], poisson: ['lambda'], normal: ['mu', 'sigma'], uniforme: ['a', 'b'] };
+const DISCRETO = { binomial: true, poisson: true };
+const ROT_PARAM = { n: () => L('n (tentativas)', 'n (trials)'), p: () => L('p (chance de sucesso)', 'p (success chance)'), lambda: () => L('λ (média por intervalo)', 'λ (mean per interval)'),
+  mu: () => L('μ (centro)', 'μ (centre)'), sigma: () => L('σ (espalhamento)', 'σ (spread)'), a: () => L('a (mínimo)', 'a (minimum)'), b: () => L('b (máximo)', 'b (maximum)') };
+const PADRAO = { n: { min: 1, max: 30, passo: 1, valor: 10 }, p: { min: 0.05, max: 0.95, passo: 0.05, valor: 0.5 }, lambda: { min: 0.5, max: 12, passo: 0.5, valor: 2 },
+  mu: { min: 0, max: 40, passo: 0.5, valor: 20 }, sigma: { min: 0.5, max: 10, passo: 0.5, valor: 3 }, a: { min: 0, max: 20, passo: 1, valor: 0 }, b: { min: 1, max: 40, passo: 1, valor: 10 } };
+
+function modelo(def, ctx) {
+  const opcoes = def.escolher || [def.modelo];
+  let atual = def.escolher ? null : def.modelo;
+  const pr = {};
+  for (const [k, v] of Object.entries({ ...Object.fromEntries(Object.keys(PADRAO).map(k => [k, PADRAO[k]])), ...(def.params || {}) })) pr[k] = Number(v.valor);
+  const cfg = k => ({ ...PADRAO[k], ...(def.params?.[k] || {}) });
+  let feita = !(def.meta || def.metaModelo);
+  const dados = def.dados || null;
+  const W = 560, H = 300;
+  const area = h('div', { class: 'grafico-moldura' });
+  const painel = h('div', {});
+  const metaEl = h('div', {});
+  const controles = h('div', { class: 'mod-params' });
+  const chips = def.escolher ? h('div', { class: 'seletor-n mod-escolha', role: 'group', 'aria-label': L('Modelo', 'Model') },
+    h('span', {}, L('Modelo:', 'Model:')),
+    opcoes.map(m => h('button', { class: `chip modelo-${m}`, type: 'button', 'aria-pressed': 'false', onclick: ev => {
+      atual = m; chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === ev.currentTarget)));
+      montarControles(); desenhar();
+    } }, NOME_MODELO[m]()))) : null;
+
+  function montarControles() {
+    limpar(controles);
+    if (!atual) { controles.append(h('p', { class: 'mod-dica' }, L('Escolha um modelo para começar.', 'Choose a model to start.'))); return; }
+    for (const k of PARAMS[atual]) {
+      const c = cfg(k), iid = `md${++serial}`;
+      const out = h('output', { id: `${iid}-v`, for: iid, class: 'chute' }, f(pr[k], 2));
+      const inp = h('input', { type: 'range', id: iid, class: `param-${k}`, min: String(c.min), max: String(c.max), step: String(c.passo), value: String(pr[k]), 'aria-describedby': `${iid}-v` });
+      inp.addEventListener('input', () => { pr[k] = Number(inp.value); out.textContent = f(pr[k], 2); desenhar(); });
+      controles.append(h('div', { class: 'chute-linha' }, h('label', { for: iid }, ROT_PARAM[k]()), inp, out));
+    }
+  }
+  // probabilidade de cada valor (discreto) ou de cada faixa (contínuo)
+  const pmf = k => atual === 'binomial' ? M.binomPmf(pr.n, pr.p, k) : M.poissonPmf(pr.lambda, k);
+  const cdf = x => atual === 'normal' ? M.normalCdf((x - pr.mu) / pr.sigma) : Math.min(1, Math.max(0, (x - pr.a) / Math.max(1e-9, pr.b - pr.a)));
+  const dens = x => atual === 'normal' ? M.normalPdf(x, pr.mu, pr.sigma) : (x >= pr.a && x <= pr.b ? 1 / Math.max(1e-9, pr.b - pr.a) : 0);
+  function calcular() {
+    if (!atual) return {};
+    const mo = M.momentos(atual, pr);
+    const st = { media: mo.media, var: mo.var, dp: Math.sqrt(mo.var) };
+    if (def.faixa) {
+      const { de, ate } = def.faixa;
+      if (DISCRETO[atual]) { let p = 0; for (let k = Math.ceil(de); k <= Math.floor(ate); k++) p += pmf(k); st.prob = p; }
+      else st.prob = cdf(ate) - cdf(de);
+    }
+    if (dados) {
+      if (DISCRETO[atual]) {
+        const kmax = Math.max(...dados, atual === 'binomial' ? pr.n : 0) + 1;
+        let tv = 0, cauda = 1;
+        for (let k = 0; k <= kmax; k++) { const o = dados.filter(v => v === k).length / dados.length, m = pmf(k); tv += Math.abs(o - m); cauda -= m; }
+        st.ajuste = (tv + Math.max(0, cauda)) / 2;
+      } else {
+        const [a, b] = def.xr, nb = def.faixas || 12, w = (b - a) / nb;
+        const cont = M.histograma(dados, a, b, nb);
+        let tv = 0, massa = 0;
+        cont.forEach((c, i) => { const m = cdf(a + (i + 1) * w) - cdf(a + i * w); massa += m; tv += Math.abs(c / dados.length - m); });
+        st.ajuste = (tv + Math.max(0, 1 - massa)) / 2;
+      }
+    }
+    return st;
+  }
+  function desenhar() {
+    const st = calcular();
+    const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafico', role: 'img' });
+    const g = s('g', { 'aria-hidden': 'true' });
+    let rotulo;
+    if (!atual) {
+      rotulo = L('Gráfico vazio: escolha um modelo.', 'Empty chart: choose a model.');
+    } else if (DISCRETO[atual]) {
+      const kmax = Math.max(atual === 'binomial' ? pr.n : Math.ceil(pr.lambda + 4 * Math.sqrt(pr.lambda) + 2), dados ? Math.max(...dados) : 0, def.kmax || 0);
+      const ks = Array.from({ length: kmax + 1 }, (_, k) => k);
+      const ps = ks.map(pmf), obs = dados ? ks.map(k => dados.filter(v => v === k).length / dados.length) : [];
+      const ymax = Math.max(0.1, ...ps, ...obs) * 1.1;
+      const X = escala(-0.6, kmax + 0.6, 62, W - 16), Y = escala(0, ymax, H - 50, 14);
+      eixoY(g, Y, 0, ymax, 56, L('probabilidade', 'probability'), 14, H - 50);
+      g.append(s('line', { x1: 62, x2: W - 16, y1: H - 44, y2: H - 44, stroke: COR.grafite, 'stroke-width': 1.2 }));
+      const passoRot = Math.max(1, Math.ceil(ks.length / 16));
+      const bw = Math.min(30, (W - 80) / ks.length * 0.7);
+      ks.forEach(k => {
+        if (k % passoRot === 0) g.append(s('text', { x: X(k), y: H - 26, 'text-anchor': 'middle', class: 'g-num' }, String(k)));
+        g.append(s('rect', { x: X(k) - bw / 2, y: Y(ps[k]), width: bw, height: Math.max(0, H - 44 - Y(ps[k])), fill: COR.verde, opacity: 0.75 }));
+        if (dados && obs[k] > 0) g.append(s('circle', { cx: X(k), cy: Y(obs[k]), r: 5.5, fill: COR.ocre, stroke: COR.grafite, 'stroke-width': 1 }));
+      });
+      g.append(s('text', { x: W / 2, y: H - 6, 'text-anchor': 'middle', class: 'g-rot' }, tx(def.eixoX) || L('valor (contagem)', 'value (count)')));
+      const moda = ks.reduce((a, k) => (ps[k] > ps[a] ? k : a), 0);
+      rotulo = L(`Modelo ${NOME_MODELO[atual]()} com ${PARAMS[atual].map(k => `${k} = ${f(pr[k], 2)}`).join(', ')}: valor mais provável ${moda}, média ${f(st.media, 2)}.${dados ? ` Pontos ocre mostram a frequência observada em ${dados.length} registros.` : ''}`,
+        `${NOME_MODELO[atual]()} model with ${PARAMS[atual].map(k => `${k} = ${f(pr[k], 2)}`).join(', ')}: most likely value ${moda}, mean ${f(st.media, 2)}.${dados ? ` Ochre dots show the observed frequency in ${dados.length} records.` : ''}`);
+    } else {
+      const [a, b] = def.xr || [0, 40];
+      const nb = def.faixas || 12, w = (b - a) / nb;
+      const cont = dados ? M.histograma(dados, a, b, nb) : [];
+      const xs = Array.from({ length: 161 }, (_, i) => a + (b - a) * i / 160);
+      const ds = xs.map(dens);
+      const dh = cont.map(c => c / dados.length / w);
+      const ymax = Math.max(0.05, ...ds.filter(Number.isFinite), ...dh) * 1.1;
+      const X = escala(a, b, 62, W - 16), Y = escala(0, ymax, H - 50, 14);
+      eixoX(g, X, a, b, H - 44, def.eixoX, W + 44);
+      eixoY(g, Y, 0, ymax, 56, L('densidade', 'density'), 14, H - 50);
+      cont.forEach((c, i) => g.append(s('rect', { x: X(a + i * w) + 1, y: Y(dh[i]), width: Math.max(0, X(a + w) - X(a) - 2), height: Math.max(0, H - 44 - Y(dh[i])), fill: COR.ocre, opacity: 0.35 })));
+      g.append(s('path', { d: xs.map((x, i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(Math.min(ds[i], ymax)).toFixed(1)}`).join(''), fill: 'none', stroke: COR.verde, 'stroke-width': 2.8 }));
+      rotulo = L(`Curva ${NOME_MODELO[atual]()} com ${PARAMS[atual].map(k => `${k} = ${f(pr[k], 2)}`).join(', ')}; média ${f(st.media, 2)}, desvio padrão ${f(st.dp, 2)}.${dados ? ` Barras ocre: histograma de ${dados.length} medidas.` : ''}`,
+        `${NOME_MODELO[atual]()} curve with ${PARAMS[atual].map(k => `${k} = ${f(pr[k], 2)}`).join(', ')}; mean ${f(st.media, 2)}, standard deviation ${f(st.dp, 2)}.${dados ? ` Ochre bars: histogram of ${dados.length} measurements.` : ''}`);
+    }
+    if (def.faixa && atual) rotulo += L(` P(${tx(def.faixa.texto)}) = ${f(st.prob, 3)}.`, ` P(${tx(def.faixa.texto)}) = ${f(st.prob, 3)}.`);
+    svg.setAttribute('aria-label', rotulo);
+    svg.append(g);
+    limpar(area).append(svg);
+    const lista = [];
+    if (atual) {
+      lista.push([L('Média (valor esperado)', 'Mean (expected value)'), f(st.media, 2), 'destaque'], [L('Variância', 'Variance'), f(st.var, 2)], [L('Desvio padrão', 'Standard deviation'), f(st.dp, 2)]);
+      if (def.faixa) lista.push([`P(${tx(def.faixa.texto)})`, f(st.prob, 3)]);
+      if (dados) lista.push([L('Distância até os dados', 'Distance to the data'), f(st.ajuste, 2)]);
+    }
+    if (dados) lista.push([L('Média dos dados', 'Data mean'), f(M.media(dados), 2)], [L('Variância dos dados', 'Data variance'), f(M.variancia(dados), 2)]);
+    limpar(painel).append(painelStats(lista));
+    const conds = def.meta || [];
+    const okModelo = !def.metaModelo || atual === def.metaModelo;
+    if (conds.length || def.metaModelo) {
+      limpar(metaEl).append(h('div', {},
+        def.metaModelo ? h('ul', { class: 'metas' }, h('li', { class: okModelo ? 'ok' : '' }, h('span', { 'aria-hidden': 'true' }, okModelo ? '✓ ' : '○ '), L('Escolher o modelo que combina com o tipo de dado', 'Choose the model that matches the kind of data'))) : null,
+        conds.length ? blocoMeta(conds.map(c => ({ ...c })), atual ? st : {}) : null));
+    }
+    if (!feita && atual && okModelo && M.cumpreTodas(st, conds)) { feita = true; ctx.aoMeta(); }
+  }
+  montarControles();
+  desenhar();
+  return {
+    el: h('div', { class: 'bancada-modelo' }, dados ? seloSim() : null, metaEl, chips, controles, area,
+      dados ? h('p', { class: 'legenda-mini' }, h('span', { class: 'cor-verde', 'aria-hidden': 'true' }, '■ '), L('modelo', 'model'), '  ', h('span', { class: 'cor-ocre', 'aria-hidden': 'true' }, '● '), L('dados observados', 'observed data')) : null,
+      painel),
+    pronta: () => feita,
+  };
+}
+
+// =====================================================================
+// D. Laboratório de amostragem: tira muitas amostras de uma população e olha as médias
+//    def: { populacao: { tipo, semente, pr, N }, ns: [..], semente, xr: [min, max], faixas, unidade, meta?: { ns: [..], amostras } }
+// =====================================================================
+function amostral(def, ctx) {
+  const pop = M.populacao(def.populacao.tipo, def.populacao.semente ?? 3, def.populacao.N ?? 2000, def.populacao.pr || {});
+  const mu = M.media(pop), sigma = M.dpPop(pop);
+  const ns = def.ns || [2, 5, 10, 30];
+  const [xa, xb] = def.xr || [Math.min(...pop), Math.max(...pop)];
+  const nb = def.faixas || 30;
+  const r = M.rng(def.semente ?? 11);
+  const medias = Object.fromEntries(ns.map(n => [n, []]));
+  let nAtual = ns[0], ultima = null;
+  const meta = def.meta || null;
+  let feita = !meta;
+  const W = 560;
+  const un = tx(def.unidade) || '';
+  function hist(valores, H, cor, rotuloX, linhas = []) {
+    const cont = M.histograma(valores, xa, xb, nb);
+    const ymax = Math.max(1, ...cont);
+    const X = escala(xa, xb, 62, W - 16), Y = escala(0, ymax * 1.1, H - 50, 14);
+    const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafico', role: 'img' });
+    const g = s('g', { 'aria-hidden': 'true' });
+    eixoX(g, X, xa, xb, H - 44, rotuloX, W + 44);
+    eixoY(g, Y, 0, ymax * 1.1, 56, L('quantas', 'how many'), 14, H - 50);
+    const w = (xb - xa) / nb;
+    cont.forEach((c, i) => c && g.append(s('rect', { x: X(xa + i * w) + 0.5, y: Y(c), width: Math.max(0, X(xa + w) - X(xa) - 1), height: Math.max(0, H - 44 - Y(c)), fill: cor, opacity: 0.8 })));
+    linhas.forEach(([x, c, t]) => {
+      g.append(s('line', { x1: X(x), x2: X(x), y1: 14, y2: H - 44, stroke: c, 'stroke-width': 2, 'stroke-dasharray': '6 4' }));
+      if (t) g.append(s('text', { x: X(x) + 6, y: 26, class: 'g-rot' }, t));
+    });
+    svg.append(g);
+    return { svg, cont };
+  }
+  const formaTexto = v => {
+    const q = M.quartis(v), m = M.media(v);
+    const ass = (q.q3 - q.q2) - (q.q2 - q.q1);
+    const dpv = M.dp(v);
+    if (Math.abs(m - q.q2) < 0.08 * dpv && Math.abs(ass) < 0.25 * (q.q3 - q.q1)) return L('quase simétrica, em forma de sino', 'nearly symmetric, bell-shaped');
+    return m > q.q2 ? L('assimétrica, com cauda longa à direita', 'skewed, with a long right tail') : L('assimétrica, com cauda à esquerda', 'skewed, with a left tail');
+  };
+  const popH = hist(pop, 220, COR.ardosia, def.eixoX, [[mu, COR.ocre, `μ = ${f(mu, 1)}`]]);
+  popH.svg.setAttribute('aria-label', L(`População de ${pop.length} valores: ${formaTexto(pop)}; média μ = ${f(mu, 2)} ${un}, desvio padrão σ = ${f(sigma, 2)} ${un}.`,
+    `Population of ${pop.length} values: ${formaTexto(pop)}; mean μ = ${f(mu, 2)} ${un}, standard deviation σ = ${f(sigma, 2)} ${un}.`));
+  const areaMedias = h('div', { class: 'grafico-moldura' });
+  const areaAmostra = h('p', { class: 'amostra-crua' });
+  const painel = h('div', {});
+  const tabela = h('div', {});
+  const metaEl = h('div', {});
+  const seletor = h('div', { class: 'seletor-n', role: 'group', 'aria-label': L('Tamanho da amostra', 'Sample size') },
+    h('span', {}, L('Tamanho de cada amostra:', 'Size of each sample:')),
+    ns.map(n => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(n === nAtual), onclick: ev => {
+      nAtual = n; seletor.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === ev.currentTarget))); ultima = null; desenhar();
+    } }, `n = ${n}`)));
+  function sortear(k) {
+    for (let i = 0; i < k; i++) { ultima = M.amostraCom(r, pop, nAtual); medias[nAtual].push(M.media(ultima)); }
+    desenhar();
+    const v = medias[nAtual];
+    anunciar(L(`${v.length} médias com n = ${nAtual}. Média das médias ${f(M.media(v), 2)}; desvio padrão das médias ${v.length > 1 ? f(M.dp(v), 2) : '—'}.`,
+      `${v.length} means with n = ${nAtual}. Mean of means ${f(M.media(v), 2)}; standard deviation of means ${v.length > 1 ? f(M.dp(v), 2) : '—'}.`));
+    if (meta && !feita && meta.ns.every(n => medias[n].length >= meta.amostras)) { feita = true; ctx.aoMeta(); }
+  }
+  function desenhar() {
+    const v = medias[nAtual];
+    const ep = sigma / Math.sqrt(nAtual);
+    const hm = hist(v, 240, COR.verde, L(`média de cada amostra (n = ${nAtual})`, `mean of each sample (n = ${nAtual})`), [[mu, COR.ocre, 'μ']]);
+    hm.svg.setAttribute('aria-label', v.length ? L(`${v.length} médias de amostras com n = ${nAtual}: ${v.length >= 30 ? formaTexto(v) : 'ainda poucas para ver a forma'}; centro ${f(M.media(v), 2)}, espalhamento (desvio padrão) ${v.length > 1 ? f(M.dp(v), 2) : '—'}.`,
+      `${v.length} sample means with n = ${nAtual}: ${v.length >= 30 ? formaTexto(v) : 'still too few to see the shape'}; centre ${f(M.media(v), 2)}, spread (standard deviation) ${v.length > 1 ? f(M.dp(v), 2) : '—'}.`)
+      : L('Ainda nenhuma média: sorteie amostras.', 'No means yet: draw samples.'));
+    limpar(areaMedias).append(hm.svg);
+    areaAmostra.textContent = ultima ? L(`Última amostra (dados crus, n = ${nAtual}): ${ultima.slice(0, 40).map(x => f(x, 1)).join('; ')}${ultima.length > 40 ? '…' : ''} → média ${f(M.media(ultima), 2)}`,
+      `Last sample (raw data, n = ${nAtual}): ${ultima.slice(0, 40).map(x => f(x, 1)).join('; ')}${ultima.length > 40 ? '…' : ''} → mean ${f(M.media(ultima), 2)}`) : '';
+    limpar(painel).append(painelStats([
+      [L('Médias sorteadas', 'Means drawn'), String(v.length)],
+      [L('Média das médias', 'Mean of means'), v.length ? f(M.media(v), 2) : '—'],
+      [L('Desvio padrão das médias (EP observado)', 'SD of the means (observed SE)'), v.length > 1 ? f(M.dp(v), 2) : '—', 'destaque'],
+      [L('σ ÷ √n (EP previsto)', 'σ ÷ √n (predicted SE)'), f(ep, 2)],
+    ]));
+    limpar(tabela).append(h('table', { class: 'tab-dados' },
+      h('caption', {}, L('Comparação entre tamanhos de amostra', 'Comparison across sample sizes')),
+      h('thead', {}, h('tr', {}, ['n', L('amostras', 'samples'), L('média das médias', 'mean of means'), L('EP observado', 'observed SE'), 'σ ÷ √n'].map(c => h('th', { scope: 'col' }, c)))),
+      h('tbody', {}, ns.map(n => { const m = medias[n]; return h('tr', { class: n === nAtual ? 'em-foco' : null }, h('th', { scope: 'row' }, String(n)), h('td', { class: 'num' }, String(m.length)), h('td', { class: 'num' }, m.length ? f(M.media(m), 2) : '—'), h('td', { class: 'num' }, m.length > 1 ? f(M.dp(m), 2) : '—'), h('td', { class: 'num' }, f(sigma / Math.sqrt(n), 2))); }))));
+    if (meta) limpar(metaEl).append(h('ul', { class: 'metas' }, meta.ns.map(n => { const ok = medias[n].length >= meta.amostras;
+      return h('li', { class: ok ? 'ok' : '' }, h('span', { 'aria-hidden': 'true' }, ok ? '✓ ' : '○ '), L(`n = ${n}: pelo menos ${meta.amostras} médias (${Math.min(medias[n].length, meta.amostras)}/${meta.amostras})`, `n = ${n}: at least ${meta.amostras} means (${Math.min(medias[n].length, meta.amostras)}/${meta.amostras})`)); })));
+  }
+  desenhar();
+  return {
+    el: h('div', { class: 'bancada-amostral' }, seloSim(),
+      h('p', { class: 'pop-titulo' }, L(`A população inteira (μ = ${f(mu, 2)}, σ = ${f(sigma, 2)})`, `The whole population (μ = ${f(mu, 2)}, σ = ${f(sigma, 2)})`)),
+      h('div', { class: 'grafico-moldura' }, popH.svg), metaEl, seletor,
+      h('div', { class: 'acoes esq' },
+        h('button', { class: 'btn alt sortear-1', type: 'button', onclick: () => sortear(1) }, L('Sortear 1 amostra', 'Draw 1 sample')),
+        h('button', { class: 'btn alt sortear-100', type: 'button', onclick: () => sortear(100) }, L('+ 100 amostras', '+ 100 samples'))),
+      areaAmostra, areaMedias, painel, tabela),
+    pronta: () => feita,
+    resumo: () => ({ mu, sigma }),
+  };
+}
+
+export const TIPOS_EXP = { simulacao, arvore, modelo, amostral };

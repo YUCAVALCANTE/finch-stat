@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Distribuição de Poisson e distribuição normal: quando usar cada uma (aula grátis) · Finch.stat</title>
+<meta name="description" content="Aprenda a escolher um modelo de probabilidade: Poisson para contagens de eventos num intervalo, normal para medidas que se espalham em sino e uniforme quando todo valor é igualmente provável. Com bancada interativa e exercícios.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/distribuicao-de-poisson-e-normal/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Distribuição de Poisson e distribuição normal: quando usar cada uma (aula grátis)">
+<meta property="og:description" content="Aprenda a escolher um modelo de probabilidade: Poisson para contagens de eventos num intervalo, normal para medidas que se espalham em sino e uniforme quando todo valor é igualmente provável. Com bancada interativa e exercícios.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/distribuicao-de-poisson-e-normal/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Distribuição de Poisson e distribuição normal: quando usar cada uma (aula grátis)",
+  "description": "Aprenda a escolher um modelo de probabilidade: Poisson para contagens de eventos num intervalo, normal para medidas que se espalham em sino e uniforme quando todo valor é igualmente provável. Com bancada interativa e exercícios.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/distribuicao-de-poisson-e-normal/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Poisson",
+   "Normal",
+   "Uniforme",
+   "Hipóteses do modelo"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Distribuição de Poisson e distribuição normal",
+    "item": "https://yucavalcante.com/finch-stat/aulas/distribuicao-de-poisson-e-normal/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/contar-ou-medir">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 06 · <span lang="en">Models</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 06 · Variáveis aleatórias e modelos</p>
+    <h1>Distribuição de Poisson e distribuição normal: quando usar cada uma (aula grátis)</h1>
+    <p class="lead">Aprenda a escolher um modelo de probabilidade: Poisson para contagens de eventos num intervalo, normal para medidas que se espalham em sino e uniforme quando todo valor é igualmente provável. Com bancada interativa e exercícios.</p>
+    <p><a class="cta" href="../../#/licao/contar-ou-medir">Praticar esta aula jogando: “Contar ou medir”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Escolher um modelo começa pela pergunta: <strong>o dado é contagem ou medida?</strong> E, se é contagem, existe um número máximo de tentativas (binomial) ou são eventos que chegam soltos num intervalo, sem teto (Poisson)?</p>
+      <p><strong>Poisson</strong> conta eventos num intervalo de tempo ou espaço, quando chegam um de cada vez, independentes, a uma taxa média λ; média e variância valem λ. <strong>Normal</strong> descreve medidas contínuas que se espalham em sino em volta de uma média μ com desvio σ. <strong>Uniforme</strong>: todo valor entre a e b é igualmente provável.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Poisson</dt><dd><p>Modelo para contagens de eventos num intervalo (por hora, por metro), sem número máximo, com taxa média λ. Média = variância = λ.</p><p class="ex"><span>No dia a dia:</span> Mensagens que chegam no celular por hora.</p><p class="ex"><span>Na reserva:</span> Visitas ao bebedouro a cada 10 minutos.</p></dd></div>
+        <div class="termo"><dt>Normal</dt><dd><p>Modelo em forma de sino para medidas contínuas, com centro μ e espalhamento σ. Cerca de 68% dos valores ficam a até 1 σ da média; 95%, a até 2 σ.</p><p class="ex"><span>No dia a dia:</span> Altura de adultos.</p><p class="ex"><span>Na reserva:</span> Comprimento da asa dos tentilhões.</p></dd></div>
+        <div class="termo"><dt>Uniforme</dt><dd><p>Todo valor entre um mínimo a e um máximo b tem a mesma chance.</p><p class="ex"><span>No dia a dia:</span> O minuto em que você chega num ponto de ônibus, sem olhar o horário.</p><p class="ex"><span>Na reserva:</span> O ponto da trilha onde cai uma folha, sem vento.</p></dd></div>
+        <div class="termo"><dt>Hipóteses do modelo</dt><dd><p>As condições que precisam valer para o modelo servir. Se não valem, o modelo erra de forma previsível.</p><p class="ex"><span>No dia a dia:</span> Binomial exige independência.</p><p class="ex"><span>Na reserva:</span> Poisson exige eventos um a um, sem chegar em bandos.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Na portaria chegam, em média, 2 ligações por hora, uma de cada vez e sem combinação entre quem liga.</p>
+      <ol>
+        <li>É contagem num intervalo (por hora), sem máximo fixo: candidata a Poisson com λ = 2.</li>
+        <li>P(nenhuma ligação numa hora) = e^(−2) ≈ <strong>0,135</strong>.</li>
+        <li>Média e variância = 2. Se os dados mostrassem variância 8, as ligações estariam chegando em grupos e Poisson não serviria.</li>
+      </ol>
+      <p class="conclusao">Contagem sem teto → Poisson; contagem de n tentativas → binomial; medida em sino → normal.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Antes do modelo, o tipo de dado: conta ou mede? Binomial: n tentativas. Poisson: contagem num intervalo, média ≈ variância = λ. Normal: medida em sino, μ e σ; chance de cauda vem de z = (x − μ) ÷ σ. Uniforme: tudo igual num intervalo. Confira as hipóteses: dados em bandos quebram a Poisson.</p>
+      <ul>
+        <li>Contagem num intervalo, sem teto, eventos um a um → Poisson. Sinal nos dados: média ≈ variância.</li>
+        <li>Medida contínua, simétrica, concentrada no meio → normal, com μ ≈ média e σ ≈ desvio padrão dos dados.</li>
+        <li>Na normal, a chance de passar de um valor depende de quantos desvios padrão ele está da média: z = (x − μ) ÷ σ.</li>
+        <li>Conta de n tentativas → binomial; conta num intervalo sem teto → Poisson; medida em sino → normal; tudo igualmente provável num intervalo → uniforme.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/contar-ou-medir">Jogar “Contar ou medir”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Poisson and normal distributions: when to use each (free lesson)</summary>
+      <div>
+        <p>Learn to choose a probability model: Poisson for counts of events in an interval, normal for measurements spread in a bell shape and uniform when every value is equally likely. With an interactive bench and exercises.</p>
+        <p>Choosing a model starts with the question: <strong>is the data a count or a measurement?</strong> And if it&#x27;s a count, is there a maximum number of trials (binomial) or are they events arriving freely in an interval, with no ceiling (Poisson)?</p>
+        <p><strong>Poisson</strong> counts events in an interval of time or space, arriving one at a time, independently, at an average rate λ; mean and variance both equal λ. <strong>Normal</strong> describes continuous measurements spread in a bell around a mean μ with deviation σ. <strong>Uniform</strong>: every value between a and b is equally likely.</p>
+        <p class="regra">Before the model, the kind of data: counted or measured? Binomial: n trials. Poisson: a count in an interval, mean ≈ variance = λ. Normal: bell-shaped measurement, μ and σ; tail chances come from z = (x − μ) ÷ σ. Uniform: all equal in an interval. Check the assumptions: data in flocks break the Poisson.</p>
+        <p><a href="../../?lang=en#/licao/contar-ou-medir">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li aria-current="page"><span>Mundo 06 · Distribuição de Poisson e distribuição normal</span></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

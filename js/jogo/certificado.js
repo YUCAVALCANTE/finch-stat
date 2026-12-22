@@ -1,4 +1,4 @@
-// Finch.stat: certificado do MVP (mundos 01 a 04), com código de validação e QR pela base comum do hub
+// Finch.stat: certificado do curso (todas as missões jogáveis), com código de validação e QR pela base comum do hub
 // (docs/certificados.md da Code Fauna: sigla FST, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
 import { t, tx, L, getLang } from './i18n.js';

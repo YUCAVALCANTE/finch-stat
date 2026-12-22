@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis) · Finch.stat</title>
+<meta name="description" content="Entenda P(A | B) dividindo só pelo grupo da condição, por que P(A | B) não é P(B | A), como testar se dois eventos são independentes e a diferença entre independência e exclusão mútua.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/probabilidade-condicional/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)">
+<meta property="og:description" content="Entenda P(A | B) dividindo só pelo grupo da condição, por que P(A | B) não é P(B | A), como testar se dois eventos são independentes e a diferença entre independência e exclusão mútua.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/probabilidade-condicional/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)",
+  "description": "Entenda P(A | B) dividindo só pelo grupo da condição, por que P(A | B) não é P(B | A), como testar se dois eventos são independentes e a diferença entre independência e exclusão mútua.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/probabilidade-condicional/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Probabilidade condicional",
+   "Condição trocada",
+   "Exclusão mútua"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)",
+    "item": "https://yucavalcante.com/finch-stat/aulas/probabilidade-condicional/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/canto-na-chuva">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 05 · <span lang="en">Chance</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 05 · Probabilidade, condicional e independência</p>
+    <h1>Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</h1>
+    <p class="lead">Entenda P(A | B) dividindo só pelo grupo da condição, por que P(A | B) não é P(B | A), como testar se dois eventos são independentes e a diferença entre independência e exclusão mútua.</p>
+    <p><a class="cta" href="../../#/licao/canto-na-chuva">Praticar esta aula jogando: “O canto na chuva”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p><strong>Probabilidade condicional</strong> é a chance de um evento <strong>sabendo</strong> que outro aconteceu. Escreve-se P(A | B), lido “A dado B”. Na prática: você joga fora tudo o que não é B e calcula a chance de A <strong>só dentro de B</strong>.</p>
+      <p>Se saber B não muda nada, P(A | B) = P(A): os eventos são <strong>independentes</strong>. Cuidado com dois enganos famosos: P(A | B) não é o mesmo que P(B | A), e eventos que <strong>não podem acontecer juntos</strong> (exclusivos) não são independentes; são o oposto, porque saber que um aconteceu zera o outro.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Probabilidade condicional</dt><dd><p>P(A | B): a chance de A considerando só os casos em que B aconteceu. P(A | B) = P(A e B) ÷ P(B).</p><p class="ex"><span>No dia a dia:</span> A chance de um aluno passar, entre os que estudaram.</p><p class="ex"><span>Na reserva:</span> A chance de ouvir o sabiá, entre as sessões com chuva.</p></dd></div>
+        <div class="termo"><dt>Condição trocada</dt><dd><p>P(A | B) e P(B | A) respondem perguntas diferentes e costumam ter valores diferentes.</p><p class="ex"><span>No dia a dia:</span> Quase todo jogador de basquete é alto, mas quase nenhuma pessoa alta joga basquete.</p><p class="ex"><span>Na reserva:</span> “Ouvir dado chuva” não é “chuva dado ouvir”.</p></dd></div>
+        <div class="termo"><dt>Exclusão mútua</dt><dd><p>Eventos que não podem acontecer juntos: P(A e B) = 0.</p><p class="ex"><span>No dia a dia:</span> No mesmo lançamento, o dado dar 2 e dar 5.</p><p class="ex"><span>Na reserva:</span> Na mesma sessão, estar chovendo e estar seco.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Numa escola, 100 alunos: 40 estudaram e 30 desses passaram; dos 60 que não estudaram, 18 passaram.</p>
+      <ol>
+        <li>P(passar | estudou): fique só com os 40 que estudaram. 30 ÷ 40 = <strong>0,75</strong>.</li>
+        <li>P(passar | não estudou) = 18 ÷ 60 = <strong>0,30</strong>.</li>
+        <li>P(passar) no total = 48 ÷ 100 = 0,48. Como 0,75 e 0,30 são bem diferentes de 0,48, passar <strong>não</strong> é independente de estudar.</li>
+        <li>E P(estudou | passou) = 30 ÷ 48 = 0,625: outro número, outra pergunta.</li>
+      </ol>
+      <p class="conclusao">A barra “|” manda escolher o grupo que vai no denominador.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">P(A | B) = P(A e B) ÷ P(B): divida pelo grupo da condição. P(A | B) ≠ P(B | A). Independentes: a chance não muda com a condição. Exclusivos não acontecem juntos e, com chances positivas, não são independentes. Dependência não diz a causa.</p>
+      <ul>
+        <li>P(A | B): divida pelo total do grupo B, não pelo total geral.</li>
+        <li>Independentes ⇔ P(A | B) = P(A). Se a porcentagem muda de uma linha para outra, há dependência.</li>
+        <li>Exclusivos: não acontecem juntos. Independentes: acontecem juntos sem um mudar a chance do outro. São ideias diferentes.</li>
+        <li>Probabilidade total: some os caminhos que levam ao evento, cada um ponderado pelo tamanho do seu grupo.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/canto-na-chuva">Jogar “O canto na chuva”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Conditional probability and independence with a two-way table (free lesson)</summary>
+      <div>
+        <p>Understand P(A | B) by dividing only by the condition&#x27;s group, why P(A | B) is not P(B | A), how to check whether two events are independent and the difference between independence and mutual exclusivity.</p>
+        <p><strong>Conditional probability</strong> is the chance of an event <strong>given</strong> that another happened. It&#x27;s written P(A | B), read “A given B”. In practice: you throw away everything that isn&#x27;t B and work out the chance of A <strong>only within B</strong>.</p>
+        <p>If knowing B changes nothing, P(A | B) = P(A): the events are <strong>independent</strong>. Watch out for two famous mistakes: P(A | B) is not the same as P(B | A), and events that <strong>can&#x27;t happen together</strong> (exclusive) are not independent; they&#x27;re the opposite, because knowing one happened rules out the other.</p>
+        <p class="regra">P(A | B) = P(A and B) ÷ P(B): divide by the condition&#x27;s group. P(A | B) ≠ P(B | A). Independent: the chance doesn&#x27;t change with the condition. Exclusive events can&#x27;t happen together and, with positive chances, aren&#x27;t independent. Dependence doesn&#x27;t tell you the cause.</p>
+        <p><a href="../../?lang=en#/licao/canto-na-chuva">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li aria-current="page"><span>Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</span></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

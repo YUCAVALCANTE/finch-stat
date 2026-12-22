@@ -1,0 +1,659 @@
+{
+ "id": "canto-na-chuva",
+ "mundo": "05",
+ "quem": "bruma",
+ "titulo": {
+  "pt": "O canto na chuva",
+  "en": "Song in the rain"
+ },
+ "seo": {
+  "slug": "probabilidade-condicional",
+  "titulo": {
+   "pt": "Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)",
+   "en": "Conditional probability and independence with a two-way table (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda P(A | B) dividindo só pelo grupo da condição, por que P(A | B) não é P(B | A), como testar se dois eventos são independentes e a diferença entre independência e exclusão mútua.",
+   "en": "Understand P(A | B) by dividing only by the condition's group, why P(A | B) is not P(B | A), how to check whether two events are independent and the difference between independence and mutual exclusivity."
+  }
+ },
+ "abertura": {
+  "pt": "Bruma tem uma suspeita: em dia de chuva, quase ninguém ouve o sabiá-laranjeira nos pontos de escuta. Será que ele canta menos, ou a chuva só abafa o som? Antes de discutir o porquê, ela quer medir: a chance de ouvir o sabiá muda quando chove?",
+  "en": "Bruma has a hunch: on rainy days, hardly anyone hears the rufous-bellied thrush at the listening points. Does it sing less, or does the rain just muffle the sound? Before arguing about why, she wants to measure it: does the chance of hearing the thrush change when it rains?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "**Probabilidade condicional** é a chance de um evento **sabendo** que outro aconteceu. Escreve-se P(A | B), lido “A dado B”. Na prática: você joga fora tudo o que não é B e calcula a chance de A **só dentro de B**.",
+    "en": "**Conditional probability** is the chance of an event **given** that another happened. It's written P(A | B), read “A given B”. In practice: you throw away everything that isn't B and work out the chance of A **only within B**."
+   },
+   {
+    "pt": "Se saber B não muda nada, P(A | B) = P(A): os eventos são **independentes**. Cuidado com dois enganos famosos: P(A | B) não é o mesmo que P(B | A), e eventos que **não podem acontecer juntos** (exclusivos) não são independentes; são o oposto, porque saber que um aconteceu zera o outro.",
+    "en": "If knowing B changes nothing, P(A | B) = P(A): the events are **independent**. Watch out for two famous mistakes: P(A | B) is not the same as P(B | A), and events that **can't happen together** (exclusive) are not independent; they're the opposite, because knowing one happened rules out the other."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Probabilidade condicional",
+     "en": "Conditional probability"
+    },
+    "def": {
+     "pt": "P(A | B): a chance de A considerando só os casos em que B aconteceu. P(A | B) = P(A e B) ÷ P(B).",
+     "en": "P(A | B): the chance of A considering only the cases where B happened. P(A | B) = P(A and B) ÷ P(B)."
+    },
+    "dia": {
+     "pt": "A chance de um aluno passar, entre os que estudaram.",
+     "en": "The chance a student passes, among those who studied."
+    },
+    "reserva": {
+     "pt": "A chance de ouvir o sabiá, entre as sessões com chuva.",
+     "en": "The chance of hearing the thrush, among the rainy sessions."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Condição trocada",
+     "en": "Swapped condition"
+    },
+    "def": {
+     "pt": "P(A | B) e P(B | A) respondem perguntas diferentes e costumam ter valores diferentes.",
+     "en": "P(A | B) and P(B | A) answer different questions and usually have different values."
+    },
+    "dia": {
+     "pt": "Quase todo jogador de basquete é alto, mas quase nenhuma pessoa alta joga basquete.",
+     "en": "Almost every basketball player is tall, but almost no tall person plays basketball."
+    },
+    "reserva": {
+     "pt": "“Ouvir dado chuva” não é “chuva dado ouvir”.",
+     "en": "“Hear given rain” isn't “rain given hear”."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Exclusão mútua",
+     "en": "Mutual exclusivity"
+    },
+    "def": {
+     "pt": "Eventos que não podem acontecer juntos: P(A e B) = 0.",
+     "en": "Events that can't happen together: P(A and B) = 0."
+    },
+    "dia": {
+     "pt": "No mesmo lançamento, o dado dar 2 e dar 5.",
+     "en": "On the same roll, the die showing 2 and showing 5."
+    },
+    "reserva": {
+     "pt": "Na mesma sessão, estar chovendo e estar seco.",
+     "en": "In the same session, raining and dry."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Numa escola, 100 alunos: 40 estudaram e 30 desses passaram; dos 60 que não estudaram, 18 passaram.",
+    "en": "At a school, 100 students: 40 studied and 30 of them passed; of the 60 who didn't study, 18 passed."
+   },
+   "passos": [
+    {
+     "pt": "P(passar | estudou): fique só com os 40 que estudaram. 30 ÷ 40 = **0,75**.",
+     "en": "P(pass | studied): keep only the 40 who studied. 30 ÷ 40 = **0.75**."
+    },
+    {
+     "pt": "P(passar | não estudou) = 18 ÷ 60 = **0,30**.",
+     "en": "P(pass | didn't study) = 18 ÷ 60 = **0.30**."
+    },
+    {
+     "pt": "P(passar) no total = 48 ÷ 100 = 0,48. Como 0,75 e 0,30 são bem diferentes de 0,48, passar **não** é independente de estudar.",
+     "en": "P(pass) overall = 48 ÷ 100 = 0.48. Since 0.75 and 0.30 are very different from 0.48, passing is **not** independent of studying."
+    },
+    {
+     "pt": "E P(estudou | passou) = 30 ÷ 48 = 0,625: outro número, outra pergunta.",
+     "en": "And P(studied | passed) = 30 ÷ 48 = 0.625: another number, another question."
+    }
+   ],
+   "conclusao": {
+    "pt": "A barra “|” manda escolher o grupo que vai no denominador.",
+    "en": "The bar “|” tells you which group goes in the denominator."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Em P(ouvir | chuva), por qual total você divide?",
+    "en": "In P(hear | rain), what total do you divide by?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Pelo total de sessões com chuva",
+      "en": "By the total number of rainy sessions"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a condição define o grupo.",
+      "en": "Right: the condition defines the group."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pelo total de todas as sessões",
+      "en": "By the total of all sessions"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Assim você calcula P(chuva e ouvir), não a condicional.",
+      "en": "That gives P(rain and hear), not the conditional."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pelo total de sessões em que ouviu",
+      "en": "By the total of sessions where it was heard"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso seria P(chuva | ouvir), a condição trocada.",
+      "en": "That would be P(rain | hear), the swapped condition."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "Estas são as 200 sessões de escuta. Ligue as porcentagens por linha e calcule a chance de **ouvir o sabiá quando está chovendo**.",
+     "en": "These are the 200 listening sessions. Switch on the row percentages and work out the chance of **hearing the thrush when it's raining**."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Entre as sessões com chuva, a chance de ouvir o sabiá será…",
+     "en": "Among the rainy sessions, the chance of hearing the thrush will be…"
+    },
+    "opcoes": [
+     {
+      "pt": "menor que entre as sessões secas",
+      "en": "lower than among dry sessions"
+     },
+     {
+      "pt": "igual",
+      "en": "the same"
+     },
+     {
+      "pt": "maior",
+      "en": "higher"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "12 de 60 (20%) contra 70 de 140 (50%). A chuva está associada a ouvir menos.",
+     "en": "12 of 60 (20%) against 70 of 140 (50%). Rain is associated with hearing it less."
+    }
+   },
+   "bancada": {
+    "tipo": "contingencia",
+    "legenda": {
+     "pt": "Pontos de escuta da Bruma · 200 sessões de 10 minutos, setembro e outubro",
+     "en": "Bruma's listening points · 200 ten-minute sessions, September and October"
+    },
+    "colunas": [
+     {
+      "pt": "ouviu o sabiá",
+      "en": "heard the thrush"
+     },
+     {
+      "pt": "não ouviu",
+      "en": "didn't hear it"
+     }
+    ],
+    "linhas": [
+     {
+      "pt": "com chuva",
+      "en": "raining"
+     },
+     {
+      "pt": "sem chuva",
+      "en": "dry"
+     }
+    ],
+    "contagens": [
+     [
+      12,
+      48
+     ],
+     [
+      70,
+      70
+     ]
+    ],
+    "meta": true
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.2,
+    "tol": 0.005,
+    "casas": 2,
+    "pergunta": {
+     "pt": "Quanto vale **P(ouvir | chuva)**? (escreva como número de 0 a 1)",
+     "en": "What is **P(hear | rain)**? (write it as a number from 0 to 1)"
+    },
+    "erros": [
+     {
+      "valor": 0.06,
+      "fb": {
+       "pt": "12 ÷ 200 = 0,06 é P(chuva **e** ouvir): você dividiu por todas as sessões. A condição “chuva” manda dividir só pelas 60 sessões com chuva.",
+       "en": "12 ÷ 200 = 0.06 is P(rain **and** hear): you divided by all sessions. The condition “rain” means dividing only by the 60 rainy sessions."
+      }
+     },
+     {
+      "valor": 0.146,
+      "fb": {
+       "pt": "12 ÷ 82 ≈ 0,15 é P(chuva | ouvir), a condição trocada: entre as vezes que ouviu, quantas tinham chuva.",
+       "en": "12 ÷ 82 ≈ 0.15 is P(rain | hear), the swapped condition: among the times it was heard, how many were rainy."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Fique só com a linha “com chuva”.",
+     "en": "Keep only the “raining” row."
+    },
+    {
+     "pt": "Nessa linha há 60 sessões; em 12 delas o sabiá foi ouvido.",
+     "en": "That row has 60 sessions; the thrush was heard in 12 of them."
+    },
+    {
+     "pt": "Exemplo resolvido: P(ouvir | chuva) = 12 ÷ 60 = **0,20**.",
+     "en": "Worked example: P(hear | rain) = 12 ÷ 60 = **0.20**."
+    }
+   ],
+   "regra": {
+    "pt": "P(A | B): divida pelo total do grupo B, não pelo total geral.",
+    "en": "P(A | B): divide by the total of group B, not the overall total."
+   }
+  },
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "No total, o sabiá foi ouvido em 82 das 200 sessões: P(ouvir) = 0,41. Sem chuva, 70 de 140 = 0,50. Com chuva, 0,20.",
+     "en": "Overall, the thrush was heard in 82 of the 200 sessions: P(hear) = 0.41. When dry, 70 of 140 = 0.50. When raining, 0.20."
+    },
+    {
+     "pt": "Ouvir o sabiá é **independente** da chuva?",
+     "en": "Is hearing the thrush **independent** of the rain?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Sim, porque as duas coisas podem acontecer juntas",
+       "en": "Yes, because both things can happen together"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Poder acontecer junto só diz que não são exclusivos. Independência pede que a chance não mude com a condição.",
+       "en": "Being able to happen together only says they aren't exclusive. Independence requires the chance not to change with the condition."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não: saber que chove muda a chance de 0,41 para 0,20",
+       "en": "No: knowing it's raining changes the chance from 0.41 to 0.20"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Se fossem independentes, P(ouvir | chuva) seria igual a P(ouvir).",
+       "en": "Right. If they were independent, P(hear | rain) would equal P(hear)."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim, porque a chuva não faz o sabiá parar de cantar",
+       "en": "Yes, because rain doesn't make the thrush stop singing"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Independência é sobre os números, não sobre a causa. Os dados mostram a chance mudando, seja por canto ou por som abafado.",
+       "en": "Independence is about the numbers, not the cause. The data show the chance changing, whether from singing or muffled sound."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Compare P(ouvir | chuva) com P(ouvir).",
+     "en": "Compare P(hear | rain) with P(hear)."
+    },
+    {
+     "pt": "Independentes: saber a condição não muda a chance.",
+     "en": "Independent: knowing the condition doesn't change the chance."
+    },
+    {
+     "pt": "Exemplo resolvido: 0,20 ≠ 0,41, então **não** são independentes. Se fossem, as duas linhas teriam a mesma porcentagem.",
+     "en": "Worked example: 0.20 ≠ 0.41, so they're **not** independent. If they were, both rows would show the same percentage."
+    }
+   ],
+   "concluir": {
+    "pt": "Dependência não diz o porquê. A chuva pode calar o sabiá ou só abafar o som para quem escuta: os números não separam as duas explicações.",
+    "en": "Dependence doesn't say why. Rain may silence the thrush or just muffle it for the listener: the numbers can't tell the two apart."
+   },
+   "regra": {
+    "pt": "Independentes ⇔ P(A | B) = P(A). Se a porcentagem muda de uma linha para outra, há dependência.",
+    "en": "Independent ⇔ P(A | B) = P(A). If the percentage changes from row to row, there's dependence."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Hora de separar duas ideias que vivem sendo confundidas. Para cada par de eventos, diga se são **mutuamente exclusivos**, **independentes** ou **nenhum dos dois** (podem acontecer juntos, mas um muda a chance do outro).",
+     "en": "Time to separate two ideas that keep getting mixed up. For each pair of events, say whether they're **mutually exclusive**, **independent** or **neither** (they can happen together, but one changes the other's chance)."
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Exclusivos ou independentes?",
+     "en": "Exclusive or independent?"
+    },
+    "categorias": [
+     {
+      "id": "ex",
+      "texto": {
+       "pt": "Mutuamente exclusivos",
+       "en": "Mutually exclusive"
+      }
+     },
+     {
+      "id": "in",
+      "texto": {
+       "pt": "Independentes",
+       "en": "Independent"
+      }
+     },
+     {
+      "id": "ne",
+      "texto": {
+       "pt": "Nenhum dos dois",
+       "en": "Neither"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Na mesma sessão: **estava chovendo** / **estava seco**",
+       "en": "In the same session: **it was raining** / **it was dry**"
+      },
+      "certa": "ex",
+      "fb": {
+       "pt": "Não dá para as duas coisas ao mesmo tempo: exclusivos.",
+       "en": "Both can't be true at once: exclusive."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Câmera **A registra** / câmera **B registra** (baterias e ângulos separados)",
+       "en": "Camera **A records** / camera **B records** (separate batteries and angles)"
+      },
+      "certa": "in",
+      "fb": {
+       "pt": "Podem acontecer juntas, e uma não muda a chance da outra.",
+       "en": "They can happen together, and one doesn't change the other's chance."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**Chover** / **ouvir o sabiá** (dados da Bruma)",
+       "en": "**Raining** / **hearing the thrush** (Bruma's data)"
+      },
+      "certa": "ne",
+      "fb": {
+       "pt": "Acontecem juntos (12 sessões), mas a chuva muda a chance de 0,41 para 0,20.",
+       "en": "They happen together (12 sessions), but rain changes the chance from 0.41 to 0.20."
+      }
+     },
+     {
+      "texto": {
+       "pt": "No mesmo lançamento de dado: **sair 6** / **sair número ímpar**",
+       "en": "On the same die roll: **rolling a 6** / **rolling an odd number**"
+      },
+      "certa": "ex",
+      "fb": {
+       "pt": "6 é par: os dois não acontecem juntos.",
+       "en": "6 is even: the two can't happen together."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**Moeda dá cara hoje** / **dado dá 6 amanhã**",
+       "en": "**Coin lands heads today** / **die shows 6 tomorrow**"
+      },
+      "certa": "in",
+      "fb": {
+       "pt": "Uma coisa não tem nenhuma ligação com a outra.",
+       "en": "One has no link at all to the other."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Numa turma: **ser sorteado para a feira** / **ser sorteado para a feira também na segunda vaga** (sem repor o nome)",
+       "en": "In a class: **being drawn for the fair** / **also being drawn for the second slot** (name not put back)"
+      },
+      "certa": "ex",
+      "fb": {
+       "pt": "Sem repor o nome, quem saiu na primeira vaga não pode sair na segunda.",
+       "en": "Without putting the name back, whoever got the first slot can't get the second."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro: os dois podem acontecer ao mesmo tempo? Se não, são exclusivos.",
+     "en": "First: can both happen at the same time? If not, they're exclusive."
+    },
+    {
+     "pt": "Se podem, pergunte: saber de um muda a chance do outro?",
+     "en": "If they can, ask: does knowing one change the other's chance?"
+    },
+    {
+     "pt": "Exemplo resolvido: chuva/seco, 6/ímpar e as duas vagas → exclusivos; câmeras e moeda/dado → independentes; chuva/sabiá → nenhum dos dois.",
+     "en": "Worked example: rain/dry, 6/odd and the two slots → exclusive; cameras and coin/die → independent; rain/thrush → neither."
+    }
+   ],
+   "concluir": {
+    "pt": "Exclusivos com chance maior que zero nunca são independentes: saber que um aconteceu derruba o outro para zero.",
+    "en": "Exclusive events with chances above zero are never independent: knowing one happened drops the other to zero."
+   },
+   "regra": {
+    "pt": "Exclusivos: não acontecem juntos. Independentes: acontecem juntos sem um mudar a chance do outro. São ideias diferentes.",
+    "en": "Exclusive: can't happen together. Independent: happen together without one changing the other's chance. They're different ideas."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "A equipe de saúde da fauna testa aves para um parasita. Em 10% das aves ele está presente. O teste dá **positivo** em 90% das aves com parasita, mas também em 20% das aves sem parasita (falso positivo).",
+    "en": "The wildlife health team tests birds for a parasite. It's present in 10% of birds. The test comes back **positive** in 90% of birds with the parasite, but also in 20% of birds without it (false positive)."
+   },
+   {
+    "pt": "Marque os caminhos de **dar positivo** e diga a chance de uma ave qualquer dar positivo.",
+    "en": "Mark the paths for **testing positive** and give the chance that any bird tests positive."
+   }
+  ],
+  "bancada": {
+   "tipo": "arvore",
+   "raiz": {
+    "pt": "ave testada",
+    "en": "bird tested"
+   },
+   "evento": {
+    "pt": "dar positivo",
+    "en": "testing positive"
+   },
+   "meta": {
+    "folhas": [
+     "0-0",
+     "1-0"
+    ]
+   },
+   "ramos": [
+    {
+     "texto": {
+      "pt": "tem parasita",
+      "en": "has parasite"
+     },
+     "p": 0.1,
+     "filhos": [
+      {
+       "texto": {
+        "pt": "positivo",
+        "en": "positive"
+       },
+       "p": 0.9
+      },
+      {
+       "texto": {
+        "pt": "negativo",
+        "en": "negative"
+       },
+       "p": 0.1
+      }
+     ]
+    },
+    {
+     "texto": {
+      "pt": "não tem",
+      "en": "doesn't"
+     },
+     "p": 0.9,
+     "filhos": [
+      {
+       "texto": {
+        "pt": "positivo",
+        "en": "positive"
+       },
+       "p": 0.2
+      },
+      {
+       "texto": {
+        "pt": "negativo",
+        "en": "negative"
+       },
+       "p": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  "esperarMeta": true,
+  "resposta": {
+   "tipo": "numero",
+   "valor": 0.27,
+   "tol": 0.003,
+   "casas": 2,
+   "pergunta": {
+    "pt": "Qual a probabilidade de uma ave qualquer **dar positivo**?",
+    "en": "What's the probability that any bird **tests positive**?"
+   },
+   "erros": [
+    {
+     "valor": 0.9,
+     "fb": {
+      "pt": "0,9 é P(positivo | tem parasita). Mas a maioria das aves não tem parasita, e uma parte delas também dá positivo.",
+      "en": "0.9 is P(positive | has parasite). But most birds don't have the parasite, and some of them test positive too."
+     }
+    },
+    {
+     "valor": 0.09,
+     "fb": {
+      "pt": "0,09 é só o caminho “tem parasita e positivo”. Falta o caminho dos falsos positivos (0,18).",
+      "en": "0.09 is only the “has parasite and positive” path. The false-positive path (0.18) is missing."
+     }
+    },
+    {
+     "valor": 1.1,
+     "fb": {
+      "pt": "0,9 + 0,2 mistura chances condicionais de grupos diferentes. Multiplique cada uma pelo tamanho do seu grupo.",
+      "en": "0.9 + 0.2 mixes conditional chances from different groups. Multiply each by the size of its group."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Há dois jeitos de dar positivo: com parasita e sem parasita.",
+    "en": "There are two ways to test positive: with and without the parasite."
+   },
+   {
+    "pt": "Com parasita: 0,1 × 0,9. Sem parasita: 0,9 × 0,2.",
+    "en": "With parasite: 0.1 × 0.9. Without: 0.9 × 0.2."
+   },
+   {
+    "pt": "Exemplo resolvido: 0,09 + 0,18 = **0,27**. Repare: dois terços dos positivos vêm de aves **sem** parasita.",
+    "en": "Worked example: 0.09 + 0.18 = **0.27**. Notice: two thirds of the positives come from birds **without** the parasite."
+   }
+  ],
+  "concluir": {
+   "pt": "Por isso P(tem parasita | positivo) = 0,09 ÷ 0,27 ≈ 0,33, muito menos que 0,9. Essa virada de condição volta no mundo 15, com Bayes.",
+   "en": "That's why P(has parasite | positive) = 0.09 ÷ 0.27 ≈ 0.33, far less than 0.9. This flip of the condition comes back in world 15, with Bayes."
+  },
+  "regra": {
+   "pt": "Probabilidade total: some os caminhos que levam ao evento, cada um ponderado pelo tamanho do seu grupo.",
+   "en": "Total probability: add the paths leading to the event, each weighted by the size of its group."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bruma",
+   "pergunta": {
+    "pt": "Quase todo jogador profissional de vôlei tem mais de 1,85 m. Isso quer dizer que quase toda pessoa com mais de 1,85 m joga vôlei?",
+    "en": "Almost every professional volleyball player is over 1.85 m. Does that mean almost every person over 1.85 m plays volleyball?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Sim, é a mesma informação dita ao contrário",
+       "en": "Yes, it's the same information said backwards"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Trocar a condição muda a pergunta: P(alto | jogador) é alta, P(jogador | alto) é minúscula.",
+       "en": "Swapping the condition changes the question: P(tall | player) is high, P(player | tall) is tiny."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não: P(alto | jogador) e P(jogador | alto) são probabilidades diferentes",
+       "en": "No: P(tall | player) and P(player | tall) are different probabilities"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a condição trocada é um dos erros mais comuns em probabilidade.",
+       "en": "Right: the swapped condition is one of the most common probability mistakes."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "P(A | B) = P(A e B) ÷ P(B): divida pelo grupo da condição. P(A | B) ≠ P(B | A). Independentes: a chance não muda com a condição. Exclusivos não acontecem juntos e, com chances positivas, não são independentes. Dependência não diz a causa.",
+  "en": "P(A | B) = P(A and B) ÷ P(B): divide by the condition's group. P(A | B) ≠ P(B | A). Independent: the chance doesn't change with the condition. Exclusive events can't happen together and, with positive chances, aren't independent. Dependence doesn't tell you the cause."
+ }
+}

@@ -1,0 +1,773 @@
+{
+ "id": "duas-cameras",
+ "mundo": "05",
+ "quem": "tilia",
+ "titulo": {
+  "pt": "Duas câmeras na trilha",
+  "en": "Two cameras on the trail"
+ },
+ "seo": {
+  "slug": "probabilidade-complemento-e-uniao",
+  "titulo": {
+   "pt": "Probabilidade: complemento, união e eventos independentes (aula grátis)",
+   "en": "Probability: complement, union and independent events (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda espaço amostral, evento, complemento, união e interseção com uma árvore de probabilidades: por que a chance de “pelo menos um” não é a soma das chances, e como eventos independentes se multiplicam.",
+   "en": "Learn sample space, event, complement, union and intersection with a probability tree: why the chance of “at least one” isn't the sum of the chances, and how independent events multiply."
+  }
+ },
+ "abertura": {
+  "pt": "Uma cotia anda deixando pegadas na trilha do riacho, mas ninguém a viu. Tília instalou duas câmeras com sensor de movimento, cada uma num tronco. Nenhuma é perfeita: às vezes o bicho passa e a câmera não dispara. Antes de gastar mais baterias, ela quer saber: com as duas juntas, qual a chance de registrar a cotia numa noite?",
+  "en": "An agouti keeps leaving footprints on the stream trail, but nobody has seen it. Tília set up two motion-triggered cameras, each on a different trunk. Neither is perfect: sometimes the animal walks past and the camera doesn't fire. Before spending more batteries, she wants to know: with both together, what is the chance of recording the agouti in one night?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Probabilidade é um número de 0 a 1 que diz **o quanto esperamos** que algo aconteça, pensando em muitas repetições da mesma situação. 0 é impossível, 1 é certo.",
+    "en": "Probability is a number from 0 to 1 that says **how much we expect** something to happen, thinking of many repetitions of the same situation. 0 is impossible, 1 is certain."
+   },
+   {
+    "pt": "Para calcular, primeiro liste **tudo o que pode acontecer** (o espaço amostral). Um **evento** é um pedaço dessa lista. Uma **árvore** ajuda: cada galho tem uma chance, e cada caminho completo multiplica as chances dos seus galhos. Se as etapas não se influenciam (**independentes**), essa multiplicação é direta.",
+    "en": "To calculate, first list **everything that can happen** (the sample space). An **event** is a piece of that list. A **tree** helps: each branch has a chance, and each complete path multiplies the chances along its branches. If the stages don't influence each other (**independent**), that multiplication is direct."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Espaço amostral",
+     "en": "Sample space"
+    },
+    "def": {
+     "pt": "A lista de todos os resultados possíveis.",
+     "en": "The list of all possible outcomes."
+    },
+    "dia": {
+     "pt": "Ao jogar uma moeda duas vezes: cara-cara, cara-coroa, coroa-cara, coroa-coroa.",
+     "en": "Tossing a coin twice: heads-heads, heads-tails, tails-heads, tails-tails."
+    },
+    "reserva": {
+     "pt": "Numa noite: as duas câmeras registram, só A, só B, ou nenhuma.",
+     "en": "In one night: both cameras record, only A, only B, or neither."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Evento",
+     "en": "Event"
+    },
+    "def": {
+     "pt": "Um conjunto de resultados do espaço amostral, aquele que nos interessa.",
+     "en": "A set of outcomes from the sample space, the one we care about."
+    },
+    "dia": {
+     "pt": "“Sair pelo menos uma cara” em duas jogadas.",
+     "en": "“At least one heads” in two tosses."
+    },
+    "reserva": {
+     "pt": "“A cotia aparece em pelo menos uma câmera.”",
+     "en": "“The agouti shows up on at least one camera.”"
+    }
+   },
+   {
+    "termo": {
+     "pt": "Complemento",
+     "en": "Complement"
+    },
+    "def": {
+     "pt": "Tudo o que **não** é o evento. P(não A) = 1 − P(A).",
+     "en": "Everything that is **not** the event. P(not A) = 1 − P(A)."
+    },
+    "dia": {
+     "pt": "Se a chance de chover é 0,3, a de não chover é 0,7.",
+     "en": "If the chance of rain is 0.3, the chance of no rain is 0.7."
+    },
+    "reserva": {
+     "pt": "“Pelo menos uma registra” é o complemento de “nenhuma registra”.",
+     "en": "“At least one records” is the complement of “neither records”."
+    }
+   },
+   {
+    "termo": {
+     "pt": "União e interseção",
+     "en": "Union and intersection"
+    },
+    "def": {
+     "pt": "**A ou B** (união): acontece pelo menos um. **A e B** (interseção): acontecem os dois. P(A ou B) = P(A) + P(B) − P(A e B).",
+     "en": "**A or B** (union): at least one happens. **A and B** (intersection): both happen. P(A or B) = P(A) + P(B) − P(A and B)."
+    },
+    "dia": {
+     "pt": "Gostar de café ou de chá; gostar dos dois.",
+     "en": "Liking coffee or tea; liking both."
+    },
+    "reserva": {
+     "pt": "A ou B registra; A e B registram.",
+     "en": "A or B records; A and B record."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Independência",
+     "en": "Independence"
+    },
+    "def": {
+     "pt": "Dois eventos são independentes quando saber que um aconteceu **não muda** a chance do outro. Aí P(A e B) = P(A) × P(B).",
+     "en": "Two events are independent when knowing one happened **doesn't change** the chance of the other. Then P(A and B) = P(A) × P(B)."
+    },
+    "dia": {
+     "pt": "O resultado de um dado não muda o de outro dado.",
+     "en": "One die's result doesn't change another die's."
+    },
+    "reserva": {
+     "pt": "Câmeras com baterias e ângulos separados.",
+     "en": "Cameras with separate batteries and angles."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma armadilha de pegadas funciona em 70% das noites. Tília a deixa por **duas noites** seguidas, e uma noite não interfere na outra. Qual a chance de conseguir pelo menos uma pegada boa?",
+    "en": "A footprint trap works on 70% of nights. Tília leaves it for **two nights** in a row, and one night doesn't affect the other. What's the chance of getting at least one good footprint?"
+   },
+   "passos": [
+    {
+     "pt": "Espaço amostral: funciona-funciona, funciona-falha, falha-funciona, falha-falha.",
+     "en": "Sample space: works-works, works-fails, fails-works, fails-fails."
+    },
+    {
+     "pt": "O mais fácil é o complemento: “nenhuma pegada” = falha **e** falha = 0,3 × 0,3 = 0,09.",
+     "en": "The easiest route is the complement: “no footprint” = fails **and** fails = 0.3 × 0.3 = 0.09."
+    },
+    {
+     "pt": "Pelo menos uma = 1 − 0,09 = **0,91**.",
+     "en": "At least one = 1 − 0.09 = **0.91**."
+    },
+    {
+     "pt": "Repare: somar 0,7 + 0,7 daria 1,4, mais que 1. Soma pura conta duas vezes as noites em que as duas funcionam.",
+     "en": "Notice: adding 0.7 + 0.7 would give 1.4, more than 1. Plain addition double-counts the nights when both work."
+    }
+   ],
+   "conclusao": {
+    "pt": "“Pelo menos um” quase sempre fica mais fácil pelo complemento: 1 − P(nenhum).",
+    "en": "“At least one” is almost always easier through the complement: 1 − P(none)."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "A chance de chover amanhã é 0,3. Qual é a chance de **não** chover?",
+    "en": "The chance of rain tomorrow is 0.3. What's the chance of **no** rain?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "0,7",
+      "en": "0.7"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: complemento, 1 − 0,3.",
+      "en": "Right: the complement, 1 − 0.3."
+     }
+    },
+    {
+     "texto": {
+      "pt": "0,3",
+      "en": "0.3"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Essa é a chance de chover. O complemento é o que sobra até 1.",
+      "en": "That's the chance of rain. The complement is what's left up to 1."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não dá para saber",
+      "en": "It can't be known"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Dá: chover e não chover cobrem tudo, então somam 1.",
+      "en": "It can: rain and no rain cover everything, so they add up to 1."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "A câmera **A** registra a cotia em 60% das passagens; a **B**, em 50%. Elas têm baterias e ângulos separados, então uma não interfere na outra. A árvore abaixo mostra as quatro possibilidades de uma noite.",
+     "en": "Camera **A** records the agouti on 60% of passes; camera **B**, on 50%. They have separate batteries and angles, so one doesn't affect the other. The tree below shows the four possibilities for one night."
+    },
+    {
+     "pt": "Marque o caminho em que **as duas câmeras registram**.",
+     "en": "Mark the path where **both cameras record**."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "A chance de as **duas** registrarem na mesma noite é…",
+     "en": "The chance that **both** record on the same night is…"
+    },
+    "opcoes": [
+     {
+      "pt": "maior que 0,6",
+      "en": "greater than 0.6"
+     },
+     {
+      "pt": "entre 0,5 e 0,6",
+      "en": "between 0.5 and 0.6"
+     },
+     {
+      "pt": "menor que 0,5",
+      "en": "less than 0.5"
+     }
+    ],
+    "certa": 2,
+    "explica": {
+     "pt": "Exigir as duas é mais difícil do que exigir uma: 0,6 × 0,5 = 0,30, menor que cada chance sozinha.",
+     "en": "Requiring both is harder than requiring one: 0.6 × 0.5 = 0.30, smaller than either chance alone."
+    }
+   },
+   "bancada": {
+    "tipo": "arvore",
+    "raiz": {
+     "pt": "noite na trilha",
+     "en": "night on the trail"
+    },
+    "ramos": [
+     {
+      "texto": {
+       "pt": "A registra",
+       "en": "A records"
+      },
+      "p": 0.6,
+      "filhos": [
+       {
+        "texto": {
+         "pt": "B registra",
+         "en": "B records"
+        },
+        "p": 0.5
+       },
+       {
+        "texto": {
+         "pt": "B falha",
+         "en": "B misses"
+        },
+        "p": 0.5
+       }
+      ]
+     },
+     {
+      "texto": {
+       "pt": "A falha",
+       "en": "A misses"
+      },
+      "p": 0.4,
+      "filhos": [
+       {
+        "texto": {
+         "pt": "B registra",
+         "en": "B records"
+        },
+        "p": 0.5
+       },
+       {
+        "texto": {
+         "pt": "B falha",
+         "en": "B misses"
+        },
+        "p": 0.5
+       }
+      ]
+     }
+    ],
+    "evento": {
+     "pt": "A e B registram",
+     "en": "A and B record"
+    },
+    "meta": {
+     "folhas": [
+      "0-0"
+     ]
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Comece pelo galho “A registra” e depois siga para “B registra”.",
+     "en": "Start on the “A records” branch, then follow “B records”."
+    },
+    {
+     "pt": "Um caminho multiplica as chances dos seus galhos.",
+     "en": "A path multiplies the chances along its branches."
+    },
+    {
+     "pt": "Exemplo resolvido: A registra (0,6) → B registra (0,5): 0,6 × 0,5 = **0,30**. É um caminho só.",
+     "en": "Worked example: A records (0.6) → B records (0.5): 0.6 × 0.5 = **0.30**. It's a single path."
+    }
+   ],
+   "concluir": {
+    "pt": "Interseção de eventos independentes: multiplica. P(A e B) = 0,6 × 0,5 = 0,30.",
+    "en": "Intersection of independent events: multiply. P(A and B) = 0.6 × 0.5 = 0.30."
+   },
+   "regra": {
+    "pt": "Eventos independentes: P(A e B) = P(A) × P(B). Exigir os dois deixa a chance menor.",
+    "en": "Independent events: P(A and B) = P(A) × P(B). Requiring both makes the chance smaller."
+   }
+  },
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "O que importa de verdade: a cotia aparecer em **pelo menos uma** câmera. Marque todos os caminhos desse evento e calcule a chance.",
+     "en": "What really matters: the agouti showing up on **at least one** camera. Mark every path in that event and work out the chance."
+    }
+   ],
+   "bancada": {
+    "tipo": "arvore",
+    "raiz": {
+     "pt": "noite na trilha",
+     "en": "night on the trail"
+    },
+    "ramos": [
+     {
+      "texto": {
+       "pt": "A registra",
+       "en": "A records"
+      },
+      "p": 0.6,
+      "filhos": [
+       {
+        "texto": {
+         "pt": "B registra",
+         "en": "B records"
+        },
+        "p": 0.5
+       },
+       {
+        "texto": {
+         "pt": "B falha",
+         "en": "B misses"
+        },
+        "p": 0.5
+       }
+      ]
+     },
+     {
+      "texto": {
+       "pt": "A falha",
+       "en": "A misses"
+      },
+      "p": 0.4,
+      "filhos": [
+       {
+        "texto": {
+         "pt": "B registra",
+         "en": "B records"
+        },
+        "p": 0.5
+       },
+       {
+        "texto": {
+         "pt": "B falha",
+         "en": "B misses"
+        },
+        "p": 0.5
+       }
+      ]
+     }
+    ],
+    "evento": {
+     "pt": "pelo menos uma registra",
+     "en": "at least one records"
+    },
+    "meta": {
+     "folhas": [
+      "0-0",
+      "0-1",
+      "1-0"
+     ]
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.8,
+    "tol": 0.005,
+    "casas": 2,
+    "pergunta": {
+     "pt": "Qual a probabilidade de **pelo menos uma** câmera registrar a cotia numa noite?",
+     "en": "What's the probability that **at least one** camera records the agouti in a night?"
+    },
+    "erros": [
+     {
+      "valor": 1.1,
+      "fb": {
+       "pt": "0,6 + 0,5 = 1,1 passa de 1, o que é impossível. A soma conta duas vezes as noites em que as duas registram: tire a interseção (0,30).",
+       "en": "0.6 + 0.5 = 1.1 is more than 1, which is impossible. The sum counts the nights when both record twice: subtract the intersection (0.30)."
+      }
+     },
+     {
+      "valor": 0.3,
+      "fb": {
+       "pt": "0,30 é a chance de as duas registrarem. “Pelo menos uma” inclui também só A e só B.",
+       "en": "0.30 is the chance both record. “At least one” also includes only A and only B."
+      }
+     },
+     {
+      "valor": 0.2,
+      "fb": {
+       "pt": "0,20 é a chance de nenhuma registrar. O que você quer é o complemento disso.",
+       "en": "0.20 is the chance neither records. What you want is its complement."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Pelo menos uma = todos os caminhos menos um. Qual caminho fica de fora?",
+     "en": "At least one = every path but one. Which path is left out?"
+    },
+    {
+     "pt": "Nenhuma registra: 0,4 × 0,5 = 0,20.",
+     "en": "Neither records: 0.4 × 0.5 = 0.20."
+    },
+    {
+     "pt": "Exemplo resolvido: 0,30 + 0,30 + 0,20 = **0,80**; ou 1 − 0,20 = **0,80**. Pela fórmula: 0,6 + 0,5 − 0,30 = 0,80.",
+     "en": "Worked example: 0.30 + 0.30 + 0.20 = **0.80**; or 1 − 0.20 = **0.80**. By the formula: 0.6 + 0.5 − 0.30 = 0.80."
+    }
+   ],
+   "concluir": {
+    "pt": "Três caminhos ou um complemento: o mesmo 0,80. E nunca 1,1, porque probabilidade não passa de 1.",
+    "en": "Three paths or one complement: the same 0.80. And never 1.1, because a probability can't exceed 1."
+   },
+   "regra": {
+    "pt": "P(A ou B) = P(A) + P(B) − P(A e B). Para “pelo menos um”, use 1 − P(nenhum).",
+    "en": "P(A or B) = P(A) + P(B) − P(A and B). For “at least one”, use 1 − P(none)."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Conta feita. Mas será que 0,80 descreve mesmo o que acontece noite após noite? Vamos simular muitas noites e ver com que frequência a cotia aparece em pelo menos uma câmera.",
+     "en": "Calculation done. But does 0.80 really describe what happens night after night? Let's simulate many nights and see how often the agouti shows up on at least one camera."
+    }
+   ],
+   "bancada": {
+    "tipo": "simulacao",
+    "semente": 51,
+    "unidade": {
+     "pt": "noites",
+     "en": "nights"
+    },
+    "rotuloFoco": {
+     "pt": "pelo menos uma câmera",
+     "en": "at least one camera"
+    },
+    "resultados": [
+     {
+      "id": "ab",
+      "texto": {
+       "pt": "as duas registram",
+       "en": "both record"
+      },
+      "p": 0.3
+     },
+     {
+      "id": "a",
+      "texto": {
+       "pt": "só A registra",
+       "en": "only A records"
+      },
+      "p": 0.3
+     },
+     {
+      "id": "b",
+      "texto": {
+       "pt": "só B registra",
+       "en": "only B records"
+      },
+      "p": 0.2
+     },
+     {
+      "id": "nenhuma",
+      "texto": {
+       "pt": "nenhuma registra",
+       "en": "neither records"
+      },
+      "p": 0.2
+     }
+    ],
+    "foco": [
+     "ab",
+     "a",
+     "b"
+    ],
+    "meta": {
+     "n": 1000
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Depois de mil noites simuladas, o que a linha verde mostra?",
+     "en": "After a thousand simulated nights, what does the green line show?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Começou agitada e foi se acalmando perto de 0,80",
+       "en": "It started jumpy and settled down close to 0.80"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: com poucas noites a frequência pula muito; com muitas, fica perto da probabilidade.",
+       "en": "Right: with few nights the frequency jumps a lot; with many, it stays close to the probability."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ficou exatamente em 0,80 desde a primeira noite",
+       "en": "It was exactly 0.80 from the first night"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Na primeira noite a frequência só pode ser 0 ou 1. Olhe o começo da linha.",
+       "en": "On the first night the frequency can only be 0 or 1. Look at the start of the line."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Foi subindo sem parar até 1",
+       "en": "It kept rising until 1"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A linha não vai a 1: as noites sem registro (20%) continuam acontecendo.",
+       "en": "The line doesn't reach 1: the nights with no record (20%) keep happening."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Clique em “+ 1000 vezes” e veja onde a linha termina.",
+     "en": "Click “+ 1000 times” and see where the line ends."
+    },
+    {
+     "pt": "Compare o começo (lado esquerdo, poucas noites) com o fim (lado direito).",
+     "en": "Compare the start (left side, few nights) with the end (right side)."
+    },
+    {
+     "pt": "Exemplo resolvido: depois de 1 noite a frequência é 0% ou 100%; depois de 1000, fica perto de 80%, a linha tracejada.",
+     "en": "Worked example: after 1 night the frequency is 0% or 100%; after 1000 it's close to 80%, the dashed line."
+    }
+   ],
+   "regra": {
+    "pt": "A probabilidade descreve o longo prazo: em poucas repetições a frequência oscila; em muitas, chega perto dela.",
+    "en": "Probability describes the long run: over few repetitions the frequency wobbles; over many, it gets close to it."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "O galpão de sementes tem dois alarmes independentes: o de **fumaça** dispara em 90% dos incêndios; o de **calor**, em 70%. O conselho quer saber a chance de **pelo menos um** disparar num incêndio.",
+    "en": "The seed shed has two independent alarms: the **smoke** one goes off in 90% of fires; the **heat** one, in 70%. The council wants the chance that **at least one** goes off in a fire."
+   }
+  ],
+  "bancada": {
+   "tipo": "arvore",
+   "raiz": {
+    "pt": "incêndio",
+    "en": "fire"
+   },
+   "evento": {
+    "pt": "pelo menos um alarme",
+    "en": "at least one alarm"
+   },
+   "ramos": [
+    {
+     "texto": {
+      "pt": "fumaça dispara",
+      "en": "smoke fires"
+     },
+     "p": 0.9,
+     "filhos": [
+      {
+       "texto": {
+        "pt": "calor dispara",
+        "en": "heat fires"
+       },
+       "p": 0.7
+      },
+      {
+       "texto": {
+        "pt": "calor falha",
+        "en": "heat fails"
+       },
+       "p": 0.3
+      }
+     ]
+    },
+    {
+     "texto": {
+      "pt": "fumaça falha",
+      "en": "smoke fails"
+     },
+     "p": 0.1,
+     "filhos": [
+      {
+       "texto": {
+        "pt": "calor dispara",
+        "en": "heat fires"
+       },
+       "p": 0.7
+      },
+      {
+       "texto": {
+        "pt": "calor falha",
+        "en": "heat fails"
+       },
+       "p": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "numero",
+   "valor": 0.97,
+   "tol": 0.003,
+   "casas": 2,
+   "pergunta": {
+    "pt": "Qual a probabilidade de **pelo menos um** alarme disparar?",
+    "en": "What's the probability that **at least one** alarm goes off?"
+   },
+   "erros": [
+    {
+     "valor": 1.6,
+     "fb": {
+      "pt": "0,9 + 0,7 passa de 1. Tire a interseção ou use o complemento.",
+      "en": "0.9 + 0.7 exceeds 1. Subtract the intersection or use the complement."
+     }
+    },
+    {
+     "valor": 0.63,
+     "fb": {
+      "pt": "0,63 é a chance de os dois dispararem. Pelo menos um é bem mais.",
+      "en": "0.63 is the chance both go off. At least one is much more."
+     }
+    },
+    {
+     "valor": 0.03,
+     "fb": {
+      "pt": "0,03 é a chance de nenhum disparar: falta o complemento.",
+      "en": "0.03 is the chance neither goes off: take the complement."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Comece pelo complemento: qual a chance de os dois falharem?",
+    "en": "Start with the complement: what's the chance both fail?"
+   },
+   {
+    "pt": "Os dois falham: 0,1 × 0,3.",
+    "en": "Both fail: 0.1 × 0.3."
+   },
+   {
+    "pt": "Exemplo resolvido: nenhum dispara = 0,1 × 0,3 = 0,03; pelo menos um = 1 − 0,03 = **0,97**.",
+    "en": "Worked example: neither fires = 0.1 × 0.3 = 0.03; at least one = 1 − 0.03 = **0.97**."
+   }
+  ],
+  "regra": {
+   "pt": "Pelo menos um de vários independentes: 1 − (produto das chances de falhar).",
+   "en": "At least one of several independent events: 1 − (product of the chances of failing)."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "tilia",
+   "pergunta": {
+    "pt": "Dois eventos independentes têm P(A) = 0,5 e P(B) = 0,4. Quanto vale P(A e B)?",
+    "en": "Two independent events have P(A) = 0.5 and P(B) = 0.4. What is P(A and B)?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "0,9",
+       "en": "0.9"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Somar dá a chance de A ou B (antes de tirar a interseção), não de A e B.",
+       "en": "Adding gives the chance of A or B (before removing the intersection), not A and B."
+      }
+     },
+     {
+      "texto": {
+       "pt": "0,2",
+       "en": "0.2"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: independentes multiplicam, 0,5 × 0,4.",
+       "en": "Right: independent events multiply, 0.5 × 0.4."
+      }
+     },
+     {
+      "texto": {
+       "pt": "0,45",
+       "en": "0.45"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A média das chances não tem significado aqui.",
+       "en": "The average of the chances has no meaning here."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "quem": "tilia",
+   "pergunta": {
+    "pt": "Uma isca atrai uma ave em 20% das manhãs. Em 3 manhãs independentes, qual a chance de **nenhuma** visita?",
+    "en": "A lure attracts a bird on 20% of mornings. Over 3 independent mornings, what's the chance of **no** visit?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.512,
+    "tol": 0.002,
+    "casas": 3,
+    "erros": [
+     {
+      "valor": 0.008,
+      "fb": {
+       "pt": "0,008 = 0,2³ é a chance de visita nas três. Nenhuma visita é 0,8³.",
+       "en": "0.008 = 0.2³ is the chance of a visit on all three. No visit is 0.8³."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Liste o espaço amostral (a árvore ajuda). Caminho = multiplica os galhos; evento com vários caminhos = soma os caminhos. Independentes: P(A e B) = P(A)·P(B). União: P(A) + P(B) − P(A e B). “Pelo menos um” = 1 − P(nenhum). Probabilidade nunca passa de 1.",
+  "en": "List the sample space (the tree helps). Path = multiply the branches; event with several paths = add the paths. Independent: P(A and B) = P(A)·P(B). Union: P(A) + P(B) − P(A and B). “At least one” = 1 − P(none). A probability never exceeds 1."
+ }
+}

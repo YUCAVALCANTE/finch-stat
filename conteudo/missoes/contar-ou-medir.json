@@ -1,0 +1,872 @@
+{
+ "id": "contar-ou-medir",
+ "mundo": "06",
+ "quem": "tilia",
+ "titulo": {
+  "pt": "Contar ou medir",
+  "en": "Count or measure"
+ },
+ "seo": {
+  "slug": "distribuicao-de-poisson-e-normal",
+  "titulo": {
+   "pt": "Distribuição de Poisson e distribuição normal: quando usar cada uma (aula grátis)",
+   "en": "Poisson and normal distributions: when to use each (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a escolher um modelo de probabilidade: Poisson para contagens de eventos num intervalo, normal para medidas que se espalham em sino e uniforme quando todo valor é igualmente provável. Com bancada interativa e exercícios.",
+   "en": "Learn to choose a probability model: Poisson for counts of events in an interval, normal for measurements spread in a bell shape and uniform when every value is equally likely. With an interactive bench and exercises."
+  }
+ },
+ "abertura": {
+  "pt": "Tília está com duas planilhas abertas. Numa, quantas aves visitaram o bebedouro a cada 10 minutos. Na outra, o comprimento da asa de 80 tentilhões. As duas viram histogramas parecidos de longe, mas não são o mesmo tipo de dado. Qual modelo serve para cada uma?",
+  "en": "Tília has two spreadsheets open. In one, how many birds visited the water feeder every 10 minutes. In the other, the wing length of 80 finches. Both become histograms that look alike from afar, but they're not the same kind of data. Which model fits each one?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Escolher um modelo começa pela pergunta: **o dado é contagem ou medida?** E, se é contagem, existe um número máximo de tentativas (binomial) ou são eventos que chegam soltos num intervalo, sem teto (Poisson)?",
+    "en": "Choosing a model starts with the question: **is the data a count or a measurement?** And if it's a count, is there a maximum number of trials (binomial) or are they events arriving freely in an interval, with no ceiling (Poisson)?"
+   },
+   {
+    "pt": "**Poisson** conta eventos num intervalo de tempo ou espaço, quando chegam um de cada vez, independentes, a uma taxa média λ; média e variância valem λ. **Normal** descreve medidas contínuas que se espalham em sino em volta de uma média μ com desvio σ. **Uniforme**: todo valor entre a e b é igualmente provável.",
+    "en": "**Poisson** counts events in an interval of time or space, arriving one at a time, independently, at an average rate λ; mean and variance both equal λ. **Normal** describes continuous measurements spread in a bell around a mean μ with deviation σ. **Uniform**: every value between a and b is equally likely."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Poisson",
+     "en": "Poisson"
+    },
+    "def": {
+     "pt": "Modelo para contagens de eventos num intervalo (por hora, por metro), sem número máximo, com taxa média λ. Média = variância = λ.",
+     "en": "Model for counts of events in an interval (per hour, per metre), with no maximum, at an average rate λ. Mean = variance = λ."
+    },
+    "dia": {
+     "pt": "Mensagens que chegam no celular por hora.",
+     "en": "Messages arriving on a phone per hour."
+    },
+    "reserva": {
+     "pt": "Visitas ao bebedouro a cada 10 minutos.",
+     "en": "Visits to the water feeder every 10 minutes."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Normal",
+     "en": "Normal"
+    },
+    "def": {
+     "pt": "Modelo em forma de sino para medidas contínuas, com centro μ e espalhamento σ. Cerca de 68% dos valores ficam a até 1 σ da média; 95%, a até 2 σ.",
+     "en": "Bell-shaped model for continuous measurements, with centre μ and spread σ. About 68% of values lie within 1 σ of the mean; 95%, within 2 σ."
+    },
+    "dia": {
+     "pt": "Altura de adultos.",
+     "en": "Adult height."
+    },
+    "reserva": {
+     "pt": "Comprimento da asa dos tentilhões.",
+     "en": "Finch wing length."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Uniforme",
+     "en": "Uniform"
+    },
+    "def": {
+     "pt": "Todo valor entre um mínimo a e um máximo b tem a mesma chance.",
+     "en": "Every value between a minimum a and a maximum b has the same chance."
+    },
+    "dia": {
+     "pt": "O minuto em que você chega num ponto de ônibus, sem olhar o horário.",
+     "en": "The minute you arrive at a bus stop without checking the timetable."
+    },
+    "reserva": {
+     "pt": "O ponto da trilha onde cai uma folha, sem vento.",
+     "en": "The spot on the trail where a leaf falls, without wind."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Hipóteses do modelo",
+     "en": "Model assumptions"
+    },
+    "def": {
+     "pt": "As condições que precisam valer para o modelo servir. Se não valem, o modelo erra de forma previsível.",
+     "en": "The conditions that must hold for the model to work. If they don't, the model fails in predictable ways."
+    },
+    "dia": {
+     "pt": "Binomial exige independência.",
+     "en": "The binomial requires independence."
+    },
+    "reserva": {
+     "pt": "Poisson exige eventos um a um, sem chegar em bandos.",
+     "en": "Poisson requires events one at a time, not arriving in flocks."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Na portaria chegam, em média, 2 ligações por hora, uma de cada vez e sem combinação entre quem liga.",
+    "en": "The gate gets 2 calls per hour on average, one at a time and with no coordination between callers."
+   },
+   "passos": [
+    {
+     "pt": "É contagem num intervalo (por hora), sem máximo fixo: candidata a Poisson com λ = 2.",
+     "en": "It's a count in an interval (per hour), with no fixed maximum: a Poisson candidate with λ = 2."
+    },
+    {
+     "pt": "P(nenhuma ligação numa hora) = e^(−2) ≈ **0,135**.",
+     "en": "P(no call in an hour) = e^(−2) ≈ **0.135**."
+    },
+    {
+     "pt": "Média e variância = 2. Se os dados mostrassem variância 8, as ligações estariam chegando em grupos e Poisson não serviria.",
+     "en": "Mean and variance = 2. If the data showed variance 8, calls would be arriving in bunches and Poisson wouldn't fit."
+    }
+   ],
+   "conclusao": {
+    "pt": "Contagem sem teto → Poisson; contagem de n tentativas → binomial; medida em sino → normal.",
+    "en": "Count with no ceiling → Poisson; count out of n trials → binomial; bell-shaped measurement → normal."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "“Quantos sapos atravessam a estrada por noite.” Qual modelo é o primeiro candidato?",
+    "en": "“How many frogs cross the road per night.” Which model is the first candidate?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Poisson",
+      "en": "Poisson"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: contagem num intervalo, sem número máximo de tentativas.",
+      "en": "Right: a count in an interval, with no maximum number of trials."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Normal",
+      "en": "Normal"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Normal é para medidas contínuas. Sapos se contam.",
+      "en": "Normal is for continuous measurements. Frogs are counted."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uniforme",
+      "en": "Uniform"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Uniforme diria que 0, 5 ou 50 sapos são igualmente prováveis, o que não faz sentido.",
+      "en": "Uniform would say 0, 5 or 50 frogs are equally likely, which makes no sense."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Primeira planilha: **visitas ao bebedouro a cada 10 minutos**, em 120 intervalos. Escolha o modelo que combina com esse tipo de dado e ajuste o parâmetro até encostar nos pontos.",
+     "en": "First spreadsheet: **visits to the water feeder every 10 minutes**, over 120 intervals. Choose the model that matches this kind of data and adjust the parameter until it touches the dots."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Visitas contadas a cada 10 minutos, sem número máximo. Qual modelo?",
+     "en": "Visits counted every 10 minutes, with no maximum. Which model?"
+    },
+    "opcoes": [
+     {
+      "pt": "Binomial",
+      "en": "Binomial"
+     },
+     {
+      "pt": "Poisson",
+      "en": "Poisson"
+     },
+     {
+      "pt": "Normal",
+      "en": "Normal"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Contagem de eventos num intervalo, sem um número fixo de tentativas: Poisson.",
+     "en": "A count of events in an interval, with no fixed number of trials: Poisson."
+    }
+   },
+   "bancada": {
+    "tipo": "modelo",
+    "escolher": [
+     "binomial",
+     "poisson",
+     "normal"
+    ],
+    "dados": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     7,
+     7,
+     7,
+     8
+    ],
+    "eixoX": {
+     "pt": "visitas em 10 minutos",
+     "en": "visits in 10 minutes"
+    },
+    "xr": [
+     -0.5,
+     10.5
+    ],
+    "faixas": 11,
+    "kmax": 10,
+    "params": {
+     "n": {
+      "min": 1,
+      "max": 12,
+      "passo": 1,
+      "valor": 10
+     },
+     "p": {
+      "min": 0.05,
+      "max": 0.95,
+      "passo": 0.05,
+      "valor": 0.5
+     },
+     "lambda": {
+      "min": 0.5,
+      "max": 8,
+      "passo": 0.5,
+      "valor": 1
+     },
+     "mu": {
+      "min": 0,
+      "max": 10,
+      "passo": 0.5,
+      "valor": 5
+     },
+     "sigma": {
+      "min": 0.5,
+      "max": 5,
+      "passo": 0.5,
+      "valor": 1
+     }
+    },
+    "metaModelo": "poisson",
+    "meta": [
+     {
+      "stat": "ajuste",
+      "op": "<=",
+      "valor": 0.08
+     }
+    ],
+    "solucao": {
+     "modelo": "poisson",
+     "lambda": 3
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Escolha Poisson e comece por λ perto da média dos dados (no painel).",
+     "en": "Choose Poisson and start with λ near the data mean (in the panel)."
+    },
+    {
+     "pt": "A média dos dados é quase 3. E a variância também: sinal de Poisson.",
+     "en": "The data mean is almost 3. So is the variance: a Poisson sign."
+    },
+    {
+     "pt": "Exemplo resolvido: **Poisson com λ = 3**. As barras ficam sob os pontos e a distância até os dados cai para perto de 0,03.",
+     "en": "Worked example: **Poisson with λ = 3**. The bars sit under the dots and the distance to the data drops to about 0.03."
+    }
+   ],
+   "concluir": {
+    "pt": "Média ≈ variância ≈ 3: a assinatura de uma Poisson. Se as aves chegassem em bandos, a variância passaria muito da média.",
+    "en": "Mean ≈ variance ≈ 3: a Poisson's signature. If birds arrived in flocks, the variance would far exceed the mean."
+   },
+   "regra": {
+    "pt": "Contagem num intervalo, sem teto, eventos um a um → Poisson. Sinal nos dados: média ≈ variância.",
+    "en": "Count in an interval, no ceiling, events one at a time → Poisson. Sign in the data: mean ≈ variance."
+   }
+  },
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Segunda planilha: **comprimento da asa** de 80 tentilhões, em milímetros. Escolha o modelo e ajuste centro e espalhamento.",
+     "en": "Second spreadsheet: **wing length** of 80 finches, in millimetres. Choose the model and adjust centre and spread."
+    }
+   ],
+   "bancada": {
+    "tipo": "modelo",
+    "escolher": [
+     "poisson",
+     "normal",
+     "uniforme"
+    ],
+    "dados": [
+     70.0,
+     71.0,
+     71.5,
+     71.5,
+     72.0,
+     72.5,
+     72.5,
+     72.5,
+     73.0,
+     73.0,
+     73.0,
+     73.5,
+     73.5,
+     73.5,
+     73.5,
+     74.0,
+     74.0,
+     74.0,
+     74.0,
+     74.5,
+     74.5,
+     74.5,
+     74.5,
+     74.5,
+     74.5,
+     75.0,
+     75.0,
+     75.0,
+     75.0,
+     75.0,
+     75.0,
+     75.5,
+     75.5,
+     75.5,
+     75.5,
+     75.5,
+     75.5,
+     76.0,
+     76.0,
+     76.0,
+     76.0,
+     76.0,
+     76.0,
+     76.5,
+     76.5,
+     76.5,
+     76.5,
+     76.5,
+     76.5,
+     77.0,
+     77.0,
+     77.0,
+     77.0,
+     77.0,
+     77.0,
+     77.5,
+     77.5,
+     77.5,
+     77.5,
+     77.5,
+     77.5,
+     78.0,
+     78.0,
+     78.0,
+     78.0,
+     78.5,
+     78.5,
+     78.5,
+     78.5,
+     79.0,
+     79.0,
+     79.0,
+     79.5,
+     79.5,
+     79.5,
+     80.0,
+     80.5,
+     80.5,
+     81.0,
+     82.0
+    ],
+    "eixoX": {
+     "pt": "asa (mm)",
+     "en": "wing (mm)"
+    },
+    "xr": [
+     68,
+     84
+    ],
+    "faixas": 16,
+    "params": {
+     "lambda": {
+      "min": 0.5,
+      "max": 12,
+      "passo": 0.5,
+      "valor": 2
+     },
+     "mu": {
+      "min": 66,
+      "max": 86,
+      "passo": 0.5,
+      "valor": 70
+     },
+     "sigma": {
+      "min": 0.5,
+      "max": 6,
+      "passo": 0.5,
+      "valor": 1
+     },
+     "a": {
+      "min": 66,
+      "max": 80,
+      "passo": 1,
+      "valor": 70
+     },
+     "b": {
+      "min": 72,
+      "max": 86,
+      "passo": 1,
+      "valor": 80
+     }
+    },
+    "metaModelo": "normal",
+    "meta": [
+     {
+      "stat": "media",
+      "op": "≈",
+      "valor": 76,
+      "tol": 0.3
+     },
+     {
+      "stat": "dp",
+      "op": "≈",
+      "valor": 2.5,
+      "tol": 0.3
+     },
+     {
+      "stat": "ajuste",
+      "op": "<=",
+      "valor": 0.15
+     }
+    ],
+    "solucao": {
+     "modelo": "normal",
+     "mu": 76,
+     "sigma": 2.5
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Asa é medida contínua e se acumula no meio: qual modelo tem forma de sino?",
+     "en": "Wing length is a continuous measurement that piles up in the middle: which model is bell-shaped?"
+    },
+    {
+     "pt": "Ponha μ perto da média dos dados e σ perto do desvio padrão deles.",
+     "en": "Set μ near the data mean and σ near their standard deviation."
+    },
+    {
+     "pt": "Exemplo resolvido: **normal com μ = 76 e σ = 2,5**. A curva acompanha o histograma.",
+     "en": "Worked example: **normal with μ = 76 and σ = 2.5**. The curve follows the histogram."
+    }
+   ],
+   "regra": {
+    "pt": "Medida contínua, simétrica, concentrada no meio → normal, com μ ≈ média e σ ≈ desvio padrão dos dados.",
+    "en": "Continuous, symmetric measurement concentrated in the middle → normal, with μ ≈ data mean and σ ≈ data standard deviation."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Com o modelo normal (μ = 76 mm, σ = 2,5 mm), Finch quer saber que fração dos tentilhões tem **asa maior que 80 mm**: são os candidatos a migrar mais longe.",
+     "en": "With the normal model (μ = 76 mm, σ = 2.5 mm), Finch wants to know what fraction of finches have **wings longer than 80 mm**: they're the candidates for longer migration."
+    }
+   ],
+   "bancada": {
+    "tipo": "modelo",
+    "modelo": "normal",
+    "eixoX": {
+     "pt": "asa (mm)",
+     "en": "wing (mm)"
+    },
+    "xr": [
+     66,
+     86
+    ],
+    "faixa": {
+     "de": 80,
+     "ate": 200,
+     "texto": {
+      "pt": "asa > 80",
+      "en": "wing > 80"
+     }
+    },
+    "params": {
+     "mu": {
+      "min": 66,
+      "max": 86,
+      "passo": 0.5,
+      "valor": 76
+     },
+     "sigma": {
+      "min": 0.5,
+      "max": 6,
+      "passo": 0.5,
+      "valor": 2.5
+     }
+    }
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.055,
+    "tol": 0.006,
+    "casas": 3,
+    "pergunta": {
+     "pt": "P(asa > 80 mm), com μ = 76 e σ = 2,5:",
+     "en": "P(wing > 80 mm), with μ = 76 and σ = 2.5:"
+    },
+    "erros": [
+     {
+      "valor": 0.945,
+      "fb": {
+       "pt": "0,945 é a chance de ser **menor** que 80. A pergunta é sobre a cauda de cima.",
+       "en": "0.945 is the chance of being **shorter** than 80. The question is about the upper tail."
+      }
+     },
+     {
+      "valor": 0.5,
+      "fb": {
+       "pt": "0,5 seria para valores acima da média (76). 80 está bem acima dela.",
+       "en": "0.5 would be for values above the mean (76). 80 is well above it."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A bancada calcula P(asa > 80) no painel.",
+     "en": "The bench works out P(wing > 80) in the panel."
+    },
+    {
+     "pt": "80 está 4 mm acima da média: 4 ÷ 2,5 = 1,6 desvios padrão.",
+     "en": "80 is 4 mm above the mean: 4 ÷ 2.5 = 1.6 standard deviations."
+    },
+    {
+     "pt": "Exemplo resolvido: z = (80 − 76) ÷ 2,5 = 1,6; a cauda acima de 1,6 desvios tem ≈ **0,055** (5,5%).",
+     "en": "Worked example: z = (80 − 76) ÷ 2.5 = 1.6; the tail above 1.6 deviations holds ≈ **0.055** (5.5%)."
+    }
+   ],
+   "concluir": {
+    "pt": "Uns 5,5%: em 80 aves, umas 4. A normal transforma “quantos desvios da média” em probabilidade.",
+    "en": "About 5.5%: in 80 birds, about 4. The normal turns “how many deviations from the mean” into probability."
+   },
+   "regra": {
+    "pt": "Na normal, a chance de passar de um valor depende de quantos desvios padrão ele está da média: z = (x − μ) ÷ σ.",
+    "en": "In a normal, the chance of exceeding a value depends on how many standard deviations it is from the mean: z = (x − μ) ÷ σ."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "O conselho mandou uma lista de variáveis de outros projetos. Escolha o primeiro modelo candidato para cada uma.",
+    "en": "The council sent a list of variables from other projects. Pick the first candidate model for each."
+   }
+  ],
+  "bancada": {
+   "tipo": "classificar",
+   "titulo": {
+    "pt": "Qual modelo?",
+    "en": "Which model?"
+   },
+   "categorias": [
+    {
+     "id": "bi",
+     "texto": {
+      "pt": "Binomial",
+      "en": "Binomial"
+     }
+    },
+    {
+     "id": "po",
+     "texto": {
+      "pt": "Poisson",
+      "en": "Poisson"
+     }
+    },
+    {
+     "id": "no",
+     "texto": {
+      "pt": "Normal",
+      "en": "Normal"
+     }
+    },
+    {
+     "id": "un",
+     "texto": {
+      "pt": "Uniforme",
+      "en": "Uniform"
+     }
+    }
+   ],
+   "itens": [
+    {
+     "texto": {
+      "pt": "Quantos de **5 filhotes marcados** sobrevivem ao inverno (mesma chance, sem ligação entre eles)",
+      "en": "How many of **5 tagged chicks** survive the winter (same chance, no link between them)"
+     },
+     "certa": "bi",
+     "fb": {
+      "pt": "Há n = 5 tentativas com sim/não: binomial.",
+      "en": "There are n = 5 yes/no trials: binomial."
+     }
+    },
+    {
+     "texto": {
+      "pt": "**Ligações por hora** na portaria",
+      "en": "**Calls per hour** at the gate"
+     },
+     "certa": "po",
+     "fb": {
+      "pt": "Contagem num intervalo, sem teto: Poisson.",
+      "en": "A count in an interval, no ceiling: Poisson."
+     }
+    },
+    {
+     "texto": {
+      "pt": "**Massa das sementes** de uma mesma árvore",
+      "en": "**Seed mass** from the same tree"
+     },
+     "certa": "no",
+     "fb": {
+      "pt": "Medida contínua que se concentra em volta de uma média: normal.",
+      "en": "A continuous measurement clustering around a mean: normal."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O **minuto em que o ônibus passa**, sabendo só que é entre 8h00 e 8h10, sem nenhum instante preferido",
+      "en": "The **minute the bus comes**, knowing only it's between 8:00 and 8:10, with no preferred moment"
+     },
+     "certa": "un",
+     "fb": {
+      "pt": "Todo instante do intervalo tem a mesma chance: uniforme.",
+      "en": "Every moment in the interval has the same chance: uniform."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Quantos de **20 visitantes** dizem que voltariam",
+      "en": "How many of **20 visitors** say they'd come back"
+     },
+     "certa": "bi",
+     "fb": {
+      "pt": "n = 20 respostas sim/não: binomial.",
+      "en": "n = 20 yes/no answers: binomial."
+     }
+    },
+    {
+     "texto": {
+      "pt": "**Formigueiros por 100 m²** de campo",
+      "en": "**Anthills per 100 m²** of field"
+     },
+     "certa": "po",
+     "fb": {
+      "pt": "Contagem num pedaço de espaço: Poisson (se os formigueiros não se agrupam).",
+      "en": "A count in a patch of space: Poisson (if anthills don't cluster)."
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Primeiro: conta-se ou mede-se?",
+    "en": "First: is it counted or measured?"
+   },
+   {
+    "pt": "Se conta: existe um número máximo de tentativas (binomial) ou não (Poisson)?",
+    "en": "If counted: is there a maximum number of trials (binomial) or not (Poisson)?"
+   },
+   {
+    "pt": "Exemplo resolvido: filhotes e visitantes → binomial; ligações e formigueiros → Poisson; sementes → normal; ônibus → uniforme.",
+    "en": "Worked example: chicks and visitors → binomial; calls and anthills → Poisson; seeds → normal; bus → uniform."
+   }
+  ],
+  "regra": {
+   "pt": "Conta de n tentativas → binomial; conta num intervalo sem teto → Poisson; medida em sino → normal; tudo igualmente provável num intervalo → uniforme.",
+   "en": "Count out of n trials → binomial; count in an interval with no ceiling → Poisson; bell-shaped measurement → normal; all equally likely in an interval → uniform."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "tilia",
+   "pergunta": {
+    "pt": "Numa contagem de aves por minuto, a média deu 4 e a variância deu 20. O que isso sugere sobre o modelo de Poisson?",
+    "en": "In a count of birds per minute, the mean was 4 and the variance was 20. What does that suggest about the Poisson model?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Serve muito bem, porque é contagem",
+       "en": "It fits very well, because it's a count"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ser contagem é só a primeira condição. Na Poisson, a variância fica perto da média.",
+       "en": "Being a count is only the first condition. In a Poisson, the variance stays close to the mean."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não serve bem: as aves parecem chegar em bandos, e a variância passa muito da média",
+       "en": "It doesn't fit well: the birds seem to arrive in flocks, and the variance far exceeds the mean"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: variância 5 vezes a média quebra a hipótese de eventos um a um.",
+       "en": "Right: a variance 5 times the mean breaks the one-at-a-time assumption."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Antes do modelo, o tipo de dado: conta ou mede? Binomial: n tentativas. Poisson: contagem num intervalo, média ≈ variância = λ. Normal: medida em sino, μ e σ; chance de cauda vem de z = (x − μ) ÷ σ. Uniforme: tudo igual num intervalo. Confira as hipóteses: dados em bandos quebram a Poisson.",
+  "en": "Before the model, the kind of data: counted or measured? Binomial: n trials. Poisson: a count in an interval, mean ≈ variance = λ. Normal: bell-shaped measurement, μ and σ; tail chances come from z = (x − μ) ÷ σ. Uniform: all equal in an interval. Check the assumptions: data in flocks break the Poisson."
+ }
+}

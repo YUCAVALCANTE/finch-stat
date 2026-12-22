@@ -1,0 +1,603 @@
+{
+ "id": "a-sequencia-de-azar",
+ "mundo": "07",
+ "quem": "bruma",
+ "titulo": {
+  "pt": "A sequência de azar",
+  "en": "The unlucky streak"
+ },
+ "seo": {
+  "slug": "falacia-do-jogador",
+  "titulo": {
+   "pt": "Falácia do jogador: por que o acaso não compensa (aula grátis)",
+   "en": "Gambler's fallacy: why chance doesn't even out (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda por que uma sequência de falhas não deixa o próximo resultado “devido”, como a lei dos grandes números dilui (e não compensa) os desvios e a diferença entre processo e observação, com simulação interativa.",
+   "en": "Understand why a streak of misses doesn't make the next result “due”, how the law of large numbers dilutes (rather than corrects) deviations and the difference between process and observation, with an interactive simulation."
+  }
+ },
+ "abertura": {
+  "pt": "Três manhãs seguidas sem ver a araponga. O voluntário Juca está animado: “amanhã é certeza, ela está devendo!”. Bruma não está tão convencida. A ave sabe que está devendo?",
+  "en": "Three mornings in a row without seeing the bellbird. Volunteer Juca is excited: “tomorrow's a sure thing, it's overdue!”. Bruma isn't so convinced. Does the bird know it's overdue?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Quando as repetições são **independentes**, o processo não tem memória: depois de 3 falhas, a chance da próxima continua a mesma. Achar que o resultado “está devendo” é a **falácia do jogador**.",
+    "en": "When repetitions are **independent**, the process has no memory: after 3 misses, the next one's chance stays the same. Believing a result is “due” is the **gambler's fallacy**."
+   },
+   {
+    "pt": "E a lei dos grandes números? Ela não funciona **compensando** desvios com o desvio contrário. Funciona **diluindo**: um começo esquisito pesa cada vez menos quando chegam centenas de repetições normais.",
+    "en": "And the law of large numbers? It doesn't work by **correcting** deviations with the opposite deviation. It works by **diluting** them: a weird start counts for less and less as hundreds of normal repetitions arrive."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Falácia do jogador",
+     "en": "Gambler's fallacy"
+    },
+    "def": {
+     "pt": "Acreditar que, depois de uma sequência, o resultado oposto ficou mais provável num processo sem memória.",
+     "en": "Believing that, after a streak, the opposite result has become more likely in a process with no memory."
+    },
+    "dia": {
+     "pt": "“Deu vermelho 5 vezes, agora vai dar preto.”",
+     "en": "“It's landed red 5 times, black is next.”"
+    },
+    "reserva": {
+     "pt": "“Três manhãs sem araponga, amanhã é certeza.”",
+     "en": "“Three mornings without the bellbird, tomorrow is certain.”"
+    }
+   },
+   {
+    "termo": {
+     "pt": "Processo e observação",
+     "en": "Process and observation"
+    },
+    "def": {
+     "pt": "O **processo** é a regra que gera os dados (a probabilidade). A **observação** é o que saiu desta vez (a frequência). O processo não muda por causa do que saiu.",
+     "en": "The **process** is the rule that generates the data (the probability). The **observation** is what came out this time (the frequency). The process doesn't change because of what came out."
+    },
+    "dia": {
+     "pt": "A moeda é honesta (processo); hoje deu 3 caras seguidas (observação).",
+     "en": "The coin is fair (process); today it gave 3 heads in a row (observation)."
+    },
+    "reserva": {
+     "pt": "35% por manhã (processo); 0 de 3 nesta semana (observação).",
+     "en": "35% per morning (process); 0 of 3 this week (observation)."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Diluição",
+     "en": "Dilution"
+    },
+    "def": {
+     "pt": "Um desvio inicial perde peso na frequência total quando muitas repetições novas entram na conta.",
+     "en": "An early deviation loses weight in the overall frequency when many new repetitions enter the count."
+    },
+    "dia": {
+     "pt": "Um 2 numa prova pesa muito na média de 2 provas e quase nada na média de 50.",
+     "en": "One bad grade weighs a lot in the average of 2 tests and almost nothing in the average of 50."
+    },
+    "reserva": {
+     "pt": "6 avistamentos em 7 manhãs viram quase nada em 1000 manhãs.",
+     "en": "6 sightings in 7 mornings become almost nothing in 1000 mornings."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma moeda honesta dá 5 caras seguidas. Qual a chance de cara na sexta jogada?",
+    "en": "A fair coin lands heads 5 times in a row. What's the chance of heads on the sixth toss?"
+   },
+   "passos": [
+    {
+     "pt": "A moeda não guarda as jogadas anteriores: cada jogada é independente.",
+     "en": "The coin doesn't store earlier tosses: each toss is independent."
+    },
+    {
+     "pt": "Logo, P(cara na sexta) = **0,5**, como em qualquer jogada.",
+     "en": "So P(heads on the sixth) = **0.5**, as on any toss."
+    },
+    {
+     "pt": "O que era raro (1/32 ≈ 0,03) era a sequência inteira de 5 caras, vista **antes** de começar. Depois que aconteceu, ela não muda o futuro.",
+     "en": "What was rare (1/32 ≈ 0.03) was the whole run of 5 heads, seen **before** starting. Once it happened, it doesn't change the future."
+    }
+   ],
+   "conclusao": {
+    "pt": "Sem memória no processo, não existe resultado “devido”.",
+    "en": "With no memory in the process, there's no “due” result."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Uma moeda honesta deu 5 caras seguidas. A chance de coroa na próxima jogada é…",
+    "en": "A fair coin landed heads 5 times in a row. The chance of tails on the next toss is…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "maior que 0,5, porque coroa está atrasada",
+      "en": "more than 0.5, because tails is overdue"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Essa é a falácia do jogador: a moeda não sabe o que saiu antes.",
+      "en": "That's the gambler's fallacy: the coin doesn't know what came before."
+     }
+    },
+    {
+     "texto": {
+      "pt": "0,5",
+      "en": "0.5"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: jogadas independentes não têm memória.",
+      "en": "Right: independent tosses have no memory."
+     }
+    },
+    {
+     "texto": {
+      "pt": "menor que 0,5, porque cara está em sequência",
+      "en": "less than 0.5, because heads is on a streak"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Também não: nem a sequência “esquenta” a cara.",
+      "en": "No either: the streak doesn't “heat up” heads."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "Vamos testar a teoria do Juca. A bancada simula manhãs (35% de chance de ver a araponga) e separa só as manhãs que vêm **logo depois de 3 falhas seguidas**. Rode bastante até juntar muitos desses casos.",
+     "en": "Let's test Juca's theory. The bench simulates mornings (35% chance of seeing the bellbird) and singles out the mornings that come **right after 3 misses in a row**. Run enough to collect many of those cases."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Logo depois de 3 manhãs sem ver a araponga, a chance de vê-la é…",
+     "en": "Right after 3 mornings without seeing the bellbird, the chance of seeing it is…"
+    },
+    "opcoes": [
+     {
+      "pt": "maior que 35%, ela está devendo",
+      "en": "more than 35%, it's overdue"
+     },
+     {
+      "pt": "os mesmos 35%",
+      "en": "the same 35%"
+     },
+     {
+      "pt": "menor que 35%, ela sumiu",
+      "en": "less than 35%, it's gone"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "As manhãs são independentes na simulação: nenhuma lembra das anteriores. A frequência depois das sequências fica perto de 35%.",
+     "en": "Mornings are independent in the simulation: none remembers the earlier ones. The frequency after streaks stays near 35%."
+    }
+   },
+   "bancada": {
+    "tipo": "simulacao",
+    "semente": 74,
+    "unidade": {
+     "pt": "manhãs",
+     "en": "mornings"
+    },
+    "rotuloFoco": {
+     "pt": "viu a araponga",
+     "en": "saw the bellbird"
+    },
+    "resultados": [
+     {
+      "id": "viu",
+      "texto": {
+       "pt": "viu a araponga",
+       "en": "saw the bellbird"
+      },
+      "p": 0.35
+     },
+     {
+      "id": "nao",
+      "texto": {
+       "pt": "não viu",
+       "en": "didn't see it"
+      },
+      "p": 0.65
+     }
+    ],
+    "foco": "viu",
+    "sequencia": {
+     "apos": 3
+    },
+    "meta": {
+     "n": 2000,
+     "apos": 300
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Logo depois de 3 falhas, com que frequência a araponga apareceu?",
+     "en": "Right after 3 misses, how often did the bellbird show up?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Bem acima de 35%: a teoria do Juca funciona",
+       "en": "Well above 35%: Juca's theory works"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Confira o painel “Logo após 3 falhas seguidas”: o número fica perto do geral.",
+       "en": "Check the “Right after 3 misses in a row” panel: the number stays near the overall one."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Perto de 35%, igual a qualquer outra manhã",
+       "en": "Near 35%, just like any other morning"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: em processos independentes, o passado não empurra o próximo resultado.",
+       "en": "Right: in independent processes, the past doesn't push the next result."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Zero: depois de 3 falhas ela nunca aparece",
+       "en": "Zero: after 3 misses it never shows up"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O painel mostra várias aparições logo depois das sequências.",
+       "en": "The panel shows plenty of sightings right after streaks."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Use “+ 1000 vezes” até as duas metas ficarem verdes.",
+     "en": "Use “+ 1000 times” until both goals turn green."
+    },
+    {
+     "pt": "Compare a frequência geral com a de “Logo após 3 falhas seguidas”.",
+     "en": "Compare the overall frequency with “Right after 3 misses in a row”."
+    },
+    {
+     "pt": "Exemplo resolvido: as duas frequências ficam perto de 35%, com diferença de poucos pontos, que muda a cada rodada.",
+     "en": "Worked example: both frequencies stay near 35%, a few points apart, a gap that changes with every run."
+    }
+   ],
+   "regra": {
+    "pt": "Repetições independentes não têm memória: depois de uma sequência, a chance do próximo resultado é a mesma de sempre.",
+    "en": "Independent repetitions have no memory: after a streak, the next result's chance is the same as ever."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Na primeira semana do projeto, Bruma viu a araponga em **6 das 7 manhãs** (86%). Juca diz: “para voltar a 35%, vão vir semanas fracas”. Finch propõe outra conta: se as próximas **993 manhãs** seguirem os 35% esperados, qual será a frequência no total das **1000** manhãs?",
+     "en": "In the project's first week, Bruma saw the bellbird on **6 of 7 mornings** (86%). Juca says: “to get back to 35%, weak weeks are coming”. Finch suggests another calculation: if the next **993 mornings** follow the expected 35%, what will the frequency be across all **1000** mornings?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.354,
+    "tol": 0.002,
+    "casas": 3,
+    "erros": [
+     {
+      "valor": 0.35,
+      "fb": {
+       "pt": "Quase! Mas o começo forte ainda pesa um pouquinho: (6 + 0,35 × 993) ÷ 1000.",
+       "en": "Almost! But the strong start still weighs a tiny bit: (6 + 0.35 × 993) ÷ 1000."
+      }
+     },
+     {
+      "valor": 0.857,
+      "fb": {
+       "pt": "0,857 é a frequência só da primeira semana. Junte as 993 manhãs seguintes.",
+       "en": "0.857 is the first week's frequency alone. Add the next 993 mornings."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Avistamentos esperados nas 993 manhãs: 0,35 × 993.",
+     "en": "Expected sightings in the 993 mornings: 0.35 × 993."
+    },
+    {
+     "pt": "Total de avistamentos = 6 + 347,55.",
+     "en": "Total sightings = 6 + 347.55."
+    },
+    {
+     "pt": "Exemplo resolvido: (6 + 347,55) ÷ 1000 ≈ **0,354**. Ninguém compensou nada: as manhãs normais só diluíram o começo.",
+     "en": "Worked example: (6 + 347.55) ÷ 1000 ≈ **0.354**. Nothing was made up for: the normal mornings just diluted the start."
+    }
+   ],
+   "concluir": {
+    "pt": "Sem nenhuma semana fraca, a frequência caiu de 86% para 35,4%. É assim que a lei dos grandes números trabalha: por diluição, não por compensação.",
+    "en": "Without a single weak week, the frequency fell from 86% to 35.4%. That's how the law of large numbers works: by dilution, not correction."
+   },
+   "regra": {
+    "pt": "A lei dos grandes números dilui os desvios do começo; ela não exige desvios ao contrário.",
+    "en": "The law of large numbers dilutes early deviations; it doesn't require opposite deviations."
+   }
+  },
+  {
+   "quem": "bruma",
+   "pergunta": [
+    {
+     "pt": "Para fechar: separe o que é **processo** (a regra que gera os resultados) do que é **observação** (o que saiu desta vez).",
+     "en": "To wrap up: separate what is **process** (the rule that generates results) from what is **observation** (what came out this time)."
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "titulo": {
+     "pt": "Processo ou observação?",
+     "en": "Process or observation?"
+    },
+    "categorias": [
+     {
+      "id": "pr",
+      "texto": {
+       "pt": "Processo (probabilidade)",
+       "en": "Process (probability)"
+      }
+     },
+     {
+      "id": "ob",
+      "texto": {
+       "pt": "Observação (frequência)",
+       "en": "Observation (frequency)"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "A chance de **35%** de ver a araponga numa manhã",
+       "en": "The **35%** chance of seeing the bellbird on a morning"
+      },
+      "certa": "pr",
+      "fb": {
+       "pt": "É a regra que vale para toda manhã.",
+       "en": "It's the rule that holds for every morning."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**6 de 7** manhãs na primeira semana",
+       "en": "**6 of 7** mornings in the first week"
+      },
+      "certa": "ob",
+      "fb": {
+       "pt": "É o que saiu numa semana específica.",
+       "en": "It's what came out in one particular week."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**34,1%** em mil manhãs simuladas",
+       "en": "**34.1%** in a thousand simulated mornings"
+      },
+      "certa": "ob",
+      "fb": {
+       "pt": "Mesmo simulada, é uma frequência que saiu numa rodada.",
+       "en": "Even simulated, it's a frequency that came out in one run."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Cada ovo eclode com chance **0,7**",
+       "en": "Each egg hatches with chance **0.7**"
+      },
+      "certa": "pr",
+      "fb": {
+       "pt": "É a chance que vale para cada ovo, antes de olhar.",
+       "en": "It's the chance for each egg, before looking."
+      }
+     },
+     {
+      "texto": {
+       "pt": "No ninho 12, eclodiram **3 de 4** ovos",
+       "en": "In nest 12, **3 of 4** eggs hatched"
+      },
+      "certa": "ob",
+      "fb": {
+       "pt": "Um resultado de um ninho.",
+       "en": "One nest's result."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte: isto vale para qualquer repetição futura, ou é o que aconteceu numa?",
+     "en": "Ask: does this hold for any future repetition, or is it what happened in one?"
+    },
+    {
+     "pt": "Frações de algo que já foi contado são observações.",
+     "en": "Fractions of something already counted are observations."
+    },
+    {
+     "pt": "Exemplo resolvido: 35% e 0,7 → processo; 6 de 7, 34,1% e 3 de 4 → observação.",
+     "en": "Worked example: 35% and 0.7 → process; 6 of 7, 34.1% and 3 of 4 → observation."
+    }
+   ],
+   "regra": {
+    "pt": "Processo = a regra (probabilidade). Observação = o que saiu (frequência). A observação estima o processo, com erro.",
+    "en": "Process = the rule (probability). Observation = what came out (frequency). The observation estimates the process, with error."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Na rifa da festa, Juca jura que “a moeda está devendo coroa” depois de 5 caras. Teste com uma moeda honesta: rode jogadas até juntar muitos casos logo depois de **5 caras seguidas** (na bancada, “falha” é sair cara).",
+    "en": "At the fair raffle, Juca swears “the coin owes us tails” after 5 heads. Test with a fair coin: run tosses until you collect many cases right after **5 heads in a row** (on the bench, a “miss” is heads)."
+   }
+  ],
+  "bancada": {
+   "tipo": "simulacao",
+   "semente": 75,
+   "unidade": {
+    "pt": "jogadas",
+    "en": "tosses"
+   },
+   "rotuloFoco": {
+    "pt": "coroa",
+    "en": "tails"
+   },
+   "resultados": [
+    {
+     "id": "coroa",
+     "texto": {
+      "pt": "coroa",
+      "en": "tails"
+     },
+     "p": 0.5
+    },
+    {
+     "id": "cara",
+     "texto": {
+      "pt": "cara",
+      "en": "heads"
+     },
+     "p": 0.5
+    }
+   ],
+   "foco": "coroa",
+   "sequencia": {
+    "apos": 5
+   },
+   "meta": {
+    "n": 3000,
+    "apos": 60
+   }
+  },
+  "esperarMeta": true,
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que você diz ao Juca?",
+    "en": "What do you tell Juca?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Ele tem razão: depois de 5 caras, coroa sai bem mais",
+      "en": "He's right: after 5 heads, tails comes up a lot more"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O painel mostra coroa perto de 50% logo depois das sequências.",
+      "en": "The panel shows tails near 50% right after streaks."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A moeda não tem memória: depois de 5 caras, coroa continua perto de 50%",
+      "en": "The coin has no memory: after 5 heads, tails stays near 50%"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a sequência foi rara, mas não muda a próxima jogada.",
+      "en": "Right: the streak was rare, but it doesn't change the next toss."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Depois de 5 caras, a moeda fica viciada em cara",
+      "en": "After 5 heads, the coin becomes biased towards heads"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Uma moeda honesta não muda de regra por causa do que saiu.",
+      "en": "A fair coin doesn't change its rule because of what came out."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Rode “+ 1000 vezes” até as metas ficarem verdes.",
+    "en": "Run “+ 1000 times” until the goals turn green."
+   },
+   {
+    "pt": "Leia o painel “Logo após 5 falhas seguidas”.",
+    "en": "Read the “Right after 5 misses in a row” panel."
+   },
+   {
+    "pt": "Exemplo resolvido: logo depois de 5 caras, coroa sai perto de metade das vezes, como em qualquer jogada.",
+    "en": "Worked example: right after 5 heads, tails comes up about half the time, as on any toss."
+   }
+  ],
+  "regra": {
+   "pt": "Sem memória no processo, nenhum resultado fica “devido”, nem na moeda, nem na ave, nem na loteria.",
+   "en": "With no memory in the process, no result becomes “due”, not for coins, birds or lotteries."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bruma",
+   "pergunta": {
+    "pt": "O número 13 não sai na loteria há 40 sorteios. Na próxima, a chance dele é…",
+    "en": "Number 13 hasn't come up in the lottery for 40 draws. In the next one, its chance is…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "maior, porque está atrasado",
+       "en": "higher, because it's overdue"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "As bolas não lembram dos sorteios anteriores: falácia do jogador.",
+       "en": "The balls don't remember earlier draws: the gambler's fallacy."
+      }
+     },
+     {
+      "texto": {
+       "pt": "a mesma de qualquer outro número",
+       "en": "the same as any other number"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: sorteios independentes não têm memória.",
+       "en": "Right: independent draws have no memory."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Processo independente não tem memória: depois de uma sequência, a chance é a mesma (falácia do jogador). A lei dos grandes números dilui o começo, não compensa. Probabilidade é a regra do processo; frequência é o que se observou e varia.",
+  "en": "An independent process has no memory: after a streak, the chance is the same (gambler's fallacy). The law of large numbers dilutes the start; it doesn't correct it. Probability is the process's rule; frequency is what was observed, and it varies."
+ }
+}

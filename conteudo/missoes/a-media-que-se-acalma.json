@@ -1,0 +1,565 @@
+{
+ "id": "a-media-que-se-acalma",
+ "mundo": "08",
+ "quem": "tilia",
+ "titulo": {
+  "pt": "A média que se acalma",
+  "en": "The mean that settles down"
+ },
+ "seo": {
+  "slug": "erro-padrao-da-media",
+  "titulo": {
+   "pt": "Distribuição amostral e erro padrão da média: σ/√n na prática (aula grátis)",
+   "en": "Sampling distribution and standard error of the mean: σ/√n in practice (free lesson)"
+  },
+  "descricao": {
+   "pt": "Tire centenas de amostras de uma população simulada e veja a distribuição das médias: por que ela fica mais estreita com n maior, o que é erro padrão (σ/√n) e por que quadruplicar a amostra só corta o erro pela metade.",
+   "en": "Draw hundreds of samples from a simulated population and see the distribution of the means: why it narrows as n grows, what the standard error is (σ/√n) and why quadrupling the sample only halves the error."
+  }
+ },
+ "abertura": {
+  "pt": "Tília cronometra quanto tempo demora até avistar a primeira ave em cada ponto de observação. Quase sempre é rápido, mas às vezes demora meia hora: os tempos são bem tortos. Ela vai relatar a **média** de uma amostra de pontos. A pergunta que tira o sono dela: se escolhesse outros pontos, quanto essa média mudaria?",
+  "en": "Tília times how long it takes to spot the first bird at each observation point. It's usually quick, but sometimes it takes half an hour: the times are very lopsided. She'll report the **mean** of a sample of points. The question keeping her up at night: if she picked other points, how much would that mean change?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Cada amostra dá uma média um pouco diferente. Se você pudesse tirar **muitas** amostras do mesmo tamanho e juntar as médias num histograma, teria a **distribuição amostral** da média. Ela mostra o quanto a sua estimativa balançaria só pelo acaso da amostra.",
+    "en": "Each sample gives a slightly different mean. If you could draw **many** samples of the same size and put the means in a histogram, you'd have the **sampling distribution** of the mean. It shows how much your estimate would wobble from the luck of the sample alone."
+   },
+   {
+    "pt": "O espalhamento dessa distribuição é o **erro padrão**: para a média, σ ÷ √n, em que σ é o desvio padrão da população e n o tamanho da amostra. Amostra maior, erro menor, mas com raiz: para cortar o erro pela metade, é preciso **quadruplicar** n.",
+    "en": "The spread of that distribution is the **standard error**: for the mean, σ ÷ √n, where σ is the population's standard deviation and n the sample size. Bigger sample, smaller error, but through a square root: to halve the error you need to **quadruple** n."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Distribuição amostral",
+     "en": "Sampling distribution"
+    },
+    "def": {
+     "pt": "A distribuição de uma estatística (como a média) entre todas as amostras possíveis de mesmo tamanho.",
+     "en": "The distribution of a statistic (like the mean) across all possible samples of the same size."
+    },
+    "dia": {
+     "pt": "As médias de várias turmas sorteadas da mesma escola.",
+     "en": "The averages of several classes drawn from the same school."
+    },
+    "reserva": {
+     "pt": "As médias de muitas amostras de 30 pontos de observação.",
+     "en": "The means of many samples of 30 observation points."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Erro padrão",
+     "en": "Standard error"
+    },
+    "def": {
+     "pt": "O desvio padrão da distribuição amostral: o tamanho típico do erro de uma estimativa. Para a média, σ ÷ √n.",
+     "en": "The standard deviation of the sampling distribution: the typical size of an estimate's error. For the mean, σ ÷ √n."
+    },
+    "dia": {
+     "pt": "A margem de erro de uma pesquisa eleitoral parte do erro padrão.",
+     "en": "An opinion poll's margin of error starts from the standard error."
+    },
+    "reserva": {
+     "pt": "Com σ = 8 min e n = 16, erro padrão de 2 min.",
+     "en": "With σ = 8 min and n = 16, a standard error of 2 min."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Desvio padrão × erro padrão",
+     "en": "Standard deviation × standard error"
+    },
+    "def": {
+     "pt": "O **desvio padrão** mede o quanto os **dados** variam. O **erro padrão** mede o quanto a **estimativa** varia de amostra para amostra.",
+     "en": "The **standard deviation** measures how much the **data** vary. The **standard error** measures how much the **estimate** varies from sample to sample."
+    },
+    "dia": {
+     "pt": "Alturas de alunos variam muito; a média da turma, bem menos.",
+     "en": "Students' heights vary a lot; the class average, much less."
+    },
+    "reserva": {
+     "pt": "Tempos de espera variam de 0 a 40 min; médias de 30 pontos, bem pouco.",
+     "en": "Waiting times range from 0 to 40 min; means of 30 points, very little."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Pesos de pacotes de semente têm desvio padrão σ = 12 g. A loja pesa amostras de n = 9 pacotes e calcula a média.",
+    "en": "Seed packet weights have standard deviation σ = 12 g. The shop weighs samples of n = 9 packets and works out the mean."
+   },
+   "passos": [
+    {
+     "pt": "Erro padrão = σ ÷ √n = 12 ÷ √9 = 12 ÷ 3 = **4 g**.",
+     "en": "Standard error = σ ÷ √n = 12 ÷ √9 = 12 ÷ 3 = **4 g**."
+    },
+    {
+     "pt": "Com n = 36: 12 ÷ 6 = **2 g**. Quatro vezes mais pacotes, metade do erro.",
+     "en": "With n = 36: 12 ÷ 6 = **2 g**. Four times the packets, half the error."
+    },
+    {
+     "pt": "Os pacotes continuam variando ±12 g; o que ficou mais preciso foi a **média**.",
+     "en": "The packets still vary by ±12 g; what got more precise is the **mean**."
+    }
+   ],
+   "conclusao": {
+    "pt": "Erro padrão é sobre a média, não sobre cada pacote.",
+    "en": "The standard error is about the mean, not each packet."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Ao aumentar o tamanho da amostra, o que diminui?",
+    "en": "As the sample size grows, what shrinks?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O erro padrão da média",
+      "en": "The standard error of the mean"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: σ ÷ √n cai com n.",
+      "en": "Right: σ ÷ √n falls as n grows."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O desvio padrão da população",
+      "en": "The population's standard deviation"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A população não muda porque você olhou mais gente; σ continua o mesmo.",
+      "en": "The population doesn't change because you looked at more people; σ stays the same."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Os dois",
+      "en": "Both"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Só a variação da estimativa diminui. A dos dados é da natureza.",
+      "en": "Only the estimate's variation shrinks. The data's is nature's."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "No topo está a população inteira de tempos de espera (simulada): torta, com cauda longa. Tire **pelo menos 200 amostras com n = 5** e **200 com n = 30**, e compare os histogramas das médias.",
+     "en": "At the top is the whole population of waiting times (simulated): lopsided, with a long tail. Draw **at least 200 samples with n = 5** and **200 with n = 30**, and compare the histograms of the means."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "As médias de amostras com n = 30 vão se espalhar…",
+     "en": "Means of samples with n = 30 will spread out…"
+    },
+    "opcoes": [
+     {
+      "pt": "mais que as de n = 5",
+      "en": "more than those with n = 5"
+     },
+     {
+      "pt": "menos que as de n = 5",
+      "en": "less than those with n = 5"
+     },
+     {
+      "pt": "igual",
+      "en": "the same"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Numa amostra maior, os tempos longos e curtos se compensam mais: a média fica mais estável. O erro padrão cai de σ/√5 para σ/√30.",
+     "en": "In a bigger sample, long and short times balance out more: the mean is steadier. The standard error falls from σ/√5 to σ/√30."
+    }
+   },
+   "bancada": {
+    "tipo": "amostral",
+    "populacao": {
+     "tipo": "exponencial",
+     "semente": 81,
+     "N": 2000,
+     "pr": {
+      "media": 8,
+      "casas": 1
+     }
+    },
+    "semente": 82,
+    "ns": [
+     5,
+     30
+    ],
+    "xr": [
+     0,
+     40
+    ],
+    "faixas": 40,
+    "eixoX": {
+     "pt": "minutos até a primeira ave",
+     "en": "minutes to the first bird"
+    },
+    "unidade": {
+     "pt": "min",
+     "en": "min"
+    },
+    "meta": {
+     "ns": [
+      5,
+      30
+     ],
+     "amostras": 200
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que mudou nas médias quando n passou de 5 para 30?",
+     "en": "What changed in the means when n went from 5 to 30?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O centro foi para outro lugar",
+       "en": "The centre moved somewhere else"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "As duas distribuições ficam em volta de μ, a média da população. O centro não muda.",
+       "en": "Both distributions sit around μ, the population mean. The centre doesn't change."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ficaram mais concentradas em volta de μ, e o desvio padrão delas chegou perto de σ ÷ √n",
+       "en": "They became more concentrated around μ, and their standard deviation came close to σ ÷ √n"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o EP observado acompanha o previsto na tabela.",
+       "en": "Right: the observed SE tracks the predicted one in the table."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ficaram mais espalhadas, porque há mais dados",
+       "en": "They spread out more, because there's more data"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Mais dados por amostra estabilizam a média. Compare o EP observado nas duas linhas da tabela.",
+       "en": "More data per sample steadies the mean. Compare the observed SE in the two table rows."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Escolha n = 5 e clique em “+ 100 amostras” duas vezes; depois faça o mesmo com n = 30.",
+     "en": "Choose n = 5 and click “+ 100 samples” twice; then do the same with n = 30."
+    },
+    {
+     "pt": "Compare a coluna “EP observado” com “σ ÷ √n” na tabela.",
+     "en": "Compare the “observed SE” column with “σ ÷ √n” in the table."
+    },
+    {
+     "pt": "Exemplo resolvido: com n = 5 as médias vão de uns 2 a 20 min; com n = 30, ficam entre uns 5 e 11. Os dois EPs observados batem com σ ÷ √n.",
+     "en": "Worked example: with n = 5 the means range from about 2 to 20 min; with n = 30, between about 5 and 11. Both observed SEs match σ ÷ √n."
+    }
+   ],
+   "regra": {
+    "pt": "Amostras maiores dão médias mais estáveis: o erro padrão da média é σ ÷ √n.",
+    "en": "Bigger samples give steadier means: the standard error of the mean is σ ÷ √n."
+   }
+  },
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Os tempos de espera têm desvio padrão perto de **σ = 8 min**. Tília vai visitar **n = 16** pontos. Qual o erro padrão da média dela?",
+     "en": "Waiting times have a standard deviation of about **σ = 8 min**. Tília will visit **n = 16** points. What's the standard error of her mean?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 2,
+    "tol": 0.01,
+    "casas": 1,
+    "unidade": {
+     "pt": "min",
+     "en": "min"
+    },
+    "erros": [
+     {
+      "valor": 0.5,
+      "fb": {
+       "pt": "8 ÷ 16 = 0,5 divide pelo n, não pela raiz de n.",
+       "en": "8 ÷ 16 = 0.5 divides by n, not by the square root of n."
+      }
+     },
+     {
+      "valor": 8,
+      "fb": {
+       "pt": "8 é o desvio padrão dos tempos. O erro padrão da média é menor: σ ÷ √n.",
+       "en": "8 is the waiting times' standard deviation. The mean's standard error is smaller: σ ÷ √n."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Erro padrão = σ ÷ √n.",
+     "en": "Standard error = σ ÷ √n."
+    },
+    {
+     "pt": "√16 = 4.",
+     "en": "√16 = 4."
+    },
+    {
+     "pt": "Exemplo resolvido: 8 ÷ √16 = 8 ÷ 4 = **2 min**.",
+     "en": "Worked example: 8 ÷ √16 = 8 ÷ 4 = **2 min**."
+    }
+   ],
+   "regra": {
+    "pt": "EP da média = σ ÷ √n. Divida pela raiz de n, não por n.",
+    "en": "SE of the mean = σ ÷ √n. Divide by the square root of n, not by n."
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "O conselho achou 2 min de erro padrão muito. Quer **1 min**, a metade. Por quanto Tília precisa **multiplicar** o número de pontos?",
+     "en": "The council thinks a 2-minute standard error is too much. It wants **1 min**, half. By how much does Tília need to **multiply** the number of points?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Para cortar o erro padrão pela metade, o tamanho da amostra precisa…",
+     "en": "To halve the standard error, the sample size needs to…"
+    },
+    "opcoes": [
+     {
+      "pt": "dobrar",
+      "en": "double"
+     },
+     {
+      "pt": "quadruplicar",
+      "en": "quadruple"
+     },
+     {
+      "pt": "crescer 10 vezes",
+      "en": "grow tenfold"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O erro cai com a raiz de n: √4 = 2. Quatro vezes mais pontos, metade do erro.",
+     "en": "The error falls with the square root of n: √4 = 2. Four times the points, half the error."
+    }
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 4,
+    "tol": 0.01,
+    "casas": 0,
+    "erros": [
+     {
+      "valor": 2,
+      "fb": {
+       "pt": "Dobrar n divide o erro só por √2 ≈ 1,41, não por 2.",
+       "en": "Doubling n divides the error only by √2 ≈ 1.41, not by 2."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O erro padrão depende de 1 ÷ √n.",
+     "en": "The standard error depends on 1 ÷ √n."
+    },
+    {
+     "pt": "Para √n dobrar, n precisa ser multiplicado por quanto?",
+     "en": "For √n to double, n must be multiplied by how much?"
+    },
+    {
+     "pt": "Exemplo resolvido: de 16 para **64** pontos (× **4**): 8 ÷ √64 = 8 ÷ 8 = 1 min.",
+     "en": "Worked example: from 16 to **64** points (× **4**): 8 ÷ √64 = 8 ÷ 8 = 1 min."
+    }
+   ],
+   "concluir": {
+    "pt": "Precisão sai cara: cada metade a menos de erro custa quatro vezes mais trabalho de campo.",
+    "en": "Precision is expensive: each halving of the error costs four times more fieldwork."
+   },
+   "regra": {
+    "pt": "Para dividir o erro padrão por k, multiplique n por k².",
+    "en": "To divide the standard error by k, multiply n by k²."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Outra população, outra forma: a posição (de 0 a 10 m) onde as sementes caem ao longo de um galho, sem lugar preferido. Tire **100 amostras com n = 2** e **100 com n = 10** e olhe a forma das médias.",
+    "en": "Another population, another shape: the position (0 to 10 m) where seeds fall along a branch, with no preferred spot. Draw **100 samples with n = 2** and **100 with n = 10** and look at the shape of the means."
+   }
+  ],
+  "bancada": {
+   "tipo": "amostral",
+   "populacao": {
+    "tipo": "uniforme",
+    "semente": 83,
+    "N": 2000,
+    "pr": {
+     "a": 0,
+     "b": 10,
+     "casas": 1
+    }
+   },
+   "semente": 84,
+   "ns": [
+    2,
+    10
+   ],
+   "xr": [
+    0,
+    10
+   ],
+   "faixas": 25,
+   "eixoX": {
+    "pt": "posição da semente (m)",
+    "en": "seed position (m)"
+   },
+   "unidade": {
+    "pt": "m",
+    "en": "m"
+   },
+   "meta": {
+    "ns": [
+     2,
+     10
+    ],
+    "amostras": 100
+   }
+  },
+  "esperarMeta": true,
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A população é achatada (uniforme). E as médias com n = 10?",
+    "en": "The population is flat (uniform). What about the means with n = 10?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Também ficam achatadas, de 0 a 10",
+      "en": "They're flat too, from 0 to 10"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Com n = 10, médias perto de 0 ou de 10 exigiriam dez sementes todas na ponta: raríssimo.",
+      "en": "With n = 10, means near 0 or 10 would need ten seeds all at the end: very rare."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Se concentram em volta de 5, numa forma de sino",
+      "en": "They cluster around 5, in a bell shape"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: mesmo de uma população achatada, as médias se acumulam no centro.",
+      "en": "Right: even from a flat population, the means pile up in the centre."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Use os botões de n e “+ 100 amostras”.",
+    "en": "Use the n buttons and “+ 100 samples”."
+   },
+   {
+    "pt": "Compare o histograma das médias com o da população no topo.",
+    "en": "Compare the histogram of the means with the population's at the top."
+   },
+   {
+    "pt": "Exemplo resolvido: com n = 10 as médias ficam quase todas entre 3 e 7, com o pico em 5.",
+    "en": "Worked example: with n = 10 the means are almost all between 3 and 7, peaking at 5."
+   }
+  ],
+  "regra": {
+   "pt": "A distribuição das médias se concentra em volta de μ, seja qual for a forma da população.",
+   "en": "The distribution of the means clusters around μ, whatever the population's shape."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "tilia",
+   "pergunta": {
+    "pt": "Qual a diferença entre desvio padrão e erro padrão?",
+    "en": "What's the difference between standard deviation and standard error?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "São a mesma coisa com nomes diferentes",
+       "en": "They're the same thing with different names"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Um mede a variação dos dados; o outro, a da estimativa.",
+       "en": "One measures the data's variation; the other, the estimate's."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Desvio padrão: quanto os dados variam. Erro padrão: quanto a média variaria de amostra para amostra",
+       "en": "Standard deviation: how much the data vary. Standard error: how much the mean would vary from sample to sample"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: e o erro padrão encolhe com n; o desvio padrão, não.",
+       "en": "Right: and the standard error shrinks with n; the standard deviation doesn't."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": {
+    "pt": "σ = 15 e n = 25. Qual o erro padrão da média?",
+    "en": "σ = 15 and n = 25. What's the standard error of the mean?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 3,
+    "tol": 0.01,
+    "casas": 1
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Distribuição amostral = como a estatística varia entre amostras. Erro padrão da média = σ ÷ √n: mede a variação da estimativa, não dos dados. Para cortar o erro pela metade, quadruplique n. O centro das médias é μ.",
+  "en": "Sampling distribution = how the statistic varies between samples. Standard error of the mean = σ ÷ √n: it measures the estimate's variation, not the data's. To halve the error, quadruple n. The means centre on μ."
+ }
+}

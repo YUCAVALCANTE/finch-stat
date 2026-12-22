@@ -106,9 +106,15 @@ for (const [modo, opts] of [
     await p.locator('.previsao .opcao').first().click(); await p.locator('.previsao .certeza-2').click(); await p.locator('.previsao .btn.primario').click();
     await auditar(p, 'missão: bancada depois da previsão');
   }
-  for (const [id, nome] of [['censo-ou-amostra', 'bancada de amostragem no mapa'], ['o-centro-que-engana', 'bancada de pontos arrastáveis'], ['adivinhe-a-correlacao', 'bancada de correlação']]) {
+  for (const [id, nome, mexer] of [['censo-ou-amostra', 'bancada de amostragem no mapa'], ['o-centro-que-engana', 'bancada de pontos arrastáveis'], ['adivinhe-a-correlacao', 'bancada de correlação'],
+    ['duas-cameras', 'árvore de probabilidades', async () => p.locator('.arv-folha').first().click()],
+    ['ovos-que-eclodem', 'bancada de modelos'],
+    ['mil-manhas', 'simulação repetida', async () => { await p.locator('.lote-10').click(); await p.locator('.lote-1000').click(); }],
+    ['a-media-que-se-acalma', 'laboratório de amostragem', async () => { await p.locator('.sortear-1').click(); await p.locator('.sortear-100').click(); }]]) {
     await p.evaluate(([s, id, ids]) => { const t = JSON.parse(JSON.stringify(s)); ids.slice(0, ids.indexOf(id)).forEach(x => { t.missoes[x] = t.missoes[x] || { etapas: {}, transf: null, concluida: false, passo: 0, previsoes: {}, erros: [], pulada: true }; }); t.licoes[id] = true; t.missoes[id] = { etapas: {}, transf: null, concluida: false, passo: 0, previsoes: { 0: { op: 0, conf: 2, certa: false } }, erros: [] }; localStorage.setItem('finch-stat:v1', JSON.stringify(t)); }, [S, id, IDS]);
-    await p.goto(`${BASE}?t=${Date.now()}#/missao/${id}`); await p.reload(); await p.waitForSelector('.etapa-rotulo'); await auditar(p, `missão: ${nome}`);
+    await p.goto(`${BASE}?t=${Date.now()}#/missao/${id}`); await p.reload(); await p.waitForSelector('.etapa-rotulo');
+    if (mexer) await mexer();
+    await auditar(p, `missão: ${nome}`);
   }
   // retorno de erro e acerto numa etapa de escolha
   const comEscolha = IDS.slice(0, 5).find(id => DEF[id].etapas.some(e => e.resposta?.tipo === 'escolha' && !e.bancada && !e.previsao));
@@ -124,7 +130,7 @@ for (const [modo, opts] of [
   // diagnóstico
   await p.evaluate(() => localStorage.removeItem('finch-stat:v1'));
   await p.goto(`${BASE}?t=${Date.now()}#/diagnostico`); await p.waitForSelector('.pergunta-diag'); await auditar(p, 'diagnóstico: pergunta');
-  for (let k = 0; k < IDS.length; k++) {
+  for (let k = 0; k < IDS.length && !(await p.locator('.resultado-diag').count()); k++) {
     await p.locator('.foco .opcao').first().click(); await p.locator('.foco-rodape .btn').click();
     if (k === 0) await auditar(p, 'diagnóstico: retorno');
     await p.locator('.foco-rodape .btn').click();

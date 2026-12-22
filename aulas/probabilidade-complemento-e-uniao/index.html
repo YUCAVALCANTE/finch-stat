@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Probabilidade: complemento, união e eventos independentes (aula grátis) · Finch.stat</title>
+<meta name="description" content="Aprenda espaço amostral, evento, complemento, união e interseção com uma árvore de probabilidades: por que a chance de “pelo menos um” não é a soma das chances, e como eventos independentes se multiplicam.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/probabilidade-complemento-e-uniao/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Probabilidade: complemento, união e eventos independentes (aula grátis)">
+<meta property="og:description" content="Aprenda espaço amostral, evento, complemento, união e interseção com uma árvore de probabilidades: por que a chance de “pelo menos um” não é a soma das chances, e como eventos independentes se multiplicam.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/probabilidade-complemento-e-uniao/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Probabilidade: complemento, união e eventos independentes (aula grátis)",
+  "description": "Aprenda espaço amostral, evento, complemento, união e interseção com uma árvore de probabilidades: por que a chance de “pelo menos um” não é a soma das chances, e como eventos independentes se multiplicam.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/probabilidade-complemento-e-uniao/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Espaço amostral",
+   "Evento",
+   "Complemento",
+   "União e interseção",
+   "Independência"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Probabilidade",
+    "item": "https://yucavalcante.com/finch-stat/aulas/probabilidade-complemento-e-uniao/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/duas-cameras">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 05 · <span lang="en">Chance</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 05 · Probabilidade, condicional e independência</p>
+    <h1>Probabilidade: complemento, união e eventos independentes (aula grátis)</h1>
+    <p class="lead">Aprenda espaço amostral, evento, complemento, união e interseção com uma árvore de probabilidades: por que a chance de “pelo menos um” não é a soma das chances, e como eventos independentes se multiplicam.</p>
+    <p><a class="cta" href="../../#/licao/duas-cameras">Praticar esta aula jogando: “Duas câmeras na trilha”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Probabilidade é um número de 0 a 1 que diz <strong>o quanto esperamos</strong> que algo aconteça, pensando em muitas repetições da mesma situação. 0 é impossível, 1 é certo.</p>
+      <p>Para calcular, primeiro liste <strong>tudo o que pode acontecer</strong> (o espaço amostral). Um <strong>evento</strong> é um pedaço dessa lista. Uma <strong>árvore</strong> ajuda: cada galho tem uma chance, e cada caminho completo multiplica as chances dos seus galhos. Se as etapas não se influenciam (<strong>independentes</strong>), essa multiplicação é direta.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Espaço amostral</dt><dd><p>A lista de todos os resultados possíveis.</p><p class="ex"><span>No dia a dia:</span> Ao jogar uma moeda duas vezes: cara-cara, cara-coroa, coroa-cara, coroa-coroa.</p><p class="ex"><span>Na reserva:</span> Numa noite: as duas câmeras registram, só A, só B, ou nenhuma.</p></dd></div>
+        <div class="termo"><dt>Evento</dt><dd><p>Um conjunto de resultados do espaço amostral, aquele que nos interessa.</p><p class="ex"><span>No dia a dia:</span> “Sair pelo menos uma cara” em duas jogadas.</p><p class="ex"><span>Na reserva:</span> “A cotia aparece em pelo menos uma câmera.”</p></dd></div>
+        <div class="termo"><dt>Complemento</dt><dd><p>Tudo o que <strong>não</strong> é o evento. P(não A) = 1 − P(A).</p><p class="ex"><span>No dia a dia:</span> Se a chance de chover é 0,3, a de não chover é 0,7.</p><p class="ex"><span>Na reserva:</span> “Pelo menos uma registra” é o complemento de “nenhuma registra”.</p></dd></div>
+        <div class="termo"><dt>União e interseção</dt><dd><p><strong>A ou B</strong> (união): acontece pelo menos um. <strong>A e B</strong> (interseção): acontecem os dois. P(A ou B) = P(A) + P(B) − P(A e B).</p><p class="ex"><span>No dia a dia:</span> Gostar de café ou de chá; gostar dos dois.</p><p class="ex"><span>Na reserva:</span> A ou B registra; A e B registram.</p></dd></div>
+        <div class="termo"><dt>Independência</dt><dd><p>Dois eventos são independentes quando saber que um aconteceu <strong>não muda</strong> a chance do outro. Aí P(A e B) = P(A) × P(B).</p><p class="ex"><span>No dia a dia:</span> O resultado de um dado não muda o de outro dado.</p><p class="ex"><span>Na reserva:</span> Câmeras com baterias e ângulos separados.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Uma armadilha de pegadas funciona em 70% das noites. Tília a deixa por <strong>duas noites</strong> seguidas, e uma noite não interfere na outra. Qual a chance de conseguir pelo menos uma pegada boa?</p>
+      <ol>
+        <li>Espaço amostral: funciona-funciona, funciona-falha, falha-funciona, falha-falha.</li>
+        <li>O mais fácil é o complemento: “nenhuma pegada” = falha <strong>e</strong> falha = 0,3 × 0,3 = 0,09.</li>
+        <li>Pelo menos uma = 1 − 0,09 = <strong>0,91</strong>.</li>
+        <li>Repare: somar 0,7 + 0,7 daria 1,4, mais que 1. Soma pura conta duas vezes as noites em que as duas funcionam.</li>
+      </ol>
+      <p class="conclusao">“Pelo menos um” quase sempre fica mais fácil pelo complemento: 1 − P(nenhum).</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Liste o espaço amostral (a árvore ajuda). Caminho = multiplica os galhos; evento com vários caminhos = soma os caminhos. Independentes: P(A e B) = P(A)·P(B). União: P(A) + P(B) − P(A e B). “Pelo menos um” = 1 − P(nenhum). Probabilidade nunca passa de 1.</p>
+      <ul>
+        <li>Eventos independentes: P(A e B) = P(A) × P(B). Exigir os dois deixa a chance menor.</li>
+        <li>P(A ou B) = P(A) + P(B) − P(A e B). Para “pelo menos um”, use 1 − P(nenhum).</li>
+        <li>A probabilidade descreve o longo prazo: em poucas repetições a frequência oscila; em muitas, chega perto dela.</li>
+        <li>Pelo menos um de vários independentes: 1 − (produto das chances de falhar).</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/duas-cameras">Jogar “Duas câmeras na trilha”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Probability: complement, union and independent events (free lesson)</summary>
+      <div>
+        <p>Learn sample space, event, complement, union and intersection with a probability tree: why the chance of “at least one” isn&#x27;t the sum of the chances, and how independent events multiply.</p>
+        <p>Probability is a number from 0 to 1 that says <strong>how much we expect</strong> something to happen, thinking of many repetitions of the same situation. 0 is impossible, 1 is certain.</p>
+        <p>To calculate, first list <strong>everything that can happen</strong> (the sample space). An <strong>event</strong> is a piece of that list. A <strong>tree</strong> helps: each branch has a chance, and each complete path multiplies the chances along its branches. If the stages don&#x27;t influence each other (<strong>independent</strong>), that multiplication is direct.</p>
+        <p class="regra">List the sample space (the tree helps). Path = multiply the branches; event with several paths = add the paths. Independent: P(A and B) = P(A)·P(B). Union: P(A) + P(B) − P(A and B). “At least one” = 1 − P(none). A probability never exceeds 1.</p>
+        <p><a href="../../?lang=en#/licao/duas-cameras">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li aria-current="page"><span>Mundo 05 · Probabilidade</span></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finch.stat · conteúdo das missões do MVP (mundos 01 a 04).
+"""Finch.stat · conteúdo das missões (Ato I, mundos 01 a 04, neste arquivo; os outros atos em ferramentas/missoes_ato*.py).
 
 Fonte única do conteúdo do jogo: este arquivo gera conteudo/mundos.json e conteudo/missoes/<id>.json.
     python3 ferramentas/gerar_missoes.py            # grava os arquivos
@@ -24,24 +24,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 DEST = RAIZ / "conteudo"
 
 
-def P(pt, en):
-    return {"pt": pt, "en": en}
-
-
-def op(pt, en, ok=False, fb_pt="", fb_en=""):
-    o = {"texto": P(pt, en), "ok": ok}
-    if fb_pt:
-        o["fb"] = P(fb_pt, fb_en)
-    return o
-
-
-def termo(t_pt, t_en, d_pt, d_en, dia_pt="", dia_en="", res_pt="", res_en=""):
-    tm = {"termo": P(t_pt, t_en), "def": P(d_pt, d_en)}
-    if dia_pt:
-        tm["dia"] = P(dia_pt, dia_en)
-    if res_pt:
-        tm["reserva"] = P(res_pt, res_en)
-    return tm
+sys.path.insert(0, str(RAIZ / "ferramentas"))
+from textos import P, op, termo  # noqa: E402
 
 
 # ===================================================================================================
@@ -1018,6 +1002,11 @@ MUNDOS = [
      "missoes": ["adivinhe-a-correlacao", "chuva-e-avistamentos"]},
 ]
 MISSOES = [fichas, pergunta, censo, mil, centro, estacoes, correl, chuva]
+
+from missoes_ato2 import MUNDOS_ATO2, MISSOES_ATO2  # noqa: E402
+
+MUNDOS += MUNDOS_ATO2
+MISSOES += MISSOES_ATO2
 
 
 # Os 16 mundos do GDD, para o mapa do jogo mostrar a jornada inteira (05 a 16 aparecem travados, "em breve").

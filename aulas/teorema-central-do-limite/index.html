@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Teorema central do limite: o que ele diz e o que não diz (aula grátis) · Finch.stat</title>
+<meta name="description" content="Veja na prática o teorema central do limite: a distribuição das médias fica em forma de sino mesmo com população assimétrica, mas os dados de cada amostra continuam tortos. Com bancada de simulação e exercício de tamanho de amostra.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/teorema-central-do-limite/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Teorema central do limite: o que ele diz e o que não diz (aula grátis)">
+<meta property="og:description" content="Veja na prática o teorema central do limite: a distribuição das médias fica em forma de sino mesmo com população assimétrica, mas os dados de cada amostra continuam tortos. Com bancada de simulação e exercício de tamanho de amostra.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/teorema-central-do-limite/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Teorema central do limite: o que ele diz e o que não diz (aula grátis)",
+  "description": "Veja na prática o teorema central do limite: a distribuição das médias fica em forma de sino mesmo com população assimétrica, mas os dados de cada amostra continuam tortos. Com bancada de simulação e exercício de tamanho de amostra.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/teorema-central-do-limite/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Teorema central do limite",
+   "Condições do TCL",
+   "Dados crus"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Teorema central do limite",
+    "item": "https://yucavalcante.com/finch-stat/aulas/teorema-central-do-limite/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/o-teste-do-riacho">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 08 · <span lang="en">Sampling Lab</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 08 · Distribuição amostral, erro padrão e TCL</p>
+    <h1>Teorema central do limite: o que ele diz e o que não diz (aula grátis)</h1>
+    <p class="lead">Veja na prática o teorema central do limite: a distribuição das médias fica em forma de sino mesmo com população assimétrica, mas os dados de cada amostra continuam tortos. Com bancada de simulação e exercício de tamanho de amostra.</p>
+    <p><a class="cta" href="../../#/licao/o-teste-do-riacho">Praticar esta aula jogando: “O teste do riacho”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>O <strong>teorema central do limite</strong> (TCL) diz: com amostras <strong>independentes</strong> e <strong>grandes o bastante</strong>, a distribuição das médias fica parecida com uma normal, centrada em μ e com espalhamento σ ÷ √n, <strong>mesmo que a população seja torta</strong>.</p>
+      <p>O que o TCL <strong>não</strong> diz: que os <strong>dados</strong> ficam normais. Uma amostra de 40 frutos continua torta como a população; quem vira sino é o histograma de <strong>muitas médias</strong>. E “grande o bastante” depende: quanto mais torta a população, maior n precisa ser.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Teorema central do limite</dt><dd><p>Com amostras independentes e grandes, a média amostral tem distribuição aproximadamente normal, com centro μ e erro padrão σ ÷ √n.</p><p class="ex"><span>No dia a dia:</span> Somas de muitos dados viram sino, mesmo cada dado sendo achatado.</p><p class="ex"><span>Na reserva:</span> Médias de 40 frutos formam um sino, os frutos não.</p></dd></div>
+        <div class="termo"><dt>Condições do TCL</dt><dd><p>Observações independentes, a mesma população e n grande o bastante para a assimetria dela.</p><p class="ex"><span>No dia a dia:</span> Entrevistar uma família inteira não dá respostas independentes.</p><p class="ex"><span>Na reserva:</span> Frutos da mesma árvore e mesmo dia podem não ser independentes.</p></dd></div>
+        <div class="termo"><dt>Dados crus</dt><dd><p>Os valores medidos em uma amostra, antes de virar média.</p><p class="ex"><span>No dia a dia:</span> As notas de cada aluno, não a média da turma.</p><p class="ex"><span>Na reserva:</span> As 40 distâncias de uma amostra.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Uma loja quer erro padrão de no máximo 3 reais na média de gasto por cliente, e o desvio padrão dos gastos é σ = 30 reais.</p>
+      <ol>
+        <li>Quer σ ÷ √n ≤ 3, ou seja, √n ≥ 30 ÷ 3 = 10.</li>
+        <li>n ≥ 10² = <strong>100</strong> clientes.</li>
+        <li>Os gastos de cada cliente continuam tortos (muitos pequenos, poucos enormes); a média de 100 clientes é que fica previsível.</li>
+      </ol>
+      <p class="conclusao">Tamanho de amostra se escolhe pelo erro padrão que se aceita: n ≥ (σ ÷ erro)².</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">TCL: com observações independentes e n grande o bastante, a média tem distribuição quase normal, centro μ e erro padrão σ ÷ √n, mesmo com população torta. Os dados crus NÃO ficam normais. n para um erro alvo: (σ ÷ EP)².</p>
+      <ul>
+        <li>Distribuição das médias: centro μ, erro padrão σ ÷ √n, forma cada vez mais de sino com n maior.</li>
+        <li>O TCL fala da distribuição das médias. Os dados crus continuam com a forma da população.</li>
+        <li>A média vem sempre com o seu erro padrão: “5,3 m (EP 0,5 m)”.</li>
+        <li>Tamanho de amostra para um erro padrão alvo: n ≥ (σ ÷ EP)².</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/o-teste-do-riacho">Jogar “O teste do riacho”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Central limit theorem: what it says and what it doesn&#x27;t (free lesson)</summary>
+      <div>
+        <p>See the central limit theorem in practice: the distribution of the means becomes bell-shaped even with a skewed population, but each sample&#x27;s data stay lopsided. With a simulation bench and a sample-size exercise.</p>
+        <p>The <strong>central limit theorem</strong> (CLT) says: with <strong>independent</strong> samples that are <strong>large enough</strong>, the distribution of the means looks like a normal, centred on μ with spread σ ÷ √n, <strong>even if the population is lopsided</strong>.</p>
+        <p>What the CLT does <strong>not</strong> say: that the <strong>data</strong> become normal. A sample of 40 fruits stays as lopsided as the population; what becomes a bell is the histogram of <strong>many means</strong>. And “large enough” depends: the more lopsided the population, the bigger n has to be.</p>
+        <p class="regra">CLT: with independent observations and n large enough, the mean has a nearly normal distribution, centre μ and standard error σ ÷ √n, even with a lopsided population. Raw data do NOT become normal. n for a target error: (σ ÷ SE)².</p>
+        <p><a href="../../?lang=en#/licao/o-teste-do-riacho">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li aria-current="page"><span>Mundo 08 · Teorema central do limite</span></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>
