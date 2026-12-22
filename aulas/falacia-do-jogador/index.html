@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Falácia do jogador: por que o acaso não compensa (aula grátis) · Finch.stat</title>
+<meta name="description" content="Entenda por que uma sequência de falhas não deixa o próximo resultado “devido”, como a lei dos grandes números dilui (e não compensa) os desvios e a diferença entre processo e observação, com simulação interativa.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/falacia-do-jogador/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Falácia do jogador: por que o acaso não compensa (aula grátis)">
+<meta property="og:description" content="Entenda por que uma sequência de falhas não deixa o próximo resultado “devido”, como a lei dos grandes números dilui (e não compensa) os desvios e a diferença entre processo e observação, com simulação interativa.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/falacia-do-jogador/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Falácia do jogador: por que o acaso não compensa (aula grátis)",
+  "description": "Entenda por que uma sequência de falhas não deixa o próximo resultado “devido”, como a lei dos grandes números dilui (e não compensa) os desvios e a diferença entre processo e observação, com simulação interativa.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/falacia-do-jogador/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Falácia do jogador",
+   "Processo e observação",
+   "Diluição"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Falácia do jogador",
+    "item": "https://yucavalcante.com/finch-stat/aulas/falacia-do-jogador/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/a-sequencia-de-azar">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 07 · <span lang="en">Repetition</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 07 · Simulação e lei dos grandes números</p>
+    <h1>Falácia do jogador: por que o acaso não compensa (aula grátis)</h1>
+    <p class="lead">Entenda por que uma sequência de falhas não deixa o próximo resultado “devido”, como a lei dos grandes números dilui (e não compensa) os desvios e a diferença entre processo e observação, com simulação interativa.</p>
+    <p><a class="cta" href="../../#/licao/a-sequencia-de-azar">Praticar esta aula jogando: “A sequência de azar”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Quando as repetições são <strong>independentes</strong>, o processo não tem memória: depois de 3 falhas, a chance da próxima continua a mesma. Achar que o resultado “está devendo” é a <strong>falácia do jogador</strong>.</p>
+      <p>E a lei dos grandes números? Ela não funciona <strong>compensando</strong> desvios com o desvio contrário. Funciona <strong>diluindo</strong>: um começo esquisito pesa cada vez menos quando chegam centenas de repetições normais.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Falácia do jogador</dt><dd><p>Acreditar que, depois de uma sequência, o resultado oposto ficou mais provável num processo sem memória.</p><p class="ex"><span>No dia a dia:</span> “Deu vermelho 5 vezes, agora vai dar preto.”</p><p class="ex"><span>Na reserva:</span> “Três manhãs sem araponga, amanhã é certeza.”</p></dd></div>
+        <div class="termo"><dt>Processo e observação</dt><dd><p>O <strong>processo</strong> é a regra que gera os dados (a probabilidade). A <strong>observação</strong> é o que saiu desta vez (a frequência). O processo não muda por causa do que saiu.</p><p class="ex"><span>No dia a dia:</span> A moeda é honesta (processo); hoje deu 3 caras seguidas (observação).</p><p class="ex"><span>Na reserva:</span> 35% por manhã (processo); 0 de 3 nesta semana (observação).</p></dd></div>
+        <div class="termo"><dt>Diluição</dt><dd><p>Um desvio inicial perde peso na frequência total quando muitas repetições novas entram na conta.</p><p class="ex"><span>No dia a dia:</span> Um 2 numa prova pesa muito na média de 2 provas e quase nada na média de 50.</p><p class="ex"><span>Na reserva:</span> 6 avistamentos em 7 manhãs viram quase nada em 1000 manhãs.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Uma moeda honesta dá 5 caras seguidas. Qual a chance de cara na sexta jogada?</p>
+      <ol>
+        <li>A moeda não guarda as jogadas anteriores: cada jogada é independente.</li>
+        <li>Logo, P(cara na sexta) = <strong>0,5</strong>, como em qualquer jogada.</li>
+        <li>O que era raro (1/32 ≈ 0,03) era a sequência inteira de 5 caras, vista <strong>antes</strong> de começar. Depois que aconteceu, ela não muda o futuro.</li>
+      </ol>
+      <p class="conclusao">Sem memória no processo, não existe resultado “devido”.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Processo independente não tem memória: depois de uma sequência, a chance é a mesma (falácia do jogador). A lei dos grandes números dilui o começo, não compensa. Probabilidade é a regra do processo; frequência é o que se observou e varia.</p>
+      <ul>
+        <li>Repetições independentes não têm memória: depois de uma sequência, a chance do próximo resultado é a mesma de sempre.</li>
+        <li>A lei dos grandes números dilui os desvios do começo; ela não exige desvios ao contrário.</li>
+        <li>Processo = a regra (probabilidade). Observação = o que saiu (frequência). A observação estima o processo, com erro.</li>
+        <li>Sem memória no processo, nenhum resultado fica “devido”, nem na moeda, nem na ave, nem na loteria.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/a-sequencia-de-azar">Jogar “A sequência de azar”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Gambler&#x27;s fallacy: why chance doesn&#x27;t even out (free lesson)</summary>
+      <div>
+        <p>Understand why a streak of misses doesn&#x27;t make the next result “due”, how the law of large numbers dilutes (rather than corrects) deviations and the difference between process and observation, with an interactive simulation.</p>
+        <p>When repetitions are <strong>independent</strong>, the process has no memory: after 3 misses, the next one&#x27;s chance stays the same. Believing a result is “due” is the <strong>gambler&#x27;s fallacy</strong>.</p>
+        <p>And the law of large numbers? It doesn&#x27;t work by <strong>correcting</strong> deviations with the opposite deviation. It works by <strong>diluting</strong> them: a weird start counts for less and less as hundreds of normal repetitions arrive.</p>
+        <p class="regra">An independent process has no memory: after a streak, the chance is the same (gambler&#x27;s fallacy). The law of large numbers dilutes the start; it doesn&#x27;t correct it. Probability is the process&#x27;s rule; frequency is what was observed, and it varies.</p>
+        <p><a href="../../?lang=en#/licao/a-sequencia-de-azar">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li aria-current="page"><span>Mundo 07 · Falácia do jogador</span></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

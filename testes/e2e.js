@@ -40,7 +40,8 @@ function ok(cond, msg) {
   ok((await p.evaluate(() => document.activeElement.className)) === 'pular', 'o primeiro Tab leva ao link "Pular para o conteúdo"');
   ok((await p.locator('.mundo').count()) === 16, 'a ementa mostra os 16 mundos');
   ok((await p.locator('.ato').count()) === 4, 'os 4 atos aparecem');
-  ok((await p.locator('.mundo[data-mvp]').count()) === 4, 'os 4 mundos do MVP estão marcados');
+  const jogaveis = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'conteudo', 'mundos.json'), 'utf8')).mundos.length;
+  ok((await p.locator('.mundo[data-mvp]').count()) === jogaveis, 'os mundos jogáveis estão marcados');
   ok((await p.locator('.etapa').count()) === 6, 'o ciclo tem as 6 etapas');
   const semPar = await p.evaluate(() => [...document.querySelectorAll('[data-pt]')].filter(e => !e.hasAttribute('data-en')).length);
   ok(semPar === 0, 'todo texto em PT tem versão em EN');

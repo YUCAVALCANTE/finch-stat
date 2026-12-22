@@ -64,6 +64,70 @@
     "adivinhe-a-correlacao",
     "chuva-e-avistamentos"
    ]
+  },
+  {
+   "numero": "05",
+   "nome": "Chance",
+   "tema": {
+    "pt": "Probabilidade, condicional e independência",
+    "en": "Probability, conditionals and independence"
+   },
+   "resumo": {
+    "pt": "Calcular chances de detecção com árvores e tabelas, e separar independência de exclusão mútua.",
+    "en": "Work out detection chances with trees and tables, and tell independence from mutual exclusivity."
+   },
+   "missoes": [
+    "duas-cameras",
+    "canto-na-chuva"
+   ]
+  },
+  {
+   "numero": "06",
+   "nome": "Models",
+   "tema": {
+    "pt": "Variáveis aleatórias e modelos",
+    "en": "Random variables and models"
+   },
+   "resumo": {
+    "pt": "Escolher binomial, Poisson ou normal pelo tipo de dado e conferir as hipóteses de cada uma.",
+    "en": "Choose binomial, Poisson or normal by the kind of data and check each one's assumptions."
+   },
+   "missoes": [
+    "ovos-que-eclodem",
+    "contar-ou-medir"
+   ]
+  },
+  {
+   "numero": "07",
+   "nome": "Repetition",
+   "tema": {
+    "pt": "Simulação e lei dos grandes números",
+    "en": "Simulation and the law of large numbers"
+   },
+   "resumo": {
+    "pt": "Repetir levantamentos virtuais, comparar frequências com probabilidades e desmontar a falácia do jogador.",
+    "en": "Repeat virtual surveys, compare frequencies with probabilities and take apart the gambler's fallacy."
+   },
+   "missoes": [
+    "mil-manhas",
+    "a-sequencia-de-azar"
+   ]
+  },
+  {
+   "numero": "08",
+   "nome": "Sampling Lab",
+   "tema": {
+    "pt": "Distribuição amostral, erro padrão e TCL",
+    "en": "Sampling distribution, standard error and CLT"
+   },
+   "resumo": {
+    "pt": "Tirar centenas de amostras, ver o erro padrão cair com √n e reconhecer o que o TCL não promete.",
+    "en": "Draw hundreds of samples, watch the standard error fall with √n and recognise what the CLT doesn't promise."
+   },
+   "missoes": [
+    "a-media-que-se-acalma",
+    "o-teste-do-riacho"
+   ]
   }
  ],
  "atos": [
@@ -137,38 +201,6 @@
   }
  ],
  "futuros": [
-  {
-   "numero": "05",
-   "nome": "Chance",
-   "tema": {
-    "pt": "Espaço amostral, eventos, união e interseção, complemento, probabilidade condicional, independência e árvore de probabilidades.",
-    "en": "Sample space, events, union and intersection, complement, conditional probability, independence and probability trees."
-   }
-  },
-  {
-   "numero": "06",
-   "nome": "Models",
-   "tema": {
-    "pt": "Variáveis aleatórias, esperança e variância; Bernoulli, binomial, Poisson, normal e uniforme; quando cada uma se aplica.",
-    "en": "Random variables, expectation and variance; Bernoulli, binomial, Poisson, normal and uniform; when each one applies."
-   }
-  },
-  {
-   "numero": "07",
-   "nome": "Repetition",
-   "tema": {
-    "pt": "Simulação de Monte Carlo, frequência relativa, lei dos grandes números e a diferença entre processo e observação.",
-    "en": "Monte Carlo simulation, relative frequency, the law of large numbers and the difference between process and observation."
-   }
-  },
-  {
-   "numero": "08",
-   "nome": "Sampling Lab",
-   "tema": {
-    "pt": "Distribuições amostrais, erro padrão, teorema central do limite e efeitos do tamanho da amostra.",
-    "en": "Sampling distributions, standard error, the central limit theorem and the effects of sample size."
-   }
-  },
   {
    "numero": "09",
    "nome": "Estimate",

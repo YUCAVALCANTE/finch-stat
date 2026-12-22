@@ -870,3 +870,17 @@ details[open] > summary::before { transform: rotate(90deg); }
   .foco .fala .retrato { width: 46px; height: 46px; }
   .foco .fala-balao { padding: 12px 14px; }
 }
+
+/* ---------- bancadas do Ato II: simulação, árvore, modelos, laboratório de amostragem ---------- */
+.sim-fita { font: 500 1rem var(--mono); letter-spacing: .1em; color: var(--verde-esc); min-height: 1.4em; margin: 4px 0 0; overflow-wrap: anywhere; }
+.tab-dados tr.em-foco th, .tab-dados tr.em-foco td { background: rgba(183, 122, 64, .12); }
+.arv-folhas { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 8px; }
+.arv-folha { text-align: left; font-family: var(--mono); font-weight: 500; white-space: normal; }
+.arv-soma { display: block; font: 600 1.05rem var(--mono); color: var(--grafite); margin: 8px 0; overflow-wrap: anywhere; }
+.arv-instr, .mod-dica { color: var(--grafite-2); }
+.mod-params .chute-linha label { min-width: 11em; }
+.legenda-mini { font-size: .85rem; color: var(--grafite-2); margin: 4px 0 0; }
+.cor-verde { color: var(--verde); }
+.cor-ocre { color: var(--ocre-txt); }
+.amostra-crua { font: 500 .82rem var(--mono); color: var(--grafite-2); overflow-wrap: anywhere; min-height: 1.2em; }
+.pop-titulo { font-weight: 700; color: var(--grafite); margin: 0 0 4px; }

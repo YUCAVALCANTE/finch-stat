@@ -133,6 +133,15 @@ def json_ld():
     return json.dumps(dado, ensure_ascii=False, indent=1)
 
 
+def _mundos_jogaveis():
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    return [m["numero"] for m in json.load(open(os.path.join(raiz, "conteudo", "mundos.json"), encoding="utf-8"))["mundos"]]
+
+
+JOGAVEIS = _mundos_jogaveis()
+ULT = JOGAVEIS[-1]
+
+
 def aulas_html():
     raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     mundos = json.load(open(os.path.join(raiz, "conteudo", "mundos.json"), encoding="utf-8"))["mundos"]
@@ -144,13 +153,13 @@ def aulas_html():
             en = seo["titulo"]["en"].split(":")[0]
             itens.append(f'          <li><span class="aula-no">{m["numero"]}</span> <a href="aulas/{seo["slug"]}/">{T(pt, en)}</a></li>')
     return ('      <div class="aulas-abertas">\n'
-            f'        <h3>{T("Aulas abertas dos mundos 01 a 04", "Open lessons from worlds 01 to 04")}</h3>\n'
+            f'        <h3>{T(f"Aulas abertas dos mundos 01 a {ULT}", f"Open lessons from worlds 01 to {ULT}")}</h3>\n'
             f'        <p>{T("Cada aula explica a ideia com exemplos e leva direto para a missão jogável.", "Each lesson explains the idea with examples and takes you straight to the playable mission.")}</p>\n'
             '        <ul>\n' + "\n".join(itens) + '\n        </ul>\n      </div>')
 
 
 def mundo_html(no, nome, cont, missao, mvp):
-    selo = T("MVP", "MVP", "span", "mvp") if mvp else ""
+    selo = T("Jogável", "Playable", "span", "mvp") if mvp else ""
     return f'''          <li class="mundo revela"{' data-mvp' if mvp else ''}>
             <div class="mundo-topo"><svg class="glifo" aria-hidden="true"><use href="img/glifos.svg#g{no}"/></svg><span class="mundo-no">{no}</span>{selo}</div>
             <h4 lang="en">{e(nome)}</h4>
@@ -160,7 +169,7 @@ def mundo_html(no, nome, cont, missao, mvp):
 
 
 def ato_html(k, ato):
-    mundos = "\n".join(mundo_html(no, nome, cont, m, k == 0) for no, nome, cont, m in ato["mundos"])
+    mundos = "\n".join(mundo_html(no, nome, cont, m, no in JOGAVEIS) for no, nome, cont, m in ato["mundos"])
     mitos = ""
     if ato.get("mitos"):
         itens = "".join(f"<li>{P(m)}</li>" for m in ato["mitos"])
@@ -275,10 +284,10 @@ def pagina():
         <p class="lema" lang="en">Observe. Question. Infer.</p>
         <p class="lead" data-pt="Na Reserva Avelã, cada investigação começa com uma pergunta e termina numa conclusão que você precisa justificar. Ao lado do tentilhão Finch, você aprende estatística do zero: enxergar a variação, simular o acaso, medir a incerteza e decidir com evidência. Sem programar e sem decorar fórmulas soltas." data-en="At Avelã Reserve, every investigation starts with a question and ends with a conclusion you have to justify. Alongside Finch the finch, you learn statistics from zero: see variation, simulate chance, measure uncertainty and decide with evidence. No coding, no memorizing loose formulas.">Na Reserva Avelã, cada investigação começa com uma pergunta e termina numa conclusão que você precisa justificar. Ao lado do tentilhão Finch, você aprende estatística do zero: enxergar a variação, simular o acaso, medir a incerteza e decidir com evidência. Sem programar e sem decorar fórmulas soltas.</p>
         <div class="heroi-acoes">
-          <a class="cta" href="jogar/"><span data-pt="Jogar os mundos 01 a 04" data-en="Play worlds 01 to 04">Jogar os mundos 01 a 04</span> <span aria-hidden="true">→</span></a>
+          <a class="cta" href="jogar/"><span data-pt="Jogar os mundos 01 a {ULT}" data-en="Play worlds 01 to {ULT}">Jogar os mundos 01 a {ULT}</span> <span aria-hidden="true">→</span></a>
           <a class="cta fantasma" href="#ementa"><span data-pt="Ver a ementa" data-en="See the syllabus">Ver a ementa</span> <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="selo"><span class="ponto" aria-hidden="true"></span><span data-pt="Mundos 01 a 04 jogáveis · gratuito, open source, em português e inglês" data-en="Worlds 01 to 04 playable · free, open source, in Portuguese and English">Mundos 01 a 04 jogáveis · gratuito, open source, em português e inglês</span></p>
+        <p class="selo"><span class="ponto" aria-hidden="true"></span><span data-pt="Mundos 01 a {ULT} jogáveis · gratuito, open source, em português e inglês" data-en="Worlds 01 to {ULT} playable · free, open source, in Portuguese and English">Mundos 01 a {ULT} jogáveis · gratuito, open source, em português e inglês</span></p>
       </div>
       <figure class="heroi-arte">
         {prancha()}
@@ -352,7 +361,7 @@ def pagina():
       <div class="secao-cab">
         <p class="rotulo" data-pt="Ementa" data-en="Syllabus">Ementa</p>
         <h2 id="ementa-tit" data-pt="Dezesseis mundos em quatro atos" data-en="Sixteen worlds in four acts">Dezesseis mundos em quatro atos</h2>
-        <p data-pt="Do caderno de campo ao relatório final. Cada mundo termina com um desafio de transferência num contexto novo, e a revisão espaçada traz os conceitos de volta sem punir ausências. O MVP começa pelos mundos 01 a 04." data-en="From field notebook to final report. Each world ends with a transfer challenge in a new context, and spaced review brings concepts back without punishing absences. The MVP starts with worlds 01 to 04.">Do caderno de campo ao relatório final. Cada mundo termina com um desafio de transferência num contexto novo, e a revisão espaçada traz os conceitos de volta sem punir ausências. O MVP começa pelos mundos 01 a 04.</p>
+        <p data-pt="Do caderno de campo ao relatório final. Cada mundo termina com um desafio de transferência num contexto novo, e a revisão espaçada traz os conceitos de volta sem punir ausências. Os mundos 01 a {ULT} já estão jogáveis." data-en="From field notebook to final report. Each world ends with a transfer challenge in a new context, and spaced review brings concepts back without punishing absences. Worlds 01 to {ULT} are already playable.">Do caderno de campo ao relatório final. Cada mundo termina com um desafio de transferência num contexto novo, e a revisão espaçada traz os conceitos de volta sem punir ausências. Os mundos 01 a {ULT} já estão jogáveis.</p>
       </div>
 {atos}
 {aulas}

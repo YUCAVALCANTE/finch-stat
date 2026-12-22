@@ -219,3 +219,85 @@ export function xp(reg) {
   if (!reg) return 0;
   return Object.keys(reg.etapas || {}).length * 10 + (reg.transf ? 20 : 0);
 }
+
+// ---------- probabilidade e modelos (mundos 05 a 08) ----------
+// log Γ por Lanczos (para binomial, Poisson e beta com números grandes)
+export function lgama(z) {
+  const c = [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgama(1 - z);
+  z -= 1;
+  let x = 0.99999999999980993;
+  c.forEach((ci, i) => { x += ci / (z + i + 1); });
+  const t = z + c.length - 0.5;
+  return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+}
+export const comb = (n, k) => k < 0 || k > n ? 0 : Math.round(Math.exp(lgama(n + 1) - lgama(k + 1) - lgama(n - k + 1)));
+export function binomPmf(n, p, k) {
+  if (k < 0 || k > n || k !== Math.floor(k)) return 0;
+  if (p <= 0) return k === 0 ? 1 : 0;
+  if (p >= 1) return k === n ? 1 : 0;
+  return Math.exp(lgama(n + 1) - lgama(k + 1) - lgama(n - k + 1) + k * Math.log(p) + (n - k) * Math.log(1 - p));
+}
+export function poissonPmf(l, k) {
+  if (k < 0 || k !== Math.floor(k)) return 0;
+  if (l <= 0) return k === 0 ? 1 : 0;
+  return Math.exp(k * Math.log(l) - l - lgama(k + 1));
+}
+export const normalPdf = (x, mu, sd) => Math.exp(-0.5 * ((x - mu) / sd) ** 2) / (sd * Math.sqrt(2 * Math.PI));
+// Função de distribuição da normal padrão (Abramowitz e Stegun 7.1.26, erro < 1,5e-7)
+export function normalCdf(z) {
+  const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-(z * z) / 2);
+  return z >= 0 ? (1 + y) / 2 : (1 - y) / 2;
+}
+export function betaPdf(x, a, b) {
+  if (x <= 0 || x >= 1) return 0;
+  return Math.exp((a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x) + lgama(a + b) - lgama(a) - lgama(b));
+}
+// Média e variância de cada modelo, com os parâmetros que a bancada usa
+export function momentos(modelo, pr) {
+  if (modelo === 'binomial') return { media: pr.n * pr.p, var: pr.n * pr.p * (1 - pr.p) };
+  if (modelo === 'poisson') return { media: pr.lambda, var: pr.lambda };
+  if (modelo === 'normal') return { media: pr.mu, var: pr.sigma ** 2 };
+  if (modelo === 'uniforme') return { media: (pr.a + pr.b) / 2, var: (pr.b - pr.a) ** 2 / 12 };
+  if (modelo === 'bernoulli') return { media: pr.p, var: pr.p * (1 - pr.p) };
+  return { media: NaN, var: NaN };
+}
+
+// Quantil por interpolação linear (o método mais comum em planilhas); usado nos intervalos de reamostragem
+export function quantil(v, q) {
+  const s = ord(v);
+  if (!s.length) return NaN;
+  const pos = (s.length - 1) * q, b = Math.floor(pos), r = pos - b;
+  return s[b + 1] !== undefined ? s[b] + r * (s[b + 1] - s[b]) : s[b];
+}
+// Histograma: contagem por faixa de largura igual entre min e max
+export function histograma(v, min, max, faixas) {
+  const c = Array(faixas).fill(0), w = (max - min) / faixas;
+  v.forEach(x => { const i = Math.min(faixas - 1, Math.max(0, Math.floor((x - min) / w))); c[i]++; });
+  return c;
+}
+// Populações simuladas (fixas pela semente) para as bancadas de distribuição amostral
+export function populacao(tipo, semente = 3, N = 2000, pr = {}) {
+  const r = rng(semente);
+  const gera = {
+    // tempo até avistar uma ave (min): muito assimétrico, cauda longa à direita
+    exponencial: () => -Math.log(1 - r()) * (pr.media ?? 8),
+    normal: () => (pr.mu ?? 20) + (pr.sigma ?? 3) * normal(r),
+    uniforme: () => (pr.a ?? 0) + r() * ((pr.b ?? 10) - (pr.a ?? 0)),
+    // duas espécies misturadas
+    bimodal: () => (r() < 0.6 ? (pr.mu1 ?? 14) : (pr.mu2 ?? 26)) + (pr.sigma ?? 2) * normal(r),
+  }[tipo] || (() => r());
+  const casas = pr.casas ?? 1;
+  return Array.from({ length: N }, () => Math.round(gera() * 10 ** casas) / 10 ** casas);
+}
+// Amostra com reposição (sorteio independente) de tamanho n
+export const amostraCom = (r, v, n) => Array.from({ length: n }, () => v[Math.floor(r() * v.length)]);
+// Embaralha (Fisher–Yates) uma cópia
+export function embaralhar(r, v) {
+  const a = [...v];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+// Desvio padrão populacional (divisor N), para o σ da população simulada
+export const dpPop = v => { const m = media(v); return Math.sqrt(soma(v.map(x => (x - m) ** 2)) / v.length); };

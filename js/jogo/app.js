@@ -133,7 +133,9 @@ function telaInicio() {
   const faltam = mundo ? mundo.missoes.filter(x => !feita(st, x)).length : 0;
 
   let fala;
-  if (!def) fala = L('Você concluiu os mundos 01 a 04! O certificado já está pronto, e os próximos mundos chegam aos poucos.', 'You completed worlds 01 to 04! Your certificate is ready, and the next worlds arrive gradually.');
+  const ultimo = C.mundos[C.mundos.length - 1].numero, todos = C.mundos.length >= 16;
+  if (!def) fala = todos ? L('Você concluiu os 16 mundos! O certificado já está pronto.', 'You completed all 16 worlds! Your certificate is ready.')
+    : L(`Você concluiu os mundos 01 a ${ultimo}! O certificado já está pronto, e os próximos mundos chegam aos poucos.`, `You completed worlds 01 to ${ultimo}! Your certificate is ready, and the next worlds arrive gradually.`);
   else if (primeiraVez) fala = L('Oi! Eu sou o Finch. Os registros da reserva estão uma bagunça e preciso de ajuda para saber em quais dá para confiar. Aqui a gente aprende fazendo: você prevê, experimenta e vê se acertou.', 'Hi! I\'m Finch. The reserve\'s records are a mess and I need help finding which ones can be trusted. Here we learn by doing: you predict, experiment and see if you were right.');
   else fala = faltam > 1 ? L(`Faltam ${faltam} missões para fechar o mundo ${mundo.numero}.`, `${faltam} missions left to close world ${mundo.numero}.`) : L(`Última missão do mundo ${mundo.numero}. Vamos?`, `Last mission of world ${mundo.numero}. Shall we?`);
 
@@ -148,7 +150,7 @@ function telaInicio() {
     h('div', { class: 'jornada-fala' }, ave,
       h('div', { class: 'jornada-balao' },
         def ? h('p', { class: 'sobre' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome), ` · ${L('uns', 'about')} ${minutos(def)} min`) : h('p', { class: 'sobre' }, L('Jornada concluída', 'Journey complete')),
-        h('h2', { id: 'jornada-t' }, def ? tx(def.titulo) : L('Mundos 01 a 04 investigados', 'Worlds 01 to 04 investigated')),
+        h('h2', { id: 'jornada-t' }, def ? tx(def.titulo) : L(`Mundos 01 a ${ultimo} investigados`, `Worlds 01 to ${ultimo} investigated`)),
         h('p', {}, fala))),
     botao,
     h('div', { class: 'nivel-linha' }, h('span', { class: 'nivel-pilula' }, L(`Nível ${nv.numero}`, `Level ${nv.numero}`)), h('b', {}, nv.nome)),
@@ -228,13 +230,17 @@ function telaInicio() {
 }
 
 // Diagnóstico "Já sei um pouco": uma pergunta por missão, em tela focada. Quem acerta libera a missão.
+// Adaptativo por ato: se a pessoa erra 2 ou mais perguntas de um ato, o diagnóstico para ali (o resto se aprende jogando).
 function telaDiagnostico() {
+  const atoDe = id => { const m = C.mundos.find(x => x.missoes.includes(id)); return (C.atos || []).findIndex(a => a.mundos.includes(m.numero)); };
   const perguntas = C.ordem.map(id => {
     const def = C.missoes[id];
     const rv = (def.revisao || []).find(r => r.resposta?.tipo === 'escolha');
-    return rv ? { id, pergunta: rv.pergunta, opcoes: rv.resposta.opcoes } : { id, pergunta: def.licao.confira.pergunta, opcoes: def.licao.confira.opcoes };
+    return { ato: atoDe(id), ...(rv ? { id, pergunta: rv.pergunta, opcoes: rv.resposta.opcoes } : { id, pergunta: def.licao.confira.pergunta, opcoes: def.licao.confira.opcoes }) };
   });
   const acertos = {};
+  let parouNoAto = null;
+  const errosNoAto = k => perguntas.filter(q => q.ato === k && acertos[q.id] === false).length;
   const f = abrirFoco(raiz, { trilha: L('Diagnóstico', 'Diagnostic'), fechar: '#/' });
   function mostrar(i) {
     const q = perguntas[i], def = C.missoes[q.id];
@@ -264,7 +270,8 @@ function telaDiagnostico() {
         limpar(ret).append(retorno(o.ok ? 'ok' : 'nao', o.ok ? t('ok') : L('Essa fica para a missão', 'This one is for the mission'), o.fb));
         verificar.textContent = i + 1 < perguntas.length ? L('Continuar', 'Continue') : L('Ver o resultado', 'See the result');
         verificar.focus();
-      } else if (i + 1 < perguntas.length) mostrar(i + 1);
+      } else if (i + 1 < perguntas.length && perguntas[i + 1].ato !== q.ato && errosNoAto(q.ato) >= 2) { parouNoAto = q.ato; resultado(); }
+      else if (i + 1 < perguntas.length) mostrar(i + 1);
       else resultado();
     } }, L('Verificar', 'Check'));
     limpar(f.corpo).append(
@@ -280,6 +287,7 @@ function telaDiagnostico() {
     f.contador('');
     // libera, em ordem, as missões acertadas
     const sabe = C.ordem.filter(id => acertos[id]);
+    const respondidas = Object.keys(acertos).length;
     sabe.forEach(id => { if (!E.estado().missoes[id]?.concluida) E.marcarPulada(id); });
     const comeco = proxima(C, E.estado());
     const ave = finchAnimado({ tamanho: 'medio', chegar: true });
@@ -287,7 +295,8 @@ function telaDiagnostico() {
     limpar(f.corpo).append(h('div', { class: 'resultado-diag' }, ave.el,
       h('div', {},
         h('p', { class: 'kicker-foco' }, L('Diagnóstico concluído', 'Diagnostic complete')),
-        h('h1', { tabindex: '-1' }, L(`Você já sabe ${sabe.length} de ${perguntas.length}`, `You already know ${sabe.length} of ${perguntas.length}`)),
+        h('h1', { tabindex: '-1' }, L(`Você já sabe ${sabe.length} de ${respondidas}`, `You already know ${sabe.length} of ${respondidas}`)),
+        parouNoAto != null ? h('p', {}, L(`Paramos no ${tx(C.atos[parouNoAto].no)}: a partir dali, as missões ensinam o que faltou.`, `We stopped at ${tx(C.atos[parouNoAto].no)}: from there on, the missions teach what was missing.`)) : null,
         h('p', {}, sabe.length
           ? L('As missões que você acertou ficaram liberadas: dá para pular ou jogar mesmo assim. O certificado conta as missões concluídas.', 'The missions you got right are unlocked: skip them or play anyway. The certificate counts completed missions.')
           : L('Sem problema: a jornada começa do começo, com uma lição curta antes de cada missão.', 'No problem: the journey starts from the beginning, with a short lesson before each mission.')),

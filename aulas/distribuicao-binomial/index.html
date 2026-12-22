@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Distribuição binomial: variável aleatória, média e variância (aula grátis) · Finch.stat</title>
+<meta name="description" content="Aprenda o que é variável aleatória, quando usar a distribuição binomial (n tentativas, dois resultados, mesma chance, independência) e como calcular valor esperado n·p e variância n·p·(1 − p).">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/distribuicao-binomial/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Distribuição binomial: variável aleatória, média e variância (aula grátis)">
+<meta property="og:description" content="Aprenda o que é variável aleatória, quando usar a distribuição binomial (n tentativas, dois resultados, mesma chance, independência) e como calcular valor esperado n·p e variância n·p·(1 − p).">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/distribuicao-binomial/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Distribuição binomial: variável aleatória, média e variância (aula grátis)",
+  "description": "Aprenda o que é variável aleatória, quando usar a distribuição binomial (n tentativas, dois resultados, mesma chance, independência) e como calcular valor esperado n·p e variância n·p·(1 − p).",
+  "url": "https://yucavalcante.com/finch-stat/aulas/distribuicao-binomial/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Variável aleatória",
+   "Valor esperado",
+   "Variância",
+   "Bernoulli e binomial"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Distribuição binomial",
+    "item": "https://yucavalcante.com/finch-stat/aulas/distribuicao-binomial/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/ovos-que-eclodem">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 06 · <span lang="en">Models</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 06 · Variáveis aleatórias e modelos</p>
+    <h1>Distribuição binomial: variável aleatória, média e variância (aula grátis)</h1>
+    <p class="lead">Aprenda o que é variável aleatória, quando usar a distribuição binomial (n tentativas, dois resultados, mesma chance, independência) e como calcular valor esperado n·p e variância n·p·(1 − p).</p>
+    <p><a class="cta" href="../../#/licao/ovos-que-eclodem">Praticar esta aula jogando: “Ovos que eclodem”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Uma <strong>variável aleatória</strong> é um número que sai de um processo com acaso: quantos ovos eclodem, quantas visitas numa hora, o tamanho de uma asa. Sua <strong>distribuição</strong> diz que valores ela pode ter e com que chance.</p>
+      <p>Quando você repete <strong>n</strong> tentativas iguais, cada uma com dois resultados (sucesso ou não), a <strong>mesma</strong> chance <strong>p</strong> e <strong>sem uma influenciar a outra</strong>, o número de sucessos segue a <strong>binomial</strong>. Ela tem resumo pronto: valor esperado <strong>n·p</strong> e variância <strong>n·p·(1 − p)</strong>.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Variável aleatória</dt><dd><p>Um número que depende do acaso. Antes de observar, você só sabe as chances de cada valor.</p><p class="ex"><span>No dia a dia:</span> A soma de dois dados.</p><p class="ex"><span>Na reserva:</span> Quantos dos 4 ovos de um ninho eclodem.</p></dd></div>
+        <div class="termo"><dt>Valor esperado</dt><dd><p>A média de longo prazo da variável aleatória, se o processo se repetisse muitas vezes. Nem sempre é um valor possível.</p><p class="ex"><span>No dia a dia:</span> Um dado tem valor esperado 3,5, que nunca sai num lançamento.</p><p class="ex"><span>Na reserva:</span> 2,8 ovos por ninho: nenhum ninho tem 2,8 filhotes.</p></dd></div>
+        <div class="termo"><dt>Variância</dt><dd><p>O quanto a variável costuma se afastar do valor esperado (em unidades ao quadrado). A raiz é o desvio padrão.</p><p class="ex"><span>No dia a dia:</span> Notas que vão de 0 a 10 variam mais que notas entre 6 e 7.</p><p class="ex"><span>Na reserva:</span> Ninhos com 0 a 4 filhotes.</p></dd></div>
+        <div class="termo"><dt>Bernoulli e binomial</dt><dd><p><strong>Bernoulli</strong>: uma tentativa só, sucesso (1) com chance p ou fracasso (0). <strong>Binomial</strong>: soma de n Bernoullis independentes com o mesmo p.</p><p class="ex"><span>No dia a dia:</span> Um chute num pênalti; dez pênaltis.</p><p class="ex"><span>Na reserva:</span> Um ovo eclodir; quantos de 4 ovos eclodem.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Três sementes; cada uma germina com chance 0,5, sem influência entre elas. X = quantas germinam.</p>
+      <ol>
+        <li>Condições da binomial: n = 3 tentativas, dois resultados, mesmo p = 0,5, independentes. ✓</li>
+        <li>P(X = 3) = 0,5 × 0,5 × 0,5 = 0,125. P(X = 0) também = 0,125.</li>
+        <li>Valor esperado: n·p = 3 × 0,5 = <strong>1,5</strong> sementes.</li>
+        <li>Variância: n·p·(1 − p) = 3 × 0,5 × 0,5 = <strong>0,75</strong>; desvio padrão ≈ 0,87.</li>
+      </ol>
+      <p class="conclusao">Antes da fórmula, confira as condições. Sem elas, a binomial não vale.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Variável aleatória = número que depende do acaso. Binomial: n tentativas, dois resultados, mesmo p, independentes; média n·p, variância n·p·(1 − p). O valor esperado é média de longo prazo, não o valor mais provável. Antes da fórmula, confira as condições.</p>
+      <ul>
+        <li>Binomial: n tentativas iguais, dois resultados, mesma chance p, independentes. n vem do problema; p, dos dados.</li>
+        <li>Valor esperado = média de longo prazo. Pode não ser um valor possível e não é o mais provável.</li>
+        <li>Binomial: média n·p, variância n·p·(1 − p). A variação é maior quando p está perto de 0,5.</li>
+        <li>Identifique n e p no enunciado antes de qualquer conta: a binomial é a mesma em ninhos e em provas.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/ovos-que-eclodem">Jogar “Ovos que eclodem”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Binomial distribution: random variable, mean and variance (free lesson)</summary>
+      <div>
+        <p>Learn what a random variable is, when to use the binomial distribution (n trials, two outcomes, same chance, independence) and how to work out the expected value n·p and the variance n·p·(1 − p).</p>
+        <p>A <strong>random variable</strong> is a number that comes out of a process with chance: how many eggs hatch, how many visits in an hour, the length of a wing. Its <strong>distribution</strong> says which values it can take and with what chance.</p>
+        <p>When you repeat <strong>n</strong> identical trials, each with two outcomes (success or not), the <strong>same</strong> chance <strong>p</strong> and <strong>without one influencing another</strong>, the number of successes follows the <strong>binomial</strong>. It comes with a ready summary: expected value <strong>n·p</strong> and variance <strong>n·p·(1 − p)</strong>.</p>
+        <p class="regra">Random variable = a number that depends on chance. Binomial: n trials, two outcomes, same p, independent; mean n·p, variance n·p·(1 − p). The expected value is a long-run average, not the most likely value. Before the formula, check the conditions.</p>
+        <p><a href="../../?lang=en#/licao/ovos-que-eclodem">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li aria-current="page"><span>Mundo 06 · Distribuição binomial</span></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li><a href="../lei-dos-grandes-numeros/">Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</a></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

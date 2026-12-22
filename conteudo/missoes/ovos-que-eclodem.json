@@ -1,0 +1,628 @@
+{
+ "id": "ovos-que-eclodem",
+ "mundo": "06",
+ "quem": "finch",
+ "titulo": {
+  "pt": "Ovos que eclodem",
+  "en": "Eggs that hatch"
+ },
+ "seo": {
+  "slug": "distribuicao-binomial",
+  "titulo": {
+   "pt": "Distribuição binomial: variável aleatória, média e variância (aula grátis)",
+   "en": "Binomial distribution: random variable, mean and variance (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda o que é variável aleatória, quando usar a distribuição binomial (n tentativas, dois resultados, mesma chance, independência) e como calcular valor esperado n·p e variância n·p·(1 − p).",
+   "en": "Learn what a random variable is, when to use the binomial distribution (n trials, two outcomes, same chance, independence) and how to work out the expected value n·p and the variance n·p·(1 − p)."
+  }
+ },
+ "abertura": {
+  "pt": "Primavera na Reserva Avelã. Cada ninho de tentilhão tem 4 ovos, e Finch sabe, de anos de anotações, que cada ovo eclode com chance de mais ou menos 70%. Alguns ninhos terminam com 4 filhotes, outros com 2, raramente nenhum. Dá para prever o padrão sem esperar a temporada inteira?",
+  "en": "Spring at Hazel Reserve. Each finch nest has 4 eggs, and Finch knows from years of notes that each egg hatches with a chance of about 70%. Some nests end with 4 chicks, others with 2, rarely none. Can we predict the pattern without waiting for the whole season?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Uma **variável aleatória** é um número que sai de um processo com acaso: quantos ovos eclodem, quantas visitas numa hora, o tamanho de uma asa. Sua **distribuição** diz que valores ela pode ter e com que chance.",
+    "en": "A **random variable** is a number that comes out of a process with chance: how many eggs hatch, how many visits in an hour, the length of a wing. Its **distribution** says which values it can take and with what chance."
+   },
+   {
+    "pt": "Quando você repete **n** tentativas iguais, cada uma com dois resultados (sucesso ou não), a **mesma** chance **p** e **sem uma influenciar a outra**, o número de sucessos segue a **binomial**. Ela tem resumo pronto: valor esperado **n·p** e variância **n·p·(1 − p)**.",
+    "en": "When you repeat **n** identical trials, each with two outcomes (success or not), the **same** chance **p** and **without one influencing another**, the number of successes follows the **binomial**. It comes with a ready summary: expected value **n·p** and variance **n·p·(1 − p)**."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Variável aleatória",
+     "en": "Random variable"
+    },
+    "def": {
+     "pt": "Um número que depende do acaso. Antes de observar, você só sabe as chances de cada valor.",
+     "en": "A number that depends on chance. Before observing, you only know the chances of each value."
+    },
+    "dia": {
+     "pt": "A soma de dois dados.",
+     "en": "The sum of two dice."
+    },
+    "reserva": {
+     "pt": "Quantos dos 4 ovos de um ninho eclodem.",
+     "en": "How many of a nest's 4 eggs hatch."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Valor esperado",
+     "en": "Expected value"
+    },
+    "def": {
+     "pt": "A média de longo prazo da variável aleatória, se o processo se repetisse muitas vezes. Nem sempre é um valor possível.",
+     "en": "The long-run average of the random variable if the process repeated many times. It isn't always a possible value."
+    },
+    "dia": {
+     "pt": "Um dado tem valor esperado 3,5, que nunca sai num lançamento.",
+     "en": "A die has expected value 3.5, which never comes up on a roll."
+    },
+    "reserva": {
+     "pt": "2,8 ovos por ninho: nenhum ninho tem 2,8 filhotes.",
+     "en": "2.8 eggs per nest: no nest has 2.8 chicks."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Variância",
+     "en": "Variance"
+    },
+    "def": {
+     "pt": "O quanto a variável costuma se afastar do valor esperado (em unidades ao quadrado). A raiz é o desvio padrão.",
+     "en": "How far the variable usually strays from the expected value (in squared units). Its square root is the standard deviation."
+    },
+    "dia": {
+     "pt": "Notas que vão de 0 a 10 variam mais que notas entre 6 e 7.",
+     "en": "Grades from 0 to 10 vary more than grades between 6 and 7."
+    },
+    "reserva": {
+     "pt": "Ninhos com 0 a 4 filhotes.",
+     "en": "Nests with 0 to 4 chicks."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Bernoulli e binomial",
+     "en": "Bernoulli and binomial"
+    },
+    "def": {
+     "pt": "**Bernoulli**: uma tentativa só, sucesso (1) com chance p ou fracasso (0). **Binomial**: soma de n Bernoullis independentes com o mesmo p.",
+     "en": "**Bernoulli**: a single trial, success (1) with chance p or failure (0). **Binomial**: sum of n independent Bernoullis with the same p."
+    },
+    "dia": {
+     "pt": "Um chute num pênalti; dez pênaltis.",
+     "en": "One penalty kick; ten penalty kicks."
+    },
+    "reserva": {
+     "pt": "Um ovo eclodir; quantos de 4 ovos eclodem.",
+     "en": "One egg hatching; how many of 4 eggs hatch."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Três sementes; cada uma germina com chance 0,5, sem influência entre elas. X = quantas germinam.",
+    "en": "Three seeds; each germinates with chance 0.5, with no influence between them. X = how many germinate."
+   },
+   "passos": [
+    {
+     "pt": "Condições da binomial: n = 3 tentativas, dois resultados, mesmo p = 0,5, independentes. ✓",
+     "en": "Binomial conditions: n = 3 trials, two outcomes, same p = 0.5, independent. ✓"
+    },
+    {
+     "pt": "P(X = 3) = 0,5 × 0,5 × 0,5 = 0,125. P(X = 0) também = 0,125.",
+     "en": "P(X = 3) = 0.5 × 0.5 × 0.5 = 0.125. P(X = 0) is also 0.125."
+    },
+    {
+     "pt": "Valor esperado: n·p = 3 × 0,5 = **1,5** sementes.",
+     "en": "Expected value: n·p = 3 × 0.5 = **1.5** seeds."
+    },
+    {
+     "pt": "Variância: n·p·(1 − p) = 3 × 0,5 × 0,5 = **0,75**; desvio padrão ≈ 0,87.",
+     "en": "Variance: n·p·(1 − p) = 3 × 0.5 × 0.5 = **0.75**; standard deviation ≈ 0.87."
+    }
+   ],
+   "conclusao": {
+    "pt": "Antes da fórmula, confira as condições. Sem elas, a binomial não vale.",
+    "en": "Before the formula, check the conditions. Without them, the binomial doesn't apply."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Qual destas variáveis segue uma binomial?",
+    "en": "Which of these variables follows a binomial?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Quantos de 10 visitantes dizem que voltariam, cada um respondendo sem combinar, com a mesma chance",
+      "en": "How many of 10 visitors say they'd come back, each answering independently with the same chance"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: n = 10, sim/não, mesmo p, independentes.",
+      "en": "Right: n = 10, yes/no, same p, independent."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O tempo, em minutos, até o primeiro visitante chegar",
+      "en": "The time, in minutes, until the first visitor arrives"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Tempo é uma medida contínua, não uma contagem de sucessos em n tentativas.",
+      "en": "Time is a continuous measurement, not a count of successes in n trials."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A altura de um visitante",
+      "en": "A visitor's height"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Altura é medida, não contagem de sucessos.",
+      "en": "Height is a measurement, not a count of successes."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Estes são 60 ninhos da temporada passada (pontos ocre: quantos ovos eclodiram). Ajuste o modelo **binomial** até ele descrever esses ninhos: o número de ovos por ninho (n) e a chance de cada ovo (p).",
+     "en": "These are 60 nests from last season (ochre dots: how many eggs hatched). Adjust the **binomial** model until it describes these nests: the number of eggs per nest (n) and each egg's chance (p)."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Num ninho de 4 ovos, com chance 0,7 cada, o número **mais provável** de ovos que eclodem é…",
+     "en": "In a 4-egg nest, with chance 0.7 each, the **most likely** number of eggs to hatch is…"
+    },
+    "opcoes": [
+     {
+      "pt": "4, porque 0,7 é alto",
+      "en": "4, because 0.7 is high"
+     },
+     {
+      "pt": "3",
+      "en": "3"
+     },
+     {
+      "pt": "2, a metade",
+      "en": "2, half"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "P(3) ≈ 0,41 é maior que P(4) ≈ 0,24: perder exatamente um ovo pode acontecer de 4 jeitos, os 4 eclodirem só de um.",
+     "en": "P(3) ≈ 0.41 is bigger than P(4) ≈ 0.24: losing exactly one egg can happen 4 ways, all 4 hatching only one way."
+    }
+   },
+   "bancada": {
+    "tipo": "modelo",
+    "modelo": "binomial",
+    "dados": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "eixoX": {
+     "pt": "ovos que eclodiram no ninho",
+     "en": "eggs hatched in the nest"
+    },
+    "params": {
+     "n": {
+      "min": 1,
+      "max": 8,
+      "passo": 1,
+      "valor": 6
+     },
+     "p": {
+      "min": 0.05,
+      "max": 0.95,
+      "passo": 0.05,
+      "valor": 0.4
+     }
+    },
+    "meta": [
+     {
+      "stat": "media",
+      "op": "≈",
+      "valor": 2.8,
+      "tol": 0.15
+     },
+     {
+      "stat": "ajuste",
+      "op": "<=",
+      "valor": 0.08
+     }
+    ],
+    "solucao": {
+     "n": 4,
+     "p": 0.7
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "n é fixo pela natureza: quantos ovos cada ninho tem?",
+     "en": "n is fixed by nature: how many eggs does each nest have?"
+    },
+    {
+     "pt": "Com n = 4, mexa em p até as barras ficarem embaixo dos pontos.",
+     "en": "With n = 4, move p until the bars sit under the dots."
+    },
+    {
+     "pt": "Exemplo resolvido: **n = 4** e **p = 0,7**. Média 4 × 0,7 = 2,8, e as barras quase tocam os pontos.",
+     "en": "Worked example: **n = 4** and **p = 0.7**. Mean 4 × 0.7 = 2.8, and the bars almost touch the dots."
+    }
+   ],
+   "concluir": {
+    "pt": "Um modelo é bom quando descreve os dados sem forçar: n vem do problema (4 ovos), p vem dos dados.",
+    "en": "A model is good when it describes the data without forcing: n comes from the problem (4 eggs), p comes from the data."
+   },
+   "regra": {
+    "pt": "Binomial: n tentativas iguais, dois resultados, mesma chance p, independentes. n vem do problema; p, dos dados.",
+    "en": "Binomial: n identical trials, two outcomes, same chance p, independent. n comes from the problem; p from the data."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "O conselho quer planejar o anilhamento dos filhotes. Em média, **quantos filhotes nascem por ninho**?",
+     "en": "The council wants to plan ringing the chicks. On average, **how many chicks hatch per nest**?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 2.8,
+    "tol": 0.01,
+    "casas": 1,
+    "unidade": {
+     "pt": "filhotes",
+     "en": "chicks"
+    },
+    "erros": [
+     {
+      "valor": 3,
+      "fb": {
+       "pt": "3 é o valor mais provável (a moda). A média de longo prazo é n·p.",
+       "en": "3 is the most likely value (the mode). The long-run mean is n·p."
+      }
+     },
+     {
+      "valor": 0.7,
+      "fb": {
+       "pt": "0,7 é a chance de cada ovo. Multiplique pelo número de ovos.",
+       "en": "0.7 is each egg's chance. Multiply by the number of eggs."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Valor esperado da binomial: n·p.",
+     "en": "Expected value of the binomial: n·p."
+    },
+    {
+     "pt": "n = 4 ovos, p = 0,7.",
+     "en": "n = 4 eggs, p = 0.7."
+    },
+    {
+     "pt": "Exemplo resolvido: 4 × 0,7 = **2,8 filhotes** por ninho. Em 50 ninhos, umas 140 anilhas.",
+     "en": "Worked example: 4 × 0.7 = **2.8 chicks** per nest. In 50 nests, about 140 rings."
+    }
+   ],
+   "concluir": {
+    "pt": "Nenhum ninho tem 2,8 filhotes, mas 50 ninhos têm perto de 140. O valor esperado serve para o total, não para prever um ninho.",
+    "en": "No nest has 2.8 chicks, but 50 nests have about 140. The expected value is for the total, not for predicting one nest."
+   },
+   "regra": {
+    "pt": "Valor esperado = média de longo prazo. Pode não ser um valor possível e não é o mais provável.",
+    "en": "Expected value = long-run average. It may not be a possible value and isn't the most likely one."
+   }
+  },
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Para saber quantas anilhas levar de reserva, Tília quer o quanto os ninhos variam. Calcule a **variância** do número de filhotes por ninho.",
+     "en": "To know how many spare rings to bring, Tília wants to know how much nests vary. Work out the **variance** of the number of chicks per nest."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Se cada ovo tivesse chance 0,5 em vez de 0,7, a variação entre ninhos seria…",
+     "en": "If each egg had a 0.5 chance instead of 0.7, the variation between nests would be…"
+    },
+    "opcoes": [
+     {
+      "pt": "maior",
+      "en": "larger"
+     },
+     {
+      "pt": "menor",
+      "en": "smaller"
+     },
+     {
+      "pt": "igual",
+      "en": "the same"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "p·(1 − p) é máximo em 0,5: com chance meio a meio, o resultado de cada ovo é o mais incerto possível. 4 × 0,5 × 0,5 = 1,0 contra 0,84.",
+     "en": "p·(1 − p) peaks at 0.5: with even odds, each egg's outcome is as uncertain as it gets. 4 × 0.5 × 0.5 = 1.0 against 0.84."
+    }
+   },
+   "bancada": {
+    "tipo": "modelo",
+    "modelo": "binomial",
+    "eixoX": {
+     "pt": "ovos que eclodem",
+     "en": "eggs that hatch"
+    },
+    "params": {
+     "n": {
+      "min": 1,
+      "max": 8,
+      "passo": 1,
+      "valor": 4
+     },
+     "p": {
+      "min": 0.05,
+      "max": 0.95,
+      "passo": 0.05,
+      "valor": 0.7
+     }
+    }
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.84,
+    "tol": 0.005,
+    "casas": 2,
+    "pergunta": {
+     "pt": "Variância com n = 4 e p = 0,7:",
+     "en": "Variance with n = 4 and p = 0.7:"
+    },
+    "erros": [
+     {
+      "valor": 2.8,
+      "fb": {
+       "pt": "2,8 é a média. A variância é n·p·(1 − p).",
+       "en": "2.8 is the mean. The variance is n·p·(1 − p)."
+      }
+     },
+     {
+      "valor": 0.21,
+      "fb": {
+       "pt": "0,21 = p·(1 − p) é a variância de um ovo só. Multiplique pelos 4 ovos.",
+       "en": "0.21 = p·(1 − p) is the variance of a single egg. Multiply by the 4 eggs."
+      }
+     },
+     {
+      "valor": 0.92,
+      "fb": {
+       "pt": "0,92 é o desvio padrão (a raiz). A pergunta pede a variância.",
+       "en": "0.92 is the standard deviation (the root). The question asks for the variance."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Variância da binomial: n·p·(1 − p).",
+     "en": "Binomial variance: n·p·(1 − p)."
+    },
+    {
+     "pt": "1 − 0,7 = 0,3.",
+     "en": "1 − 0.7 = 0.3."
+    },
+    {
+     "pt": "Exemplo resolvido: 4 × 0,7 × 0,3 = **0,84**; desvio padrão ≈ 0,92 filhote. O painel da bancada mostra os mesmos números.",
+     "en": "Worked example: 4 × 0.7 × 0.3 = **0.84**; standard deviation ≈ 0.92 chick. The bench panel shows the same numbers."
+    }
+   ],
+   "regra": {
+    "pt": "Binomial: média n·p, variância n·p·(1 − p). A variação é maior quando p está perto de 0,5.",
+    "en": "Binomial: mean n·p, variance n·p·(1 − p). Variation is largest when p is near 0.5."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Na prova de guia mirim, um aluno chuta as **10 questões**, cada uma com **5 alternativas**. Monte o modelo do número de acertos: ajuste n e p até a média e a variância ficarem certas.",
+    "en": "In the junior guide exam, a student guesses all **10 questions**, each with **5 options**. Build the model for the number of correct answers: set n and p until the mean and variance are right."
+   }
+  ],
+  "bancada": {
+   "tipo": "modelo",
+   "modelo": "binomial",
+   "eixoX": {
+    "pt": "acertos no chute",
+    "en": "correct guesses"
+   },
+   "params": {
+    "n": {
+     "min": 1,
+     "max": 20,
+     "passo": 1,
+     "valor": 5
+    },
+    "p": {
+     "min": 0.05,
+     "max": 0.95,
+     "passo": 0.05,
+     "valor": 0.5
+    }
+   },
+   "meta": [
+    {
+     "stat": "media",
+     "op": "≈",
+     "valor": 2,
+     "tol": 0.01
+    },
+    {
+     "stat": "var",
+     "op": "≈",
+     "valor": 1.6,
+     "tol": 0.01
+    }
+   ],
+   "solucao": {
+    "n": 10,
+    "p": 0.2
+   }
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "n = quantas questões. p = chance de acertar uma no chute.",
+    "en": "n = how many questions. p = chance of guessing one right."
+   },
+   {
+    "pt": "Com 5 alternativas, p = 1/5.",
+    "en": "With 5 options, p = 1/5."
+   },
+   {
+    "pt": "Exemplo resolvido: **n = 10**, **p = 0,2** → média 2 acertos, variância 10 × 0,2 × 0,8 = 1,6.",
+    "en": "Worked example: **n = 10**, **p = 0.2** → mean 2 correct, variance 10 × 0.2 × 0.8 = 1.6."
+   }
+  ],
+  "regra": {
+   "pt": "Identifique n e p no enunciado antes de qualquer conta: a binomial é a mesma em ninhos e em provas.",
+   "en": "Identify n and p in the problem before any calculation: the binomial is the same for nests and exams."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "finch",
+   "pergunta": {
+    "pt": "Uma cobra costuma atacar o ninho inteiro: ou todos os ovos se perdem, ou nenhum. Nesse caso, a binomial ainda descreve bem os ovos que eclodem?",
+    "en": "A snake usually raids the whole nest: either all eggs are lost or none. In that case, does the binomial still describe the hatched eggs well?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Sim, o número de ovos continua 4",
+       "en": "Yes, the number of eggs is still 4"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "n continua 4, mas os ovos deixaram de ser independentes: o destino de um puxa o dos outros.",
+       "en": "n is still 4, but the eggs are no longer independent: one's fate drags the others along."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não: os ovos deixam de ser independentes, e aparecem mais ninhos com 0 do que a binomial prevê",
+       "en": "No: the eggs stop being independent, and more nests with 0 appear than the binomial predicts"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: quebrar uma condição muda a forma da distribuição.",
+       "en": "Right: breaking a condition changes the shape of the distribution."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "quem": "tilia",
+   "pergunta": {
+    "pt": "Uma binomial tem n = 20 e p = 0,1. Qual o valor esperado?",
+    "en": "A binomial has n = 20 and p = 0.1. What's the expected value?"
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 2,
+    "tol": 0.01,
+    "casas": 1
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Variável aleatória = número que depende do acaso. Binomial: n tentativas, dois resultados, mesmo p, independentes; média n·p, variância n·p·(1 − p). O valor esperado é média de longo prazo, não o valor mais provável. Antes da fórmula, confira as condições.",
+  "en": "Random variable = a number that depends on chance. Binomial: n trials, two outcomes, same p, independent; mean n·p, variance n·p·(1 − p). The expected value is a long-run average, not the most likely value. Before the formula, check the conditions."
+ }
+}

@@ -5,24 +5,26 @@
 import { t, tx, L, getLang } from './i18n.js';
 import { h, s, anunciar, limpar, rico, tabelaDados } from './ui.js';
 import * as M from './logica.js';
+import { TIPOS_EXP } from './bancadas-exp.js';
 
-const COR = { verde: '#386C59', ocre: '#B77A40', ardosia: '#557D9B', grafite: '#263B38', marfim: '#F7F4EA', linha: 'rgba(38,59,56,.25)' };
-const f = (x, c = 1) => M.fmt(x, c, getLang());
+export const COR = { verde: '#386C59', ocre: '#B77A40', ardosia: '#557D9B', grafite: '#263B38', marfim: '#F7F4EA', linha: 'rgba(38,59,56,.25)' };
+export const f = (x, c = 1) => M.fmt(x, c, getLang());
 const NOME_STAT = {
   media: () => L('Média', 'Mean'), mediana: () => L('Mediana', 'Median'), dp: () => L('Desvio padrão', 'Standard deviation'),
   iqr: () => L('IQR (Q3 − Q1)', 'IQR (Q3 − Q1)'), amplitude: () => L('Amplitude', 'Range'), q1: () => 'Q1', q3: () => 'Q3',
-  'media-mediana': () => L('Média − mediana', 'Mean − median'), r: () => L('r de Pearson', 'Pearson\'s r'), rho: () => L('ρ de Spearman', 'Spearman\'s ρ'),
+  'media-mediana': () => L('Média − mediana', 'Mean − median'), var: () => L('Variância', 'Variance'), prob: () => L('Probabilidade', 'Probability'),
+  ajuste: () => L('Distância até os dados', 'Distance to the data'), r: () => L('r de Pearson', 'Pearson\'s r'), rho: () => L('ρ de Spearman', 'Spearman\'s ρ'),
 };
 export const nomeStat = k => (NOME_STAT[k] || (() => k))();
 
 // Rótulo da simulação (o GDD pede simulações explicitamente rotuladas)
-const seloSim = () => h('p', { class: 'selo-sim' }, h('span', { 'aria-hidden': 'true' }, '◇ '), L('Simulação: dados inventados para ensinar.', 'Simulation: made-up data for teaching.'));
+export const seloSim = () => h('p', { class: 'selo-sim' }, h('span', { 'aria-hidden': 'true' }, '◇ '), L('Simulação: dados inventados para ensinar.', 'Simulation: made-up data for teaching.'));
 
 function condTexto(c) {
   const op = c.op === '>=' ? '≥' : c.op === '<=' ? '≤' : '≈';
   return `${nomeStat(c.stat)} ${op} ${f(c.valor, 2)}`;
 }
-function blocoMeta(conds, stats) {
+export function blocoMeta(conds, stats) {
   return h('ul', { class: 'metas' }, conds.map(c => {
     const ok = M.cumpre(stats, c);
     return h('li', { class: ok ? 'ok' : '' }, h('span', { 'aria-hidden': 'true' }, ok ? '✓ ' : '○ '), condTexto(c),
@@ -31,15 +33,15 @@ function blocoMeta(conds, stats) {
 }
 
 // ---------- escalas e eixos ----------
-const escala = (d0, d1, r0, r1) => x => r0 + (x - d0) * (r1 - r0) / ((d1 - d0) || 1);
-function marcas(min, max, alvo = 6) {
+export const escala = (d0, d1, r0, r1) => x => r0 + (x - d0) * (r1 - r0) / ((d1 - d0) || 1);
+export function marcas(min, max, alvo = 6) {
   const passo0 = (max - min) / alvo, p10 = 10 ** Math.floor(Math.log10(passo0 || 1));
   const passo = [1, 2, 5, 10].map(k => k * p10).find(k => k >= passo0) || p10 * 10;
   const out = [];
   for (let v = Math.ceil(min / passo) * passo; v <= max + 1e-9; v += passo) out.push(Math.round(v * 1e6) / 1e6);
   return out;
 }
-function eixoX(g, X, min, max, y, rotulo, W) {
+export function eixoX(g, X, min, max, y, rotulo, W) {
   g.append(s('line', { x1: X(min), x2: X(max), y1: y, y2: y, stroke: COR.grafite, 'stroke-width': 1.2 }));
   for (const v of marcas(min, max)) {
     g.append(s('line', { x1: X(v), x2: X(v), y1: y, y2: y + 5, stroke: COR.grafite }));
@@ -47,7 +49,7 @@ function eixoX(g, X, min, max, y, rotulo, W) {
   }
   if (rotulo) g.append(s('text', { x: W / 2, y: y + 36, 'text-anchor': 'middle', class: 'g-rot' }, tx(rotulo)));
 }
-function eixoY(g, Y, min, max, x, rotulo, H0, H1) {
+export function eixoY(g, Y, min, max, x, rotulo, H0, H1) {
   g.append(s('line', { x1: x, x2: x, y1: Y(min), y2: Y(max), stroke: COR.grafite, 'stroke-width': 1.2 }));
   for (const v of marcas(min, max, 5)) {
     g.append(s('line', { x1: x - 5, x2: x, y1: Y(v), y2: Y(v), stroke: COR.grafite }));
@@ -56,20 +58,20 @@ function eixoY(g, Y, min, max, x, rotulo, H0, H1) {
   if (rotulo) g.append(s('text', { x: 14, y: (H0 + H1) / 2, 'text-anchor': 'middle', class: 'g-rot', transform: `rotate(-90 14 ${(H0 + H1) / 2})` }, tx(rotulo)));
 }
 // Formas distintas por método (pesquisa: processos diferentes precisam parecer diferentes)
-function forma(tipo, x, y, r, cor, extra = {}) {
+export function forma(tipo, x, y, r, cor, extra = {}) {
   if (tipo === 'quadrado') return s('rect', { x: x - r, y: y - r, width: 2 * r, height: 2 * r, fill: cor, ...extra });
   if (tipo === 'triangulo') return s('path', { d: `M${x} ${y - r * 1.2}L${x + r * 1.1} ${y + r * 0.8}L${x - r * 1.1} ${y + r * 0.8}Z`, fill: cor, ...extra });
   if (tipo === 'losango') return s('path', { d: `M${x} ${y - r * 1.25}L${x + r * 1.1} ${y}L${x} ${y + r * 1.25}L${x - r * 1.1} ${y}Z`, fill: cor, ...extra });
   return s('circle', { cx: x, cy: y, r, fill: cor, ...extra });
 }
-function tendencia(xs, ys) { // mínimos quadrados
+export function tendencia(xs, ys) { // mínimos quadrados
   const mx = M.media(xs), my = M.media(ys);
   let sxy = 0, sxx = 0;
   xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; });
   const b = sxx ? sxy / sxx : 0;
   return { a: my - b * mx, b };
 }
-function painelStats(lista) {
+export function painelStats(lista) {
   return h('dl', { class: 'stats' }, lista.map(([k, v, cls]) => h('div', { class: cls || null }, h('dt', {}, k), h('dd', {}, v))));
 }
 
@@ -505,7 +507,7 @@ function comparar(def) {
 // =====================================================================
 // Dispersão (base para as bancadas de correlação)
 // =====================================================================
-function dispersao({ pts, xr, yr, eixoX: ex, eixoY: ey, W = 560, H = 380 }) {
+export function dispersao({ pts, xr, yr, eixoX: ex, eixoY: ey, W = 560, H = 380 }) {
   const X = escala(xr[0], xr[1], 60, W - 16), Y = escala(yr[0], yr[1], H - 50, 14);
   const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafico dispersao' });
   const fundo = s('g', { 'aria-hidden': 'true' });
@@ -739,7 +741,7 @@ function pontos(def) {
   return { el: h('div', { class: 'bancada-pontos' }, seloSim(), h('div', { class: 'grafico-moldura' }, d.svg), painelStats([[nomeStat('r'), f(r, 2), 'destaque'], [nomeStat('rho'), f(rho, 2)]])), pronta: () => true };
 }
 
-const TIPOS = { tabela, classificar, amostragem, distribuicao, boxplot, comparar, correlacao, arrastar, grupos, contingencia, pontos };
+const TIPOS = { tabela, classificar, amostragem, distribuicao, boxplot, comparar, correlacao, arrastar, grupos, contingencia, pontos, ...TIPOS_EXP };
 export const tiposBancada = Object.keys(TIPOS);
 
 export function criarBancada(def, ctx = {}) {

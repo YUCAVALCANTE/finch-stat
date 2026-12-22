@@ -1,0 +1,659 @@
+{
+ "id": "mil-manhas",
+ "mundo": "07",
+ "quem": "tilia",
+ "titulo": {
+  "pt": "Mil manhãs na trilha",
+  "en": "A thousand mornings on the trail"
+ },
+ "seo": {
+  "slug": "lei-dos-grandes-numeros",
+  "titulo": {
+   "pt": "Lei dos grandes números e simulação de Monte Carlo (aula grátis)",
+   "en": "Law of large numbers and Monte Carlo simulation (free lesson)"
+  },
+  "descricao": {
+   "pt": "Veja a frequência relativa se aproximar da probabilidade conforme as repetições aumentam, entenda o que a lei dos grandes números promete (e o que não promete) e use simulação de Monte Carlo para estimar chances difíceis de calcular.",
+   "en": "Watch the relative frequency approach the probability as repetitions grow, understand what the law of large numbers promises (and what it doesn't) and use Monte Carlo simulation to estimate chances that are hard to calculate."
+  }
+ },
+ "abertura": {
+  "pt": "A araponga, a ave do canto de bigorna, aparece na trilha da serra em mais ou menos 35% das manhãs. Tília não tem mil manhãs para conferir isso, mas tem um computador. Simular é repetir um processo inventado com as mesmas regras, quantas vezes quiser, e olhar o que acontece.",
+  "en": "The bellbird, the bird with the anvil call, shows up on the ridge trail on about 35% of mornings. Tília doesn't have a thousand mornings to check this, but she has a computer. Simulating means repeating a made-up process with the same rules as many times as you like and watching what happens."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "A **frequência relativa** é o que você observa: em quantas repetições o evento aconteceu, dividido pelo total. A **probabilidade** é a regra do processo. Em poucas repetições as duas podem ficar bem longe; em muitas, a frequência chega perto da probabilidade. Essa é a **lei dos grandes números**.",
+    "en": "**Relative frequency** is what you observe: how many repetitions the event happened in, divided by the total. **Probability** is the rule of the process. Over few repetitions they can be far apart; over many, the frequency gets close to the probability. That's the **law of large numbers**."
+   },
+   {
+    "pt": "Quando a conta fica difícil, dá para inverter: simular o processo muitas vezes e usar a frequência como estimativa da probabilidade. Isso se chama **simulação de Monte Carlo**. A lei promete “perto” com muitas repetições, nunca “exato” numa quantidade finita.",
+    "en": "When the calculation gets hard, you can flip it around: simulate the process many times and use the frequency as an estimate of the probability. That's called **Monte Carlo simulation**. The law promises “close” with many repetitions, never “exact” in a finite number."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Frequência relativa",
+     "en": "Relative frequency"
+    },
+    "def": {
+     "pt": "Quantas vezes o evento aconteceu ÷ quantas repetições houve.",
+     "en": "How many times the event happened ÷ how many repetitions there were."
+    },
+    "dia": {
+     "pt": "Acertou 7 de 10 lances livres: 0,7.",
+     "en": "Made 7 of 10 free throws: 0.7."
+    },
+    "reserva": {
+     "pt": "Viu a araponga em 4 de 10 manhãs: 0,4.",
+     "en": "Saw the bellbird on 4 of 10 mornings: 0.4."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Lei dos grandes números",
+     "en": "Law of large numbers"
+    },
+    "def": {
+     "pt": "Com cada vez mais repetições independentes, a frequência relativa tende a ficar perto da probabilidade.",
+     "en": "With more and more independent repetitions, the relative frequency tends to stay close to the probability."
+    },
+    "dia": {
+     "pt": "Uma moeda em 10 jogadas pode dar 70% de cara; em 10 mil, fica perto de 50%.",
+     "en": "A coin in 10 tosses can give 70% heads; in 10,000, it stays near 50%."
+    },
+    "reserva": {
+     "pt": "Em mil manhãs simuladas, perto de 35%.",
+     "en": "In a thousand simulated mornings, close to 35%."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Monte Carlo",
+     "en": "Monte Carlo"
+    },
+    "def": {
+     "pt": "Estimar uma probabilidade repetindo uma simulação muitas vezes e contando a frequência.",
+     "en": "Estimating a probability by repeating a simulation many times and counting the frequency."
+    },
+    "dia": {
+     "pt": "Embaralhar um baralho 10 mil vezes para estimar a chance de uma mão.",
+     "en": "Shuffling a deck 10,000 times to estimate the chance of a hand."
+    },
+    "reserva": {
+     "pt": "Simular semanas de 5 manhãs para estimar a chance de ver a ave 2 vezes ou mais.",
+     "en": "Simulating 5-morning weeks to estimate the chance of seeing the bird twice or more."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma moeda honesta é jogada 10 vezes e dá 7 caras. Depois, 1000 vezes, e dá 512 caras.",
+    "en": "A fair coin is tossed 10 times and lands heads 7 times. Then 1000 times, and lands heads 512 times."
+   },
+   "passos": [
+    {
+     "pt": "Frequência com 10: 7 ÷ 10 = 0,70. Longe de 0,5, e isso é normal com poucas jogadas.",
+     "en": "Frequency with 10: 7 ÷ 10 = 0.70. Far from 0.5, and that's normal with few tosses."
+    },
+    {
+     "pt": "Frequência com 1000: 512 ÷ 1000 = 0,512. Perto de 0,5, mas não exatamente 0,5.",
+     "en": "Frequency with 1000: 512 ÷ 1000 = 0.512. Close to 0.5, but not exactly 0.5."
+    },
+    {
+     "pt": "A diferença em **contagem** (512 − 500 = 12) pode até crescer; o que encolhe é a diferença em **proporção**.",
+     "en": "The difference in **count** (512 − 500 = 12) may even grow; what shrinks is the difference in **proportion**."
+    }
+   ],
+   "conclusao": {
+    "pt": "Muitas repetições: frequência perto da probabilidade. Poucas: qualquer coisa razoável pode sair.",
+    "en": "Many repetitions: frequency close to the probability. Few: anything reasonable can come out."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Uma moeda honesta deu 7 caras em 10 jogadas. A moeda é viciada?",
+    "en": "A fair coin gave 7 heads in 10 tosses. Is the coin biased?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim, 70% é muito longe de 50%",
+      "en": "Yes, 70% is too far from 50%"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Com 10 jogadas, 7 caras acontece em cerca de 1 a cada 6 sequências de moeda honesta.",
+      "en": "With 10 tosses, 7 heads happens in about 1 in 6 runs of a fair coin."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não dá para concluir com 10 jogadas: com poucas repetições a frequência oscila bastante",
+      "en": "Can't conclude from 10 tosses: with few repetitions the frequency wobbles a lot"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a lei dos grandes números fala de muitas repetições.",
+      "en": "Right: the law of large numbers is about many repetitions."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Cada repetição é uma manhã na trilha, com 35% de chance de ver a araponga. Simule primeiro poucas manhãs, depois muitas, e acompanhe a linha verde.",
+     "en": "Each repetition is a morning on the trail, with a 35% chance of seeing the bellbird. Simulate a few mornings first, then many, and follow the green line."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Depois de **10 manhãs**, a frequência de “viu a araponga” vai ser…",
+     "en": "After **10 mornings**, the frequency of “saw the bellbird” will be…"
+    },
+    "opcoes": [
+     {
+      "pt": "exatamente 35%",
+      "en": "exactly 35%"
+     },
+     {
+      "pt": "perto de 35%, mas pode variar bastante",
+      "en": "near 35%, but it can vary a lot"
+     },
+     {
+      "pt": "sempre bem longe de 35%",
+      "en": "always far from 35%"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Com 10 manhãs, 2 ou 5 avistamentos (20% ou 50%) são bem comuns. Exatamente 35% nem é possível: seriam 3,5 manhãs.",
+     "en": "With 10 mornings, 2 or 5 sightings (20% or 50%) are very common. Exactly 35% isn't even possible: that'd be 3.5 mornings."
+    }
+   },
+   "bancada": {
+    "tipo": "simulacao",
+    "semente": 71,
+    "unidade": {
+     "pt": "manhãs",
+     "en": "mornings"
+    },
+    "rotuloFoco": {
+     "pt": "viu a araponga",
+     "en": "saw the bellbird"
+    },
+    "resultados": [
+     {
+      "id": "viu",
+      "texto": {
+       "pt": "viu a araponga",
+       "en": "saw the bellbird"
+      },
+      "p": 0.35
+     },
+     {
+      "id": "nao",
+      "texto": {
+       "pt": "não viu",
+       "en": "didn't see it"
+      },
+      "p": 0.65
+     }
+    ],
+    "foco": "viu",
+    "meta": {
+     "n": 1000
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que aconteceu com a frequência conforme as manhãs se acumularam?",
+     "en": "What happened to the frequency as mornings piled up?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Oscilou muito no começo e foi se acalmando perto de 35%",
+       "en": "It swung a lot at first and settled down near 35%"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: a lei dos grandes números em ação.",
+       "en": "Right: the law of large numbers in action."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ficou sempre longe de 35%",
+       "en": "It always stayed far from 35%"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Olhe o lado direito do gráfico: depois de centenas de manhãs a linha encosta na tracejada.",
+       "en": "Look at the right side of the chart: after hundreds of mornings the line hugs the dashed one."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Chegou exatamente em 35% e parou",
+       "en": "It reached exactly 35% and stopped"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Mesmo com mil manhãs, a frequência fica perto, não cravada. Confira o painel.",
+       "en": "Even with a thousand mornings, the frequency is close, not pinned. Check the panel."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Clique algumas vezes em “Repetir 1 vez” e depois em “+ 1000 vezes”.",
+     "en": "Click “Repeat once” a few times and then “+ 1000 times”."
+    },
+    {
+     "pt": "O eixo das repetições cresce de 10 em 10 vezes: o começo agitado fica à esquerda.",
+     "en": "The repetitions axis grows tenfold each step: the jumpy start is on the left."
+    },
+    {
+     "pt": "Exemplo resolvido: nas primeiras manhãs a linha pula entre 0% e 100%; depois de mil, fica a um ou dois pontos de 35%.",
+     "en": "Worked example: in the first mornings the line jumps between 0% and 100%; after a thousand, it's within a point or two of 35%."
+    }
+   ],
+   "regra": {
+    "pt": "Poucas repetições: a frequência oscila muito. Muitas: fica perto da probabilidade (lei dos grandes números).",
+    "en": "Few repetitions: the frequency swings a lot. Many: it stays close to the probability (law of large numbers)."
+   }
+  },
+  {
+   "quem": "finch",
+   "pergunta": [
+    {
+     "pt": "Você rodou mil manhãs e viu a araponga em **34,1%** delas. Se rodar outras mil manhãs, começando do zero…",
+     "en": "You ran a thousand mornings and saw the bellbird on **34.1%** of them. If you run another thousand mornings, starting from scratch…"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "vai dar 34,1% de novo, porque o processo é o mesmo",
+       "en": "it'll give 34.1% again, because the process is the same"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O processo é o mesmo, mas o acaso não se repete: cada rodada dá uma frequência um pouco diferente.",
+       "en": "The process is the same, but chance doesn't repeat itself: each run gives a slightly different frequency."
+      }
+     },
+     {
+      "texto": {
+       "pt": "vai dar perto de 35%, mas provavelmente um valor um pouco diferente de 34,1%",
+       "en": "it'll be near 35%, but probably a value slightly different from 34.1%"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: mil manhãs deixam a frequência perto de 35%, com uma folga de um ou dois pontos para cada lado.",
+       "en": "Right: a thousand mornings keep the frequency near 35%, with a margin of a point or two either side."
+      }
+     },
+     {
+      "texto": {
+       "pt": "vai dar mais que 35%, para compensar a rodada anterior",
+       "en": "it'll be above 35%, to make up for the previous run"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "As manhãs simuladas não se lembram da rodada anterior. Nada é compensado.",
+       "en": "Simulated mornings don't remember the previous run. Nothing gets made up for."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Na bancada anterior, use “Recomeçar” e rode mais mil: o número muda?",
+     "en": "On the previous bench, use “Start over” and run another thousand: does the number change?"
+    },
+    {
+     "pt": "A lei dos grandes números promete “perto”, não “igual”.",
+     "en": "The law of large numbers promises “close”, not “equal”."
+    },
+    {
+     "pt": "Exemplo resolvido: rodadas de mil manhãs dão coisas como 34,1%, 36,0%, 35,4%: todas perto de 35%, nenhuma idêntica.",
+     "en": "Worked example: runs of a thousand mornings give things like 34.1%, 36.0%, 35.4%: all near 35%, none identical."
+    }
+   ],
+   "regra": {
+    "pt": "Observação (frequência) varia de rodada para rodada; o processo (probabilidade) fica fixo.",
+    "en": "The observation (frequency) varies from run to run; the process (probability) stays fixed."
+   }
+  },
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Agora uma pergunta com conta chata: numa **semana de 5 manhãs**, qual a chance de ver a araponga **duas vezes ou mais**? Em vez de calcular, simule muitas semanas (Monte Carlo). Desta vez a bancada não mostra a probabilidade: você vai estimá-la.",
+     "en": "Now a question with a tedious calculation: in a **5-morning week**, what's the chance of seeing the bellbird **twice or more**? Instead of calculating, simulate many weeks (Monte Carlo). This time the bench doesn't show the probability: you'll estimate it."
+    }
+   ],
+   "bancada": {
+    "tipo": "simulacao",
+    "semente": 72,
+    "unidade": {
+     "pt": "semanas",
+     "en": "weeks"
+    },
+    "rotuloFoco": {
+     "pt": "duas manhãs ou mais",
+     "en": "two mornings or more"
+    },
+    "resultados": [
+     {
+      "id": "zero",
+      "texto": {
+       "pt": "nenhuma manhã",
+       "en": "no morning"
+      },
+      "p": 0.116
+     },
+     {
+      "id": "uma",
+      "texto": {
+       "pt": "exatamente uma manhã",
+       "en": "exactly one morning"
+      },
+      "p": 0.3124
+     },
+     {
+      "id": "duas",
+      "texto": {
+       "pt": "duas manhãs ou mais",
+       "en": "two mornings or more"
+      },
+      "p": 0.5716
+     }
+    ],
+    "foco": "duas",
+    "mostrarP": false,
+    "meta": {
+     "n": 2000
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.572,
+    "tol": 0.03,
+    "casas": 2,
+    "pergunta": {
+     "pt": "Pela sua simulação, qual a probabilidade (de 0 a 1) de ver a araponga em **2 ou mais** manhãs da semana?",
+     "en": "From your simulation, what's the probability (0 to 1) of seeing the bellbird on **2 or more** mornings of the week?"
+    },
+    "erros": [
+     {
+      "valor": 0.35,
+      "fb": {
+       "pt": "0,35 é a chance de uma manhã só. Olhe a frequência de “duas manhãs ou mais” no painel.",
+       "en": "0.35 is the chance for a single morning. Look at the frequency of “two mornings or more” in the panel."
+      }
+     },
+     {
+      "valor": 0.7,
+      "fb": {
+       "pt": "Dobrar 0,35 não funciona: as manhãs se combinam de muitos jeitos. Use a frequência simulada.",
+       "en": "Doubling 0.35 doesn't work: mornings combine in many ways. Use the simulated frequency."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Rode pelo menos 2000 semanas e leia a frequência no painel.",
+     "en": "Run at least 2000 weeks and read the frequency in the panel."
+    },
+    {
+     "pt": "Escreva como número de 0 a 1: 57% vira 0,57.",
+     "en": "Write it as a number from 0 to 1: 57% becomes 0.57."
+    },
+    {
+     "pt": "Exemplo resolvido: a frequência fica perto de **0,57**. A conta exata: 1 − 0,65⁵ − 5 × 0,35 × 0,65⁴ ≈ 0,572.",
+     "en": "Worked example: the frequency stays near **0.57**. The exact calculation: 1 − 0.65⁵ − 5 × 0.35 × 0.65⁴ ≈ 0.572."
+    }
+   ],
+   "concluir": {
+    "pt": "A simulação chegou perto da conta exata (0,572) sem fórmula nenhuma. Monte Carlo troca matemática difícil por muitas repetições.",
+    "en": "The simulation got close to the exact answer (0.572) with no formula at all. Monte Carlo trades hard maths for many repetitions."
+   },
+   "regra": {
+    "pt": "Monte Carlo: simule o processo muitas vezes e use a frequência como estimativa. Mais repetições, estimativa mais firme.",
+    "en": "Monte Carlo: simulate the process many times and use the frequency as the estimate. More repetitions, firmer estimate."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "Na festa da reserva há um jogo com **dois dados**: ganha quem acertar a soma. Simule mil jogadas e veja qual soma sai mais.",
+    "en": "At the reserve's fair there's a game with **two dice**: you win by guessing the sum. Simulate a thousand rolls and see which sum comes up most."
+   }
+  ],
+  "bancada": {
+   "tipo": "simulacao",
+   "semente": 73,
+   "unidade": {
+    "pt": "jogadas",
+    "en": "rolls"
+   },
+   "rotuloFoco": {
+    "pt": "soma 7",
+    "en": "sum 7"
+   },
+   "resultados": [
+    {
+     "id": "2",
+     "texto": {
+      "pt": "soma 2",
+      "en": "sum 2"
+     },
+     "p": 0.027778
+    },
+    {
+     "id": "3",
+     "texto": {
+      "pt": "soma 3",
+      "en": "sum 3"
+     },
+     "p": 0.055556
+    },
+    {
+     "id": "4",
+     "texto": {
+      "pt": "soma 4",
+      "en": "sum 4"
+     },
+     "p": 0.083333
+    },
+    {
+     "id": "5",
+     "texto": {
+      "pt": "soma 5",
+      "en": "sum 5"
+     },
+     "p": 0.111111
+    },
+    {
+     "id": "6",
+     "texto": {
+      "pt": "soma 6",
+      "en": "sum 6"
+     },
+     "p": 0.138889
+    },
+    {
+     "id": "7",
+     "texto": {
+      "pt": "soma 7",
+      "en": "sum 7"
+     },
+     "p": 0.166667
+    },
+    {
+     "id": "8",
+     "texto": {
+      "pt": "soma 8",
+      "en": "sum 8"
+     },
+     "p": 0.138889
+    },
+    {
+     "id": "9",
+     "texto": {
+      "pt": "soma 9",
+      "en": "sum 9"
+     },
+     "p": 0.111111
+    },
+    {
+     "id": "10",
+     "texto": {
+      "pt": "soma 10",
+      "en": "sum 10"
+     },
+     "p": 0.083333
+    },
+    {
+     "id": "11",
+     "texto": {
+      "pt": "soma 11",
+      "en": "sum 11"
+     },
+     "p": 0.055556
+    },
+    {
+     "id": "12",
+     "texto": {
+      "pt": "soma 12",
+      "en": "sum 12"
+     },
+     "p": 0.027778
+    }
+   ],
+   "foco": "7",
+   "meta": {
+    "n": 1000
+   }
+  },
+  "esperarMeta": true,
+  "resposta": {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual soma aparece mais, e por quê?",
+    "en": "Which sum comes up most, and why?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Todas as somas aparecem igual, porque os dados são honestos",
+      "en": "All sums come up equally, because the dice are fair"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Cada face é igualmente provável, mas as somas não: 7 pode sair de 6 jeitos, 2 de um jeito só.",
+      "en": "Each face is equally likely, but the sums aren't: 7 can come from 6 ways, 2 from just one."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A soma 7, porque há 6 combinações que dão 7 entre as 36 possíveis",
+      "en": "Sum 7, because 6 of the 36 possible combinations give 7"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: 1+6, 2+5, 3+4, 4+3, 5+2, 6+1. A frequência simulada fica perto de 6/36 ≈ 17%.",
+      "en": "Right: 1+6, 2+5, 3+4, 4+3, 5+2, 6+1. The simulated frequency stays near 6/36 ≈ 17%."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A soma 12, porque é a maior",
+      "en": "Sum 12, because it's the biggest"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "12 só sai com 6+6: é a soma mais rara, junto com o 2.",
+      "en": "12 only comes from 6+6: it's the rarest sum, along with 2."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Rode mil jogadas e olhe a tabela de contagens.",
+    "en": "Run a thousand rolls and look at the count table."
+   },
+   {
+    "pt": "Liste quantas combinações dão cada soma.",
+    "en": "List how many combinations give each sum."
+   },
+   {
+    "pt": "Exemplo resolvido: 7 tem 6 combinações (6/36 ≈ 0,17); 2 e 12 têm uma só (1/36 ≈ 0,03). A simulação reproduz isso.",
+    "en": "Worked example: 7 has 6 combinations (6/36 ≈ 0.17); 2 and 12 have just one (1/36 ≈ 0.03). The simulation reproduces that."
+   }
+  ],
+  "regra": {
+   "pt": "Resultados igualmente prováveis (as faces) podem gerar eventos com chances diferentes (as somas). Conte as combinações ou simule.",
+   "en": "Equally likely outcomes (the faces) can produce events with different chances (the sums). Count the combinations or simulate."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "tilia",
+   "pergunta": {
+    "pt": "Uma pesquisa com 20 pessoas deu 65% de aprovação; outra, com 2000, deu 52%. Em qual frequência você confia mais para estimar a aprovação real?",
+    "en": "A poll of 20 people gave 65% approval; another, with 2000, gave 52%. Which frequency do you trust more to estimate the real approval?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Na de 2000: com mais repetições, a frequência oscila menos em volta do valor real",
+       "en": "The one with 2000: with more repetitions, the frequency wobbles less around the real value"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso, supondo que as duas sortearam as pessoas do mesmo jeito.",
+       "en": "Right, assuming both picked people the same way."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Na de 20: menos gente, menos erro de anotação",
+       "en": "The one with 20: fewer people, fewer recording errors"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Com 20 pessoas, a frequência pode sair muito longe do valor real só pelo acaso.",
+       "en": "With 20 people, the frequency can land far from the real value by chance alone."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Frequência relativa = o que se observou; probabilidade = a regra do processo. Lei dos grandes números: com muitas repetições, a frequência fica perto da probabilidade (perto, não igual). Monte Carlo: simule muitas vezes para estimar chances difíceis de calcular.",
+  "en": "Relative frequency = what was observed; probability = the rule of the process. Law of large numbers: with many repetitions, the frequency stays near the probability (near, not equal). Monte Carlo: simulate many times to estimate chances that are hard to calculate."
+ }
+}

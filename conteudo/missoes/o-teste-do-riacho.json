@@ -1,0 +1,530 @@
+{
+ "id": "o-teste-do-riacho",
+ "mundo": "08",
+ "quem": "atlas",
+ "titulo": {
+  "pt": "O teste do riacho",
+  "en": "The stream test"
+ },
+ "seo": {
+  "slug": "teorema-central-do-limite",
+  "titulo": {
+   "pt": "Teorema central do limite: o que ele diz e o que não diz (aula grátis)",
+   "en": "Central limit theorem: what it says and what it doesn't (free lesson)"
+  },
+  "descricao": {
+   "pt": "Veja na prática o teorema central do limite: a distribuição das médias fica em forma de sino mesmo com população assimétrica, mas os dados de cada amostra continuam tortos. Com bancada de simulação e exercício de tamanho de amostra.",
+   "en": "See the central limit theorem in practice: the distribution of the means becomes bell-shaped even with a skewed population, but each sample's data stay lopsided. With a simulation bench and a sample-size exercise."
+  }
+ },
+ "abertura": {
+  "pt": "Fim do Ato II. Atlas, do conselho, traz um desafio no Riacho dos Ensaios: a distância que os frutos caídos rolam até parar. A maioria para logo, alguns rolam muito longe. “Antes de confiar em qualquer média”, diz Atlas, “quero ver se vocês sabem o que acontece com ela e o que **não** acontece com os dados.”",
+  "en": "End of Act II. Atlas, from the council, brings a challenge to the Stream of Trials: how far fallen fruit rolls before stopping. Most stop right away, a few roll very far. “Before trusting any mean,” says Atlas, “I want to see whether you know what happens to it and what **doesn't** happen to the data.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "O **teorema central do limite** (TCL) diz: com amostras **independentes** e **grandes o bastante**, a distribuição das médias fica parecida com uma normal, centrada em μ e com espalhamento σ ÷ √n, **mesmo que a população seja torta**.",
+    "en": "The **central limit theorem** (CLT) says: with **independent** samples that are **large enough**, the distribution of the means looks like a normal, centred on μ with spread σ ÷ √n, **even if the population is lopsided**."
+   },
+   {
+    "pt": "O que o TCL **não** diz: que os **dados** ficam normais. Uma amostra de 40 frutos continua torta como a população; quem vira sino é o histograma de **muitas médias**. E “grande o bastante” depende: quanto mais torta a população, maior n precisa ser.",
+    "en": "What the CLT does **not** say: that the **data** become normal. A sample of 40 fruits stays as lopsided as the population; what becomes a bell is the histogram of **many means**. And “large enough” depends: the more lopsided the population, the bigger n has to be."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Teorema central do limite",
+     "en": "Central limit theorem"
+    },
+    "def": {
+     "pt": "Com amostras independentes e grandes, a média amostral tem distribuição aproximadamente normal, com centro μ e erro padrão σ ÷ √n.",
+     "en": "With large independent samples, the sample mean has an approximately normal distribution, centred on μ with standard error σ ÷ √n."
+    },
+    "dia": {
+     "pt": "Somas de muitos dados viram sino, mesmo cada dado sendo achatado.",
+     "en": "Sums of many dice become a bell, even though each die is flat."
+    },
+    "reserva": {
+     "pt": "Médias de 40 frutos formam um sino, os frutos não.",
+     "en": "Means of 40 fruits form a bell; the fruits don't."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Condições do TCL",
+     "en": "CLT conditions"
+    },
+    "def": {
+     "pt": "Observações independentes, a mesma população e n grande o bastante para a assimetria dela.",
+     "en": "Independent observations, the same population and n large enough for its skewness."
+    },
+    "dia": {
+     "pt": "Entrevistar uma família inteira não dá respostas independentes.",
+     "en": "Interviewing a whole family doesn't give independent answers."
+    },
+    "reserva": {
+     "pt": "Frutos da mesma árvore e mesmo dia podem não ser independentes.",
+     "en": "Fruits from the same tree and day may not be independent."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Dados crus",
+     "en": "Raw data"
+    },
+    "def": {
+     "pt": "Os valores medidos em uma amostra, antes de virar média.",
+     "en": "The values measured in one sample, before becoming a mean."
+    },
+    "dia": {
+     "pt": "As notas de cada aluno, não a média da turma.",
+     "en": "Each student's grade, not the class average."
+    },
+    "reserva": {
+     "pt": "As 40 distâncias de uma amostra.",
+     "en": "The 40 distances in one sample."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma loja quer erro padrão de no máximo 3 reais na média de gasto por cliente, e o desvio padrão dos gastos é σ = 30 reais.",
+    "en": "A shop wants a standard error of at most 3 on the average spend per customer, and the spend's standard deviation is σ = 30."
+   },
+   "passos": [
+    {
+     "pt": "Quer σ ÷ √n ≤ 3, ou seja, √n ≥ 30 ÷ 3 = 10.",
+     "en": "Wants σ ÷ √n ≤ 3, that is, √n ≥ 30 ÷ 3 = 10."
+    },
+    {
+     "pt": "n ≥ 10² = **100** clientes.",
+     "en": "n ≥ 10² = **100** customers."
+    },
+    {
+     "pt": "Os gastos de cada cliente continuam tortos (muitos pequenos, poucos enormes); a média de 100 clientes é que fica previsível.",
+     "en": "Each customer's spend stays lopsided (many small, a few huge); it's the mean of 100 customers that becomes predictable."
+    }
+   ],
+   "conclusao": {
+    "pt": "Tamanho de amostra se escolhe pelo erro padrão que se aceita: n ≥ (σ ÷ erro)².",
+    "en": "Sample size is chosen by the acceptable standard error: n ≥ (σ ÷ error)²."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Com n = 100, o TCL garante que…",
+    "en": "With n = 100, the CLT guarantees that…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "os 100 valores da amostra ficam normais",
+      "en": "the 100 values in the sample become normal"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Os dados seguem a forma da população. O TCL fala da média.",
+      "en": "The data follow the population's shape. The CLT is about the mean."
+     }
+    },
+    {
+     "texto": {
+      "pt": "a média da amostra tem distribuição aproximadamente normal (se as observações forem independentes)",
+      "en": "the sample mean has an approximately normal distribution (if the observations are independent)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: é sobre a distribuição das médias, e tem condições.",
+      "en": "Right: it's about the distribution of means, and it has conditions."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "A população de distâncias está no topo (simulada). Tire **pelo menos 200 amostras** com **n = 2**, **n = 10** e **n = 40** e preencha a tabela.",
+     "en": "The population of distances is at the top (simulated). Draw **at least 200 samples** with **n = 2**, **n = 10** and **n = 40** and fill in the table."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Da linha n = 10 para n = 40 (4 vezes mais frutos), o erro padrão observado deve…",
+     "en": "From the n = 10 row to n = 40 (4 times the fruits), the observed standard error should…"
+    },
+    "opcoes": [
+     {
+      "pt": "cair para mais ou menos a metade",
+      "en": "fall to about half"
+     },
+     {
+      "pt": "cair para um quarto",
+      "en": "fall to a quarter"
+     },
+     {
+      "pt": "ficar igual",
+      "en": "stay the same"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "√4 = 2: quatro vezes mais dados, metade do erro.",
+     "en": "√4 = 2: four times the data, half the error."
+    }
+   },
+   "bancada": {
+    "tipo": "amostral",
+    "populacao": {
+     "tipo": "exponencial",
+     "semente": 85,
+     "N": 2000,
+     "pr": {
+      "media": 5,
+      "casas": 1
+     }
+    },
+    "semente": 86,
+    "ns": [
+     2,
+     10,
+     40
+    ],
+    "xr": [
+     0,
+     25
+    ],
+    "faixas": 50,
+    "eixoX": {
+     "pt": "distância rolada (m)",
+     "en": "distance rolled (m)"
+    },
+    "unidade": {
+     "pt": "m",
+     "en": "m"
+    },
+    "meta": {
+     "ns": [
+      2,
+      10,
+      40
+     ],
+     "amostras": 200
+    }
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "O que a tabela mostra?",
+     "en": "What does the table show?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O EP observado cai como σ ÷ √n, e a média das médias fica perto de μ nos três tamanhos",
+       "en": "The observed SE falls like σ ÷ √n, and the mean of means stays near μ at all three sizes"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: centro fixo, espalhamento encolhendo com a raiz de n.",
+       "en": "Right: fixed centre, spread shrinking with the square root of n."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A média das médias aumenta com n",
+       "en": "The mean of means increases with n"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Olhe a coluna da média das médias: ela fica perto de μ em todas as linhas.",
+       "en": "Look at the mean-of-means column: it stays near μ in every row."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O EP cai na mesma proporção de n (n quatro vezes maior, erro quatro vezes menor)",
+       "en": "The SE falls in proportion to n (n four times bigger, error four times smaller)"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Compare 10 e 40: o erro cai para a metade, não para um quarto.",
+       "en": "Compare 10 and 40: the error halves, it doesn't quarter."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Para cada n, clique no botão do n e depois em “+ 100 amostras” duas vezes.",
+     "en": "For each n, click the n button and then “+ 100 samples” twice."
+    },
+    {
+     "pt": "Compare as colunas “EP observado” e “σ ÷ √n”.",
+     "en": "Compare the “observed SE” and “σ ÷ √n” columns."
+    },
+    {
+     "pt": "Exemplo resolvido: σ ≈ 5; EP ≈ 3,5 (n = 2), 1,6 (n = 10), 0,8 (n = 40). A média das médias fica perto de 5 em todas.",
+     "en": "Worked example: σ ≈ 5; SE ≈ 3.5 (n = 2), 1.6 (n = 10), 0.8 (n = 40). The mean of means stays near 5 in all."
+    }
+   ],
+   "regra": {
+    "pt": "Distribuição das médias: centro μ, erro padrão σ ÷ √n, forma cada vez mais de sino com n maior.",
+    "en": "Distribution of means: centre μ, standard error σ ÷ √n, increasingly bell-shaped as n grows."
+   }
+  },
+  {
+   "quem": "atlas",
+   "pergunta": [
+    {
+     "pt": "Agora o detalhe que separa quem entendeu. Com **n = 40**, sorteie **uma amostra** e olhe os dados crus dela (a lista acima do gráfico das médias).",
+     "en": "Now the detail that separates those who understood. With **n = 40**, draw **one sample** and look at its raw data (the list above the means chart)."
+    }
+   ],
+   "bancada": {
+    "tipo": "amostral",
+    "populacao": {
+     "tipo": "exponencial",
+     "semente": 85,
+     "N": 2000,
+     "pr": {
+      "media": 5,
+      "casas": 1
+     }
+    },
+    "semente": 87,
+    "ns": [
+     40
+    ],
+    "xr": [
+     0,
+     25
+    ],
+    "faixas": 50,
+    "eixoX": {
+     "pt": "distância rolada (m)",
+     "en": "distance rolled (m)"
+    },
+    "unidade": {
+     "pt": "m",
+     "en": "m"
+    }
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "pergunta": {
+     "pt": "Como são os 40 valores de uma amostra?",
+     "en": "What are the 40 values in one sample like?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Tortos como a população: muitos pequenos e alguns bem grandes",
+       "en": "Lopsided like the population: many small and a few very large"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o TCL não mexe nos dados. Quem vira sino é a distribuição de muitas médias.",
+       "en": "Right: the CLT doesn't touch the data. What becomes a bell is the distribution of many means."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Simétricos em sino, porque n = 40 já é grande",
+       "en": "Symmetric and bell-shaped, because n = 40 is already large"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esse é o engano clássico: n grande deixa a **média** normal, não os dados.",
+       "en": "That's the classic mistake: a large n makes the **mean** normal, not the data."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Todos iguais à média",
+       "en": "All equal to the mean"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Os dados continuam variando como na população; só a média se estabiliza.",
+       "en": "The data keep varying as in the population; only the mean steadies."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Clique em “Sortear 1 amostra” e leia a lista de valores.",
+     "en": "Click “Draw 1 sample” and read the list of values."
+    },
+    {
+     "pt": "Conte quantos valores passam de 10 m e quantos ficam abaixo de 3 m.",
+     "en": "Count how many values exceed 10 m and how many are below 3 m."
+    },
+    {
+     "pt": "Exemplo resolvido: a maioria fica abaixo de 5 m e uns poucos passam de 12 m: a mesma cauda longa da população.",
+     "en": "Worked example: most are under 5 m and a few exceed 12 m: the same long tail as the population."
+    }
+   ],
+   "concluir": {
+    "pt": "Por isso, para descrever os frutos você ainda usa mediana e IQR; para dizer o quão firme está a média, usa o erro padrão.",
+    "en": "That's why, to describe the fruits, you still use the median and IQR; to say how firm the mean is, you use the standard error."
+   },
+   "regra": {
+    "pt": "O TCL fala da distribuição das médias. Os dados crus continuam com a forma da população.",
+    "en": "The CLT is about the distribution of means. The raw data keep the population's shape."
+   }
+  },
+  {
+   "quem": "tilia",
+   "pergunta": [
+    {
+     "pt": "Uma amostra de **n = 100** frutos deu média de 5,3 m. As distâncias têm desvio padrão perto de **σ = 5 m**. Qual o erro padrão dessa média?",
+     "en": "A sample of **n = 100** fruits gave a mean of 5.3 m. The distances have a standard deviation of about **σ = 5 m**. What's the standard error of that mean?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0.5,
+    "tol": 0.005,
+    "casas": 2,
+    "unidade": {
+     "pt": "m",
+     "en": "m"
+    },
+    "erros": [
+     {
+      "valor": 0.05,
+      "fb": {
+       "pt": "5 ÷ 100 divide por n. O erro padrão divide pela raiz: √100 = 10.",
+       "en": "5 ÷ 100 divides by n. The standard error divides by the root: √100 = 10."
+      }
+     },
+     {
+      "valor": 5,
+      "fb": {
+       "pt": "5 é o desvio padrão dos dados, não da média.",
+       "en": "5 is the data's standard deviation, not the mean's."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "EP = σ ÷ √n.",
+     "en": "SE = σ ÷ √n."
+    },
+    {
+     "pt": "√100 = 10.",
+     "en": "√100 = 10."
+    },
+    {
+     "pt": "Exemplo resolvido: 5 ÷ 10 = **0,5 m**. A média de 5,3 m é firme até mais ou menos meio metro.",
+     "en": "Worked example: 5 ÷ 10 = **0.5 m**. The 5.3 m mean is firm to within about half a metre."
+    }
+   ],
+   "regra": {
+    "pt": "A média vem sempre com o seu erro padrão: “5,3 m (EP 0,5 m)”.",
+    "en": "A mean always comes with its standard error: “5.3 m (SE 0.5 m)”."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "atlas",
+  "pergunta": [
+   {
+    "pt": "A pesquisa de satisfação dos visitantes vai de 0 a 100 pontos, com desvio padrão perto de **σ = 20**. O conselho quer que a média tenha erro padrão de **no máximo 2 pontos**. Qual o **menor n**?",
+    "en": "The visitor satisfaction survey goes from 0 to 100 points, with a standard deviation of about **σ = 20**. The council wants the mean to have a standard error of **at most 2 points**. What's the **smallest n**?"
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "valor": 100,
+   "tol": 0.5,
+   "casas": 0,
+   "unidade": {
+    "pt": "visitantes",
+    "en": "visitors"
+   },
+   "erros": [
+    {
+     "valor": 10,
+     "fb": {
+      "pt": "10 é √n. O tamanho da amostra é o quadrado: 10².",
+      "en": "10 is √n. The sample size is the square: 10²."
+     }
+    },
+    {
+     "valor": 40,
+     "fb": {
+      "pt": "20 × 2 não é a conta: precisa de σ ÷ √n ≤ 2.",
+      "en": "20 × 2 isn't the calculation: you need σ ÷ √n ≤ 2."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Quer 20 ÷ √n ≤ 2.",
+    "en": "Wants 20 ÷ √n ≤ 2."
+   },
+   {
+    "pt": "Isso dá √n ≥ 10.",
+    "en": "That gives √n ≥ 10."
+   },
+   {
+    "pt": "Exemplo resolvido: n ≥ 10² = **100 visitantes** (sorteados de forma independente).",
+    "en": "Worked example: n ≥ 10² = **100 visitors** (picked independently)."
+   }
+  ],
+  "regra": {
+   "pt": "Tamanho de amostra para um erro padrão alvo: n ≥ (σ ÷ EP)².",
+   "en": "Sample size for a target standard error: n ≥ (σ ÷ SE)²."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "atlas",
+   "pergunta": {
+    "pt": "Um colega diz: “com n = 200, os dados ficam normais, pelo teorema central do limite”. Está certo?",
+    "en": "A colleague says: “with n = 200, the data become normal, by the central limit theorem”. Are they right?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Sim, o TCL vale para n grande",
+       "en": "Yes, the CLT holds for large n"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O TCL vale para a média, não para os dados.",
+       "en": "The CLT holds for the mean, not for the data."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não: o TCL diz que a média fica aproximadamente normal; os dados mantêm a forma da população",
+       "en": "No: the CLT says the mean becomes approximately normal; the data keep the population's shape"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso, e ainda com a condição de independência.",
+       "en": "Right, and still subject to independence."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "TCL: com observações independentes e n grande o bastante, a média tem distribuição quase normal, centro μ e erro padrão σ ÷ √n, mesmo com população torta. Os dados crus NÃO ficam normais. n para um erro alvo: (σ ÷ EP)².",
+  "en": "CLT: with independent observations and n large enough, the mean has a nearly normal distribution, centre μ and standard error σ ÷ √n, even with a lopsided population. Raw data do NOT become normal. n for a target error: (σ ÷ SE)²."
+ }
+}

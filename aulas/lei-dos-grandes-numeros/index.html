@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Lei dos grandes números e simulação de Monte Carlo (aula grátis) · Finch.stat</title>
+<meta name="description" content="Veja a frequência relativa se aproximar da probabilidade conforme as repetições aumentam, entenda o que a lei dos grandes números promete (e o que não promete) e use simulação de Monte Carlo para estimar chances difíceis de calcular.">
+<link rel="canonical" href="https://yucavalcante.com/finch-stat/aulas/lei-dos-grandes-numeros/">
+<meta name="theme-color" content="#386C59">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lei dos grandes números e simulação de Monte Carlo (aula grátis)">
+<meta property="og:description" content="Veja a frequência relativa se aproximar da probabilidade conforme as repetições aumentam, entenda o que a lei dos grandes números promete (e o que não promete) e use simulação de Monte Carlo para estimar chances difíceis de calcular.">
+<meta property="og:url" content="https://yucavalcante.com/finch-stat/aulas/lei-dos-grandes-numeros/">
+<meta property="og:image" content="https://yucavalcante.com/finch-stat/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Lei dos grandes números e simulação de Monte Carlo (aula grátis)",
+  "description": "Veja a frequência relativa se aproximar da probabilidade conforme as repetições aumentam, entenda o que a lei dos grandes números promete (e o que não promete) e use simulação de Monte Carlo para estimar chances difíceis de calcular.",
+  "url": "https://yucavalcante.com/finch-stat/aulas/lei-dos-grandes-numeros/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Frequência relativa",
+   "Lei dos grandes números",
+   "Monte Carlo"
+  ],
+  "image": "https://yucavalcante.com/finch-stat/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de estatística grátis · Finch.stat",
+   "url": "https://yucavalcante.com/finch-stat/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Finch.stat",
+    "item": "https://yucavalcante.com/finch-stat/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Lei dos grandes números e simulação de Monte Carlo (aula grátis)",
+    "item": "https://yucavalcante.com/finch-stat/aulas/lei-dos-grandes-numeros/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Finch<em>.stat</em></span></a>
+    <a class="b-jogar" href="../../#/licao/mil-manhas">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Finch.stat</a> › <a href="../../ementa/#ementa">Mundo 07 · <span lang="en">Repetition</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 07 · Simulação e lei dos grandes números</p>
+    <h1>Lei dos grandes números e simulação de Monte Carlo (aula grátis)</h1>
+    <p class="lead">Veja a frequência relativa se aproximar da probabilidade conforme as repetições aumentam, entenda o que a lei dos grandes números promete (e o que não promete) e use simulação de Monte Carlo para estimar chances difíceis de calcular.</p>
+    <p><a class="cta" href="../../#/licao/mil-manhas">Praticar esta aula jogando: “Mil manhãs na trilha”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>A <strong>frequência relativa</strong> é o que você observa: em quantas repetições o evento aconteceu, dividido pelo total. A <strong>probabilidade</strong> é a regra do processo. Em poucas repetições as duas podem ficar bem longe; em muitas, a frequência chega perto da probabilidade. Essa é a <strong>lei dos grandes números</strong>.</p>
+      <p>Quando a conta fica difícil, dá para inverter: simular o processo muitas vezes e usar a frequência como estimativa da probabilidade. Isso se chama <strong>simulação de Monte Carlo</strong>. A lei promete “perto” com muitas repetições, nunca “exato” numa quantidade finita.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Frequência relativa</dt><dd><p>Quantas vezes o evento aconteceu ÷ quantas repetições houve.</p><p class="ex"><span>No dia a dia:</span> Acertou 7 de 10 lances livres: 0,7.</p><p class="ex"><span>Na reserva:</span> Viu a araponga em 4 de 10 manhãs: 0,4.</p></dd></div>
+        <div class="termo"><dt>Lei dos grandes números</dt><dd><p>Com cada vez mais repetições independentes, a frequência relativa tende a ficar perto da probabilidade.</p><p class="ex"><span>No dia a dia:</span> Uma moeda em 10 jogadas pode dar 70% de cara; em 10 mil, fica perto de 50%.</p><p class="ex"><span>Na reserva:</span> Em mil manhãs simuladas, perto de 35%.</p></dd></div>
+        <div class="termo"><dt>Monte Carlo</dt><dd><p>Estimar uma probabilidade repetindo uma simulação muitas vezes e contando a frequência.</p><p class="ex"><span>No dia a dia:</span> Embaralhar um baralho 10 mil vezes para estimar a chance de uma mão.</p><p class="ex"><span>Na reserva:</span> Simular semanas de 5 manhãs para estimar a chance de ver a ave 2 vezes ou mais.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Uma moeda honesta é jogada 10 vezes e dá 7 caras. Depois, 1000 vezes, e dá 512 caras.</p>
+      <ol>
+        <li>Frequência com 10: 7 ÷ 10 = 0,70. Longe de 0,5, e isso é normal com poucas jogadas.</li>
+        <li>Frequência com 1000: 512 ÷ 1000 = 0,512. Perto de 0,5, mas não exatamente 0,5.</li>
+        <li>A diferença em <strong>contagem</strong> (512 − 500 = 12) pode até crescer; o que encolhe é a diferença em <strong>proporção</strong>.</li>
+      </ol>
+      <p class="conclusao">Muitas repetições: frequência perto da probabilidade. Poucas: qualquer coisa razoável pode sair.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Frequência relativa = o que se observou; probabilidade = a regra do processo. Lei dos grandes números: com muitas repetições, a frequência fica perto da probabilidade (perto, não igual). Monte Carlo: simule muitas vezes para estimar chances difíceis de calcular.</p>
+      <ul>
+        <li>Poucas repetições: a frequência oscila muito. Muitas: fica perto da probabilidade (lei dos grandes números).</li>
+        <li>Observação (frequência) varia de rodada para rodada; o processo (probabilidade) fica fixo.</li>
+        <li>Monte Carlo: simule o processo muitas vezes e use a frequência como estimativa. Mais repetições, estimativa mais firme.</li>
+        <li>Resultados igualmente prováveis (as faces) podem gerar eventos com chances diferentes (as somas). Conte as combinações ou simule.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de cada simulação você faz uma previsão e diz o quanto tem certeza. Depois mexe na bancada, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/mil-manhas">Jogar “Mil manhãs na trilha”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Law of large numbers and Monte Carlo simulation (free lesson)</summary>
+      <div>
+        <p>Watch the relative frequency approach the probability as repetitions grow, understand what the law of large numbers promises (and what it doesn&#x27;t) and use Monte Carlo simulation to estimate chances that are hard to calculate.</p>
+        <p><strong>Relative frequency</strong> is what you observe: how many repetitions the event happened in, divided by the total. <strong>Probability</strong> is the rule of the process. Over few repetitions they can be far apart; over many, the frequency gets close to the probability. That&#x27;s the <strong>law of large numbers</strong>.</p>
+        <p>When the calculation gets hard, you can flip it around: simulate the process many times and use the frequency as an estimate of the probability. That&#x27;s called <strong>Monte Carlo simulation</strong>. The law promises “close” with many repetitions, never “exact” in a finite number.</p>
+        <p class="regra">Relative frequency = what was observed; probability = the rule of the process. Law of large numbers: with many repetitions, the frequency stays near the probability (near, not equal). Monte Carlo: simulate many times to estimate chances that are hard to calculate.</p>
+        <p><a href="../../?lang=en#/licao/mil-manhas">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Finch.stat</h2>
+      <ol>
+        <li><a href="../tipos-de-variaveis/">Mundo 01 · Tipos de variáveis em estatística</a></li>
+        <li><a href="../populacao-e-amostra/">Mundo 01 · População e amostra, parâmetro e estatística</a></li>
+        <li><a href="../amostragem-e-vies/">Mundo 02 · Amostra aleatória, amostra por conveniência e viés</a></li>
+        <li><a href="../tamanho-da-amostra-e-amostra-estratificada/">Mundo 02 · Tamanho da amostra, amostra estratificada e viés de não resposta</a></li>
+        <li><a href="../media-mediana-e-moda/">Mundo 03 · Média, mediana e moda</a></li>
+        <li><a href="../desvio-padrao-quartis-e-boxplot/">Mundo 03 · Desvio padrão, quartis, IQR e boxplot</a></li>
+        <li><a href="../correlacao-e-grafico-de-dispersao/">Mundo 04 · Correlação de Pearson e gráfico de dispersão</a></li>
+        <li><a href="../correlacao-nao-e-causalidade/">Mundo 04 · Correlação não é causalidade</a></li>
+        <li><a href="../probabilidade-complemento-e-uniao/">Mundo 05 · Probabilidade</a></li>
+        <li><a href="../probabilidade-condicional/">Mundo 05 · Probabilidade condicional e independência, com tabela de dupla entrada (aula grátis)</a></li>
+        <li><a href="../distribuicao-binomial/">Mundo 06 · Distribuição binomial</a></li>
+        <li><a href="../distribuicao-de-poisson-e-normal/">Mundo 06 · Distribuição de Poisson e distribuição normal</a></li>
+        <li aria-current="page"><span>Mundo 07 · Lei dos grandes números e simulação de Monte Carlo (aula grátis)</span></li>
+        <li><a href="../falacia-do-jogador/">Mundo 07 · Falácia do jogador</a></li>
+        <li><a href="../erro-padrao-da-media/">Mundo 08 · Distribuição amostral e erro padrão da média</a></li>
+        <li><a href="../teorema-central-do-limite/">Mundo 08 · Teorema central do limite</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (16 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Finch.stat faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. Os dados da Reserva Avelã são simulados para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

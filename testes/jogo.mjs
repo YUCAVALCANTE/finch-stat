@@ -1,4 +1,4 @@
-// Finch.stat · ponta a ponta do jogo: um navegador joga as 8 missões do MVP até o fim, com as respostas
+// Finch.stat · ponta a ponta do jogo: um navegador joga todas as missões até o fim, com as respostas
 // tiradas do próprio conteúdo (e das contas da logica.js), e confere diário, certificado, revisão,
 // métricas sem envio em localhost, ausência de erros no console e acessibilidade (axe, se instalado).
 // Uso: node testes/jogo.mjs http://localhost:8765/   (servidor na raiz do repositório)
@@ -80,6 +80,23 @@ async function cumprirBancada(p, b, chave) {
     for (let i = 0; i < 17; i++) await p.keyboard.press('Shift+ArrowDown');
   } else if (b.tipo === 'grupos' || b.tipo === 'contingencia') {
     await corpo.locator('.acoes button').first().click();
+  } else if (b.tipo === 'arvore' && b.meta) {
+    for (const f of b.meta.folhas) await corpo.locator(`.arv-folha[data-folha="${f}"]`).click();
+  } else if (b.tipo === 'simulacao' && b.meta) {
+    // lotes de 1000 até cumprir as duas metas (repetições e casos depois de sequência)
+    for (let k = 0; k < 12 && !(await corpo.locator('.metas li:not(.ok)').count() === 0); k++) await corpo.locator('.lote-1000').click();
+  } else if (b.tipo === 'modelo' && b.solucao) {
+    const sol = b.solucao;
+    if (sol.modelo) await corpo.locator(`.modelo-${sol.modelo}`).click();
+    for (const [k, v] of Object.entries(sol)) {
+      if (k === 'modelo') continue;
+      await corpo.locator(`input.param-${k}`).evaluate((el, val) => { el.value = String(val); el.dispatchEvent(new Event('input')); }, v);
+    }
+  } else if (b.tipo === 'amostral') {
+    if (b.meta) for (const n of b.meta.ns) {
+      await corpo.locator('.seletor-n .chip').filter({ hasText: new RegExp(`^n = ${n}$`) }).click();
+      for (let k = 0; k < Math.ceil(b.meta.amostras / 100); k++) await corpo.locator('.sortear-100').click();
+    } else await corpo.locator('.sortear-1').click();
   }
 }
 
@@ -97,7 +114,7 @@ async function responder(p, r) {
     await bloco.locator('input').fill('abc');
     await bloco.locator('button').click();
     ok(await p.locator('.retorno-aviso').count() > 0, 'número inválido avisa');
-    await bloco.locator('input').fill(M.fmt(alvo, 2));
+    await bloco.locator('input').fill(M.fmt(alvo, Math.max(2, r.casas ?? 2)));
     await bloco.locator('input').press('Enter');
   }
 }
@@ -173,7 +190,7 @@ async function jogarMissao(p, id) {
   ok((await p.locator('.btn-jornada').getAttribute('href')) === '#/licao/fichas-da-bruma', 'a jornada começa pela primeira lição');
   ok(/Nível 1/.test(await p.locator('.nivel-linha').innerText()) && /XP/.test(await p.locator('.placar').innerText()) && /dias? seguidos?/.test(await p.locator('.placar').innerText()), 'placar com nível, XP e sequência');
   ok(await p.locator('.jornada-mapa .mundo').count() === 16, 'mapa com os 16 mundos');
-  ok(await p.locator('.jornada-mapa .mundo-futuro').count() === 12, 'mundos 05 a 16 travados');
+  ok(await p.locator('.jornada-mapa .mundo-futuro').count() === 16 - MUNDOS.length, 'mundos ainda não jogáveis aparecem travados');
   ok(await p.locator('.missao-link.travada').count() === IDS.length - 1, 'missões em ordem: só a primeira liberada');
   await p.goto(`${BASE}#/missao/mil-respostas`);
   await p.waitForSelector('.painel-jornada');
@@ -200,7 +217,7 @@ async function jogarMissao(p, id) {
 
   await p.goto(`${BASE}#/certificado`);
   await p.waitForSelector('.certificado');
-  ok(/8 missões/.test(await p.locator('.certificado').innerText()), 'certificado cita as 8 missões');
+  ok(new RegExp(`${IDS.length} missões`).test(await p.locator('.certificado').innerText()), `certificado cita as ${IDS.length} missões`);
 
   // revisão: um dia depois, as perguntas vencem
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('finch-stat:v1')); for (const r of Object.values(s.missoes)) r.concluidaEm -= 2 * 86400000; localStorage.setItem('finch-stat:v1', JSON.stringify(s)); });
@@ -228,7 +245,22 @@ async function jogarMissao(p, id) {
     await pc.locator('.foco-rodape .btn').click();
   }
   await pc.waitForSelector('.resultado-diag');
-  ok(/8 de 8/.test(await pc.locator('.resultado-diag h1').innerText()), 'diagnóstico reconhece o que a pessoa já sabe');
+  ok(new RegExp(`${IDS.length} de ${IDS.length}`).test(await pc.locator('.resultado-diag h1').innerText()), 'diagnóstico reconhece o que a pessoa já sabe');
+  // adaptativo: errando o Ato I inteiro, o diagnóstico para no fim dele
+  const pd = await cel.newPage();
+  await pd.goto(`${BASE}#/diagnostico`);
+  const ato1 = MUNDOS.filter(m => Number(m.numero) <= 4).flatMap(m => m.missoes);
+  for (const id of ato1) {
+    await pd.waitForSelector('.pergunta-diag');
+    const rv = (DEF[id].revisao || []).find(r => r.resposta?.tipo === 'escolha');
+    const ops = rv ? rv.resposta.opcoes : DEF[id].licao.confira.opcoes;
+    await pd.locator('.foco .opcao').nth(ops.findIndex(o => !o.ok)).click();
+    await pd.locator('.foco-rodape .btn').click();
+    await pd.locator('.foco-rodape .btn').click();
+  }
+  await pd.waitForSelector('.resultado-diag');
+  ok(new RegExp(`0 de ${ato1.length}`).test(await pd.locator('.resultado-diag h1').innerText()) && /Paramos no Ato I/.test(await pd.locator('.resultado-diag').innerText()), 'diagnóstico para no ato em que a pessoa erra');
+  await pd.close();
   await pc.goto(`${BASE}#/licao/censo-ou-amostra`);
   await pc.waitForSelector('.licao');
   await passarLicao(pc, DEF['censo-ou-amostra'], 'censo-ou-amostra');
