@@ -215,6 +215,10 @@ async function jogarMissao(p, id) {
   ok(await p.locator('.jornada-mapa .mundo').count() === 16, 'mapa com os 16 mundos');
   ok(await p.locator('.jornada-mapa .mundo-futuro').count() === 16 - MUNDOS.length, 'mundos ainda não jogáveis aparecem travados');
   ok(await p.locator('.missao-link.travada').count() === IDS.length - 1, 'missões em ordem: só a primeira liberada');
+  await p.locator('.mundo-atual .abrir-lugar').click();
+  ok(await p.locator('.ficha-lugar[open] a.missao-link.atual').isVisible(), 'tocar num lugar do mapa abre a ficha com as missões');
+  await p.keyboard.press('Escape');
+  ok(await p.locator('.ficha-lugar[open]').count() === 0, 'Esc fecha a ficha');
   await p.goto(`${BASE}#/missao/mil-respostas`);
   await p.waitForSelector('.painel-jornada');
   ok(true, 'missão travada volta ao início');
@@ -280,7 +284,7 @@ async function jogarMissao(p, id) {
 
   // inglês
   await p.goto(`${BASE}?lang=en#/`);
-  await p.waitForSelector('.mundos');
+  await p.waitForSelector('.mapa-folha');
   ok(/16 worlds/.test(await p.locator('.jornada-mapa h2').first().innerText()), 'tela em inglês');
 
   // celular sem rolagem lateral, numa missão com mapa

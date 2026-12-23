@@ -85,7 +85,9 @@ for (const [modo, opts] of [
   await p.goto(BASE); await p.waitForSelector('.painel-jornada'); await auditar(p, 'início, primeira visita');
   if (modo === 'computador') await focoVisivel(p, 'início');
   await p.evaluate(s => localStorage.setItem('finch-stat:v1', JSON.stringify(s)), S);
-  await p.reload(); await p.waitForSelector('.missao-link.concluida'); await auditar(p, 'início com progresso (16 mundos)');
+  await p.reload(); await p.waitForSelector('.mundo-completo'); await auditar(p, 'início com progresso (16 mundos)');
+  await p.locator('.mundo-atual .abrir-lugar').click(); await p.waitForSelector('.ficha-lugar[open] .missao-link.atual'); await auditar(p, 'ficha do lugar no mapa');
+  await p.keyboard.press('Escape');
 
   // lição em tela focada, passo a passo
   const id0 = IDS[6], d0 = DEF[id0];
