@@ -95,7 +95,7 @@ fichas = {
         },
         "confira": {
             "pergunta": P("A ficha de visitantes tem a coluna **CEP**, cheia de números. Ela é quantitativa?", "The visitor sheet has a **postcode** column, full of numbers. Is it quantitative?"),
-            "opcoes": [op("Sim, porque tem números", "Yes, because it has numbers", False, "Ter números não basta: a média de dois CEPs não quer dizer nada. O CEP é um rótulo de lugar.", "Having digits isn't enough: the average of two postcodes means nothing. A postcode labels a place."),
+            "opcoes": [op("Sim, porque tem números, e dá até para calcular a média deles", "Yes, because it has numbers, and you can even take their mean", False, "Ter números não basta: a média de dois CEPs não quer dizer nada. O CEP é um rótulo de lugar.", "Having digits isn't enough: the average of two postcodes means nothing. A postcode labels a place."),
                        op("Não: os números são rótulos, então é qualitativa nominal", "No: the digits are labels, so it is qualitative nominal", True, "Isso. Números usados como nome são categorias.", "Right. Numbers used as names are categories."),
                        op("É quantitativa contínua", "It is quantitative continuous", False, "Contínua seria uma medida com decimais, como massa. CEP não mede nada.", "Continuous would be a measurement with decimals, like mass. A postcode measures nothing.")],
         },
@@ -168,7 +168,7 @@ fichas = {
     },
     "revisao": [{"quem": "bruma", "pergunta": P("Numa pesquisa, 12 pessoas deixaram a renda em branco. Como calcular a renda média?", "In a survey, 12 people left income blank. How should the average income be worked out?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
-                     op("Pôr 0 nas 12 e dividir por todos", "Put 0 for the 12 and divide by everyone", False, "Assim a média cai como se 12 pessoas não ganhassem nada.", "That drops the average as if 12 people earned nothing."),
+                     op("Pôr 0 no lugar das 12 que faltam e dividir por todos", "Put 0 in place of the 12 missing and divide by everyone", False, "Assim a média cai como se 12 pessoas não ganhassem nada.", "That drops the average as if 12 people earned nothing."),
                      op("Calcular com quem respondeu e informar que 12 não responderam", "Use those who answered and report that 12 didn't", True, "Isso. E vale pensar se quem não respondeu é diferente de quem respondeu.", "Right. And it's worth asking whether non-responders differ from responders."),
                      op("Inventar um valor médio para as 12", "Make up an average value for the 12", False, "Inventar dados sem dizer distorce o resultado e esconde a falta.", "Making up data without saying so distorts the result and hides the gap.")]}}],
     "diario": P("Antes de calcular: o que é cada linha (unidade) e o que cada coluna mede (variável). Conta-se → discreta; mede-se → contínua; rótulo → nominal ou ordinal. Número usado como rótulo não vira média. Ausente não é zero.",
@@ -249,7 +249,7 @@ pergunta = {
             "pergunta": [P("O conselho quer saber **quanto tempo os visitantes passam na reserva em 2026**. Tília entrevistou 30 pessoas na saída, numa terça de março, e a média deu 51 minutos.",
                            "The council wants to know **how long visitors spend at the reserve in 2026**. Tília interviewed 30 people at the exit on a Tuesday in March, and the average was 51 minutes.")],
             "resposta": {"tipo": "escolha", "pergunta": P("Qual é a **população** desta pergunta?", "What is the **population** for this question?"), "opcoes": [
-                op("As 30 pessoas entrevistadas", "The 30 people interviewed", False, "Essas são a amostra: quem foi observado. A pergunta é sobre mais gente.", "They're the sample: who was observed. The question is about more people."),
+                op("As 30 pessoas entrevistadas pela Tília", "The 30 people Tília interviewed that day", False, "Essas são a amostra: quem foi observado. A pergunta é sobre mais gente.", "They're the sample: who was observed. The question is about more people."),
                 op("Todos os visitantes da reserva em 2026", "All the reserve's visitors in 2026", True, "Isso. É sobre eles que o conselho quer concluir; as 30 são a amostra.", "Right. That's who the council wants to conclude about; the 30 are the sample."),
                 op("Os visitantes de terça-feira", "Tuesday visitors", False, "Tília só foi numa terça, mas a pergunta é sobre o ano todo. (E isso já levanta uma dúvida: terça representa o fim de semana?)", "Tília only went on a Tuesday, but the question is about the whole year. (Which already raises a doubt: does Tuesday represent weekends?)"),
                 op("Os moradores da cidade", "The town's residents", False, "Nem todo morador visita a reserva, e há visitantes de fora.", "Not every resident visits, and some visitors come from elsewhere.")]},
@@ -268,7 +268,7 @@ pergunta = {
                         "campos": ["media", "mediana", "dp"],
                         "grupos": [{"rotulo": P("Dia 1", "Day 1"), "valores": TEMPOS[0]}, {"rotulo": P("Dia 2", "Day 2"), "valores": TEMPOS[1]}, {"rotulo": P("Dia 3", "Day 3"), "valores": TEMPOS[2]}]},
             "resposta": {"tipo": "escolha", "pergunta": P("Por que as três médias diferem, se a população é a mesma?", "Why do the three averages differ if the population is the same?"), "opcoes": [
-                op("A Tília errou as contas em algum dia", "Tília made a calculation mistake on one day", False, "As contas estão certas (veja a tabela). A diferença vem de outro lugar.", "The calculations are right (see the table). The difference comes from elsewhere."),
+                op("A Tília errou as contas em algum dia, e só uma média está certa", "Tília made a calculation mistake one day, and only one mean is right", False, "As contas estão certas (veja a tabela). A diferença vem de outro lugar.", "The calculations are right (see the table). The difference comes from elsewhere."),
                 op("Cada amostra pega pessoas diferentes, então a estatística varia", "Each sample picks different people, so the statistic varies", True, "Exatamente. O parâmetro (média de todos os visitantes) é um só; a estatística muda de amostra para amostra.", "Exactly. The parameter (average of all visitors) is one number; the statistic changes from sample to sample."),
                 op("A população mudou de um dia para o outro", "The population changed from one day to the next", False, "A pergunta é sobre os visitantes de 2026; a população não muda entre terça e quinta.", "The question is about 2026 visitors; the population doesn't change between Tuesday and Thursday.")]},
             "pistas": [P("As três listas têm as mesmas pessoas?", "Do the three lists contain the same people?"),
@@ -282,7 +282,7 @@ pergunta = {
         "pergunta": [P("Num caso fora da reserva: a diretora de uma escola quer saber **quanto os alunos da escola gastam por semana na cantina**. Ela perguntou a 25 alunos do 9º ano.",
                        "A case outside the reserve: a school head wants to know **how much the school's students spend per week at the canteen**. She asked 25 Year 9 students.")],
         "resposta": {"tipo": "escolha", "pergunta": P("Qual frase descreve bem a situação?", "Which sentence describes the situation well?"), "opcoes": [
-            op("A população são os 25 alunos, e a média deles responde à pergunta", "The population is the 25 students, and their average answers the question", False, "Os 25 são a amostra. A pergunta é sobre a escola inteira.", "The 25 are the sample. The question is about the whole school."),
+            op("A população são os 25 alunos do 9º ano, e a média deles responde à pergunta sobre a escola", "The population is the 25 Year 9 students, and their average answers the question about the school", False, "Os 25 são a amostra. A pergunta é sobre a escola inteira.", "The 25 are the sample. The question is about the whole school."),
             op("A população são todos os alunos da escola; a amostra só do 9º ano pode não representá-los", "The population is all the school's students; a sample from Year 9 only may not represent them", True, "Isso. Alunos mais velhos podem gastar mais (ou menos). Como escolher a amostra é o próximo mundo.", "Right. Older students may spend more (or less). How to choose the sample is the next world."),
             op("Não é uma pergunta estatística", "It isn't a statistical question", False, "É sim: cada aluno gasta um valor diferente, e a resposta vem de dados.", "It is: each student spends a different amount, and the answer comes from data.")]},
         "pistas": [P("Sobre quem a diretora quer concluir?", "Who does the head want to conclude about?"),
@@ -335,7 +335,7 @@ censo = {
             "pergunta": P("Por que a amostra por conveniência é perigosa?", "Why is a convenience sample risky?"),
             "opcoes": [op("Porque é sempre pequena", "Because it's always small", False, "Ela pode ser enorme e continuar torta. O problema é o jeito de escolher.", "It can be huge and still be skewed. The problem is how it's chosen."),
                        op("Porque o jeito de escolher pode puxar o resultado sempre para o mesmo lado", "Because the way of choosing can pull the result the same way every time", True, "Isso: viés de seleção.", "Right: selection bias."),
-                       op("Porque dá muito trabalho", "Because it's a lot of work", False, "Pelo contrário: ela é escolhida justamente por ser fácil.", "On the contrary: it's chosen precisely because it's easy.")],
+                       op("Porque dá muito trabalho visitar todos os lugares e quase nunca termina no prazo", "Because it's a lot of work to visit every place, and it's almost never done on time", False, "Pelo contrário: ela é escolhida justamente por ser fácil.", "On the contrary: it's chosen precisely because it's easy.")],
         },
     },
     "etapas": [
@@ -366,7 +366,7 @@ censo = {
             "resposta": {"tipo": "escolha", "pergunta": P("O que aconteceu com a amostra sorteada?", "What happened with the drawn sample?"), "opcoes": [
                 op("Acertou a média real exatamente, como todo sorteio", "It hit the true average exactly, like every draw", False, "Quase nunca acerta em cheio. Sorteie de novo e veja: cada amostra dá um valor.", "It almost never hits exactly. Draw again and see: each sample gives a value."),
                 op("Ficou perto da média real, errando um pouco para um lado ou para o outro", "It landed near the true average, missing a little one way or the other", True, "Isso. O sorteio também erra, mas sem lado preferido, e bem menos que a trilha.", "Right. The draw misses too, but with no favourite side, and much less than the trail."),
-                op("Errou tanto quanto a da trilha", "It missed as much as the trail one", False, "Compare os dois erros no painel: o da trilha foi bem maior.", "Compare the two errors in the panel: the trail one was much larger.")]},
+                op("Errou tanto quanto a da trilha, só que desta vez para o lado oposto", "It missed as much as the trail one, only this time in the opposite direction", False, "Compare os dois erros no painel: o da trilha foi bem maior.", "Compare the two errors in the panel: the trail one was much larger.")]},
             "pistas": [P("Depois de contar e fazer o censo, olhe a linha “Erro da última amostra”.", "After counting and running the census, look at the “Error of last sample” line."),
                        P("Sorteie mais vezes: o erro muda de tamanho e de sinal?", "Draw a few more times: does the error change size and sign?"),
                        P("Exemplo resolvido: três sorteios podem dar, por exemplo, 8,1, 10,2 e 8,8, contra a média real de 9. Erram um pouco, para os dois lados.", "Worked example: three draws might give, say, 8.1, 10.2 and 8.8, against a true average of 9. They miss a little, both ways.")],
@@ -387,7 +387,7 @@ censo = {
             "resposta": {"tipo": "escolha", "pergunta": P("O que a repetição mostra?", "What does the repetition show?"), "opcoes": [
                 op("O sorteio fica centrado na média real, com variação; a trilha dá sempre o mesmo valor, errado", "The draw is centred on the true average, with spread; the trail always gives the same wrong value", True, "Exatamente: o sorteio tem variação mas não tem viés; a trilha não tem variação mas tem muito viés.", "Exactly: the draw has spread but no bias; the trail has no spread but lots of bias."),
                 op("Os dois planos acertam em média", "Both plans are right on average", False, "Olhe a coluna “Erro médio”: o da trilha fica muito negativo.", "Look at the “Average error” column: the trail's is strongly negative."),
-                op("A trilha é melhor porque não varia", "The trail is better because it doesn't vary", False, "Não variar não adianta se o valor está errado. É como um relógio parado: sempre igual, quase sempre errado.", "Not varying doesn't help if the value is wrong. It's like a stopped clock: always the same, almost always wrong.")]},
+                op("A trilha é melhor porque não varia: um valor que se repete sempre é um valor em que se pode confiar", "The trail is better because it doesn't vary: a value that always repeats is a value you can trust fully", False, "Não variar não adianta se o valor está errado. É como um relógio parado: sempre igual, quase sempre errado.", "Not varying doesn't help if the value is wrong. It's like a stopped clock: always the same, almost always wrong.")]},
             "pistas": [P("Clique nos dois botões de repetir e olhe a tabela embaixo do gráfico.", "Click both repeat buttons and look at the table below the chart."),
                        P("“Erro médio” mostra o viés; “desvio padrão” mostra o quanto espalha.", "“Average error” shows the bias; “standard deviation” shows how much it spreads."),
                        P("Exemplo resolvido: aleatória → média das estimativas ≈ 9, desvio ≈ 1,6; trilha → sempre 2,5, desvio 0. Viés de −6,5.", "Worked example: random → mean of estimates ≈ 9, deviation ≈ 1.6; trail → always 2.5, deviation 0. Bias of −6.5.")],
@@ -401,7 +401,7 @@ censo = {
         "resposta": {"tipo": "escolha", "pergunta": P("Qual a melhor crítica?", "What's the best criticism?"), "opcoes": [
             op("2.000 é pouca gente para uma cidade", "2,000 is too few people for a town", False, "2.000 sorteados seria bastante. O problema é quem escolheu participar.", "2,000 drawn at random would be plenty. The problem is who chose to take part."),
             op("Quem liga para a rádio escolheu participar e pode não representar a cidade", "People who phone the radio chose to take part and may not represent the town", True, "Isso: é uma amostra por conveniência (autosselecionada). Ouvintes daquela rádio, com tempo e vontade de ligar, podem pensar diferente do resto.", "Right: it's a convenience (self-selected) sample. Listeners of that station, with time and the urge to phone, may think differently from everyone else."),
-            op("85% é tanta gente que o resultado só pode estar certo", "85% is so many people the result must be right", False, "Uma porcentagem grande numa amostra torta continua torta.", "A large percentage in a skewed sample is still skewed.")]},
+            op("85% é tanta gente que o resultado só pode estar certo, seja qual for o jeito de perguntar", "85% is so many people that the result must be right, however the question was asked", False, "Uma porcentagem grande numa amostra torta continua torta.", "A large percentage in a skewed sample is still skewed.")]},
         "pistas": [P("Quem decidiu quem entrava na amostra?", "Who decided who got into the sample?"),
                    P("Compare com a Tília escolhendo as parcelas da trilha.", "Compare with Tília choosing the trail plots."),
                    P("Exemplo resolvido: as pessoas se escolheram (só ouvintes da rádio, com tempo para ligar). É conveniência; o resultado pode ter viés para qualquer lado.", "Worked example: people selected themselves (only that station's listeners, with time to phone). It's convenience; the result can be biased either way.")],
@@ -448,7 +448,7 @@ mil = {
         },
         "confira": {
             "pergunta": P("Uma pesquisa online teve 50 mil respostas. Isso garante que ela representa o país?", "An online survey got 50,000 responses. Does that guarantee it represents the country?"),
-            "opcoes": [op("Sim, 50 mil é muita gente", "Yes, 50,000 is a lot of people", False, "Muitas respostas reduzem a variação, mas quem respondeu se escolheu sozinho.", "Many responses reduce variation, but the respondents selected themselves."),
+            "opcoes": [op("Sim: 50 mil é muita gente, bem mais do que uma pesquisa comum", "Yes: 50,000 is a lot of people, far more than a usual survey", False, "Muitas respostas reduzem a variação, mas quem respondeu se escolheu sozinho.", "Many responses reduce variation, but the respondents selected themselves."),
                        op("Não: depende de como as pessoas chegaram à amostra", "No: it depends on how people got into the sample", True, "Isso. Tamanho não corrige viés.", "Right. Size doesn't fix bias.")],
         },
     },
@@ -494,7 +494,7 @@ mil = {
             "esperarMeta": True,
             "resposta": {"tipo": "escolha", "pergunta": P("O que a estratificação mudou?", "What did stratification change?"), "opcoes": [
                 op("Continuou centrada na média real e passou a espalhar menos", "It stayed centred on the true average and spread out less", True, "Isso. Nenhuma amostra fica sem bosque ou só com lago por azar; a estimativa fica mais estável com o mesmo esforço.", "Right. No sample ends up with no woodland, or only lake, by bad luck; the estimate is more stable for the same effort."),
-                op("Criou um viés, porque não é um sorteio de verdade", "It created bias because it isn't a real draw", False, "Ela é sorteio, só que dentro de cada habitat, na proporção certa. Veja o erro médio: perto de zero.", "It is a draw, just within each habitat, in the right proportion. Look at the average error: close to zero."),
+                op("Criou um viés, porque sortear dentro de grupos não é um sorteio de verdade", "It created bias, because drawing within groups isn't a real random draw", False, "Ela é sorteio, só que dentro de cada habitat, na proporção certa. Veja o erro médio: perto de zero.", "It is a draw, just within each habitat, in the right proportion. Look at the average error: close to zero."),
                 op("Não mudou nada", "It changed nothing", False, "Compare os desvios padrão das duas linhas.", "Compare the standard deviations of the two rows.")]},
             "pistas": [P("Repita os dois planos e compare as colunas da tabela.", "Repeat both plans and compare the table columns."),
                        P("Erro médio: os dois perto de zero? Desvio padrão: qual é menor?", "Average error: are both near zero? Standard deviation: which is smaller?"),
@@ -509,7 +509,7 @@ mil = {
         "resposta": {"tipo": "escolha", "pergunta": P("Qual o principal risco desse relatório?", "What's the main risk in this report?"), "opcoes": [
             op("Viés de não resposta: quem viveu o problema pode ser justamente quem não respondeu", "Non-response bias: those who experienced the problem may be exactly who didn't answer", True, "Isso. A amostra foi para todos, mas quem respondeu é diferente de quem não respondeu.", "Right. The survey went to everyone, but responders differ from non-responders."),
             op("Amostra pequena demais", "Sample too small", False, "Uma escola inteira com 30% de resposta não é pouco. O problema é quem ficou de fora.", "A whole school at 30% response isn't small. The problem is who was left out."),
-            op("Não há problema: foi enviado para todos", "No problem: it was sent to everyone", False, "Enviar para todos não basta se só um tipo de família responde.", "Sending it to everyone isn't enough if only one kind of family responds.")]},
+            op("Não há problema: o questionário foi enviado para todos, então todos tiveram a mesma chance", "No problem: the questionnaire was sent to everyone, so everyone had the same chance to answer it", False, "Enviar para todos não basta se só um tipo de família responde.", "Sending it to everyone isn't enough if only one kind of family responds.")]},
         "pistas": [P("A amostra foi escolhida por sorteio, conveniência… ou por quem quis responder?", "Was the sample chosen by lottery, convenience… or by who wanted to respond?"),
                    P("Quem está passando por um problema tem vontade de responder um e-mail sobre ele?", "Does someone going through a problem feel like answering an email about it?"),
                    P("Exemplo resolvido: 70% não responderam, e não sabemos como eles são. Se forem justamente as famílias afetadas, o “raro” é viés de não resposta.", "Worked example: 70% didn't respond, and we don't know what they're like. If they're precisely the affected families, “rare” is non-response bias.")],
@@ -684,7 +684,7 @@ estacoes = {
             "quem": "bruma",
             "pergunta": [P("Aqui estão as massas de 9 tentilhões no verão e de 9 no inverno. As duas médias dão 20 g.", "Here are the masses of 9 finches in summer and 9 in winter. Both means are 20 g.")],
             "previsao": {"pergunta": P("Se as médias são iguais, as duas estações têm massas parecidas?", "If the means are equal, do the two seasons have similar masses?"),
-                         "opcoes": [P("Sim: mesma média, mesma distribuição", "Yes: same mean, same distribution"), P("Não necessariamente: podem se espalhar de jeitos diferentes", "Not necessarily: they can spread out differently")], "certa": 1,
+                         "opcoes": [P("Sim: a mesma média quer dizer a mesma distribuição de massas", "Yes: the same mean implies the same distribution of masses"), P("Não necessariamente: podem se espalhar de jeitos diferentes", "Not necessarily: they can spread out differently")], "certa": 1,
                          "explica": P("A média é só o centro. No inverno, umas aves engordam e outras emagrecem muito, e a média esconde isso.", "The mean is only the centre. In winter some birds fatten up and others lose a lot of weight, and the mean hides that.")},
             "bancada": {"tipo": "comparar", "titulo": P("Verão × inverno", "Summer × winter"), "eixo": P("massa (g)", "mass (g)"), "min": 10, "max": 30, "campos": ["media", "mediana", "amplitude", "iqr", "dp"],
                         "grupos": [{"rotulo": P("Verão", "Summer"), "valores": VERAO}, {"rotulo": P("Inverno", "Winter"), "valores": INVERNO}]},
@@ -731,7 +731,7 @@ estacoes = {
         "bancada": {"tipo": "comparar", "titulo": P("Estação Norte × Estação Sul", "North station × South station"), "eixo": P("aves por manhã", "birds per morning"), "min": 0, "max": 45, "campos": ["media", "mediana", "iqr", "dp"],
                     "grupos": [{"rotulo": P("Norte", "North"), "valores": NORTE}, {"rotulo": P("Sul", "South"), "valores": SUL}]},
         "resposta": {"tipo": "escolha", "pergunta": P("Onde instalar, e com que justificativa?", "Where should it go, and why?"), "opcoes": [
-            op("Norte, porque a maior contagem (40) é lá", "North, because the highest count (40) is there", False, "Um dia excepcional não torna a contagem previsível; é o contrário.", "One exceptional day doesn't make the count predictable; quite the opposite."),
+            op("Norte, porque a maior contagem de todas (40) aconteceu lá, e é isso que importa", "North, because the highest count of all (40) happened there, and that's what matters", False, "Um dia excepcional não torna a contagem previsível; é o contrário.", "One exceptional day doesn't make the count predictable; quite the opposite."),
             op("Sul: centro parecido, mas IQR e desvio padrão bem menores", "South: similar centre, but much smaller IQR and standard deviation", True, "Isso. As medianas são iguais (21), e o Sul varia muito menos: é mais previsível. Uma limitação: são só 12 manhãs.", "Right. The medians are equal (21), and the South varies much less: it's more predictable. One limitation: it's only 12 mornings."),
             op("Tanto faz: as medianas são iguais", "It doesn't matter: the medians are equal", False, "Centro igual, dispersão bem diferente. A pergunta é justamente sobre a dispersão.", "Same centre, very different spread. The question is precisely about spread.")]},
         "pistas": [P("“Previsível de um dia para o outro” fala de centro ou de dispersão?", "Does “predictable from one day to the next” refer to centre or spread?"),
@@ -790,7 +790,7 @@ correl = {
         },
         "confira": {
             "pergunta": P("r = −0,9 significa…", "r = −0.9 means…"),
-            "opcoes": [op("Associação fraca", "A weak association", False, "O tamanho (0,9) é grande: a associação é forte. O sinal só diz a direção.", "The size (0.9) is large: the association is strong. The sign only gives direction."),
+            "opcoes": [op("Associação fraca: o sinal de menos quer dizer que é quase nenhuma", "A weak association: the minus sign means there's almost none", False, "O tamanho (0,9) é grande: a associação é forte. O sinal só diz a direção.", "The size (0.9) is large: the association is strong. The sign only gives direction."),
                        op("Associação forte e negativa: quando x cresce, y tende a cair", "A strong negative association: as x grows, y tends to fall", True, "Isso.", "Right."),
                        op("Que não há relação", "That there's no relationship", False, "Sem relação linear seria r perto de 0.", "No linear relationship would be r near 0.")],
         },
@@ -814,7 +814,7 @@ correl = {
             "quem": "tilia",
             "pergunta": [P("Estas são 15 aves com asa e massa bem alinhadas (r ≈ 0,98). A última ave, em laranja, tem uma ficha suspeita: pode ter sido anotada errada.", "These are 15 birds with wing and mass closely aligned (r ≈ 0.98). The last bird, in orange, has a suspicious record: it may have been written down wrong.")],
             "previsao": {"pergunta": P("Um único ponto entre 15 consegue derrubar o r para menos de 0,5?", "Can a single point out of 15 drag r below 0.5?"),
-                         "opcoes": [P("Não: é só um ponto entre 15", "No: it's just one point out of 15"), P("Sim: um ponto distante pode mudar muito o r", "Yes: a distant point can change r a lot")], "certa": 1,
+                         "opcoes": [P("Não: é só um ponto, e os outros 14 seguram o valor", "No: it's just one point, and the other 14 hold the value"), P("Sim: um ponto distante pode mudar muito o r", "Yes: a distant point can change r a lot")], "certa": 1,
                          "explica": P("O r de Pearson usa as distâncias até as médias, e um ponto bem longe tem distâncias enormes. Ele sozinho pode puxar a reta e mudar o r.", "Pearson's r uses distances from the means, and a far-off point has huge distances. On its own it can tilt the line and change r.")},
             "bancada": {"tipo": "arrastar", "titulo": P("Um ponto contra quatorze", "One point against fourteen"), "pontos": LINHA, "movel": 14, "xr": [0, 100], "yr": [0, 100], "passo": 1,
                         "eixoX": P("asa (escala do caderno)", "wing (notebook scale)"), "eixoY": P("massa (escala do caderno)", "mass (notebook scale)"), "mostrar": ["r", "rho", "tendencia"],
@@ -838,7 +838,7 @@ correl = {
                         "descricao": P("24 manhãs. Os pontos formam um arco: começam baixos no frio, sobem até cerca de 40 minutos entre 12 e 19 °C e voltam a zero acima de 29 °C. r ≈ 0,04.",
                                        "24 mornings. The points form an arch: low in the cold, rising to about 40 minutes between 12 and 19 °C, back to zero above 29 °C. r ≈ 0.04.")},
             "resposta": {"tipo": "escolha", "pergunta": P("O r deu quase zero. Isso quer dizer que temperatura e canto não têm relação?", "r came out almost zero. Does that mean temperature and singing are unrelated?"), "opcoes": [
-                op("Sim: r perto de zero é ausência de relação", "Yes: r near zero means no relationship", False, "Olhe o gráfico: a relação é fortíssima, só que em arco.", "Look at the chart: the relationship is very strong, just arch-shaped."),
+                op("Sim: r perto de zero é ausência de relação, seja qual for o desenho dos pontos", "Yes: r near zero means no relationship, whatever shape the points make on the chart", False, "Olhe o gráfico: a relação é fortíssima, só que em arco.", "Look at the chart: the relationship is very strong, just arch-shaped."),
                 op("Não: a relação é curva, e r só mede a parte em linha reta", "No: the relationship is curved, and r only measures the straight-line part", True, "Exatamente. Sem correlação linear não quer dizer sem relação.", "Exactly. No linear correlation doesn't mean no relationship.")]},
             "pistas": [P("Compare a reta tracejada com o desenho dos pontos.", "Compare the dashed line with the shape of the points."),
                        P("O r mede o alinhamento numa reta. Os pontos formam uma reta?", "r measures alignment on a line. Do the points form a line?"),
@@ -853,7 +853,7 @@ correl = {
         "resposta": {"tipo": "escolha", "pergunta": P("Como relatar?", "How should it be reported?"), "opcoes": [
             op("Estudar ajuda pouco, já que r caiu para 0,35", "Studying barely helps, since r dropped to 0.35", False, "Um único ponto mudou o r. Concluir algo geral a partir disso é exatamente a armadilha.", "A single point changed r. Drawing a general conclusion from that is exactly the trap."),
             op("Mostrar o gráfico, explicar o ponto atípico e informar r com e sem ele (ou o ρ de Spearman)", "Show the chart, explain the outlier and report r with and without it (or Spearman's ρ)", True, "Isso. Transparência: o leitor vê a relação e o caso especial.", "Right. Transparency: the reader sees the relationship and the special case."),
-            op("Apagar o aluno sem avisar, porque ele atrapalha", "Delete the student without saying, because they get in the way", False, "Ele é um dado verdadeiro. Apagar sem dizer esconde informação.", "They're real data. Deleting without saying hides information.")]},
+            op("Apagar o aluno sem avisar, porque ele atrapalha a reta e sem ele o resultado fica bem mais bonito", "Delete the student without saying, because they get in the way and the result looks nicer", False, "Ele é um dado verdadeiro. Apagar sem dizer esconde informação.", "They're real data. Deleting without saying hides information.")]},
         "pistas": [P("O aluno novo é erro de anotação ou um caso real?", "Is the new student a recording error or a real case?"),
                    P("Lembre do ponto laranja: um só pode mudar muito o r.", "Remember the orange point: one alone can change r a lot."),
                    P("Exemplo resolvido: o caso é real, então fica. Relate: “r = 0,75 sem o aluno que já sabia o conteúdo; 0,35 com ele”, junto com o gráfico.", "Worked example: the case is real, so it stays. Report: “r = 0.75 without the student who already knew the material; 0.35 with them”, alongside the chart.")],
@@ -905,7 +905,7 @@ chuva = {
         },
         "confira": {
             "pergunta": P("Cidades com mais bombeiros têm mais incêndios. Então os bombeiros causam incêndios?", "Towns with more firefighters have more fires. So do firefighters cause fires?"),
-            "opcoes": [op("Sim, a associação prova", "Yes, the association proves it", False, "Associação sozinha não prova causa.", "Association alone doesn't prove causation."),
+            "opcoes": [op("Sim, a associação prova: mais bombeiros, mais fogo", "Yes, the association proves it: more firefighters, more fires", False, "Associação sozinha não prova causa.", "Association alone doesn't prove causation."),
                        op("Não: o tamanho da cidade aumenta as duas coisas", "No: the size of the town increases both", True, "Isso: cidade maior → mais prédios para pegar fogo e mais bombeiros. Variável de confusão.", "Right: bigger town → more buildings to catch fire and more firefighters. A confounding variable.")],
         },
     },
@@ -914,7 +914,7 @@ chuva = {
             "quem": "bruma",
             "pergunta": [P("Separei 130 manhãs de registros: 30 com chuva e 100 sem chuva. Em cada uma, anotamos se alguém avistou um tentilhão.", "I pulled 130 mornings of records: 30 rainy and 100 dry. For each, we noted whether anyone saw a finch.")],
             "previsao": {"pergunta": P("Houve 35 manhãs secas com avistamento e só 18 chuvosas. Dá para concluir que se avista mais sem chuva?", "There were 35 dry mornings with a sighting and only 18 rainy ones. Can we conclude sightings are more common without rain?"),
-                         "opcoes": [P("Sim: 35 é mais que 18", "Yes: 35 is more than 18"), P("Não: os grupos têm tamanhos diferentes, é preciso olhar as porcentagens", "No: the groups are different sizes, we need to look at percentages")], "certa": 1,
+                         "opcoes": [P("Sim: 35 é quase o dobro de 18, e a contagem de manhãs já responde à pergunta", "Yes: 35 is almost twice 18, and the count of mornings already answers the question"), P("Não: os grupos têm tamanhos diferentes, é preciso olhar as porcentagens", "No: the groups are different sizes, we need to look at percentages")], "certa": 1,
                          "explica": P("Houve muito mais manhãs secas (100) que chuvosas (30). Contagens de grupos de tamanhos diferentes não se comparam direto.", "There were many more dry mornings (100) than rainy ones (30). Counts from groups of different sizes can't be compared directly.")},
             "bancada": {"tipo": "contingencia", "titulo": P("Manhãs × avistamentos", "Mornings × sightings"), "legenda": P("Manhãs de registro", "Recorded mornings"),
                         "linhas": [P("Com chuva", "Rainy"), P("Sem chuva", "Dry")], "colunas": [P("Avistou", "Sighting"), P("Não avistou", "No sighting")],
@@ -935,7 +935,7 @@ chuva = {
             "pergunta": [P("Viu? Também nas 28 semanas do ano: **quanto mais chuva, mais avistamentos** (r ≈ 0,76). Posso publicar “a chuva atrai os tentilhões”?", "See? Across the year's 28 weeks too: **the more rain, the more sightings** (r ≈ 0.76). Can I publish “rain attracts finches”?"),
                          P("Tília lembra que a primavera é chuvosa **e** é a época de reprodução, quando as aves ficam mais ativas e cantam mais.", "Tília points out that spring is rainy **and** it's breeding season, when birds are more active and sing more.")],
             "previsao": {"pergunta": P("Se separarmos as semanas por estação (inverno e primavera), a relação chuva × avistamentos vai…", "If we split the weeks by season (winter and spring), the rain × sightings relationship will…"),
-                         "opcoes": [P("continuar forte dentro de cada estação", "stay strong within each season"), P("ficar fraca, ou até se inverter, dentro de cada estação", "become weak, or even reverse, within each season"), P("ficar ainda mais forte", "become even stronger")], "certa": 1,
+                         "opcoes": [P("continuar forte dentro de cada estação, com a mesma diferença", "stay just as strong within each season, with the same gap"), P("ficar fraca, ou até se inverter, dentro de cada estação", "become weak, or even reverse, within each season"), P("ficar ainda mais forte", "become even stronger")], "certa": 1,
                          "explica": P("Se a estação explica tanto a chuva quanto as aves, dentro de uma mesma estação a chuva quase não ajuda a prever avistamentos.", "If the season explains both rain and birds, within a single season rain barely helps predict sightings.")},
             "bancada": {"tipo": "grupos", "titulo": P("Semanas do ano", "Weeks of the year"), "pontos": SEMANAS, "grupos": [P("inverno", "winter"), P("primavera", "spring")],
                         "xr": [0, 85], "yr": [0, 45], "eixoX": P("chuva na semana (mm)", "rain in the week (mm)"), "eixoY": P("avistamentos na semana", "sightings in the week"),
@@ -971,7 +971,7 @@ chuva = {
                   "colunas": [P("grupo", "group"), P("pacientes", "patients"), P("com complicação", "with complication"), P("% com complicação", "% with complication")],
                   "linhas": [[P("tomou X", "took X"), 80, 24, "30%"], [P("não tomou", "didn't take"), 120, 18, "15%"]]},
         "resposta": {"tipo": "escolha", "pergunta": P("Qual a conclusão mais responsável?", "What's the most responsible conclusion?"), "opcoes": [
-            op("O remédio X causa complicações: 30% contra 15%", "Drug X causes complications: 30% against 15%", False, "A diferença existe, mas os grupos não são comparáveis: quem toma X já estava mais grave.", "The difference exists, but the groups aren't comparable: those taking X were already more serious."),
+            op("O remédio X causa complicações: 30% contra 15% é o dobro, e com tantos pacientes a diferença não pode ser acaso", "Drug X causes complications: 30% against 15% is double, and with that many patients the gap can't be chance", False, "A diferença existe, mas os grupos não são comparáveis: quem toma X já estava mais grave.", "The difference exists, but the groups aren't comparable: those taking X were already more serious."),
             op("A gravidade pode ser a variável de confusão; é preciso comparar pacientes de gravidade parecida (ou fazer um estudo com sorteio)", "Severity may be the confounder; you need to compare patients of similar severity (or run a randomised study)", True, "Isso. Gravidade → mais remédio X e gravidade → mais complicações.", "Right. Severity → more drug X and severity → more complications."),
             op("O remédio X protege, porque os graves sobreviveram", "Drug X protects, because the serious cases survived", False, "Os dados não dizem isso. Sem comparar gravidades parecidas, não dá para afirmar efeito em nenhuma direção.", "The data don't say that. Without comparing similar severities, you can't claim an effect either way.")]},
         "pistas": [P("Os dois grupos eram parecidos antes de tomar (ou não) o remédio?", "Were the two groups alike before taking (or not taking) the drug?"),
@@ -981,7 +981,7 @@ chuva = {
     },
     "revisao": [{"quem": "atlas", "pergunta": P("De 40 alunos que tomam café da manhã, 30 passaram (75%). De 10 que não tomam, 6 passaram (60%). Qual a comparação correta?", "Of 40 students who eat breakfast, 30 passed (75%). Of 10 who don't, 6 passed (60%). What's the right comparison?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
-                     op("30 contra 6: café da manhã quintuplica a aprovação", "30 against 6: breakfast quintuples passing", False, "Os grupos têm tamanhos diferentes; compare porcentagens. E mesmo assim seria associação.", "The groups are different sizes; compare percentages. And even then it'd be association."),
+                     op("30 contra 6: café da manhã quintuplica a aprovação, então a escola deve servir café", "30 against 6: breakfast quintuples passing, so the school should start serving it", False, "Os grupos têm tamanhos diferentes; compare porcentagens. E mesmo assim seria associação.", "The groups are different sizes; compare percentages. And even then it'd be association."),
                      op("75% contra 60%: há associação, mas não dá para dizer que o café causa a aprovação", "75% against 60%: there's an association, but you can't say breakfast causes passing", True, "Isso: frequência condicional, e cuidado com causa (rotina da família pode mexer nas duas).", "Right: conditional frequency, and caution about cause (family routine could move both).")]}}],
     "diario": P("Grupos de tamanhos diferentes: compare porcentagens dentro de cada grupo. Associação não é causa: procure a variável de confusão e separe os dados por ela. Para falar em causa, compare situações parecidas em tudo menos na causa (de preferência sorteando); sem isso, diga “associado a”.",
                 "Groups of different sizes: compare percentages within each group. Association isn't causation: look for the confounder and split the data by it. To talk about cause, compare situations alike in all but the cause (preferably randomised); without that, say “associated with”."),

@@ -164,8 +164,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Sim, porque tem números",
-      "en": "Yes, because it has numbers"
+      "pt": "Sim, porque tem números, e dá até para calcular a média deles",
+      "en": "Yes, because it has numbers, and you can even take their mean"
      },
      "ok": false,
      "fb": {
@@ -1072,8 +1072,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Pôr 0 nas 12 e dividir por todos",
-       "en": "Put 0 for the 12 and divide by everyone"
+       "pt": "Pôr 0 no lugar das 12 que faltam e dividir por todos",
+       "en": "Put 0 in place of the 12 missing and divide by everyone"
       },
       "ok": false,
       "fb": {

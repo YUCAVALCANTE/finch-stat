@@ -243,8 +243,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Associação fraca",
-      "en": "A weak association"
+      "pt": "Associação fraca: o sinal de menos quer dizer que é quase nenhuma",
+      "en": "A weak association: the minus sign means there's almost none"
      },
      "ok": false,
      "fb": {
@@ -384,8 +384,8 @@
     },
     "opcoes": [
      {
-      "pt": "Não: é só um ponto entre 15",
-      "en": "No: it's just one point out of 15"
+      "pt": "Não: é só um ponto, e os outros 14 seguram o valor",
+      "en": "No: it's just one point, and the other 14 hold the value"
      },
      {
       "pt": "Sim: um ponto distante pode mudar muito o r",
@@ -697,8 +697,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Sim: r perto de zero é ausência de relação",
-       "en": "Yes: r near zero means no relationship"
+       "pt": "Sim: r perto de zero é ausência de relação, seja qual for o desenho dos pontos",
+       "en": "Yes: r near zero means no relationship, whatever shape the points make on the chart"
       },
       "ok": false,
       "fb": {
@@ -778,8 +778,8 @@
     },
     {
      "texto": {
-      "pt": "Apagar o aluno sem avisar, porque ele atrapalha",
-      "en": "Delete the student without saying, because they get in the way"
+      "pt": "Apagar o aluno sem avisar, porque ele atrapalha a reta e sem ele o resultado fica bem mais bonito",
+      "en": "Delete the student without saying, because they get in the way and the result looks nicer"
      },
      "ok": false,
      "fb": {

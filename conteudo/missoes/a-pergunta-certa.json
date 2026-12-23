@@ -333,8 +333,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "As 30 pessoas entrevistadas",
-       "en": "The 30 people interviewed"
+       "pt": "As 30 pessoas entrevistadas pela Tília",
+       "en": "The 30 people Tília interviewed that day"
       },
       "ok": false,
       "fb": {
@@ -572,8 +572,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "A Tília errou as contas em algum dia",
-       "en": "Tília made a calculation mistake on one day"
+       "pt": "A Tília errou as contas em algum dia, e só uma média está certa",
+       "en": "Tília made a calculation mistake one day, and only one mean is right"
       },
       "ok": false,
       "fb": {
@@ -642,8 +642,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "A população são os 25 alunos, e a média deles responde à pergunta",
-      "en": "The population is the 25 students, and their average answers the question"
+      "pt": "A população são os 25 alunos do 9º ano, e a média deles responde à pergunta sobre a escola",
+      "en": "The population is the 25 Year 9 students, and their average answers the question about the school"
      },
      "ok": false,
      "fb": {

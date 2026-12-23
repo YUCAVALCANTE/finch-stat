@@ -841,8 +841,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Serve muito bem, porque é contagem",
-       "en": "It fits very well, because it's a count"
+       "pt": "Serve muito bem, porque é contagem, e toda contagem segue uma Poisson, qualquer que seja a variância",
+       "en": "It fits very well, because it's a count, and every count follows a Poisson, whatever its variance is"
       },
       "ok": false,
       "fb": {

@@ -156,8 +156,8 @@
     },
     {
      "texto": {
-      "pt": "Porque dá muito trabalho",
-      "en": "Because it's a lot of work"
+      "pt": "Porque dá muito trabalho visitar todos os lugares e quase nunca termina no prazo",
+      "en": "Because it's a lot of work to visit every place, and it's almost never done on time"
      },
      "ok": false,
      "fb": {
@@ -313,8 +313,8 @@
      },
      {
       "texto": {
-       "pt": "Errou tanto quanto a da trilha",
-       "en": "It missed as much as the trail one"
+       "pt": "Errou tanto quanto a da trilha, só que desta vez para o lado oposto",
+       "en": "It missed as much as the trail one, only this time in the opposite direction"
       },
       "ok": false,
       "fb": {
@@ -439,8 +439,8 @@
      },
      {
       "texto": {
-       "pt": "A trilha é melhor porque não varia",
-       "en": "The trail is better because it doesn't vary"
+       "pt": "A trilha é melhor porque não varia: um valor que se repete sempre é um valor em que se pode confiar",
+       "en": "The trail is better because it doesn't vary: a value that always repeats is a value you can trust fully"
       },
       "ok": false,
       "fb": {
@@ -509,8 +509,8 @@
     },
     {
      "texto": {
-      "pt": "85% é tanta gente que o resultado só pode estar certo",
-      "en": "85% is so many people the result must be right"
+      "pt": "85% é tanta gente que o resultado só pode estar certo, seja qual for o jeito de perguntar",
+      "en": "85% is so many people that the result must be right, however the question was asked"
      },
      "ok": false,
      "fb": {

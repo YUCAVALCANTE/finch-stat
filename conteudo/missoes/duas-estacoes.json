@@ -241,8 +241,8 @@
     },
     "opcoes": [
      {
-      "pt": "Sim: mesma média, mesma distribuição",
-      "en": "Yes: same mean, same distribution"
+      "pt": "Sim: a mesma média quer dizer a mesma distribuição de massas",
+      "en": "Yes: the same mean implies the same distribution of masses"
      },
      {
       "pt": "Não necessariamente: podem se espalhar de jeitos diferentes",
@@ -615,8 +615,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Norte, porque a maior contagem (40) é lá",
-      "en": "North, because the highest count (40) is there"
+      "pt": "Norte, porque a maior contagem de todas (40) aconteceu lá, e é isso que importa",
+      "en": "North, because the highest count of all (40) happened there, and that's what matters"
      },
      "ok": false,
      "fb": {

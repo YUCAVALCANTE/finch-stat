@@ -142,8 +142,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Sim, com mais ninhos tudo se acerta",
-      "en": "Yes, with more nests everything evens out"
+      "pt": "Sim, com mais ninhos tudo se acerta: os erros de um lado e do outro se compensam",
+      "en": "Yes, with more nests everything evens out: errors on one side and the other cancel out"
      },
      "ok": false,
      "fb": {
@@ -264,8 +264,8 @@
      },
      {
       "texto": {
-       "pt": "Os dois cobrem 95%, então tanto faz",
-       "en": "Both cover 95%, so it doesn't matter"
+       "pt": "Os dois cobrem 95%, então tanto faz usar z ou t, mesmo com amostras bem pequenas",
+       "en": "Both cover 95%, so it doesn't matter whether you use z or t, even in small samples"
       },
       "ok": false,
       "fb": {

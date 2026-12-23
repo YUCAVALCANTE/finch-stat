@@ -508,8 +508,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Ele tem razão: depois de 5 caras, coroa sai bem mais",
-      "en": "He's right: after 5 heads, tails comes up a lot more"
+      "pt": "Ele tem razão: depois de 5 caras seguidas, coroa sai bem mais, para compensar",
+      "en": "He's right: after 5 heads, tails comes up a lot more, to make up for it"
      },
      "ok": false,
      "fb": {
@@ -572,8 +572,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "maior, porque está atrasado",
-       "en": "higher, because it's overdue"
+       "pt": "maior, porque ele já está muito atrasado",
+       "en": "higher, because it's already long overdue"
       },
       "ok": false,
       "fb": {

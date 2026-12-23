@@ -376,8 +376,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Fica em 27%: o teste é o mesmo",
-       "en": "Stays at 27%: it's the same test"
+       "pt": "Fica em 27%: o teste é o mesmo, então a segunda resposta não traz nada de novo",
+       "en": "Stays at 27%: it's the same test, so the second answer brings nothing new to us"
       },
       "ok": false,
       "fb": {
@@ -501,8 +501,8 @@
      },
      {
       "texto": {
-       "pt": "Sim, é a mesma coisa",
-       "en": "Yes, it's the same thing"
+       "pt": "Sim, é a mesma coisa: só muda a ordem em que as palavras são ditas",
+       "en": "Yes, it's the same thing: only the order of the words changes"
       },
       "ok": false,
       "fb": {

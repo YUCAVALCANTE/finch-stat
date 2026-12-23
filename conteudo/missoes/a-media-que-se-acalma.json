@@ -257,8 +257,8 @@
      },
      {
       "texto": {
-       "pt": "Ficaram mais espalhadas, porque há mais dados",
-       "en": "They spread out more, because there's more data"
+       "pt": "Ficaram mais espalhadas, porque com mais dados aparecem mais valores extremos em cada amostra",
+       "en": "They spread out more, because with more data there are more extreme values in every single sample"
       },
       "ok": false,
       "fb": {
@@ -468,8 +468,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Também ficam achatadas, de 0 a 10",
-      "en": "They're flat too, from 0 to 10"
+      "pt": "Também ficam achatadas, de 0 a 10, como a população",
+      "en": "They're flat too, from 0 to 10, just like the population"
      },
      "ok": false,
      "fb": {
@@ -521,8 +521,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "São a mesma coisa com nomes diferentes",
-       "en": "They're the same thing with different names"
+       "pt": "São a mesma coisa com nomes diferentes: os dois medem quanto os dados se afastam da média",
+       "en": "They're the same thing with different names: both of them measure how far the data are from the mean"
       },
       "ok": false,
       "fb": {

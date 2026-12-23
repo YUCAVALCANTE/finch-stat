@@ -307,8 +307,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Ele está certo: p = 0,40 é bem alto",
-       "en": "He's right: p = 0.40 is quite high"
+       "pt": "Ele está certo: p = 0,40 é bem alto, e um valor-p tão alto assim prova que a alimentação não muda o peso das aves",
+       "en": "He's right: p = 0.40 is quite high, and a high p-value proves that feeding doesn't change the birds' weight"
       },
       "ok": false,
       "fb": {

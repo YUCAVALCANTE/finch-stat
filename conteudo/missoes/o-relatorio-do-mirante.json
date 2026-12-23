@@ -142,8 +142,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "só perde precisão",
-      "en": "only loses precision"
+      "pt": "só perde precisão, porque o que falta é sempre aleatório",
+      "en": "only loses precision, because what is missing is always random"
      },
      "ok": false,
      "fb": {
@@ -181,8 +181,8 @@
     },
     "opcoes": [
      {
-      "pt": "acertar a média de todos",
-      "en": "get everyone's mean right"
+      "pt": "acertar a média de todos os ninhos",
+      "en": "get the mean of all the nests right"
      },
      {
       "pt": "superestimar a média de todos",
@@ -284,8 +284,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Efeito comprovado e importante: mudar o manejo já",
-       "en": "A proven, important effect: change management now"
+       "pt": "Efeito comprovado e importante: o intervalo não inclui o zero, então é preciso mudar o manejo já",
+       "en": "A proven, important effect: the interval doesn't include zero, so the management must be changed right now"
       },
       "ok": false,
       "fb": {
@@ -490,8 +490,8 @@
      },
      {
       "texto": {
-       "pt": "Efeito grande e importante",
-       "en": "A large and important effect"
+       "pt": "Efeito grande e importante, já que p ficou abaixo de 0,05",
+       "en": "A large and important effect, since p was below 0.05"
       },
       "ok": false,
       "fb": {

@@ -172,8 +172,8 @@
      },
      {
       "texto": {
-       "pt": "O número total de aves da reserva",
-       "en": "The reserve's total number of birds"
+       "pt": "O número total de aves da reserva, somando todas as parcelas com manejo e as de controle",
+       "en": "The reserve's total number of birds, adding up all the management plots and the control plots"
       },
       "ok": false,
       "fb": {
@@ -266,8 +266,8 @@
      },
      {
       "texto": {
-       "pt": "Repetir as contagens das parcelas que deram mais aves para completar",
-       "en": "Repeat counts on the plots with the most birds to fill the gap"
+       "pt": "Repetir as contagens nas parcelas que deram mais aves até completar as 24, sem precisar contar isso no relatório",
+       "en": "Repeat the counts on the plots with the most birds until there are 24 again, with no need to mention this in the report"
       },
       "ok": false,
       "fb": {
@@ -302,8 +302,8 @@
      },
      {
       "texto": {
-       "pt": "Um teste com as 66 contagens como se fossem independentes",
-       "en": "A test with the 66 counts as if they were independent"
+       "pt": "Um teste com as 66 contagens como se fossem independentes, porque quanto maior o n, mais confiável é o resultado",
+       "en": "A test with the 66 counts as if they were independent, because the larger the n, the more reliable the result becomes"
       },
       "ok": false,
       "fb": {
@@ -396,8 +396,8 @@
      },
      {
       "texto": {
-       "pt": "Há 98,8% de chance de o manejo funcionar",
-       "en": "There's a 98.8% chance the management works"
+       "pt": "Há 98,8% de chance de o manejo funcionar, porque é o que sobra quando se tira o valor-p de 100%",
+       "en": "There's a 98.8% chance the management works, because that's what is left when you take the p-value from 100%"
       },
       "ok": false,
       "fb": {

@@ -231,8 +231,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Dois grupos independentes: antes × depois",
-       "en": "Two independent groups: before × after"
+       "pt": "Dois grupos independentes: aves antes × aves depois",
+       "en": "Two independent groups: birds before × birds after"
       },
       "ok": false,
       "fb": {
@@ -402,8 +402,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Porque o teste pareado sempre dá p menor",
-       "en": "Because the paired test always gives a smaller p"
+       "pt": "Porque o teste pareado sempre dá um valor-p menor, quaisquer que sejam os dados e o tamanho da amostra",
+       "en": "Because the paired test always gives a smaller p-value, whatever the data and the sample size used in the whole study"
       },
       "ok": false,
       "fb": {
@@ -620,8 +620,8 @@
      },
      {
       "texto": {
-       "pt": "Dois grupos independentes de 12 metades",
-       "en": "Two independent groups of 12 halves"
+       "pt": "Dois grupos independentes de 12 metades, comparando as médias",
+       "en": "Two independent groups of 12 halves, comparing their means"
       },
       "ok": false,
       "fb": {

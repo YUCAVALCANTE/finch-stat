@@ -164,8 +164,8 @@
     },
     {
      "texto": {
-      "pt": "a média verdadeira muda e fica nessa faixa 95% do tempo",
-      "en": "the true mean changes and stays in that range 95% of the time"
+      "pt": "a média verdadeira muda e fica nessa faixa 95% do tempo, e no resto do tempo sai dela ||+, and leaves it the rest of the time",
+      "en": "the true mean changes and stays in that range 95% of the time, e no resto do tempo sai dela ||+, and leaves it the rest of the time"
      },
      "ok": false,
      "fb": {
@@ -253,8 +253,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Que 95% das asas ficam dentro do intervalo",
-       "en": "That 95% of wings fall inside the interval"
+       "pt": "Que 95% das asas medidas na reserva ficam dentro do intervalo calculado",
+       "en": "That 95% of the wings measured in the reserve fall inside the interval"
       },
       "ok": false,
       "fb": {
@@ -445,8 +445,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Nenhum: 99% é melhor em tudo",
-       "en": "None: 99% is better in every way"
+       "pt": "Nenhum: 99% é melhor em tudo, sem perda",
+       "en": "None: 99% is better in every way, with no loss"
       },
       "ok": false,
       "fb": {
@@ -559,8 +559,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "95% dos dados estão entre 12 e 18",
-       "en": "95% of the data lie between 12 and 18"
+       "pt": "95% dos dados estão entre 12 e 18, e os outros 5% ficam fora dessa faixa",
+       "en": "95% of the data lie between 12 and 18, and the other 5% fall outside this range"
       },
       "ok": false,
       "fb": {
