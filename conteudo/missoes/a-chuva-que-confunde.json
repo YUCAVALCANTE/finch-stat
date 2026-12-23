@@ -330,8 +330,8 @@
     }
    ],
    "concluir": {
-    "pt": "Plano: 25 áreas com caixa e 25 sem, por sorteio. Com menos, o estudo arrisca dizer “não funciona” só por falta de dados.",
-    "en": "Plan: 25 areas with boxes and 25 without, by random draw. With fewer, the study risks saying “it doesn't work” just from lack of data."
+    "pt": "Plano: 25 áreas com caixa e 25 sem, por sorteio. Com menos, o estudo arrisca dizer “não funciona” só por falta de dados. O painel usa uma aproximação (teste z); com o teste t, o poder com 25 é 0,79, e o certo seria 26 por grupo.",
+    "en": "Plan: 25 areas with boxes and 25 without, by random draw. With fewer, the study risks saying “it doesn't work” just from lack of data. The panel uses an approximation (z-test); with the t-test, power at 25 is 0.79, and you would want 26 per group."
    },
    "regra": {
     "pt": "Planeje n antes: efeito relevante, α e poder (80%) definem quantas unidades.",
