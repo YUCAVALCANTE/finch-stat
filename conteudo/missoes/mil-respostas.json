@@ -138,8 +138,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Sim, 50 mil é muita gente",
-      "en": "Yes, 50,000 is a lot of people"
+      "pt": "Sim: 50 mil é muita gente, bem mais do que uma pesquisa comum",
+      "en": "Yes: 50,000 is a lot of people, far more than a usual survey"
      },
      "ok": false,
      "fb": {
@@ -401,8 +401,8 @@
      },
      {
       "texto": {
-       "pt": "Criou um viés, porque não é um sorteio de verdade",
-       "en": "It created bias because it isn't a real draw"
+       "pt": "Criou um viés, porque sortear dentro de grupos não é um sorteio de verdade",
+       "en": "It created bias, because drawing within groups isn't a real random draw"
       },
       "ok": false,
       "fb": {
@@ -482,8 +482,8 @@
     },
     {
      "texto": {
-      "pt": "Não há problema: foi enviado para todos",
-      "en": "No problem: it was sent to everyone"
+      "pt": "Não há problema: o questionário foi enviado para todos, então todos tiveram a mesma chance",
+      "en": "No problem: the questionnaire was sent to everyone, so everyone had the same chance to answer it"
      },
      "ok": false,
      "fb": {

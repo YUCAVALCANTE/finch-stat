@@ -69,7 +69,7 @@ rede = {
             "pergunta": P("Um intervalo de 95% para a altura média foi [1,60; 1,70] m. Isso quer dizer que…", "A 95% interval for average height was [1.60; 1.70] m. That means…"),
             "opcoes": [op("95% das pessoas têm altura entre 1,60 e 1,70 m", "95% of people are between 1.60 and 1.70 m tall", False, "O intervalo é para a **média**, não para cada pessoa. As alturas variam bem mais.", "The interval is for the **mean**, not each person. Heights vary much more."),
                        op("o método usado pega a média verdadeira em cerca de 95% das amostras", "the method used catches the true mean in about 95% of samples", True, "Isso: a confiança é do procedimento.", "Right: the confidence belongs to the procedure."),
-                       op("a média verdadeira muda e fica nessa faixa 95% do tempo", "the true mean changes and stays in that range 95% of the time", False, "A média verdadeira é fixa; quem varia de amostra para amostra é o intervalo.", "The true mean is fixed; what varies from sample to sample is the interval.")],
+                       op("a média verdadeira muda e fica nessa faixa 95% do tempo, e no resto do tempo sai dela ||+, and leaves it the rest of the time", "the true mean changes and stays in that range 95% of the time, e no resto do tempo sai dela ||+, and leaves it the rest of the time", False, "A média verdadeira é fixa; quem varia de amostra para amostra é o intervalo.", "The true mean is fixed; what varies from sample to sample is the interval.")],
         },
     },
     "etapas": [
@@ -84,7 +84,7 @@ rede = {
                         "meta": [{"n": 25, "nivel": 95, "qtd": 100}]},
             "esperarMeta": True,
             "resposta": {"tipo": "escolha", "pergunta": P("Então, o que quer dizer “95% de confiança”?", "So what does “95% confidence” mean?"), "opcoes": [
-                op("Que 95% das asas ficam dentro do intervalo", "That 95% of wings fall inside the interval", False, "Os intervalos têm uns 8 mm de largura; as asas variam de 30 a 70 mm. O intervalo é para a média.", "The intervals are about 8 mm wide; wings range from 30 to 70 mm. The interval is for the mean."),
+                op("Que 95% das asas medidas na reserva ficam dentro do intervalo calculado", "That 95% of the wings measured in the reserve fall inside the interval", False, "Os intervalos têm uns 8 mm de largura; as asas variam de 30 a 70 mm. O intervalo é para a média.", "The intervals are about 8 mm wide; wings range from 30 to 70 mm. The interval is for the mean."),
                 op("Que o método pega a média verdadeira em cerca de 95% das amostras", "That the method catches the true mean in about 95% of samples", True, "Isso: foi o que você viu, uns 95 de 100 intervalos em verde.", "Right: that's what you saw, about 95 of 100 intervals in green."),
                 op("Que a média verdadeira está dentro de todos os intervalos", "That the true mean is inside every interval", False, "Os intervalos em ocre não pegaram: uns 5 em 100 escapam.", "The ochre intervals missed: about 5 in 100 get away.")]},
             "pistas": [P("Clique em “+ 100 amostras” e leia o painel “Pegaram a média verdadeira”.", "Click “+ 100 samples” and read the “Caught the true mean” panel."),
@@ -115,7 +115,7 @@ rede = {
                         "meta": [{"n": 25, "nivel": 90, "qtd": 100}, {"n": 25, "nivel": 99, "qtd": 100}]},
             "esperarMeta": True,
             "resposta": {"tipo": "escolha", "pergunta": P("Qual é o preço de subir de 90% para 99%?", "What's the price of going from 90% to 99%?"), "opcoes": [
-                op("Nenhum: 99% é melhor em tudo", "None: 99% is better in every way", False, "Compare a largura média na tabela: o intervalo de 99% é bem mais largo.", "Compare the average width in the table: the 99% interval is much wider."),
+                op("Nenhum: 99% é melhor em tudo, sem perda", "None: 99% is better in every way, with no loss", False, "Compare a largura média na tabela: o intervalo de 99% é bem mais largo.", "Compare the average width in the table: the 99% interval is much wider."),
                 op("Intervalos mais largos, menos precisos", "Wider, less precise intervals", True, "Isso: mais confiança custa largura. Para ter as duas coisas, só aumentando n.", "Right: more confidence costs width. To have both, you need a bigger n."),
                 op("Pegam μ menos vezes", "They catch μ less often", False, "É o contrário: os de 99% pegam quase sempre.", "It's the opposite: the 99% ones almost always catch it.")]},
             "pistas": [P("Escolha 90%, gere 100; depois 99%, gere 100.", "Choose 90%, generate 100; then 99%, generate 100."),
@@ -138,7 +138,7 @@ rede = {
     },
     "revisao": [{"quem": "tilia", "pergunta": P("Um intervalo de 95% para a média deu [12; 18]. Qual frase está certa?", "A 95% interval for the mean came out [12; 18]. Which statement is right?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
-                     op("95% dos dados estão entre 12 e 18", "95% of the data lie between 12 and 18", False, "O intervalo é para a média, não para os dados.", "The interval is for the mean, not the data."),
+                     op("95% dos dados estão entre 12 e 18, e os outros 5% ficam fora dessa faixa", "95% of the data lie between 12 and 18, and the other 5% fall outside this range", False, "O intervalo é para a média, não para os dados.", "The interval is for the mean, not the data."),
                      op("Intervalos feitos desse jeito pegam a média verdadeira em uns 95% das amostras", "Intervals built this way catch the true mean in about 95% of samples", True, "Isso: confiança é a taxa de acerto do método.", "Right: confidence is the method's hit rate.")]}},
                 {"quem": "tilia", "pergunta": P("σ = 20 e n = 100. Qual a margem de erro de 95% da média?", "σ = 20 and n = 100. What's the 95% margin of error for the mean?"),
                  "resposta": {"tipo": "numero", "valor": 3.92, "tol": 0.01, "casas": 2}}],
@@ -182,7 +182,7 @@ poucos = {
         },
         "confira": {
             "pergunta": P("Aumentar o tamanho da amostra resolve o viés de medir só ninhos perto da trilha?", "Does increasing the sample size fix the bias of measuring only nests near the trail?"),
-            "opcoes": [op("Sim, com mais ninhos tudo se acerta", "Yes, with more nests everything evens out", False, "Mais ninhos perto da trilha só dão uma estimativa mais precisa do lugar errado.", "More nests near the trail just give a more precise estimate of the wrong place."),
+            "opcoes": [op("Sim, com mais ninhos tudo se acerta: os erros de um lado e do outro se compensam", "Yes, with more nests everything evens out: errors on one side and the other cancel out", False, "Mais ninhos perto da trilha só dão uma estimativa mais precisa do lugar errado.", "More nests near the trail just give a more precise estimate of the wrong place."),
                        op("Não: viés é sistemático; é preciso mudar o jeito de escolher os ninhos", "No: bias is systematic; you have to change how nests are chosen", True, "Isso: n maior combate imprecisão, não viés.", "Right: a bigger n fights imprecision, not bias.")],
         },
     },
@@ -199,7 +199,7 @@ poucos = {
             "esperarMeta": True,
             "resposta": {"tipo": "escolha", "pergunta": P("O que a tabela mostra?", "What does the table show?"), "opcoes": [
                 op("Com z = 1,96 a cobertura fica abaixo de 95%; com t ela volta para perto de 95%", "With z = 1.96 coverage falls below 95%; with t it comes back to about 95%", True, "Isso: com amostra pequena e s estimado, o t é o multiplicador honesto.", "Right: with a small sample and estimated s, t is the honest multiplier."),
-                op("Os dois cobrem 95%, então tanto faz", "Both cover 95%, so it doesn't matter", False, "Compare a coluna “pegaram μ”: o z fica visivelmente abaixo.", "Compare the “caught μ” column: z is visibly lower."),
+                op("Os dois cobrem 95%, então tanto faz usar z ou t, mesmo com amostras bem pequenas", "Both cover 95%, so it doesn't matter whether you use z or t, even in small samples", False, "Compare a coluna “pegaram μ”: o z fica visivelmente abaixo.", "Compare the “caught μ” column: z is visibly lower."),
                 op("O t cobre menos porque é mais largo", "t covers less because it's wider", False, "Mais largo pega mais vezes, não menos.", "Wider catches more often, not less.")]},
             "pistas": [P("Escolha “z = 1,96”, gere 200; depois “t de Student”, gere 200.", "Choose “z = 1.96”, generate 200; then “Student's t”, generate 200."),
                        P("Compare as duas linhas da tabela.", "Compare the two table rows."),
@@ -297,7 +297,7 @@ boot = {
         "confira": {
             "pergunta": P("Por que o bootstrap sorteia **com reposição**?", "Why does the bootstrap draw **with replacement**?"),
             "opcoes": [op("Para cada reamostragem ser diferente; sem reposição, sairia sempre a mesma amostra embaralhada", "So each resample differs; without replacement, you'd always get the same sample shuffled", True, "Isso: sem reposição, as 12 massas voltariam todas e a média seria sempre igual.", "Right: without replacement, all 12 masses would come back and the mean would always be the same."),
-                       op("Para aumentar o tamanho da amostra", "To increase the sample size", False, "Cada reamostragem tem o mesmo tamanho da original. Bootstrap não cria informação nova.", "Each resample is the same size as the original. The bootstrap doesn't create new information.")],
+                       op("Para aumentar o tamanho da amostra: com reposição, cada ave passa a contar como várias aves novas", "To increase the sample size: with replacement, each bird counts as several brand-new birds in the data", False, "Cada reamostragem tem o mesmo tamanho da original. Bootstrap não cria informação nova.", "Each resample is the same size as the original. The bootstrap doesn't create new information.")],
         },
     },
     "etapas": [
@@ -312,7 +312,7 @@ boot = {
             "resposta": {"tipo": "escolha", "pergunta": P("O que o histograma das médias reamostradas representa?", "What does the histogram of resampled means represent?"), "opcoes": [
                 op("A massa de cada filhote", "Each chick's mass", False, "As massas individuais vão de 2,1 a 7,5 g; o histograma é de médias, bem mais estreito.", "Individual masses range from 2.1 to 7.5 g; the histogram is of means, much narrower."),
                 op("Quanto a média variaria se a coleta fosse repetida", "How much the mean would vary if the collection were repeated", True, "Isso: é uma estimativa da distribuição amostral da média, feita só com os dados que temos.", "Right: it estimates the sampling distribution of the mean, using only the data we have."),
-                op("A população verdadeira de filhotes", "The true population of chicks", False, "O bootstrap não conhece a população; ele só imita novas coletas a partir da amostra.", "The bootstrap doesn't know the population; it only imitates new collections from the sample.")]},
+                op("A população verdadeira de filhotes, com a massa de cada um", "The true population of chicks, with the mass of each one", False, "O bootstrap não conhece a população; ele só imita novas coletas a partir da amostra.", "The bootstrap doesn't know the population; it only imitates new collections from the sample.")]},
             "pistas": [P("Clique em “+ 1000”.", "Click “+ 1000”."), P("Compare a largura do histograma com a lista de massas originais.", "Compare the histogram's width with the list of original masses."),
                        P("Exemplo resolvido: as médias ficam entre uns 3,4 e 5,2 g, em volta de 4,23 g: é a variação esperada da média, não dos filhotes.", "Worked example: the means sit between about 3.4 and 5.2 g, around 4.23 g: that's the mean's expected variation, not the chicks'.")],
             "regra": P("Bootstrap: reamostre com reposição, do mesmo tamanho; a variação das estatísticas imita a variação entre coletas.", "Bootstrap: resample with replacement, at the same size; the statistics' variation imitates variation between collections."),
@@ -349,7 +349,7 @@ boot = {
         "esperarMeta": True,
         "resposta": {"tipo": "escolha", "pergunta": P("Qual é a vantagem do bootstrap aqui?", "What's the bootstrap's advantage here?"), "opcoes": [
             op("Dá um intervalo para a mediana sem precisar de fórmula", "It gives an interval for the median with no formula needed", True, "Isso: a mesma receita serve para qualquer estatística.", "Right: the same recipe works for any statistic."),
-            op("Transforma os tempos em dados normais", "It turns the times into normal data", False, "O bootstrap não muda os dados; só sorteia deles.", "The bootstrap doesn't change the data; it only draws from them."),
+            op("Transforma os tempos em dados normais, como manda a fórmula", "It turns the times into normal data, as the formula requires", False, "O bootstrap não muda os dados; só sorteia deles.", "The bootstrap doesn't change the data; it only draws from them."),
             op("Cria novos pontos de observação", "It creates new observation points", False, "Nenhum ponto novo: só os 15 originais, sorteados com reposição.", "No new points: only the original 15, drawn with replacement.")]},
         "pistas": [P("Clique em “+ 1000” e veja o intervalo percentil no painel.", "Click “+ 1000” and see the percentile interval in the panel."), P("Existe fórmula simples de erro padrão para a mediana?", "Is there a simple standard error formula for the median?"),
                    P("Exemplo resolvido: o intervalo percentil da mediana sai direto das 1000 medianas reamostradas, sem fórmula.", "Worked example: the median's percentile interval comes straight from the 1000 resampled medians, no formula.")],
@@ -417,7 +417,7 @@ ruido = {
                         "semente": 104, "xr": [-1.6, 1.6], "faixas": 32, "eixoX": P("diferença de médias (perto − longe)", "difference in means (near − far)"), "unidade": P("cantos/min", "songs/min"), "meta": {"n": 1000}},
             "esperarMeta": True,
             "resposta": {"tipo": "escolha", "pergunta": P("O que é a proporção mostrada no painel?", "What is the proportion shown in the panel?"), "opcoes": [
-                op("A chance de a estrada não ter efeito nenhum", "The chance that the road has no effect at all", False, "Esse é o mito mais comum. O valor-p **supõe** nenhum efeito; não mede a chance de ele ser verdade.", "That's the most common myth. The p-value **assumes** no effect; it doesn't measure the chance of that being true."),
+                op("A chance de a estrada não ter efeito nenhum sobre o canto das aves, calculada com todos os embaralhamentos", "The chance that the road has no effect at all on the birds' song, worked out from all the shuffles made", False, "Esse é o mito mais comum. O valor-p **supõe** nenhum efeito; não mede a chance de ele ser verdade.", "That's the most common myth. The p-value **assumes** no effect; it doesn't measure the chance of that being true."),
                 op("Supondo nenhum efeito, a fração de embaralhamentos com diferença tão ou mais extrema que a observada", "Assuming no effect, the share of shuffles with a difference as or more extreme than the observed one", True, "Isso: é o valor-p do teste de permutação.", "Right: that's the permutation test's p-value."),
                 op("O tamanho do efeito da estrada", "The size of the road's effect", False, "O tamanho do efeito é a diferença (−0,95 canto/min). O valor-p diz quão rara ela seria por acaso.", "The effect size is the difference (−0.95 songs/min). The p-value says how rare it would be by chance.")]},
             "pistas": [P("Clique em “+ 1000” e olhe as barras ocre.", "Click “+ 1000” and look at the ochre bars."), P("Barras ocre = embaralhamentos tão ou mais extremos que −0,95 (para os dois lados).", "Ochre bars = shuffles as or more extreme than −0.95 (in both directions)."),
@@ -456,7 +456,7 @@ ruido = {
                     "semente": 105, "xr": [-3, 3], "faixas": 30, "eixoX": P("diferença de médias (bambu − garrafa)", "difference in means (bamboo − bottle)"), "unidade": P("g", "g"), "meta": {"n": 1000}},
         "esperarMeta": True,
         "resposta": {"tipo": "escolha", "pergunta": P(f"O valor-p ficou perto de {P_COMED:.2f}".replace(".", ",") + ". O que dizer?", f"The p-value came out near {P_COMED:.2f}. What should be said?"), "opcoes": [
-            op("Os comedouros são iguais", "The feeders are the same", False, "Valor-p grande não prova igualdade: só diz que estes dados não mostram diferença clara.", "A large p-value doesn't prove equality: it only says these data show no clear difference."),
+            op("Os comedouros são iguais: um valor-p alto prova que não existe diferença nenhuma entre os dois modelos", "The feeders are the same: a high p-value proves that there is no difference at all between the two models", False, "Valor-p grande não prova igualdade: só diz que estes dados não mostram diferença clara.", "A large p-value doesn't prove equality: it only says these data show no clear difference."),
             op("Não há evidência de diferença com estes dados; pode haver uma diferença pequena que 8 dias não detectam", "There's no evidence of a difference with these data; there may be a small difference 8 days can't detect", True, "Isso: ausência de evidência não é evidência de ausência.", "Right: absence of evidence isn't evidence of absence."),
             op("O bambu é melhor, porque a média foi maior", "Bamboo is better, because its mean was higher", False, "Uma diferença assim aparece por acaso com muita frequência (barras ocre).", "A difference like this shows up by chance very often (ochre bars).")]},
         "pistas": [P("Rode “+ 1000” e veja quantas barras ficaram ocre.", "Run “+ 1000” and see how many bars turned ochre."), P("Valor-p grande: o observado é comum sob “nenhum efeito”.", "Large p-value: what was observed is common under “no effect”."),
@@ -465,7 +465,7 @@ ruido = {
     },
     "revisao": [{"quem": "bruma", "pergunta": P("Um estudo deu p = 0,02. Qual leitura está certa?", "A study gave p = 0.02. Which reading is right?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
-                     op("Há 2% de chance de não haver efeito", "There's a 2% chance there's no effect", False, "O valor-p supõe nenhum efeito; não mede a chance disso.", "The p-value assumes no effect; it doesn't measure the chance of that."),
+                     op("Há 2% de chance de não haver efeito e, portanto, 98% de chance de o efeito ser real", "There's a 2% chance there's no effect and, therefore, a 98% chance that the effect is real", False, "O valor-p supõe nenhum efeito; não mede a chance disso.", "The p-value assumes no effect; it doesn't measure the chance of that."),
                      op("Se não houvesse efeito, resultados tão extremos apareceriam em cerca de 2% dos estudos", "If there were no effect, results this extreme would appear in about 2% of studies", True, "Isso.", "Right.")]}}],
     "diario": P("Teste de permutação: sob “nenhum efeito”, os rótulos são trocáveis; embaralhe muitas vezes e conte as diferenças tão ou mais extremas → valor-p. Valor-p não é P(H0). Pequeno = raro por acaso; grande = sem evidência (não prova igualdade). Pares: troque só dentro do par.",
                 "Permutation test: under “no effect”, the labels are exchangeable; shuffle many times and count differences as or more extreme → p-value. The p-value isn't P(H0). Small = rare by chance; large = no evidence (doesn't prove equality). Pairs: swap only within the pair."),
@@ -525,7 +525,7 @@ valorp = {
             "resposta": {"tipo": "escolha", "pergunta": P("O que esses “significativos” são?", "What are these “significant” results?"), "opcoes": [
                 op("Descobertas reais do adubo", "Real fertiliser discoveries", False, "O efeito verdadeiro é zero em todos os estudos. Nenhum desses é descoberta.", "The true effect is zero in every study. None of these is a discovery."),
                 op("Erros tipo I: alarmes falsos, uns 5% como α promete", "Type I errors: false alarms, about 5% as α promises", True, "Isso: é por isso que um único “p < 0,05” isolado merece cautela.", "Right: that's why a single isolated “p < 0.05” deserves caution."),
-                op("Erros de conta da simulação", "Calculation errors in the simulation", False, "As contas estão certas: o acaso sozinho produz p pequenos de vez em quando.", "The calculations are right: chance alone produces small p-values now and then.")]},
+                op("Erros de conta da simulação, que somem quando se arredonda menos", "Calculation errors in the simulation, which vanish with less rounding", False, "As contas estão certas: o acaso sozinho produz p pequenos de vez em quando.", "The calculations are right: chance alone produces small p-values now and then.")]},
             "pistas": [P("Clique em “+ 1000 estudos”.", "Click “+ 1000 studies”."), P("Olhe a barra ocre (p < 0,05) e o painel.", "Look at the ochre bar (p < 0.05) and the panel."),
                        P("Exemplo resolvido: uns 50 de 1000 estudos dão p < 0,05 sem efeito nenhum: a taxa de erro tipo I é α.", "Worked example: about 50 of 1000 studies give p < 0.05 with no effect at all: the type I error rate is α.")],
             "regra": P("Com α = 0,05, 1 em cada 20 testes sem efeito dá “significativo”: é o erro tipo I.", "With α = 0.05, 1 in every 20 tests with no effect comes out “significant”: that's the type I error."),
@@ -552,7 +552,7 @@ valorp = {
             "pergunta": [P("Relatório do adubo novo: as mudas cresceram **0,4 cm a mais**, **p = 0,03**, intervalo de 95% **[0,04; 0,76] cm**. Os viveiristas dizem que só vale a pena mudar de adubo se o ganho for de **pelo menos 1 cm**.",
                            "New fertiliser report: seedlings grew **0.4 cm more**, **p = 0.03**, 95% interval **[0.04; 0.76] cm**. The nursery staff say switching fertiliser is only worth it if the gain is **at least 1 cm**.")],
             "resposta": {"tipo": "escolha", "opcoes": [
-                op("Trocar de adubo: o resultado é significativo", "Switch fertiliser: the result is significant", False, "Significativo diz que o efeito provavelmente não é zero; não diz que é grande o bastante.", "Significant says the effect probably isn't zero; it doesn't say it's big enough."),
+                op("Trocar de adubo: o resultado é significativo, e isso já quer dizer que a diferença é grande e vale a pena", "Switch fertiliser: the result is significant, and that already means the difference is large in practice", False, "Significativo diz que o efeito provavelmente não é zero; não diz que é grande o bastante.", "Significant says the effect probably isn't zero; it doesn't say it's big enough."),
                 op("Há evidência de efeito, mas o intervalo inteiro fica abaixo de 1 cm: provavelmente não vale a pena trocar", "There's evidence of an effect, but the whole interval sits below 1 cm: switching probably isn't worth it", True, "Isso: estatisticamente significativo, praticamente irrelevante. O intervalo responde as duas perguntas.", "Right: statistically significant, practically irrelevant. The interval answers both questions."),
                 op("O adubo não funciona, porque 0,4 é pouco", "The fertiliser doesn't work, because 0.4 is small", False, "Funciona um pouco: o intervalo não inclui zero. Só não chega ao ganho que importa.", "It works a little: the interval doesn't include zero. It just doesn't reach the gain that matters.")]},
             "pistas": [P("O intervalo inclui zero? Então há evidência de efeito ou não?", "Does the interval include zero? So is there evidence of an effect or not?"), P("O intervalo chega a 1 cm?", "Does the interval reach 1 cm?"),
@@ -579,7 +579,7 @@ valorp = {
     },
     "revisao": [{"quem": "atlas", "pergunta": P("Um estudo com 1 milhão de pessoas deu p = 0,0001 para um efeito de 0,1% no sono. O que concluir?", "A study with 1 million people gave p = 0.0001 for a 0.1% effect on sleep. What to conclude?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
-                     op("O efeito é enorme, porque p é minúsculo", "The effect is huge, because p is tiny", False, "Com n gigante, até efeitos minúsculos dão p minúsculo.", "With a giant n, even tiny effects give tiny p-values."),
+                     op("O efeito é enorme, porque p é minúsculo, e p mede o tamanho do efeito", "The effect is huge, because p is tiny, and p measures the size of the effect", False, "Com n gigante, até efeitos minúsculos dão p minúsculo.", "With a giant n, even tiny effects give tiny p-values."),
                      op("Há evidência de efeito, mas ele é pequeno demais para importar", "There's evidence of an effect, but it's too small to matter", True, "Isso: significância não é tamanho.", "Right: significance isn't size.")]}}],
     "diario": P("H0 = nenhum efeito; α decidido antes. Valor-p = chance de dados tão extremos se H0 for verdadeira (não é P(H0)). Erro I = alarme falso (taxa α); erro II = efeito perdido. Significativo ≠ importante: compare o intervalo com o menor efeito que importa.",
                 "H0 = no effect; α set in advance. P-value = chance of data this extreme if H0 is true (it isn't P(H0)). Type I = false alarm (rate α); type II = missed effect. Significant ≠ important: compare the interval with the smallest effect that matters."),
@@ -651,7 +651,7 @@ poderm = {
             "quem": "atlas",
             "pergunta": [P("Um estudo antigo, com **10 aves por grupo**, testou a alimentação de inverno e deu **p = 0,40**. O autor concluiu: “a alimentação não faz efeito”.", "An old study, with **10 birds per group**, tested winter feeding and gave **p = 0.40**. The author concluded: “feeding has no effect”.")],
             "resposta": {"tipo": "escolha", "opcoes": [
-                op("Ele está certo: p = 0,40 é bem alto", "He's right: p = 0.40 is quite high", False, "Com 10 por grupo, o poder para d = 0,5 é uns 20%: o estudo perderia um efeito real 4 vezes em 5.", "With 10 per group, power for d = 0.5 is about 20%: the study would miss a real effect 4 times in 5."),
+                op("Ele está certo: p = 0,40 é bem alto, e um valor-p tão alto assim prova que a alimentação não muda o peso das aves", "He's right: p = 0.40 is quite high, and a high p-value proves that feeding doesn't change the birds' weight", False, "Com 10 por grupo, o poder para d = 0,5 é uns 20%: o estudo perderia um efeito real 4 vezes em 5.", "With 10 per group, power for d = 0.5 is about 20%: the study would miss a real effect 4 times in 5."),
                 op("Não dá para concluir isso: com tão pouco poder, um efeito moderado passaria despercebido na maioria das vezes", "That can't be concluded: with so little power, a moderate effect would go unnoticed most of the time", True, "Isso: “não significativo” num estudo fraco é falta de evidência, não evidência de ausência.", "Right: “not significant” in a weak study is lack of evidence, not evidence of absence."),
                 op("O correto é dizer que a alimentação piora o peso", "The right thing is to say feeding lowers weight", False, "Nada nos dados aponta isso; p = 0,40 só diz que não há evidência clara.", "Nothing in the data points that way; p = 0.40 only says there's no clear evidence.")]},
             "pistas": [P("Na bancada anterior, ponha n = 10: qual o poder?", "On the previous bench, set n = 10: what's the power?"), P("Poder baixo = alta chance de erro tipo II.", "Low power = high chance of a type II error."),
@@ -733,7 +733,7 @@ lagoas = {
                         "grupos": [{"rotulo": P("Norte", "North"), "valores": LAGOA_N}, {"rotulo": P("Central", "Central"), "valores": LAGOA_C}, {"rotulo": P("Sul", "South"), "valores": LAGOA_S}]},
             "resposta": {"tipo": "escolha", "pergunta": P("Há evidência de que as lagoas diferem?", "Is there evidence that the ponds differ?"), "opcoes": [
                 op("Sim: a distância entre as médias (uns 3 mm de Norte a Sul) é grande perto da variação dentro de cada lagoa (desvio ≈ 0,8 mm)", "Yes: the distance between means (about 3 mm from North to South) is large next to the variation within each pond (SD ≈ 0.8 mm)", True, "Isso: é a lógica da ANOVA. Aqui o F seria enorme.", "Right: that's ANOVA's logic. Here F would be huge."),
-                op("Não: as médias sempre diferem um pouco", "No: means always differ a little", False, "Diferem, mas aqui as nuvens de pontos quase não se sobrepõem: a diferença é muito maior que o ruído.", "They do, but here the dot clouds barely overlap: the difference is much bigger than the noise."),
+                op("Não: as médias de amostras diferentes sempre diferem um pouco, então nenhuma diferença entre lagoas pode servir de evidência", "No: the means of different samples always differ a little, so no difference between ponds can ever count as evidence of anything", False, "Diferem, mas aqui as nuvens de pontos quase não se sobrepõem: a diferença é muito maior que o ruído.", "They do, but here the dot clouds barely overlap: the difference is much bigger than the noise."),
                 op("Não dá para saber sem olhar só as médias", "Can't tell without looking at the means alone", False, "É o contrário: só as médias não bastam; é a comparação com a variação dentro dos grupos que decide.", "It's the opposite: the means alone aren't enough; it's the comparison with within-group variation that decides.")]},
             "pistas": [P("Compare a distância entre as médias com o desvio padrão de cada lagoa.", "Compare the distance between means with each pond's standard deviation."), P("As nuvens de pontos se sobrepõem muito?", "Do the dot clouds overlap much?"),
                        P("Exemplo resolvido: médias 19,0, 20,1 e 21,9 mm; desvios ≈ 0,8 mm. A diferença entre grupos é várias vezes o ruído: evidência forte.", "Worked example: means 19.0, 20.1 and 21.9 mm; SDs ≈ 0.8 mm. The difference between groups is several times the noise: strong evidence.")],
@@ -779,7 +779,7 @@ lagoas = {
     },
     "revisao": [{"quem": "bruma", "pergunta": P("Um pesquisador testou 40 espécies e relatou só as 2 com p < 0,05. O que pensar?", "A researcher tested 40 species and reported only the 2 with p < 0.05. What to think?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
-                     op("São duas descobertas firmes", "They're two solid discoveries", False, "Com 40 testes, uns 2 alarmes falsos são esperados mesmo sem efeito nenhum.", "With 40 tests, about 2 false alarms are expected even with no effect."),
+                     op("São duas descobertas firmes: cada teste vale por si, e os outros 38 não precisam ser contados", "They're two solid discoveries: each test stands on its own, and the other 38 don't need to be mentioned", False, "Com 40 testes, uns 2 alarmes falsos são esperados mesmo sem efeito nenhum.", "With 40 tests, about 2 false alarms are expected even with no effect."),
                      op("Podem ser só alarmes falsos de comparações múltiplas; é preciso corrigir e relatar os 40 testes", "They may just be multiple-comparison false alarms; correction is needed and all 40 tests should be reported", True, "Isso: transparência sobre quantos testes foram feitos.", "Right: transparency about how many tests were run.")]}}],
     "diario": P("Vários grupos: ANOVA compara variação entre médias com variação dentro (F). Muitos testes inflam o erro I: 1 − (1 − α)^k; Bonferroni usa α ÷ k. Contagens em tabela: qui-quadrado, com esperado = linha × coluna ÷ total. Relate todos os testes feitos.",
                 "Several groups: ANOVA compares variation between means with variation within (F). Many tests inflate type I error: 1 − (1 − α)^k; Bonferroni uses α ÷ k. Counts in a table: chi-square, with expected = row × column ÷ total. Report every test you ran."),
@@ -835,7 +835,7 @@ pares = {
             "pergunta": [P("Estas são as gravações das 8 aves. Qual tipo de comparação os dados pedem?", "These are the 8 birds' recordings. What kind of comparison do the data call for?")],
             "dados": TABELA_PARES,
             "resposta": {"tipo": "escolha", "opcoes": [
-                op("Dois grupos independentes: antes × depois", "Two independent groups: before × after", False, "As 8 aves são as mesmas nos dois momentos: cada “antes” tem o seu “depois”.", "The 8 birds are the same at both times: each “before” has its “after”."),
+                op("Dois grupos independentes: aves antes × aves depois", "Two independent groups: birds before × birds after", False, "As 8 aves são as mesmas nos dois momentos: cada “antes” tem o seu “depois”.", "The 8 birds are the same at both times: each “before” has its “after”."),
                 op("Pareados: analisar a diferença de cada ave", "Paired: analyse each bird's difference", True, "Isso: a diferença tira o nível de canto de cada ave da conta.", "Right: the difference takes each bird's singing level out of the equation."),
                 op("Qui-quadrado", "Chi-square", False, "Qui-quadrado é para contagens em categorias; aqui são medidas (cantos por minuto).", "Chi-square is for counts in categories; these are measurements (songs per minute).")]},
             "pistas": [P("A primeira coluna identifica a ave. Ela se repete nos dois momentos?", "The first column identifies the bird. Is it the same at both times?"), P("Mesmas unidades medidas duas vezes = pares.", "Same units measured twice = pairs."),
@@ -860,7 +860,7 @@ pares = {
             "quem": "finch",
             "pergunta": [P("Por que o teste pareado achou evidência com só 8 aves, quando um teste de grupos independentes com os mesmos números provavelmente não acharia?", "Why did the paired test find evidence with only 8 birds, when an independent-groups test on the same numbers probably wouldn't?")],
             "resposta": {"tipo": "escolha", "opcoes": [
-                op("Porque o teste pareado sempre dá p menor", "Because the paired test always gives a smaller p", False, "Não é sempre: se o pareamento for falso (aves diferentes), ele nem deveria ser usado.", "Not always: if the pairing is false (different birds), it shouldn't even be used."),
+                op("Porque o teste pareado sempre dá um valor-p menor, quaisquer que sejam os dados e o tamanho da amostra", "Because the paired test always gives a smaller p-value, whatever the data and the sample size used in the whole study", False, "Não é sempre: se o pareamento for falso (aves diferentes), ele nem deveria ser usado.", "Not always: if the pairing is false (different birds), it shouldn't even be used."),
                 op("Porque a diferença dentro de cada ave tira a variação entre aves, que é bem maior que o efeito", "Because the difference within each bird removes the variation between birds, which is much larger than the effect", True, "Isso: as aves variam de 3,8 a 5,1 cantos/min; o efeito é de uns 0,5. Sem parear, o efeito se perde nesse ruído.", "Right: birds range from 3.8 to 5.1 songs/min; the effect is about 0.5. Without pairing, the effect gets lost in that noise."),
                 op("Porque 8 é um número grande", "Because 8 is a large number", False, "8 é pouco. O ganho veio do desenho, não do tamanho.", "8 is small. The gain came from the design, not the size.")]},
             "pistas": [P("Compare a variação entre aves (coluna “antes”) com o tamanho das diferenças.", "Compare the variation between birds (the “before” column) with the size of the differences."), P("No teste independente, o ruído é a variação entre aves.", "In the independent test, the noise is the between-bird variation."),
@@ -890,7 +890,7 @@ pares = {
     "revisao": [{"quem": "atlas", "pergunta": P("Cada um de 12 jardins foi dividido ao meio: uma metade com adubo, a outra sem. Que análise usar?", "Each of 12 gardens was split in half: one half with fertiliser, the other without. Which analysis should be used?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Pareada, com a diferença dentro de cada jardim", "Paired, with the difference within each garden", True, "Isso: cada jardim é o próprio controle.", "Right: each garden is its own control."),
-                     op("Dois grupos independentes de 12 metades", "Two independent groups of 12 halves", False, "As metades do mesmo jardim têm o mesmo solo e sol: são pares.", "The halves of the same garden share soil and sun: they're pairs.")]}}],
+                     op("Dois grupos independentes de 12 metades, comparando as médias", "Two independent groups of 12 halves, comparing their means", False, "As metades do mesmo jardim têm o mesmo solo e sol: são pares.", "The halves of the same garden share soil and sun: they're pairs.")]}}],
     "diario": P("Mesmas unidades medidas duas vezes → pareado: analise as diferenças (t pareado ou troca de sinais); tira a variação entre unidades. Dois grupos independentes → t independente ou permutação; 3+ grupos → ANOVA; contagens → qui-quadrado; pequeno e torto → não paramétrico.",
                 "Same units measured twice → paired: analyse the differences (paired t or sign flip); it removes between-unit variation. Two independent groups → independent t or permutation; 3+ groups → ANOVA; counts → chi-square; small and skewed → non-parametric."),
 }

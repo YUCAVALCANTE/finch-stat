@@ -156,8 +156,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Sim, a associação prova",
-      "en": "Yes, the association proves it"
+      "pt": "Sim, a associação prova: mais bombeiros, mais fogo",
+      "en": "Yes, the association proves it: more firefighters, more fires"
      },
      "ok": false,
      "fb": {
@@ -195,8 +195,8 @@
     },
     "opcoes": [
      {
-      "pt": "Sim: 35 é mais que 18",
-      "en": "Yes: 35 is more than 18"
+      "pt": "Sim: 35 é quase o dobro de 18, e a contagem de manhãs já responde à pergunta",
+      "en": "Yes: 35 is almost twice 18, and the count of mornings already answers the question"
      },
      {
       "pt": "Não: os grupos têm tamanhos diferentes, é preciso olhar as porcentagens",
@@ -338,8 +338,8 @@
     },
     "opcoes": [
      {
-      "pt": "continuar forte dentro de cada estação",
-      "en": "stay strong within each season"
+      "pt": "continuar forte dentro de cada estação, com a mesma diferença",
+      "en": "stay just as strong within each season, with the same gap"
      },
      {
       "pt": "ficar fraca, ou até se inverter, dentro de cada estação",
@@ -732,8 +732,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "O remédio X causa complicações: 30% contra 15%",
-      "en": "Drug X causes complications: 30% against 15%"
+      "pt": "O remédio X causa complicações: 30% contra 15% é o dobro, e com tantos pacientes a diferença não pode ser acaso",
+      "en": "Drug X causes complications: 30% against 15% is double, and with that many patients the gap can't be chance"
      },
      "ok": false,
      "fb": {
@@ -796,8 +796,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "30 contra 6: café da manhã quintuplica a aprovação",
-       "en": "30 against 6: breakfast quintuples passing"
+       "pt": "30 contra 6: café da manhã quintuplica a aprovação, então a escola deve servir café",
+       "en": "30 against 6: breakfast quintuples passing, so the school should start serving it"
       },
       "ok": false,
       "fb": {

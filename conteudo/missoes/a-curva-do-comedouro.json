@@ -138,8 +138,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Que a reta está ótima",
-      "en": "That the line is great"
+      "pt": "Que a reta está ótima, pois os erros se compensam",
+      "en": "That the line is great, since the errors cancel each other out"
      },
      "ok": false,
      "fb": {
@@ -177,8 +177,8 @@
     },
     "opcoes": [
      {
-      "pt": "Sim, R² ≈ 0 é sem relação",
-      "en": "Yes, R² ≈ 0 means no relationship"
+      "pt": "Sim, R² ≈ 0 é a prova de que não há relação nenhuma",
+      "en": "Yes, R² ≈ 0 is the proof that there's no relationship at all"
      },
      {
       "pt": "Não necessariamente: pode haver relação curva",
@@ -293,8 +293,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Nada: espalhados ao acaso, então a hora não importa",
-       "en": "Nothing: scattered at random, so the hour doesn't matter"
+       "pt": "Nada: espalhados ao acaso, então a hora não importa, e a contagem de visitas é a mesma do amanhecer ao fim da tarde ||+, and the number of visits is the same from dawn to the end of the day",
+       "en": "Nothing: scattered at random, so the hour doesn't matter, e a contagem de visitas é a mesma do amanhecer ao fim da tarde ||+, and the number of visits is the same from dawn to the end of the day"
       },
       "ok": false,
       "fb": {
@@ -591,8 +591,8 @@
      },
      {
       "texto": {
-       "pt": "Nenhum: mais variáveis é sempre melhor",
-       "en": "None: more variables is always better"
+       "pt": "Nenhum: mais variáveis é sempre melhor para o modelo",
+       "en": "None: having more variables is always better for the model"
       },
       "ok": false,
       "fb": {

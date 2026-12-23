@@ -440,8 +440,8 @@
     },
     "opcoes": [
      {
-      "pt": "Sim, R² alto vale para tudo",
-      "en": "Yes, a high R² holds for everything"
+      "pt": "Sim, R² alto vale para qualquer valor de x",
+      "en": "Yes, a high R² holds for any value of x at all"
      },
      {
       "pt": "Não: só vale dentro da faixa observada",
@@ -584,8 +584,8 @@
      },
      {
       "texto": {
-       "pt": "81% dos pontos estão em cima da reta",
-       "en": "81% of the points are on the line"
+       "pt": "81% dos pontos estão exatamente em cima da reta",
+       "en": "81% of the points lie exactly on the line"
       },
       "ok": false,
       "fb": {

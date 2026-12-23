@@ -261,8 +261,8 @@
      },
      {
       "texto": {
-       "pt": "Erros de conta da simulação",
-       "en": "Calculation errors in the simulation"
+       "pt": "Erros de conta da simulação, que somem quando se arredonda menos",
+       "en": "Calculation errors in the simulation, which vanish with less rounding"
       },
       "ok": false,
       "fb": {
@@ -414,8 +414,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Trocar de adubo: o resultado é significativo",
-       "en": "Switch fertiliser: the result is significant"
+       "pt": "Trocar de adubo: o resultado é significativo, e isso já quer dizer que a diferença é grande e vale a pena",
+       "en": "Switch fertiliser: the result is significant, and that already means the difference is large in practice"
       },
       "ok": false,
       "fb": {
@@ -596,8 +596,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "O efeito é enorme, porque p é minúsculo",
-       "en": "The effect is huge, because p is tiny"
+       "pt": "O efeito é enorme, porque p é minúsculo, e p mede o tamanho do efeito",
+       "en": "The effect is huge, because p is tiny, and p measures the size of the effect"
       },
       "ok": false,
       "fb": {

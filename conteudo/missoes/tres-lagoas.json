@@ -269,8 +269,8 @@
      },
      {
       "texto": {
-       "pt": "Não: as médias sempre diferem um pouco",
-       "en": "No: means always differ a little"
+       "pt": "Não: as médias de amostras diferentes sempre diferem um pouco, então nenhuma diferença entre lagoas pode servir de evidência",
+       "en": "No: the means of different samples always differ a little, so no difference between ponds can ever count as evidence of anything"
       },
       "ok": false,
       "fb": {
@@ -531,8 +531,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "São duas descobertas firmes",
-       "en": "They're two solid discoveries"
+       "pt": "São duas descobertas firmes: cada teste vale por si, e os outros 38 não precisam ser contados",
+       "en": "They're two solid discoveries: each test stands on its own, and the other 38 don't need to be mentioned"
       },
       "ok": false,
       "fb": {

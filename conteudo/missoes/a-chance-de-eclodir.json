@@ -524,8 +524,8 @@
     },
     {
      "texto": {
-      "pt": "Se repetirmos o estudo, 95% das taxas observadas cairão aí",
-      "en": "If we repeat the study, 95% of observed rates will fall there"
+      "pt": "Se repetirmos o estudo, 95% das taxas observadas cairão aí, qualquer que seja a priori escolhida para começar ||+, whatever prior you chose to start from",
+      "en": "If we repeat the study, 95% of observed rates will fall there, qualquer que seja a priori escolhida para começar ||+, whatever prior you chose to start from"
      },
      "ok": false,
      "fb": {
@@ -577,8 +577,8 @@
      },
      {
       "texto": {
-       "pt": "Que a conta está errada",
-       "en": "That the calculation is wrong"
+       "pt": "Que a conta está errada, porque prioris diferentes não podem concordar",
+       "en": "That the calculation is wrong, because different priors can't agree"
       },
       "ok": false,
       "fb": {

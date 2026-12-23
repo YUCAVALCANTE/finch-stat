@@ -109,7 +109,7 @@ cameras = {
             "esperarMeta": True,
             "resposta": {"tipo": "escolha", "pergunta": P("Depois de mil noites simuladas, o que a linha verde mostra?", "After a thousand simulated nights, what does the green line show?"), "opcoes": [
                 op("Começou agitada e foi se acalmando perto de 0,80", "It started jumpy and settled down close to 0.80", True, "Isso: com poucas noites a frequência pula muito; com muitas, fica perto da probabilidade.", "Right: with few nights the frequency jumps a lot; with many, it stays close to the probability."),
-                op("Ficou exatamente em 0,80 desde a primeira noite", "It was exactly 0.80 from the first night", False, "Na primeira noite a frequência só pode ser 0 ou 1. Olhe o começo da linha.", "On the first night the frequency can only be 0 or 1. Look at the start of the line."),
+                op("Ficou exatamente em 0,80 desde a primeira noite até a última", "It was exactly 0.80 from the first night right to the last one", False, "Na primeira noite a frequência só pode ser 0 ou 1. Olhe o começo da linha.", "On the first night the frequency can only be 0 or 1. Look at the start of the line."),
                 op("Foi subindo sem parar até 1", "It kept rising until 1", False, "A linha não vai a 1: as noites sem registro (20%) continuam acontecendo.", "The line doesn't reach 1: the nights with no record (20%) keep happening.")]},
             "pistas": [P("Clique em “+ 1000 vezes” e veja onde a linha termina.", "Click “+ 1000 times” and see where the line ends."),
                        P("Compare o começo (lado esquerdo, poucas noites) com o fim (lado direito).", "Compare the start (left side, few nights) with the end (right side)."),
@@ -217,7 +217,7 @@ canto = {
             "resposta": {"tipo": "escolha", "opcoes": [
                 op("Sim, porque as duas coisas podem acontecer juntas", "Yes, because both things can happen together", False, "Poder acontecer junto só diz que não são exclusivos. Independência pede que a chance não mude com a condição.", "Being able to happen together only says they aren't exclusive. Independence requires the chance not to change with the condition."),
                 op("Não: saber que chove muda a chance de 0,41 para 0,20", "No: knowing it's raining changes the chance from 0.41 to 0.20", True, "Isso. Se fossem independentes, P(ouvir | chuva) seria igual a P(ouvir).", "Right. If they were independent, P(hear | rain) would equal P(hear)."),
-                op("Sim, porque a chuva não faz o sabiá parar de cantar", "Yes, because rain doesn't make the thrush stop singing", False, "Independência é sobre os números, não sobre a causa. Os dados mostram a chance mudando, seja por canto ou por som abafado.", "Independence is about the numbers, not the cause. The data show the chance changing, whether from singing or muffled sound.")]},
+                op("Sim, porque a chuva não faz o sabiá parar de cantar de vez", "Yes, because rain doesn't make the thrush stop singing altogether", False, "Independência é sobre os números, não sobre a causa. Os dados mostram a chance mudando, seja por canto ou por som abafado.", "Independence is about the numbers, not the cause. The data show the chance changing, whether from singing or muffled sound.")]},
             "pistas": [P("Compare P(ouvir | chuva) com P(ouvir).", "Compare P(hear | rain) with P(hear)."),
                        P("Independentes: saber a condição não muda a chance.", "Independent: knowing the condition doesn't change the chance."),
                        P("Exemplo resolvido: 0,20 ≠ 0,41, então **não** são independentes. Se fossem, as duas linhas teriam a mesma porcentagem.", "Worked example: 0.20 ≠ 0.41, so they're **not** independent. If they were, both rows would show the same percentage.")],
@@ -390,7 +390,7 @@ ovos = {
     },
     "revisao": [{"quem": "finch", "pergunta": P("Uma cobra costuma atacar o ninho inteiro: ou todos os ovos se perdem, ou nenhum. Nesse caso, a binomial ainda descreve bem os ovos que eclodem?", "A snake usually raids the whole nest: either all eggs are lost or none. In that case, does the binomial still describe the hatched eggs well?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
-                     op("Sim, o número de ovos continua 4", "Yes, the number of eggs is still 4", False, "n continua 4, mas os ovos deixaram de ser independentes: o destino de um puxa o dos outros.", "n is still 4, but the eggs are no longer independent: one's fate drags the others along."),
+                     op("Sim: o número de ovos continua 4 e a chance de cada um também, e isso é tudo o que a binomial pede", "Yes: the number of eggs is still 4 and so is each one's chance, and that's all the binomial asks for", False, "n continua 4, mas os ovos deixaram de ser independentes: o destino de um puxa o dos outros.", "n is still 4, but the eggs are no longer independent: one's fate drags the others along."),
                      op("Não: os ovos deixam de ser independentes, e aparecem mais ninhos com 0 do que a binomial prevê", "No: the eggs stop being independent, and more nests with 0 appear than the binomial predicts", True, "Isso: quebrar uma condição muda a forma da distribuição.", "Right: breaking a condition changes the shape of the distribution.")]}},
                 {"quem": "tilia", "pergunta": P("Uma binomial tem n = 20 e p = 0,1. Qual o valor esperado?", "A binomial has n = 20 and p = 0.1. What's the expected value?"),
                  "resposta": {"tipo": "numero", "valor": 2, "tol": 0.01, "casas": 1}}],
@@ -512,7 +512,7 @@ contar = {
     },
     "revisao": [{"quem": "tilia", "pergunta": P("Numa contagem de aves por minuto, a média deu 4 e a variância deu 20. O que isso sugere sobre o modelo de Poisson?", "In a count of birds per minute, the mean was 4 and the variance was 20. What does that suggest about the Poisson model?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
-                     op("Serve muito bem, porque é contagem", "It fits very well, because it's a count", False, "Ser contagem é só a primeira condição. Na Poisson, a variância fica perto da média.", "Being a count is only the first condition. In a Poisson, the variance stays close to the mean."),
+                     op("Serve muito bem, porque é contagem, e toda contagem segue uma Poisson, qualquer que seja a variância", "It fits very well, because it's a count, and every count follows a Poisson, whatever its variance is", False, "Ser contagem é só a primeira condição. Na Poisson, a variância fica perto da média.", "Being a count is only the first condition. In a Poisson, the variance stays close to the mean."),
                      op("Não serve bem: as aves parecem chegar em bandos, e a variância passa muito da média", "It doesn't fit well: the birds seem to arrive in flocks, and the variance far exceeds the mean", True, "Isso: variância 5 vezes a média quebra a hipótese de eventos um a um.", "Right: a variance 5 times the mean breaks the one-at-a-time assumption.")]}}],
     "diario": P("Antes do modelo, o tipo de dado: conta ou mede? Binomial: n tentativas. Poisson: contagem num intervalo, média ≈ variância = λ. Normal: medida em sino, μ e σ; chance de cauda vem de z = (x − μ) ÷ σ. Uniforme: tudo igual num intervalo. Confira as hipóteses: dados em bandos quebram a Poisson.",
                 "Before the model, the kind of data: counted or measured? Binomial: n trials. Poisson: a count in an interval, mean ≈ variance = λ. Normal: bell-shaped measurement, μ and σ; tail chances come from z = (x − μ) ÷ σ. Uniform: all equal in an interval. Check the assumptions: data in flocks break the Poisson."),
@@ -561,7 +561,7 @@ manhas = {
         },
         "confira": {
             "pergunta": P("Uma moeda honesta deu 7 caras em 10 jogadas. A moeda é viciada?", "A fair coin gave 7 heads in 10 tosses. Is the coin biased?"),
-            "opcoes": [op("Sim, 70% é muito longe de 50%", "Yes, 70% is too far from 50%", False, "Com 10 jogadas, 7 caras acontece em cerca de 1 a cada 6 sequências de moeda honesta.", "With 10 tosses, 7 heads happens in about 1 in 6 runs of a fair coin."),
+            "opcoes": [op("Sim: 70% é muito longe de 50%, e uma moeda honesta daria sempre 5 caras em 10, ou quase isso", "Yes: 70% is too far from 50%, and a fair coin would give 5 heads in 10, or very close", False, "Com 10 jogadas, 7 caras acontece em cerca de 1 a cada 6 sequências de moeda honesta.", "With 10 tosses, 7 heads happens in about 1 in 6 runs of a fair coin."),
                        op("Não dá para concluir com 10 jogadas: com poucas repetições a frequência oscila bastante", "Can't conclude from 10 tosses: with few repetitions the frequency wobbles a lot", True, "Isso: a lei dos grandes números fala de muitas repetições.", "Right: the law of large numbers is about many repetitions.")],
         },
     },
@@ -579,7 +579,7 @@ manhas = {
             "resposta": {"tipo": "escolha", "pergunta": P("O que aconteceu com a frequência conforme as manhãs se acumularam?", "What happened to the frequency as mornings piled up?"), "opcoes": [
                 op("Oscilou muito no começo e foi se acalmando perto de 35%", "It swung a lot at first and settled down near 35%", True, "Isso: a lei dos grandes números em ação.", "Right: the law of large numbers in action."),
                 op("Ficou sempre longe de 35%", "It always stayed far from 35%", False, "Olhe o lado direito do gráfico: depois de centenas de manhãs a linha encosta na tracejada.", "Look at the right side of the chart: after hundreds of mornings the line hugs the dashed one."),
-                op("Chegou exatamente em 35% e parou", "It reached exactly 35% and stopped", False, "Mesmo com mil manhãs, a frequência fica perto, não cravada. Confira o painel.", "Even with a thousand mornings, the frequency is close, not pinned. Check the panel.")]},
+                op("Chegou exatamente em 35% e parou ali, sem mudar mais nada até o fim", "It reached exactly 35% and stopped there, without changing again", False, "Mesmo com mil manhãs, a frequência fica perto, não cravada. Confira o painel.", "Even with a thousand mornings, the frequency is close, not pinned. Check the panel.")]},
             "pistas": [P("Clique algumas vezes em “Repetir 1 vez” e depois em “+ 1000 vezes”.", "Click “Repeat once” a few times and then “+ 1000 times”."),
                        P("O eixo das repetições cresce de 10 em 10 vezes: o começo agitado fica à esquerda.", "The repetitions axis grows tenfold each step: the jumpy start is on the left."),
                        P("Exemplo resolvido: nas primeiras manhãs a linha pula entre 0% e 100%; depois de mil, fica a um ou dois pontos de 35%.", "Worked example: in the first mornings the line jumps between 0% and 100%; after a thousand, it's within a point or two of 35%.")],
@@ -623,7 +623,7 @@ manhas = {
                     "foco": "7", "meta": {"n": 1000}},
         "esperarMeta": True,
         "resposta": {"tipo": "escolha", "pergunta": P("Qual soma aparece mais, e por quê?", "Which sum comes up most, and why?"), "opcoes": [
-            op("Todas as somas aparecem igual, porque os dados são honestos", "All sums come up equally, because the dice are fair", False, "Cada face é igualmente provável, mas as somas não: 7 pode sair de 6 jeitos, 2 de um jeito só.", "Each face is equally likely, but the sums aren't: 7 can come from 6 ways, 2 from just one."),
+            op("Todas as somas aparecem igual, porque os dados são honestos e cada face tem a mesma chance", "All sums come up equally, because the dice are fair and each face has the same chance", False, "Cada face é igualmente provável, mas as somas não: 7 pode sair de 6 jeitos, 2 de um jeito só.", "Each face is equally likely, but the sums aren't: 7 can come from 6 ways, 2 from just one."),
             op("A soma 7, porque há 6 combinações que dão 7 entre as 36 possíveis", "Sum 7, because 6 of the 36 possible combinations give 7", True, "Isso: 1+6, 2+5, 3+4, 4+3, 5+2, 6+1. A frequência simulada fica perto de 6/36 ≈ 17%.", "Right: 1+6, 2+5, 3+4, 4+3, 5+2, 6+1. The simulated frequency stays near 6/36 ≈ 17%."),
             op("A soma 12, porque é a maior", "Sum 12, because it's the biggest", False, "12 só sai com 6+6: é a soma mais rara, junto com o 2.", "12 only comes from 6+6: it's the rarest sum, along with 2.")]},
         "pistas": [P("Rode mil jogadas e olhe a tabela de contagens.", "Run a thousand rolls and look at the count table."),
@@ -634,7 +634,7 @@ manhas = {
     "revisao": [{"quem": "tilia", "pergunta": P("Uma pesquisa com 20 pessoas deu 65% de aprovação; outra, com 2000, deu 52%. Em qual frequência você confia mais para estimar a aprovação real?", "A poll of 20 people gave 65% approval; another, with 2000, gave 52%. Which frequency do you trust more to estimate the real approval?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Na de 2000: com mais repetições, a frequência oscila menos em volta do valor real", "The one with 2000: with more repetitions, the frequency wobbles less around the real value", True, "Isso, supondo que as duas sortearam as pessoas do mesmo jeito.", "Right, assuming both picked people the same way."),
-                     op("Na de 20: menos gente, menos erro de anotação", "The one with 20: fewer people, fewer recording errors", False, "Com 20 pessoas, a frequência pode sair muito longe do valor real só pelo acaso.", "With 20 people, the frequency can land far from the real value by chance alone.")]}}],
+                     op("Na de 20: menos gente quer dizer menos erro de anotação, e a conta fica mais fácil de conferir", "The one with 20: fewer people means fewer recording errors, and the calculation is easier to check", False, "Com 20 pessoas, a frequência pode sair muito longe do valor real só pelo acaso.", "With 20 people, the frequency can land far from the real value by chance alone.")]}}],
     "diario": P("Frequência relativa = o que se observou; probabilidade = a regra do processo. Lei dos grandes números: com muitas repetições, a frequência fica perto da probabilidade (perto, não igual). Monte Carlo: simule muitas vezes para estimar chances difíceis de calcular.",
                 "Relative frequency = what was observed; probability = the rule of the process. Law of large numbers: with many repetitions, the frequency stays near the probability (near, not equal). Monte Carlo: simulate many times to estimate chances that are hard to calculate."),
 }
@@ -738,7 +738,7 @@ azar = {
                     "foco": "coroa", "sequencia": {"apos": 5}, "meta": {"n": 3000, "apos": 60}},
         "esperarMeta": True,
         "resposta": {"tipo": "escolha", "pergunta": P("O que você diz ao Juca?", "What do you tell Juca?"), "opcoes": [
-            op("Ele tem razão: depois de 5 caras, coroa sai bem mais", "He's right: after 5 heads, tails comes up a lot more", False, "O painel mostra coroa perto de 50% logo depois das sequências.", "The panel shows tails near 50% right after streaks."),
+            op("Ele tem razão: depois de 5 caras seguidas, coroa sai bem mais, para compensar", "He's right: after 5 heads, tails comes up a lot more, to make up for it", False, "O painel mostra coroa perto de 50% logo depois das sequências.", "The panel shows tails near 50% right after streaks."),
             op("A moeda não tem memória: depois de 5 caras, coroa continua perto de 50%", "The coin has no memory: after 5 heads, tails stays near 50%", True, "Isso: a sequência foi rara, mas não muda a próxima jogada.", "Right: the streak was rare, but it doesn't change the next toss."),
             op("Depois de 5 caras, a moeda fica viciada em cara", "After 5 heads, the coin becomes biased towards heads", False, "Uma moeda honesta não muda de regra por causa do que saiu.", "A fair coin doesn't change its rule because of what came out.")]},
         "pistas": [P("Rode “+ 1000 vezes” até as metas ficarem verdes.", "Run “+ 1000 times” until the goals turn green."),
@@ -748,7 +748,7 @@ azar = {
     },
     "revisao": [{"quem": "bruma", "pergunta": P("O número 13 não sai na loteria há 40 sorteios. Na próxima, a chance dele é…", "Number 13 hasn't come up in the lottery for 40 draws. In the next one, its chance is…"),
                  "resposta": {"tipo": "escolha", "opcoes": [
-                     op("maior, porque está atrasado", "higher, because it's overdue", False, "As bolas não lembram dos sorteios anteriores: falácia do jogador.", "The balls don't remember earlier draws: the gambler's fallacy."),
+                     op("maior, porque ele já está muito atrasado", "higher, because it's already long overdue", False, "As bolas não lembram dos sorteios anteriores: falácia do jogador.", "The balls don't remember earlier draws: the gambler's fallacy."),
                      op("a mesma de qualquer outro número", "the same as any other number", True, "Isso: sorteios independentes não têm memória.", "Right: independent draws have no memory.")]}}],
     "diario": P("Processo independente não tem memória: depois de uma sequência, a chance é a mesma (falácia do jogador). A lei dos grandes números dilui o começo, não compensa. Probabilidade é a regra do processo; frequência é o que se observou e varia.",
                 "An independent process has no memory: after a streak, the chance is the same (gambler's fallacy). The law of large numbers dilutes the start; it doesn't correct it. Probability is the process's rule; frequency is what was observed, and it varies."),
@@ -810,7 +810,7 @@ acalma = {
             "resposta": {"tipo": "escolha", "pergunta": P("O que mudou nas médias quando n passou de 5 para 30?", "What changed in the means when n went from 5 to 30?"), "opcoes": [
                 op("O centro foi para outro lugar", "The centre moved somewhere else", False, "As duas distribuições ficam em volta de μ, a média da população. O centro não muda.", "Both distributions sit around μ, the population mean. The centre doesn't change."),
                 op("Ficaram mais concentradas em volta de μ, e o desvio padrão delas chegou perto de σ ÷ √n", "They became more concentrated around μ, and their standard deviation came close to σ ÷ √n", True, "Isso: o EP observado acompanha o previsto na tabela.", "Right: the observed SE tracks the predicted one in the table."),
-                op("Ficaram mais espalhadas, porque há mais dados", "They spread out more, because there's more data", False, "Mais dados por amostra estabilizam a média. Compare o EP observado nas duas linhas da tabela.", "More data per sample steadies the mean. Compare the observed SE in the two table rows.")]},
+                op("Ficaram mais espalhadas, porque com mais dados aparecem mais valores extremos em cada amostra", "They spread out more, because with more data there are more extreme values in every single sample", False, "Mais dados por amostra estabilizam a média. Compare o EP observado nas duas linhas da tabela.", "More data per sample steadies the mean. Compare the observed SE in the two table rows.")]},
             "pistas": [P("Escolha n = 5 e clique em “+ 100 amostras” duas vezes; depois faça o mesmo com n = 30.", "Choose n = 5 and click “+ 100 samples” twice; then do the same with n = 30."),
                        P("Compare a coluna “EP observado” com “σ ÷ √n” na tabela.", "Compare the “observed SE” column with “σ ÷ √n” in the table."),
                        P("Exemplo resolvido: com n = 5 as médias vão de uns 2 a 20 min; com n = 30, ficam entre uns 5 e 11. Os dois EPs observados batem com σ ÷ √n.", "Worked example: with n = 5 the means range from about 2 to 20 min; with n = 30, between about 5 and 11. Both observed SEs match σ ÷ √n.")],
@@ -850,7 +850,7 @@ acalma = {
                     "eixoX": P("posição da semente (m)", "seed position (m)"), "unidade": P("m", "m"), "meta": {"ns": [2, 10], "amostras": 100}},
         "esperarMeta": True,
         "resposta": {"tipo": "escolha", "pergunta": P("A população é achatada (uniforme). E as médias com n = 10?", "The population is flat (uniform). What about the means with n = 10?"), "opcoes": [
-            op("Também ficam achatadas, de 0 a 10", "They're flat too, from 0 to 10", False, "Com n = 10, médias perto de 0 ou de 10 exigiriam dez sementes todas na ponta: raríssimo.", "With n = 10, means near 0 or 10 would need ten seeds all at the end: very rare."),
+            op("Também ficam achatadas, de 0 a 10, como a população", "They're flat too, from 0 to 10, just like the population", False, "Com n = 10, médias perto de 0 ou de 10 exigiriam dez sementes todas na ponta: raríssimo.", "With n = 10, means near 0 or 10 would need ten seeds all at the end: very rare."),
             op("Se concentram em volta de 5, numa forma de sino", "They cluster around 5, in a bell shape", True, "Isso: mesmo de uma população achatada, as médias se acumulam no centro.", "Right: even from a flat population, the means pile up in the centre.")]},
         "pistas": [P("Use os botões de n e “+ 100 amostras”.", "Use the n buttons and “+ 100 samples”."),
                    P("Compare o histograma das médias com o da população no topo.", "Compare the histogram of the means with the population's at the top."),
@@ -859,7 +859,7 @@ acalma = {
     },
     "revisao": [{"quem": "tilia", "pergunta": P("Qual a diferença entre desvio padrão e erro padrão?", "What's the difference between standard deviation and standard error?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
-                     op("São a mesma coisa com nomes diferentes", "They're the same thing with different names", False, "Um mede a variação dos dados; o outro, a da estimativa.", "One measures the data's variation; the other, the estimate's."),
+                     op("São a mesma coisa com nomes diferentes: os dois medem quanto os dados se afastam da média", "They're the same thing with different names: both of them measure how far the data are from the mean", False, "Um mede a variação dos dados; o outro, a da estimativa.", "One measures the data's variation; the other, the estimate's."),
                      op("Desvio padrão: quanto os dados variam. Erro padrão: quanto a média variaria de amostra para amostra", "Standard deviation: how much the data vary. Standard error: how much the mean would vary from sample to sample", True, "Isso: e o erro padrão encolhe com n; o desvio padrão, não.", "Right: and the standard error shrinks with n; the standard deviation doesn't.")]}},
                 {"quem": "atlas", "pergunta": P("σ = 15 e n = 25. Qual o erro padrão da média?", "σ = 15 and n = 25. What's the standard error of the mean?"),
                  "resposta": {"tipo": "numero", "valor": 3, "tol": 0.01, "casas": 1}}],
@@ -901,7 +901,7 @@ riacho = {
         },
         "confira": {
             "pergunta": P("Com n = 100, o TCL garante que…", "With n = 100, the CLT guarantees that…"),
-            "opcoes": [op("os 100 valores da amostra ficam normais", "the 100 values in the sample become normal", False, "Os dados seguem a forma da população. O TCL fala da média.", "The data follow the population's shape. The CLT is about the mean."),
+            "opcoes": [op("os 100 valores da amostra ficam normais, com a forma de sino, mesmo que a população seja bem torta", "the 100 values in the sample become normal, with a bell shape, even if the population is very lopsided", False, "Os dados seguem a forma da população. O TCL fala da média.", "The data follow the population's shape. The CLT is about the mean."),
                        op("a média da amostra tem distribuição aproximadamente normal (se as observações forem independentes)", "the sample mean has an approximately normal distribution (if the observations are independent)", True, "Isso: é sobre a distribuição das médias, e tem condições.", "Right: it's about the distribution of means, and it has conditions.")],
         },
     },
@@ -966,7 +966,7 @@ riacho = {
     },
     "revisao": [{"quem": "atlas", "pergunta": P("Um colega diz: “com n = 200, os dados ficam normais, pelo teorema central do limite”. Está certo?", "A colleague says: “with n = 200, the data become normal, by the central limit theorem”. Are they right?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
-                     op("Sim, o TCL vale para n grande", "Yes, the CLT holds for large n", False, "O TCL vale para a média, não para os dados.", "The CLT holds for the mean, not for the data."),
+                     op("Sim, o TCL vale para n grande: com 40 frutos ou mais, os próprios dados passam a ter forma de sino", "Yes, the CLT holds for large n: with 40 fruits or more, the data themselves take on a bell shape", False, "O TCL vale para a média, não para os dados.", "The CLT holds for the mean, not for the data."),
                      op("Não: o TCL diz que a média fica aproximadamente normal; os dados mantêm a forma da população", "No: the CLT says the mean becomes approximately normal; the data keep the population's shape", True, "Isso, e ainda com a condição de independência.", "Right, and still subject to independence.")]}}],
     "diario": P("TCL: com observações independentes e n grande o bastante, a média tem distribuição quase normal, centro μ e erro padrão σ ÷ √n, mesmo com população torta. Os dados crus NÃO ficam normais. n para um erro alvo: (σ ÷ EP)².",
                 "CLT: with independent observations and n large enough, the mean has a nearly normal distribution, centre μ and standard error σ ÷ √n, even with a lopsided population. Raw data do NOT become normal. n for a target error: (σ ÷ SE)²."),

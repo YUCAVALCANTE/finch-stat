@@ -98,8 +98,8 @@ for (const [modo, opts] of [
   for (let k = 0; k < DEF[IDS[5]].licao.termos.length; k++) await p.click('.foco-rodape .btn.primario');
   await p.waitForSelector('.licao-exemplo'); await auditar(p, 'lição: exemplo resolvido');
   await p.click('.foco-rodape .btn.primario'); await p.waitForSelector('.licao-confira');
-  await p.locator('.licao-confira .opcao').nth(certa(DEF[IDS[5]].licao.confira.opcoes) === 0 ? 1 : 0).click(); await auditar(p, 'lição: conferência com erro');
-  await p.locator('.licao-confira .opcao').nth(certa(DEF[IDS[5]].licao.confira.opcoes)).click(); await auditar(p, 'lição: conferência certa');
+  await p.locator(`.licao-confira .opcao[data-op="${certa(DEF[IDS[5]].licao.confira.opcoes) === 0 ? 1 : 0}"]`).click(); await auditar(p, 'lição: conferência com erro');
+  await p.locator(`.licao-confira .opcao[data-op="${certa(DEF[IDS[5]].licao.confira.opcoes)}"]`).click(); await auditar(p, 'lição: conferência certa');
 
   // missão: previsão, bancada e retorno
   await p.evaluate(s => localStorage.setItem('finch-stat:v1', JSON.stringify(s)), S);
@@ -133,8 +133,8 @@ for (const [modo, opts] of [
     await p.evaluate(([s, id, i]) => { const t = JSON.parse(JSON.stringify(s)); t.missoes[id].passo = i; t.missoes[id].concluida = false; localStorage.setItem('finch-stat:v1', JSON.stringify(t)); }, [S, comEscolha, i]);
     await p.goto(`${BASE}?t=${Date.now()}#/missao/${comEscolha}`); await p.reload(); await p.waitForSelector('.resposta .opcao');
     const ops = DEF[comEscolha].etapas[i].resposta.opcoes;
-    await p.locator('.resposta .opcao').nth(certa(ops) === 0 ? 1 : 0).click(); await auditar(p, 'missão: retorno de erro com o Finch');
-    await p.locator('.resposta .opcao').nth(certa(ops)).click(); await auditar(p, 'missão: acerto, regra do diário e botão fixo');
+    await p.locator(`.resposta .opcao[data-op="${certa(ops) === 0 ? 1 : 0}"]`).click(); await auditar(p, 'missão: retorno de erro com o Finch');
+    await p.locator(`.resposta .opcao[data-op="${certa(ops)}"]`).click(); await auditar(p, 'missão: acerto, regra do diário e botão fixo');
   }
 
   // diagnóstico

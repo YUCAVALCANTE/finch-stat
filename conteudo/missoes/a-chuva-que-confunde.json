@@ -181,8 +181,8 @@
     },
     "opcoes": [
      {
-      "pt": "Sim, é o efeito",
-      "en": "Yes, it's the effect"
+      "pt": "Sim, é o efeito: as médias são bem diferentes",
+      "en": "Yes, it's the effect: the means are very different"
      },
      {
       "pt": "Não dá para saber: a umidade está misturada",
@@ -373,8 +373,8 @@
      },
      {
       "texto": {
-       "pt": "“Aves que comem mais sementes têm asas maiores”: medição de 200 aves",
-       "en": "“Birds that eat more seeds have bigger wings”: measuring 200 birds"
+       "pt": "“Aves que comem mais sementes têm asas maiores”: medição de 200 aves de cinco espécies",
+       "en": "“Birds that eat more seeds have bigger wings”: measurements of 200 birds from five species"
       },
       "ok": false,
       "fb": {
@@ -507,8 +507,8 @@
      },
      {
       "texto": {
-       "pt": "Prova que não há efeito",
-       "en": "Proof there's no effect"
+       "pt": "Prova que não há efeito: se houvesse, o estudo teria encontrado, grande ou pequeno",
+       "en": "Proof there's no effect: if there were one, the study would have found it, large or small"
       },
       "ok": false,
       "fb": {

@@ -153,8 +153,8 @@
     },
     {
      "texto": {
-      "pt": "Não tem problema, desde que ele seja honesto",
-      "en": "No problem, as long as he's honest"
+      "pt": "Não tem problema, desde que ele seja honesto, conheça bem a reserva e explique por escrito os motivos de cada escolha ||+, knows the reserve well and explains in writing the reasons for each choice",
+      "en": "No problem, as long as he's honest, conheça bem a reserva e explique por escrito os motivos de cada escolha ||+, knows the reserve well and explains in writing the reasons for each choice"
      },
      "ok": false,
      "fb": {
@@ -390,8 +390,8 @@
      },
      {
       "texto": {
-       "pt": "Porque depois não dá mais para calcular",
-       "en": "Because afterwards it can't be calculated"
+       "pt": "Porque depois da coleta já não dá mais para calcular nem comparar os grupos com o mesmo teste",
+       "en": "Because after the collection the groups can no longer be calculated or compared with that same test"
       },
       "ok": false,
       "fb": {

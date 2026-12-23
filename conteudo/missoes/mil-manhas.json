@@ -120,8 +120,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Sim, 70% é muito longe de 50%",
-      "en": "Yes, 70% is too far from 50%"
+      "pt": "Sim: 70% é muito longe de 50%, e uma moeda honesta daria sempre 5 caras em 10, ou quase isso",
+      "en": "Yes: 70% is too far from 50%, and a fair coin would give 5 heads in 10, or very close"
      },
      "ok": false,
      "fb": {
@@ -243,8 +243,8 @@
      },
      {
       "texto": {
-       "pt": "Chegou exatamente em 35% e parou",
-       "en": "It reached exactly 35% and stopped"
+       "pt": "Chegou exatamente em 35% e parou ali, sem mudar mais nada até o fim",
+       "en": "It reached exactly 35% and stopped there, without changing again"
       },
       "ok": false,
       "fb": {
@@ -564,8 +564,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Todas as somas aparecem igual, porque os dados são honestos",
-      "en": "All sums come up equally, because the dice are fair"
+      "pt": "Todas as somas aparecem igual, porque os dados são honestos e cada face tem a mesma chance",
+      "en": "All sums come up equally, because the dice are fair and each face has the same chance"
      },
      "ok": false,
      "fb": {
@@ -639,8 +639,8 @@
      },
      {
       "texto": {
-       "pt": "Na de 20: menos gente, menos erro de anotação",
-       "en": "The one with 20: fewer people, fewer recording errors"
+       "pt": "Na de 20: menos gente quer dizer menos erro de anotação, e a conta fica mais fácil de conferir",
+       "en": "The one with 20: fewer people means fewer recording errors, and the calculation is easier to check"
       },
       "ok": false,
       "fb": {

@@ -584,8 +584,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Sim, o número de ovos continua 4",
-       "en": "Yes, the number of eggs is still 4"
+       "pt": "Sim: o número de ovos continua 4 e a chance de cada um também, e isso é tudo o que a binomial pede",
+       "en": "Yes: the number of eggs is still 4 and so is each one's chance, and that's all the binomial asks for"
       },
       "ok": false,
       "fb": {

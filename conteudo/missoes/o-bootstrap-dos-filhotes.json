@@ -149,8 +149,8 @@
     },
     {
      "texto": {
-      "pt": "Para aumentar o tamanho da amostra",
-      "en": "To increase the sample size"
+      "pt": "Para aumentar o tamanho da amostra: com reposição, cada ave passa a contar como várias aves novas",
+      "en": "To increase the sample size: with replacement, each bird counts as several brand-new birds in the data"
      },
      "ok": false,
      "fb": {
@@ -261,8 +261,8 @@
      },
      {
       "texto": {
-       "pt": "A população verdadeira de filhotes",
-       "en": "The true population of chicks"
+       "pt": "A população verdadeira de filhotes, com a massa de cada um",
+       "en": "The true population of chicks, with the mass of each one"
       },
       "ok": false,
       "fb": {
@@ -502,8 +502,8 @@
     },
     {
      "texto": {
-      "pt": "Transforma os tempos em dados normais",
-      "en": "It turns the times into normal data"
+      "pt": "Transforma os tempos em dados normais, como manda a fórmula",
+      "en": "It turns the times into normal data, as the formula requires"
      },
      "ok": false,
      "fb": {

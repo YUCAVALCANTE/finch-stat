@@ -149,8 +149,8 @@
     },
     {
      "texto": {
-      "pt": "Porque o efeito dele é maior",
-      "en": "Because its effect is bigger"
+      "pt": "Porque o efeito dele é maior, e efeito maior sempre pesa mais",
+      "en": "Because its effect is bigger, and bigger effects always weigh more"
      },
      "ok": false,
      "fb": {
@@ -406,8 +406,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Que o efeito é tão claro que nenhum estudo falha",
-       "en": "That the effect is so clear no study fails"
+       "pt": "Que o efeito é tão claro que nenhum estudo falha, nem os pequenos: dá para confiar no combinado sem ressalvas",
+       "en": "That the effect is so clear that no study fails, not even the small ones: the combination can be fully trusted"
       },
       "ok": false,
       "fb": {

@@ -121,7 +121,7 @@ reta_canto = {
             "quem": "atlas",
             "pergunta": [P(f"O R² da reta é {virg(R2_C, 2)}. Atlas quer usá-la para prever o canto num dia de **40 °C**, que nunca aconteceu na reserva (os dados vão de 8 a 26 °C). O que você responde?", f"The line's R² is {R2_C:.2f}. Atlas wants to use it to predict singing on a **40 °C** day, which has never happened in the reserve (the data run from 8 to 26 °C). What do you answer?")],
             "previsao": {"pergunta": P("Um R² alto garante boas previsões em qualquer temperatura?", "Does a high R² guarantee good predictions at any temperature?"),
-                         "opcoes": [P("Sim, R² alto vale para tudo", "Yes, a high R² holds for everything"), P("Não: só vale dentro da faixa observada", "No: it only holds within the observed range")], "certa": 1,
+                         "opcoes": [P("Sim, R² alto vale para qualquer valor de x", "Yes, a high R² holds for any value of x at all"), P("Não: só vale dentro da faixa observada", "No: it only holds within the observed range")], "certa": 1,
                          "explica": P("O R² mede o ajuste aos dados que existem. Fora deles, o calor extremo pode até calar as aves.", "R² measures the fit to the data that exist. Outside them, extreme heat might even silence the birds.")},
             "resposta": {"tipo": "escolha", "opcoes": [
                 op(f"Prevejo {virg(A2 + B2 * 40, 1)} cantos por minuto, porque o R² é alto", f"I predict {A2 + B2 * 40:.1f} songs per minute, because R² is high", False, "Isso é extrapolar: a reta foi ajustada entre 8 e 26 °C. Nada nos dados diz como as aves reagem a 40 °C.", "That's extrapolating: the line was fitted between 8 and 26 °C. Nothing in the data says how birds react to 40 °C."),
@@ -145,7 +145,7 @@ reta_canto = {
     "revisao": [{"quem": "finch", "pergunta": P("Uma reta tem R² = 0,81. O que isso quer dizer?", "A line has R² = 0.81. What does that mean?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("A reta explica 81% da variação de y", "The line explains 81% of y's variation", True, "Isso: os outros 19% ficam nos resíduos.", "Right: the other 19% stays in the residuals."),
-                     op("81% dos pontos estão em cima da reta", "81% of the points are on the line", False, "R² não conta pontos: mede quanto da variação a reta explica.", "R² doesn't count points: it measures how much variation the line explains.")]}},
+                     op("81% dos pontos estão exatamente em cima da reta", "81% of the points lie exactly on the line", False, "R² não conta pontos: mede quanto da variação a reta explica.", "R² doesn't count points: it measures how much variation the line explains.")]}},
                 {"quem": "finch", "pergunta": P("Reta: ŷ = 10 − 2·x. Quanto ela prevê para x = 3?", "Line: ŷ = 10 − 2·x. What does it predict for x = 3?"),
                  "resposta": {"tipo": "numero", "valor": 4, "tol": 0.01, "casas": 0}}],
     "diario": P("Regressão simples: ŷ = a + b·x (b = mudança média por unidade de x). Resíduo = observado − previsto; mínimos quadrados minimiza a soma dos resíduos². R² = fração da variação explicada. Não extrapole além dos dados; associação não é causa.",
@@ -192,7 +192,7 @@ curva = {
         },
         "confira": {
             "pergunta": P("Os resíduos de uma reta ficam negativos nas pontas e positivos no meio. O que isso indica?", "A line's residuals are negative at the ends and positive in the middle. What does that indicate?"),
-            "opcoes": [op("Que a reta está ótima", "That the line is great", False, "Resíduos com padrão mostram algo que a reta não capturou.", "Patterned residuals show something the line missed."),
+            "opcoes": [op("Que a reta está ótima, pois os erros se compensam", "That the line is great, since the errors cancel each other out", False, "Resíduos com padrão mostram algo que a reta não capturou.", "Patterned residuals show something the line missed."),
                        op("Que a relação é curva e a reta não serve", "That the relationship is curved and the line doesn't fit", True, "Isso: um modelo curvo (ou uma transformação) seria melhor.", "Right: a curved model (or a transformation) would be better.")],
         },
     },
@@ -202,14 +202,14 @@ curva = {
             "pergunta": [P("Horas depois do amanhecer × visitas por hora. Ajuste a **melhor reta** (soma dos resíduos² no máximo 10% acima da menor) e depois **olhe o desenho dos resíduos**.",
                            "Hours after dawn × visits per hour. Fit the **best line** (sum of residuals² at most 10% above the smallest) and then **look at the residuals' shape**.")],
             "previsao": {"pergunta": P("Se a melhor reta tiver R² perto de zero, quer dizer que hora e visitas não têm relação?", "If the best line has an R² near zero, does it mean hour and visits are unrelated?"),
-                         "opcoes": [P("Sim, R² ≈ 0 é sem relação", "Yes, R² ≈ 0 means no relationship"), P("Não necessariamente: pode haver relação curva", "Not necessarily: there may be a curved relationship")], "certa": 1,
+                         "opcoes": [P("Sim, R² ≈ 0 é a prova de que não há relação nenhuma", "Yes, R² ≈ 0 is the proof that there's no relationship at all"), P("Não necessariamente: pode haver relação curva", "Not necessarily: there may be a curved relationship")], "certa": 1,
                          "explica": P("R² mede relação **reta**. Uma subida seguida de descida dá R² ≈ 0 e, ainda assim, a hora explica quase tudo.", "R² measures a **straight** relationship. A rise followed by a fall gives R² ≈ 0 and still the hour explains almost everything.")},
             "bancada": {"tipo": "reta", "pts": COMEDOURO, "xr": [0, 13], "yr": [0, 18], "eixoX": P("horas depois do amanhecer", "hours after dawn"), "eixoY": P("visitas por hora", "visits per hour"),
                         "a": {"min": 0, "max": 20, "passo": 0.1, "valor": 4}, "b": {"min": -1.5, "max": 1.5, "passo": 0.01, "valor": 1},
                         "meta": [{"stat": "sqrRel", "op": "<=", "valor": 1.1}], "solucao": SOL_COM},
             "esperarMeta": True,
             "resposta": {"tipo": "escolha", "pergunta": P(f"A melhor reta é quase plana (R² = {virg(R2_K, 2)}). O que os resíduos mostram?", f"The best line is almost flat (R² = {R2_K:.2f}). What do the residuals show?"), "opcoes": [
-                op("Nada: espalhados ao acaso, então a hora não importa", "Nothing: scattered at random, so the hour doesn't matter", False, "Olhe de novo: nas pontas todos os pontos estão abaixo da reta, e no meio todos acima.", "Look again: at the ends every point is below the line, and in the middle every point is above."),
+                op("Nada: espalhados ao acaso, então a hora não importa, e a contagem de visitas é a mesma do amanhecer ao fim da tarde ||+, and the number of visits is the same from dawn to the end of the day", "Nothing: scattered at random, so the hour doesn't matter, e a contagem de visitas é a mesma do amanhecer ao fim da tarde ||+, and the number of visits is the same from dawn to the end of the day", False, "Olhe de novo: nas pontas todos os pontos estão abaixo da reta, e no meio todos acima.", "Look again: at the ends every point is below the line, and in the middle every point is above."),
                 op("Um padrão: abaixo da reta nas pontas, acima no meio. A relação é curva (pico no meio da manhã)", "A pattern: below the line at the ends, above in the middle. The relationship is curved (a mid-morning peak)", True, "Isso: R² ≈ 0 só diz que uma **reta** não serve. Os resíduos revelam a curva.", "Right: R² ≈ 0 only says a **line** doesn't fit. The residuals reveal the curve."),
                 op("Que os dados estão errados", "That the data are wrong", False, "Os dados estão bem; o modelo reto é que não combina com eles.", "The data are fine; it's the straight model that doesn't match them.")]},
             "pistas": [P("Comece com a inclinação perto de zero e ajuste a altura com o intercepto.", "Start with the slope near zero and set the height with the intercept."),
@@ -260,7 +260,7 @@ curva = {
                 {"quem": "atlas", "pergunta": P("Um modelo tem comprimento da asa em mm e também em cm. Que problema aparece?", "A model has wing length in mm and also in cm. What problem shows up?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Multicolinearidade: o modelo não separa um do outro", "Multicollinearity: the model can't separate one from the other", True, "Isso: são a mesma informação; os coeficientes ficam instáveis.", "Right: they're the same information; the coefficients become unstable."),
-                     op("Nenhum: mais variáveis é sempre melhor", "None: more variables is always better", False, "Preditores redundantes atrapalham a leitura dos coeficientes.", "Redundant predictors get in the way of reading the coefficients.")]}}],
+                     op("Nenhum: mais variáveis é sempre melhor para o modelo", "None: having more variables is always better for the model", False, "Preditores redundantes atrapalham a leitura dos coeficientes.", "Redundant predictors get in the way of reading the coefficients.")]}}],
     "diario": P("Olhe os resíduos: padrão = modelo errado; R² ≈ 0 não prova falta de relação. Regressão múltipla: cada coeficiente é a associação mantendo os outros fixos (não é causa). Multicolinearidade = preditores redundantes. Caso novo → intervalo de predição. Sim/não → logística: p = 1/(1 + e^(−log-chance)).",
                 "Look at the residuals: a pattern = wrong model; R² ≈ 0 doesn't prove no relationship. Multiple regression: each coefficient is the association holding the others fixed (not causation). Multicollinearity = redundant predictors. A new case → prediction interval. Yes/no → logistic: p = 1/(1 + e^(−log-odds))."),
 }
@@ -306,7 +306,7 @@ conselho = {
         "confira": {
             "pergunta": P("Por que não deixar o conselheiro escolher as parcelas do manejo?", "Why not let the councillor choose the treatment plots?"),
             "opcoes": [op("Porque ele pode escolher parcelas que já iam melhor, e o efeito do manejo se mistura com isso", "Because he might pick plots that would do better anyway, and the treatment's effect gets mixed with that", True, "Isso: escolha a dedo cria confundimento; o sorteio evita.", "Right: hand-picking creates confounding; the random draw prevents it."),
-                       op("Não tem problema, desde que ele seja honesto", "No problem, as long as he's honest", False, "Mesmo sem má-fé, o olho escolhe parcelas diferentes das outras.", "Even without bad faith, the eye picks plots that differ from the rest.")],
+                       op("Não tem problema, desde que ele seja honesto, conheça bem a reserva e explique por escrito os motivos de cada escolha ||+, knows the reserve well and explains in writing the reasons for each choice", "No problem, as long as he's honest, conheça bem a reserva e explique por escrito os motivos de cada escolha ||+, knows the reserve well and explains in writing the reasons for each choice", False, "Mesmo sem má-fé, o olho escolhe parcelas diferentes das outras.", "Even without bad faith, the eye picks plots that differ from the rest.")],
         },
     },
     "etapas": [
@@ -348,7 +348,7 @@ conselho = {
             "resposta": {"tipo": "escolha", "opcoes": [
                 op("Para não escolher, depois, o teste ou o recorte que dá o resultado mais bonito", "So as not to pick, afterwards, the test or subset that gives the nicest result", True, "Isso: com muitas análises possíveis, alguma dá p < 0,05 por acaso. O plano prévio protege a conclusão.", "Right: with many possible analyses, one will give p < 0.05 by chance. A prior plan protects the conclusion."),
                 op("Só por burocracia", "Just bureaucracy", False, "É proteção contra alarmes falsos: escolher a análise vendo os dados infla o erro tipo I.", "It's protection against false alarms: choosing the analysis while looking at the data inflates type I error."),
-                op("Porque depois não dá mais para calcular", "Because afterwards it can't be calculated", False, "Dá para calcular; o problema é a liberdade de escolher o que convém.", "It can be calculated; the problem is the freedom to pick what suits you.")]},
+                op("Porque depois da coleta já não dá mais para calcular nem comparar os grupos com o mesmo teste", "Because after the collection the groups can no longer be calculated or compared with that same test", False, "Dá para calcular; o problema é a liberdade de escolher o que convém.", "It can be calculated; the problem is the freedom to pick what suits you.")]},
             "pistas": [P("Lembre do Mundo 11: 20 testes a 5% dão, em média, 1 falso positivo.", "Remember World 11: 20 tests at 5% give, on average, 1 false positive."),
                        P("Escolher depois = testar várias vezes em silêncio.", "Choosing afterwards = testing many times in silence."),
                        P("Exemplo resolvido: o plano diz “altura média por parcela, manejo × controle, dentro de cada habitat, α = 0,05”. Assim ninguém troca de teste quando o primeiro não agrada.", "Worked example: the plan says “mean height per plot, treatment × control, within each habitat, α = 0.05”. That way nobody switches tests when the first one disappoints.")],
@@ -423,7 +423,7 @@ confundidos = {
             "pergunta": [P("Dados de 40 áreas: com caixas, **média de 6,1 filhotes**; sem caixas, **4,2**. Mas as áreas com caixas são, em média, bem mais úmidas, e umidade traz insetos. O que dá para concluir?",
                            "Data from 40 areas: with boxes, **an average of 6.1 chicks**; without boxes, **4.2**. But areas with boxes are, on average, much wetter, and humidity brings insects. What can you conclude?")],
             "previsao": {"pergunta": P("A diferença de 1,9 filhote é o efeito das caixas?", "Is the 1.9-chick difference the effect of the boxes?"),
-                         "opcoes": [P("Sim, é o efeito", "Yes, it's the effect"), P("Não dá para saber: a umidade está misturada", "Can't tell: humidity is mixed in")], "certa": 1,
+                         "opcoes": [P("Sim, é o efeito: as médias são bem diferentes", "Yes, it's the effect: the means are very different"), P("Não dá para saber: a umidade está misturada", "Can't tell: humidity is mixed in")], "certa": 1,
                          "explica": P("Parte (ou toda) a diferença pode vir da umidade. O desenho observacional não separa as duas coisas.", "Part (or all) of the difference may come from humidity. The observational design doesn't separate the two.")},
             "resposta": {"tipo": "escolha", "opcoes": [
                 op("As caixas causam 1,9 filhote a mais", "The boxes cause 1.9 more chicks", False, "A umidade influencia onde as caixas foram postas e quantos filhotes há: é confundidora.", "Humidity influences where boxes were placed and how many chicks there are: it's a confounder."),
@@ -454,7 +454,7 @@ confundidos = {
             "resposta": {"tipo": "escolha", "opcoes": [
                 op("“Quem mora perto da mata vive mais”: comparação de bairros", "“People who live near the forest live longer”: a comparison of neighbourhoods", False, "Observacional: renda, idade e muito mais diferem entre bairros.", "Observational: income, age and much more differ between neighbourhoods."),
                 op("“Caixas-ninho aumentam filhotes”: 50 áreas sorteadas para receber ou não caixas", "“Nest boxes increase chicks”: 50 areas randomly assigned to get boxes or not", True, "Isso: sorteio + controle permitem falar em causa (com a incerteza do intervalo).", "Right: random draw + control allow talking about cause (with the interval's uncertainty)."),
-                op("“Aves que comem mais sementes têm asas maiores”: medição de 200 aves", "“Birds that eat more seeds have bigger wings”: measuring 200 birds", False, "Associação observada; pode haver idade, espécie ou outro fator por trás.", "An observed association; age, species or another factor may be behind it.")]},
+                op("“Aves que comem mais sementes têm asas maiores”: medição de 200 aves de cinco espécies", "“Birds that eat more seeds have bigger wings”: measurements of 200 birds from five species", False, "Associação observada; pode haver idade, espécie ou outro fator por trás.", "An observed association; age, species or another factor may be behind it.")]},
             "pistas": [P("Procure qual estudo sorteou quem recebe o quê.", "Look for which study randomly assigned who gets what."), P("Só o sorteio equilibra o que não foi medido.", "Only the random draw balances what wasn't measured."),
                        P("Exemplo resolvido: só a manchete das caixas vem de experimento randomizado. As outras deveriam dizer “está associado a”.", "Worked example: only the nest-box headline comes from a randomized experiment. The others should say “is associated with”.")],
             "regra": P("“Causa” exige experimento randomizado (ou argumentos muito fortes). Observacional → “associado a”.", "“Cause” needs a randomized experiment (or very strong arguments). Observational → “associated with”."),
@@ -477,7 +477,7 @@ confundidos = {
                 {"quem": "atlas", "pergunta": P("Um estudo com poder de 30% não achou efeito. O que dizer?", "A study with 30% power found no effect. What should you say?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Inconclusivo: tinha pouca chance de ver o efeito mesmo se ele existisse", "Inconclusive: it had little chance of seeing the effect even if it existed", True, "Isso: ausência de evidência não é evidência de ausência.", "Right: absence of evidence isn't evidence of absence."),
-                     op("Prova que não há efeito", "Proof there's no effect", False, "Com 30% de poder, 70% dos estudos perderiam um efeito real.", "With 30% power, 70% of studies would miss a real effect.")]}}],
+                     op("Prova que não há efeito: se houvesse, o estudo teria encontrado, grande ou pequeno", "Proof there's no effect: if there were one, the study would have found it, large or small", False, "Com 30% de poder, 70% dos estudos perderiam um efeito real.", "With 30% power, 70% of studies would miss a real effect.")]}}],
     "diario": P("Observacional: associação, com risco de confundimento (algo que move exposição e desfecho). Estratificar/ajustar ajuda só pelo que foi medido. Causa → experimento randomizado com controle. Planeje n pelo poder (efeito relevante, α, 80%).",
                 "Observational: association, with a risk of confounding (something that moves exposure and outcome). Stratifying/adjusting only helps for what was measured. Cause → randomized experiment with control. Plan n by power (relevant effect, α, 80%)."),
 }
@@ -564,7 +564,7 @@ fungo = {
             "quem": "atlas",
             "pergunta": [P("Atlas manda repetir o teste na mesma rã, e dá **positivo de novo**. A priori agora é a posteriori do primeiro teste (≈ 0,27). O que acontece com a chance de infecção?", "Atlas orders the test repeated on the same frog, and it's **positive again**. The prior now is the first test's posterior (≈ 0.27). What happens to the chance of infection?")],
             "resposta": {"tipo": "escolha", "opcoes": [
-                op("Fica em 27%: o teste é o mesmo", "Stays at 27%: it's the same test", False, "A evidência nova atualiza a crença: a priori mudou de 2% para 27%.", "New evidence updates the belief: the prior changed from 2% to 27%."),
+                op("Fica em 27%: o teste é o mesmo, então a segunda resposta não traz nada de novo", "Stays at 27%: it's the same test, so the second answer brings nothing new to us", False, "A evidência nova atualiza a crença: a priori mudou de 2% para 27%.", "New evidence updates the belief: the prior changed from 2% to 27%."),
                 op(f"Sobe para uns {round(P_D_POS2 * 100)}%: a posteriori do primeiro vira a priori do segundo", f"Rises to about {round(P_D_POS2 * 100)}%: the first posterior becomes the second's prior", True, "Isso: 0,27 × 0,9 ÷ (0,27 × 0,9 + 0,73 × 0,05) ≈ 0,87 (supondo erros independentes entre testes).", "Right: 0.27 × 0.9 ÷ (0.27 × 0.9 + 0.73 × 0.05) ≈ 0.87 (assuming independent errors between tests)."),
                 op("Vira 100%", "Becomes 100%", False, "Dois positivos aumentam muito a chance, mas falsos positivos duplos ainda são possíveis.", "Two positives raise the chance a lot, but double false positives are still possible.")]},
             "pistas": [P("Use 0,27 no lugar de 0,02.", "Use 0.27 in place of 0.02."), P("Positivos verdadeiros: 0,27 × 0,9; falsos: 0,73 × 0,05.", "True positives: 0.27 × 0.9; false: 0.73 × 0.05."),
@@ -584,7 +584,7 @@ fungo = {
     "revisao": [{"quem": "finch", "pergunta": P("P(choveu | chão molhado) é igual a P(chão molhado | choveu)?", "Is P(rained | wet ground) equal to P(wet ground | rained)?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Não: as condicionais invertidas costumam ser bem diferentes", "No: reversed conditionals are usually quite different", True, "Isso: o chão molha por outras razões também.", "Right: the ground gets wet for other reasons too."),
-                     op("Sim, é a mesma coisa", "Yes, it's the same thing", False, "É o erro clássico que Bayes corrige.", "It's the classic error Bayes corrects.")]}},
+                     op("Sim, é a mesma coisa: só muda a ordem em que as palavras são ditas", "Yes, it's the same thing: only the order of the words changes", False, "É o erro clássico que Bayes corrige.", "It's the classic error Bayes corrects.")]}},
                 {"quem": "finch", "pergunta": P("Priori 0,1; P(+ | doente) = 0,8; P(+ | sadio) = 0,1. Qual P(doente | +)?", "Prior 0.1; P(+ | sick) = 0.8; P(+ | healthy) = 0.1. What's P(sick | +)?"),
                  "resposta": {"tipo": "numero", "valor": round(0.08 / 0.17, 2), "tol": 0.005, "casas": 2}}],
     "diario": P("Bayes: P(H | E) = P(H)·P(E | H) ÷ P(E), com P(E) = soma dos caminhos. Pense em frequências (de 1.000). Taxa de base baixa → muitos falsos positivos. P(A | B) ≠ P(B | A). A posteriori vira a priori da próxima evidência.",
@@ -685,7 +685,7 @@ eclodir = {
         "resposta": {"tipo": "escolha", "opcoes": [
             op("Dado o modelo, a priori e os dados, há 95% de probabilidade de a taxa estar entre 0,57 e 0,80", "Given the model, the prior and the data, there's a 95% probability the rate is between 0.57 and 0.80", True, "Isso: no bayesiano, a probabilidade é sobre o parâmetro, condicionada às escolhas feitas.", "Right: in the Bayesian view, the probability is about the parameter, conditional on the choices made."),
             op("95% dos ovos eclodem entre 0,57 e 0,80", "95% of eggs hatch between 0.57 and 0.80", False, "O intervalo é para a taxa, não para ovos individuais.", "The interval is for the rate, not individual eggs."),
-            op("Se repetirmos o estudo, 95% das taxas observadas cairão aí", "If we repeat the study, 95% of observed rates will fall there", False, "Essa é outra ideia (cobertura de longo prazo, frequentista) e nem ela diz isso exatamente.", "That's a different idea (long-run, frequentist coverage), and not even it says exactly that.")]},
+            op("Se repetirmos o estudo, 95% das taxas observadas cairão aí, qualquer que seja a priori escolhida para começar ||+, whatever prior you chose to start from", "If we repeat the study, 95% of observed rates will fall there, qualquer que seja a priori escolhida para começar ||+, whatever prior you chose to start from", False, "Essa é outra ideia (cobertura de longo prazo, frequentista) e nem ela diz isso exatamente.", "That's a different idea (long-run, frequentist coverage), and not even it says exactly that.")]},
         "pistas": [P("Credibilidade fala da posteriori.", "Credibility talks about the posterior."), P("Ela depende da priori escolhida.", "It depends on the chosen prior."),
                    P("Exemplo resolvido: “95% de probabilidade de a taxa estar entre 0,57 e 0,80, com a priori neutra” é a leitura direta, e a priori precisa vir junto.", "Worked example: “95% probability the rate is between 0.57 and 0.80, with the neutral prior” is the direct reading, and the prior must come with it.")],
         "regra": P("Intervalo de credibilidade: probabilidade sobre o parâmetro, sempre informando a priori.", "Credible interval: a probability about the parameter, always stating the prior."),
@@ -693,7 +693,7 @@ eclodir = {
     "revisao": [{"quem": "tilia", "pergunta": P("Duas prioris bem diferentes levam a posterioris quase iguais. O que isso indica?", "Two very different priors lead to almost equal posteriors. What does that indicate?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Que há dados suficientes: a conclusão é robusta à priori", "That there's enough data: the conclusion is robust to the prior", True, "Isso.", "Right."),
-                     op("Que a conta está errada", "That the calculation is wrong", False, "É o esperado quando os dados são muitos.", "It's what you expect when there's lots of data.")]}},
+                     op("Que a conta está errada, porque prioris diferentes não podem concordar", "That the calculation is wrong, because different priors can't agree", False, "É o esperado quando os dados são muitos.", "It's what you expect when there's lots of data.")]}},
                 {"quem": "tilia", "pergunta": P("Priori Beta(1; 1), 3 sucessos e 1 fracasso. Qual a média da posteriori?", "Beta(1; 1) prior, 3 successes and 1 failure. What's the posterior mean?"),
                  "resposta": {"tipo": "numero", "valor": round(4 / 6, 2), "tol": 0.005, "casas": 2}}],
     "diario": P("Bayesiano: priori × verossimilhança → posteriori. Proporção: Beta(a; b) + (s, f) → Beta(a + s; b + f), média (a + s)/(a + b + s + f). Poucos dados → priori pesa; muitos → dados dominam. Relate a priori e teste a sensibilidade. Credibilidade 95% = probabilidade sobre o parâmetro.",
@@ -757,7 +757,7 @@ sintese = {
         "confira": {
             "pergunta": P("Por que o estudo com EP 0,4 pesa mais que o com EP 0,9?", "Why does the study with SE 0.4 weigh more than the one with SE 0.9?"),
             "opcoes": [op("Porque estima com mais precisão (intervalo mais curto)", "Because it estimates more precisely (a shorter interval)", True, "Isso: peso = 1 ÷ EP².", "Right: weight = 1 ÷ SE²."),
-                       op("Porque o efeito dele é maior", "Because its effect is bigger", False, "O peso não depende do tamanho do efeito, só da precisão.", "The weight doesn't depend on the effect size, only on precision.")],
+                       op("Porque o efeito dele é maior, e efeito maior sempre pesa mais", "Because its effect is bigger, and bigger effects always weigh more", False, "O peso não depende do tamanho do efeito, só da precisão.", "The weight doesn't depend on the effect size, only on precision.")],
         },
     },
     "etapas": [
@@ -792,7 +792,7 @@ sintese = {
             "quem": "finch",
             "pergunta": [P("Finch nota: todos os estudos pequenos publicados mostram efeito positivo. Nenhum estudo pequeno com efeito zero ou negativo aparece. O que isso sugere?", "Finch notices: every small published study shows a positive effect. No small study with a zero or negative effect shows up. What does that suggest?")],
             "resposta": {"tipo": "escolha", "opcoes": [
-                op("Que o efeito é tão claro que nenhum estudo falha", "That the effect is so clear no study fails", False, "Estudos pequenos são imprecisos: deviam espalhar para os dois lados. A falta de um lado é suspeita.", "Small studies are imprecise: they should scatter both ways. A missing side is suspicious."),
+                op("Que o efeito é tão claro que nenhum estudo falha, nem os pequenos: dá para confiar no combinado sem ressalvas", "That the effect is so clear that no study fails, not even the small ones: the combination can be fully trusted", False, "Estudos pequenos são imprecisos: deviam espalhar para os dois lados. A falta de um lado é suspeita.", "Small studies are imprecise: they should scatter both ways. A missing side is suspicious."),
                 op("Possível viés de publicação: estudos pequenos “sem efeito” podem estar na gaveta, e o combinado pode estar exagerado", "Possible publication bias: small “no effect” studies may be in the drawer, and the combination may be exaggerated", True, "Isso: procure registros de estudos e relatórios não publicados antes de concluir.", "Right: look for study registries and unpublished reports before concluding."),
                 op("Que estudos pequenos são melhores", "That small studies are better", False, "Estudos pequenos são os menos precisos e os mais sujeitos a ficar na gaveta.", "Small studies are the least precise and the most likely to stay in the drawer.")]},
             "pistas": [P("Estudos pequenos variam muito, para cima e para baixo.", "Small studies vary a lot, up and down."), P("Se só aparecem os de cima, onde estão os outros?", "If only the upper ones show up, where are the others?"),
@@ -860,7 +860,7 @@ relatorio = {
         },
         "confira": {
             "pergunta": P("Os ninhos sem medida são justamente os mais altos. Analisar só os medidos…", "The unmeasured nests are precisely the highest ones. Analysing only the measured ones…"),
-            "opcoes": [op("só perde precisão", "only loses precision", False, "Seria assim se a falta fosse ao acaso. Aqui ela depende de onde o ninho está.", "That would be true if missingness were random. Here it depends on where the nest is."),
+            "opcoes": [op("só perde precisão, porque o que falta é sempre aleatório", "only loses precision, because what is missing is always random", False, "Seria assim se a falta fosse ao acaso. Aqui ela depende de onde o ninho está.", "That would be true if missingness were random. Here it depends on where the nest is."),
                        op("pode enviesar, porque os que faltam são diferentes", "may bias, because the missing ones are different", True, "Isso: falta informativa → viés.", "Right: informative missingness → bias.")],
         },
     },
@@ -870,7 +870,7 @@ relatorio = {
             "pergunta": [P("De **80 ninhos**, **60** foram medidos (diâmetro médio **12 cm**). Os **20** que faltam são os mais altos, onde ninguém conseguiu subir; ninhos altos costumam ser menores, **no máximo 8 cm**. No pior caso, qual seria a média dos 80?",
                            "Of **80 nests**, **60** were measured (mean diameter **12 cm**). The **20** missing are the highest ones, where nobody could climb; high nests tend to be smaller, **at most 8 cm**. In the worst case, what would the mean of all 80 be?")],
             "previsao": {"pergunta": P("Analisar só os 60 medidos tende a…", "Analysing only the 60 measured ones tends to…"),
-                         "opcoes": [P("acertar a média de todos", "get everyone's mean right"), P("superestimar a média de todos", "overestimate everyone's mean"), P("subestimar a média de todos", "underestimate everyone's mean")], "certa": 1,
+                         "opcoes": [P("acertar a média de todos os ninhos", "get the mean of all the nests right"), P("superestimar a média de todos", "overestimate everyone's mean"), P("subestimar a média de todos", "underestimate everyone's mean")], "certa": 1,
                          "explica": P("Os que faltam são menores; sem eles, a média fica alta demais.", "The missing ones are smaller; without them, the mean is too high.")},
             "resposta": {"tipo": "numero", "valor": PIOR_CASO, "tol": 0.01, "casas": 1, "unidade": P("cm", "cm"),
                          "erros": [{"valor": 10, "fb": P("10 é a média simples de 12 e 8, mas os grupos têm tamanhos diferentes (60 e 20). Pondere.", "10 is the simple mean of 12 and 8, but the groups have different sizes (60 and 20). Weight them.")},
@@ -886,7 +886,7 @@ relatorio = {
             "bancada": {"tipo": "estudos", "estudos": [{"id": "m", "nome": P("Estudo do manejo", "Management study"), "est": EST_C, "ep": round(EP_C, 4), "nota": P("parcelas sorteadas; p = 0,03", "randomized plots; p = 0.03")}],
                         "xr": [-0.5, 1.5], "relevancia": 1, "eixoX": P("diferença média (unidades)", "mean difference (units)")},
             "resposta": {"tipo": "escolha", "opcoes": [
-                op("Efeito comprovado e importante: mudar o manejo já", "A proven, important effect: change management now", False, "Significativo, sim; mas o intervalo inteiro fica abaixo de 1, o limiar que importa.", "Significant, yes; but the whole interval lies below 1, the threshold that matters."),
+                op("Efeito comprovado e importante: o intervalo não inclui o zero, então é preciso mudar o manejo já", "A proven, important effect: the interval doesn't include zero, so the management must be changed right now", False, "Significativo, sim; mas o intervalo inteiro fica abaixo de 1, o limiar que importa.", "Significant, yes; but the whole interval lies below 1, the threshold that matters."),
                 op("Provavelmente há efeito, mas pequeno: todo o intervalo fica abaixo do mínimo relevante", "There's probably an effect, but a small one: the whole interval lies below the minimum relevant value", True, "Isso: significativo não é relevante. Recomendar não mudar (ou buscar um manejo melhor) é uma conclusão defensável.", "Right: significant isn't relevant. Recommending no change (or looking for a better practice) is a defensible conclusion."),
                 op("Não há efeito nenhum", "There's no effect at all", False, "O intervalo não inclui 0: há sinal de efeito, só que pequeno.", "The interval excludes 0: there's a sign of an effect, just a small one.")]},
             "pistas": [P("Onde está o intervalo em relação ao 0? E em relação ao 1?", "Where is the interval relative to 0? And relative to 1?"), P("Acima de 0 → significativo; abaixo de 1 → pequeno demais.", "Above 0 → significant; below 1 → too small."),
@@ -920,7 +920,7 @@ relatorio = {
     "revisao": [{"quem": "finch", "pergunta": P("IC 95% de um efeito: [0,1; 0,3]. Limiar relevante: 2. Qual leitura?", "95% CI for an effect: [0.1; 0.3]. Relevant threshold: 2. Which reading?"),
                  "resposta": {"tipo": "escolha", "opcoes": [
                      op("Efeito provável, mas pequeno demais para importar", "A probable effect, but too small to matter", True, "Isso: exclui 0 e fica longe de 2.", "Right: it excludes 0 and is far from 2."),
-                     op("Efeito grande e importante", "A large and important effect", False, "O intervalo inteiro está muito abaixo do limiar.", "The whole interval is well below the threshold.")]}},
+                     op("Efeito grande e importante, já que p ficou abaixo de 0,05", "A large and important effect, since p was below 0.05", False, "O intervalo inteiro está muito abaixo do limiar.", "The whole interval is well below the threshold.")]}},
                 {"quem": "finch", "pergunta": P("50 medidos com média 20; 50 faltando, no pior caso 10. Média geral no pior caso?", "50 measured with mean 20; 50 missing, worst case 10. Overall mean in the worst case?"),
                  "resposta": {"tipo": "numero", "valor": 15, "tol": 0.01, "casas": 0}}],
     "diario": P("Dados faltantes: ao acaso → perde precisão; informativos → viés; faça pior/melhor caso. Compare o IC com 0 (há efeito?) e com o limiar (importa?). Relatório: método, efeito + intervalo, relevância, limitações, próximos passos. “Não mudar” ou “coletar mais” também são recomendações.",

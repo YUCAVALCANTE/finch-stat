@@ -120,8 +120,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "os 100 valores da amostra ficam normais",
-      "en": "the 100 values in the sample become normal"
+      "pt": "os 100 valores da amostra ficam normais, com a forma de sino, mesmo que a população seja bem torta",
+      "en": "the 100 values in the sample become normal, with a bell shape, even if the population is very lopsided"
      },
      "ok": false,
      "fb": {
@@ -499,8 +499,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Sim, o TCL vale para n grande",
-       "en": "Yes, the CLT holds for large n"
+       "pt": "Sim, o TCL vale para n grande: com 40 frutos ou mais, os próprios dados passam a ter forma de sino",
+       "en": "Yes, the CLT holds for large n: with 40 fruits or more, the data themselves take on a bell shape"
       },
       "ok": false,
       "fb": {

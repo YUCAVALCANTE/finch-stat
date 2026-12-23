@@ -50,7 +50,7 @@ PERGUNTAS = [
      "resposta": {"tipo": "escolha", "opcoes": [
          op("A diferença média de espécies por parcela (manejo − controle) nas parcelas da reserva", "The mean difference in species per plot (management − control) in the reserve's plots", True, "Isso: população (parcelas da reserva), variável (espécies) e comparação (manejo − controle).", "Right: population (the reserve's plots), variable (species) and comparison (management − control)."),
          op("Se o valor-p fica abaixo de 0,05", "Whether the p-value is below 0.05", False, "O valor-p é uma ferramenta, não o que se quer conhecer.", "The p-value is a tool, not what we want to know."),
-         op("O número total de aves da reserva", "The reserve's total number of birds", False, "O estudo compara grupos de parcelas; não é um censo de aves.", "The study compares groups of plots; it isn't a bird census.")]}},
+         op("O número total de aves da reserva, somando todas as parcelas com manejo e as de controle", "The reserve's total number of birds, adding up all the management plots and the control plots", False, "O estudo compara grupos de parcelas; não é um censo de aves.", "The study compares groups of plots; it isn't a bird census.")]}},
     # ---------------- Exploração e qualidade (20)
     {"id": "grafico", "criterio": "exploracao", "pontos": 10,
      "pergunta": P("Antes de qualquer teste, que resumo mostra melhor os dados das 22 parcelas?", "Before any test, which summary best shows the data from the 22 plots?"),
@@ -63,13 +63,13 @@ PERGUNTAS = [
      "resposta": {"tipo": "escolha", "opcoes": [
          op("Relatar a perda; como foi por um motivo sem relação com o manejo nem com as aves, analisar as 22 custa precisão, não traz viés", "Report the loss; since it happened for a reason unrelated to the management or the birds, analysing the 22 costs precision, not bias", True, "Isso: falta ao acaso, relatada com transparência.", "Right: missing at random, reported transparently."),
          op("Não mencionar: são só duas", "Don't mention it: it's only two", False, "Toda perda de dados entra no relatório, mesmo pequena.", "Every data loss goes in the report, however small."),
-         op("Repetir as contagens das parcelas que deram mais aves para completar", "Repeat counts on the plots with the most birds to fill the gap", False, "Isso inventaria dados e escolheria justamente as parcelas boas: viés.", "That would invent data and pick precisely the good plots: bias.")]}},
+         op("Repetir as contagens nas parcelas que deram mais aves até completar as 24, sem precisar contar isso no relatório", "Repeat the counts on the plots with the most birds until there are 24 again, with no need to mention this in the report", False, "Isso inventaria dados e escolheria justamente as parcelas boas: viés.", "That would invent data and pick precisely the good plots: bias.")]}},
     # ---------------- Inferência e método (25)
     {"id": "metodo", "criterio": "inferencia", "pontos": 10,
      "pergunta": P("Qual análise combina com o desenho?", "Which analysis matches the design?"),
      "resposta": {"tipo": "escolha", "opcoes": [
          op("Comparar a média por parcela entre os grupos, com intervalo de confiança (t), levando em conta o habitat", "Compare the per-plot mean between groups, with a confidence interval (t), taking habitat into account", True, "Isso: unidade certa (parcela), incerteza quantificada e bloco respeitado.", "Right: the right unit (plot), quantified uncertainty and the block respected."),
-         op("Um teste com as 66 contagens como se fossem independentes", "A test with the 66 counts as if they were independent", False, "Pseudorreplicação: as contagens da mesma parcela não são independentes.", "Pseudoreplication: counts in the same plot aren't independent."),
+         op("Um teste com as 66 contagens como se fossem independentes, porque quanto maior o n, mais confiável é o resultado", "A test with the 66 counts as if they were independent, because the larger the n, the more reliable the result becomes", False, "Pseudorreplicação: as contagens da mesma parcela não são independentes.", "Pseudoreplication: counts in the same plot aren't independent."),
          op("Qui-quadrado com o número de espécies", "Chi-square with the number of species", False, "O desfecho é uma média numérica por parcela, não uma tabela de contagens por categoria.", "The outcome is a numeric mean per plot, not a table of counts by category.")]}},
     {"id": "intervalo", "criterio": "inferencia", "pontos": 15,
      "pergunta": P(f"Diferença observada: {v(DIF, 1)} espécies; erro padrão da diferença: {v(EP, 1)}; multiplicador t com 20 graus de liberdade: {v(T_20, 3)}. Qual é o **limite de baixo** do intervalo de 95%?",
@@ -84,7 +84,7 @@ PERGUNTAS = [
      "resposta": {"tipo": "escolha", "opcoes": [
          critico("Há 1,2% de chance de o manejo não ter efeito", "There's a 1.2% chance the management has no effect", "O valor-p não é a probabilidade de H0. Ele supõe H0 verdadeira e mede quão raros seriam dados assim.", "The p-value isn't the probability of H0. It assumes H0 is true and measures how rare such data would be."),
          op("Se o manejo não tivesse efeito, uma diferença deste tamanho ou maior apareceria em cerca de 1,2% dos experimentos", "If the management had no effect, a difference this size or larger would show up in about 1.2% of experiments", True, "Isso: é a leitura correta do valor-p.", "Right: that's the correct reading of the p-value."),
-         critico("Há 98,8% de chance de o manejo funcionar", "There's a 98.8% chance the management works", "1 − p não é a probabilidade de a hipótese ser verdadeira.", "1 − p isn't the probability that the hypothesis is true.")]}},
+         critico("Há 98,8% de chance de o manejo funcionar, porque é o que sobra quando se tira o valor-p de 100%", "There's a 98.8% chance the management works, because that's what is left when you take the p-value from 100%", "1 − p não é a probabilidade de a hipótese ser verdadeira.", "1 − p isn't the probability that the hypothesis is true.")]}},
     {"id": "causa", "criterio": "interpretacao", "pontos": 15,
      "pergunta": P("Fora do experimento, nas 40 áreas da reserva, as que já tinham capim baixo têm mais espécies de aves. Um conselheiro quer citar isso como “prova extra de que o capim baixo causa mais aves”. Como você responde?",
                    "Outside the experiment, in the reserve's 40 areas, those that already had short grass have more bird species. A councillor wants to cite this as “extra proof that short grass causes more birds”. How do you answer?"),

@@ -242,8 +242,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "A chance de a estrada não ter efeito nenhum",
-       "en": "The chance that the road has no effect at all"
+       "pt": "A chance de a estrada não ter efeito nenhum sobre o canto das aves, calculada com todos os embaralhamentos",
+       "en": "The chance that the road has no effect at all on the birds' song, worked out from all the shuffles made"
       },
       "ok": false,
       "fb": {
@@ -486,8 +486,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Os comedouros são iguais",
-      "en": "The feeders are the same"
+      "pt": "Os comedouros são iguais: um valor-p alto prova que não existe diferença nenhuma entre os dois modelos",
+      "en": "The feeders are the same: a high p-value proves that there is no difference at all between the two models"
      },
      "ok": false,
      "fb": {
@@ -550,8 +550,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Há 2% de chance de não haver efeito",
-       "en": "There's a 2% chance there's no effect"
+       "pt": "Há 2% de chance de não haver efeito e, portanto, 98% de chance de o efeito ser real",
+       "en": "There's a 2% chance there's no effect and, therefore, a 98% chance that the effect is real"
       },
       "ok": false,
       "fb": {
