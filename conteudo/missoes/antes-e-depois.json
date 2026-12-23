@@ -184,44 +184,44 @@
      ],
      [
       "S-02",
-      3.8,
-      4.7,
+      2.8,
+      3.7,
       0.9
      ],
      [
       "S-03",
-      5.1,
-      4.9,
+      7.1,
+      6.9,
       -0.2
      ],
      [
       "S-04",
-      4.6,
-      5.1,
+      5.6,
+      6.1,
       0.5
      ],
      [
       "S-05",
-      3.9,
-      5.0,
+      2.4,
+      3.5,
       1.1
      ],
      [
       "S-06",
-      4.4,
-      4.7,
+      3.9,
+      4.2,
       0.3
      ],
      [
       "S-07",
-      5.0,
-      5.7,
+      6.5,
+      7.2,
       0.7
      ],
      [
       "S-08",
-      4.1,
-      4.5,
+      3.1,
+      3.5,
       0.4
      ]
     ]
@@ -300,32 +300,32 @@
       4.8
      ],
      [
-      3.8,
-      4.7
+      2.8,
+      3.7
      ],
      [
-      5.1,
-      4.9
+      7.1,
+      6.9
      ],
      [
-      4.6,
-      5.1
+      5.6,
+      6.1
+     ],
+     [
+      2.4,
+      3.5
      ],
      [
       3.9,
-      5.0
+      4.2
      ],
      [
-      4.4,
-      4.7
+      6.5,
+      7.2
      ],
      [
-      5.0,
-      5.7
-     ],
-     [
-      4.1,
-      4.5
+      3.1,
+      3.5
      ]
     ],
     "semente": 106,
@@ -393,8 +393,8 @@
    "quem": "finch",
    "pergunta": [
     {
-     "pt": "Por que o teste pareado achou evidência com só 8 aves, quando um teste de grupos independentes com os mesmos números provavelmente não acharia?",
-     "en": "Why did the paired test find evidence with only 8 birds, when an independent-groups test on the same numbers probably wouldn't?"
+     "pt": "Por que o teste pareado achou evidência com só 8 aves, quando um teste de grupos independentes com os mesmos números não acharia (p ≈ 0,53)?",
+     "en": "Why did the paired test find evidence with only 8 birds, when an independent-groups test on the same numbers wouldn't (p ≈ 0.53)?"
     }
    ],
    "resposta": {
@@ -418,8 +418,8 @@
       },
       "ok": true,
       "fb": {
-       "pt": "Isso: as aves variam de 3,8 a 5,1 cantos/min; o efeito é de uns 0,5. Sem parear, o efeito se perde nesse ruído.",
-       "en": "Right: birds range from 3.8 to 5.1 songs/min; the effect is about 0.5. Without pairing, the effect gets lost in that noise."
+       "pt": "Isso: as aves variam de 2,4 a 7,1 cantos/min; o efeito é de uns 0,5. Sem parear, o efeito se perde nesse ruído.",
+       "en": "Right: birds range from 2.4 to 7.1 songs/min; the effect is about 0.5. Without pairing, the effect gets lost in that noise."
       }
      },
      {
@@ -445,8 +445,8 @@
      "en": "In the independent test, the noise is the between-bird variation."
     },
     {
-     "pt": "Exemplo resolvido: entre aves, ±0,5; efeito, +0,5. Parear zera a primeira parte e deixa o efeito à vista.",
-     "en": "Worked example: between birds, ±0.5; effect, +0.5. Pairing zeroes the first part and leaves the effect in sight."
+     "pt": "Exemplo resolvido: entre aves, ±1,8; efeito, +0,5. Parear zera a primeira parte e deixa o efeito à vista.",
+     "en": "Worked example: between birds, ±1.8; effect, +0.5. Pairing zeroes the first part and leaves the effect in sight."
     }
    ],
    "regra": {

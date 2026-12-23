@@ -57,8 +57,8 @@
      "en": "Multiple comparisons"
     },
     "def": {
-     "pt": "Fazer muitos testes aumenta a chance de pelo menos um alarme falso: 1 − (1 − α)^k.",
-     "en": "Running many tests raises the chance of at least one false alarm: 1 − (1 − α)^k."
+     "pt": "Fazer muitos testes aumenta a chance de pelo menos um alarme falso: 1 − (1 − α)^k, se forem independentes.",
+     "en": "Running many tests raises the chance of at least one false alarm: 1 − (1 − α)^k, if they are independent."
     },
     "dia": {
      "pt": "Comprar 20 bilhetes aumenta a chance de ganhar algum prêmio.",
@@ -132,8 +132,8 @@
   },
   "confira": {
    "pergunta": {
-    "pt": "Fazer 20 testes com α = 0,05 onde não existe efeito nenhum. A chance de pelo menos um dar “significativo” é…",
-    "en": "Running 20 tests with α = 0.05 where there's no effect at all. The chance of at least one coming out “significant” is…"
+    "pt": "Fazer 20 testes independentes com α = 0,05 onde não existe efeito nenhum. A chance de pelo menos um dar “significativo” é…",
+    "en": "Running 20 independent tests with α = 0.05 where there's no effect at all. The chance of at least one coming out “significant” is…"
    },
    "opcoes": [
     {
@@ -314,8 +314,8 @@
    "quem": "finch",
    "pergunta": [
     {
-     "pt": "Depois da ANOVA, quer-se saber **quais** lagoas diferem: Norte × Central, Norte × Sul e Central × Sul. São **3 testes** com α = 0,05. Se nenhuma diferença fosse real, qual a chance de **pelo menos um** alarme falso?",
-     "en": "After the ANOVA, you want to know **which** ponds differ: North × Central, North × South and Central × South. That's **3 tests** at α = 0.05. If no difference were real, what's the chance of **at least one** false alarm?"
+     "pt": "Depois da ANOVA, quer-se saber **quais** lagoas diferem: Norte × Central, Norte × Sul e Central × Sul. São **3 testes** com α = 0,05. Se nenhuma diferença fosse real, qual a chance de **pelo menos um** alarme falso? Faça a conta como se os testes fossem independentes.",
+     "en": "After the ANOVA, you want to know **which** ponds differ: North × Central, North × South and Central × South. That's **3 tests** at α = 0.05. If no difference were real, what's the chance of **at least one** false alarm? Work it out as if the tests were independent."
     }
    ],
    "previsao": {
@@ -352,8 +352,8 @@
      {
       "valor": 0.15,
       "fb": {
-       "pt": "3 × 0,05 = 0,15 é uma aproximação (por cima). A conta exata é 1 − 0,95³.",
-       "en": "3 × 0.05 = 0.15 is an (upper) approximation. The exact calculation is 1 − 0.95³."
+       "pt": "3 × 0,05 = 0,15 é uma aproximação (por cima). Se os testes fossem independentes, seria 1 − 0,95³ ≈ 0,143; aqui é um pouco menos.",
+       "en": "3 × 0.05 = 0.15 is an (upper) approximation. If the tests were independent, it would be 1 − 0.95³ ≈ 0.143; here it's a little less."
       }
      },
      {
@@ -380,8 +380,8 @@
     }
    ],
    "regra": {
-    "pt": "k testes: P(algum alarme falso) = 1 − (1 − α)^k. Cresce rápido.",
-    "en": "k tests: P(some false alarm) = 1 − (1 − α)^k. It grows fast."
+    "pt": "k testes independentes: P(algum alarme falso) = 1 − (1 − α)^k. Cresce rápido. Aqui os pares repetem as lagoas, e a chance real fica um pouco menor, uns 12%.",
+    "en": "k independent tests: P(some false alarm) = 1 − (1 − α)^k. It grows fast. Here the pairs share ponds, so the real chance is a little lower, about 12%."
    }
   },
   {

@@ -14,8 +14,8 @@ MINIMO = 80
 # Dados do dossiê (fictícios, coerentes com o Mundo 14: 24 parcelas, sorteio em blocos por habitat)
 MEDIA_T, MEDIA_C, N_T, N_C = 14.2, 12.0, 11, 11
 DIF, EP = round(MEDIA_T - MEDIA_C, 1), 0.8
-T_20 = 2.086  # t de Student com 20 graus de liberdade (11 + 11 − 2), 95%
-LO, HI = DIF - T_20 * EP, DIF + T_20 * EP
+T_19 = 2.093  # t de Student com 19 graus de liberdade (22 parcelas − 2 grupos − 1 do habitat), 95%
+LO, HI = DIF - T_19 * EP, DIF + T_19 * EP
 
 
 def v(x, casas=2):
@@ -72,12 +72,12 @@ PERGUNTAS = [
          op("Um teste com as 66 contagens como se fossem independentes, porque quanto maior o n, mais confiável é o resultado", "A test with the 66 counts as if they were independent, because the larger the n, the more reliable the result becomes", False, "Pseudorreplicação: as contagens da mesma parcela não são independentes.", "Pseudoreplication: counts in the same plot aren't independent."),
          op("Qui-quadrado com o número de espécies", "Chi-square with the number of species", False, "O desfecho é uma média numérica por parcela, não uma tabela de contagens por categoria.", "The outcome is a numeric mean per plot, not a table of counts by category.")]}},
     {"id": "intervalo", "criterio": "inferencia", "pontos": 15,
-     "pergunta": P(f"Diferença observada: {v(DIF, 1)} espécies; erro padrão da diferença: {v(EP, 1)}; multiplicador t com 20 graus de liberdade: {v(T_20, 3)}. Qual é o **limite de baixo** do intervalo de 95%?",
-                   f"Observed difference: {DIF:.1f} species; standard error of the difference: {EP:.1f}; t multiplier with 20 degrees of freedom: {T_20:.3f}. What is the **lower limit** of the 95% interval?"),
+     "pergunta": P(f"Diferença observada: {v(DIF, 1)} espécies; erro padrão da diferença: {v(EP, 1)}; multiplicador t com 19 graus de liberdade (22 parcelas, menos 2 dos grupos e 1 do habitat): {v(T_19, 3)}. Qual é o **limite de baixo** do intervalo de 95%?",
+                   f"Observed difference: {DIF:.1f} species; standard error of the difference: {EP:.1f}; t multiplier with 19 degrees of freedom (22 plots, minus 2 for the groups and 1 for the habitat): {T_19:.3f}. What is the **lower limit** of the 95% interval?"),
      "resposta": {"tipo": "numero", "valor": round(LO, 2), "tol": 0.02, "casas": 2,
-                  "erros": [{"valor": round(DIF - 1.96 * EP, 2), "fb": P("Você usou 1,96. Com 22 parcelas, use o t dado (2,086).", "You used 1.96. With 22 plots, use the given t (2.086).")},
+                  "erros": [{"valor": round(DIF - 1.96 * EP, 2), "fb": P("Você usou 1,96. Com 22 parcelas, use o t dado (2,093).", "You used 1.96. With 22 plots, use the given t (2.093).")},
                             {"valor": round(DIF - EP, 2), "fb": P("Faltou multiplicar o erro padrão pelo t.", "You forgot to multiply the standard error by t.")}]},
-     "fb": P(f"{v(DIF, 1)} − {v(T_20, 3)} × {v(EP, 1)} ≈ {v(LO)}. O intervalo vai de {v(LO)} a {v(HI)} espécies.", f"{DIF:.1f} − {T_20:.3f} × {EP:.1f} ≈ {LO:.2f}. The interval runs from {LO:.2f} to {HI:.2f} species.")},
+     "fb": P(f"{v(DIF, 1)} − {v(T_19, 3)} × {v(EP, 1)} ≈ {v(LO)}. O intervalo vai de {v(LO)} a {v(HI)} espécies.", f"{DIF:.1f} − {T_19:.3f} × {EP:.1f} ≈ {LO:.2f}. The interval runs from {LO:.2f} to {HI:.2f} species.")},
     # ---------------- Interpretação (25)
     {"id": "valorp", "criterio": "interpretacao", "pontos": 10,
      "pergunta": P("O teste deu p = 0,012. Qual leitura está correta?", "The test gave p = 0.012. Which reading is correct?"),

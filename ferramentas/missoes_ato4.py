@@ -209,8 +209,8 @@ curva = {
                         "meta": [{"stat": "sqrRel", "op": "<=", "valor": 1.1}], "solucao": SOL_COM},
             "esperarMeta": True,
             "resposta": {"tipo": "escolha", "pergunta": P(f"A melhor reta é quase plana (R² = {virg(R2_K, 2)}). O que os resíduos mostram?", f"The best line is almost flat (R² = {R2_K:.2f}). What do the residuals show?"), "opcoes": [
-                op("Nada: espalhados ao acaso, então a hora não importa, e a contagem de visitas é a mesma do amanhecer ao fim da tarde ||+, and the number of visits is the same from dawn to the end of the day", "Nothing: scattered at random, so the hour doesn't matter, e a contagem de visitas é a mesma do amanhecer ao fim da tarde ||+, and the number of visits is the same from dawn to the end of the day", False, "Olhe de novo: nas pontas todos os pontos estão abaixo da reta, e no meio todos acima.", "Look again: at the ends every point is below the line, and in the middle every point is above."),
-                op("Um padrão: abaixo da reta nas pontas, acima no meio. A relação é curva (pico no meio da manhã)", "A pattern: below the line at the ends, above in the middle. The relationship is curved (a mid-morning peak)", True, "Isso: R² ≈ 0 só diz que uma **reta** não serve. Os resíduos revelam a curva.", "Right: R² ≈ 0 only says a **line** doesn't fit. The residuals reveal the curve."),
+                op("Nada: espalhados ao acaso, então a hora não importa, e a contagem de visitas é a mesma do amanhecer ao fim da tarde", "Nothing: scattered at random, so the hour doesn't matter, and the number of visits is the same from dawn to the end of the day", False, "Olhe de novo: nas pontas todos os pontos estão abaixo da reta, e no meio todos acima.", "Look again: at the ends every point is below the line, and in the middle every point is above."),
+                op("Um padrão: abaixo da reta nas pontas, acima no meio. A relação é curva (pico perto do meio do dia)", "A pattern: below the line at the ends, above in the middle. The relationship is curved (a peak around the middle of the day)", True, "Isso: R² ≈ 0 só diz que uma **reta** não serve. Os resíduos revelam a curva.", "Right: R² ≈ 0 only says a **line** doesn't fit. The residuals reveal the curve."),
                 op("Que os dados estão errados", "That the data are wrong", False, "Os dados estão bem; o modelo reto é que não combina com eles.", "The data are fine; it's the straight model that doesn't match them.")]},
             "pistas": [P("Comece com a inclinação perto de zero e ajuste a altura com o intercepto.", "Start with the slope near zero and set the height with the intercept."),
                        P("Depois, olhe para que lado ficam os traços ocre em cada parte do gráfico.", "Then see which way the ochre segments go in each part of the chart."),
@@ -306,7 +306,7 @@ conselho = {
         "confira": {
             "pergunta": P("Por que não deixar o conselheiro escolher as parcelas do manejo?", "Why not let the councillor choose the treatment plots?"),
             "opcoes": [op("Porque ele pode escolher parcelas que já iam melhor, e o efeito do manejo se mistura com isso", "Because he might pick plots that would do better anyway, and the treatment's effect gets mixed with that", True, "Isso: escolha a dedo cria confundimento; o sorteio evita.", "Right: hand-picking creates confounding; the random draw prevents it."),
-                       op("Não tem problema, desde que ele seja honesto, conheça bem a reserva e explique por escrito os motivos de cada escolha ||+, knows the reserve well and explains in writing the reasons for each choice", "No problem, as long as he's honest, conheça bem a reserva e explique por escrito os motivos de cada escolha ||+, knows the reserve well and explains in writing the reasons for each choice", False, "Mesmo sem má-fé, o olho escolhe parcelas diferentes das outras.", "Even without bad faith, the eye picks plots that differ from the rest.")],
+                       op("Não tem problema, desde que ele seja honesto, conheça bem a reserva e explique por escrito os motivos de cada escolha", "No problem, as long as he's honest, knows the reserve well and explains in writing the reasons for each choice", False, "Mesmo sem má-fé, o olho escolhe parcelas diferentes das outras.", "Even without bad faith, the eye picks plots that differ from the rest.")],
         },
     },
     "etapas": [
@@ -445,7 +445,7 @@ confundidos = {
             "resposta": {"tipo": "meta"},
             "pistas": [P("Suba n aos poucos e olhe “Poder”.", "Raise n step by step and watch “Power”."), P("Quando passar de 0,8, rode “+ 100 estudos”.", "Once it passes 0.8, run “+ 100 studies”."),
                        P(f"Exemplo resolvido: **n = {N_PODER}** áreas por grupo dá poder ≈ {virg(poder_z(0.8, N_PODER), 2)}.", f"Worked example: **n = {N_PODER}** areas per group gives power ≈ {poder_z(0.8, N_PODER):.2f}.")],
-            "concluir": P(f"Plano: {N_PODER} áreas com caixa e {N_PODER} sem, por sorteio. Com menos, o estudo arrisca dizer “não funciona” só por falta de dados.", f"Plan: {N_PODER} areas with boxes and {N_PODER} without, by random draw. With fewer, the study risks saying “it doesn't work” just from lack of data."),
+            "concluir": P(f"Plano: {N_PODER} áreas com caixa e {N_PODER} sem, por sorteio. Com menos, o estudo arrisca dizer “não funciona” só por falta de dados. O painel usa uma aproximação (teste z); com o teste t, o poder com {N_PODER} é 0,79, e o certo seria {N_PODER + 1} por grupo.", f"Plan: {N_PODER} areas with boxes and {N_PODER} without, by random draw. With fewer, the study risks saying “it doesn't work” just from lack of data. The panel uses an approximation (z-test); with the t-test, power at {N_PODER} is 0.79, and you would want {N_PODER + 1} per group."),
             "regra": P("Planeje n antes: efeito relevante, α e poder (80%) definem quantas unidades.", "Plan n beforehand: the relevant effect, α and power (80%) set how many units."),
         },
         {
@@ -685,7 +685,7 @@ eclodir = {
         "resposta": {"tipo": "escolha", "opcoes": [
             op("Dado o modelo, a priori e os dados, há 95% de probabilidade de a taxa estar entre 0,57 e 0,80", "Given the model, the prior and the data, there's a 95% probability the rate is between 0.57 and 0.80", True, "Isso: no bayesiano, a probabilidade é sobre o parâmetro, condicionada às escolhas feitas.", "Right: in the Bayesian view, the probability is about the parameter, conditional on the choices made."),
             op("95% dos ovos eclodem entre 0,57 e 0,80", "95% of eggs hatch between 0.57 and 0.80", False, "O intervalo é para a taxa, não para ovos individuais.", "The interval is for the rate, not individual eggs."),
-            op("Se repetirmos o estudo, 95% das taxas observadas cairão aí, qualquer que seja a priori escolhida para começar ||+, whatever prior you chose to start from", "If we repeat the study, 95% of observed rates will fall there, qualquer que seja a priori escolhida para começar ||+, whatever prior you chose to start from", False, "Essa é outra ideia (cobertura de longo prazo, frequentista) e nem ela diz isso exatamente.", "That's a different idea (long-run, frequentist coverage), and not even it says exactly that.")]},
+            op("Se repetirmos o estudo, 95% das taxas observadas cairão aí, qualquer que seja a priori escolhida para começar", "If we repeat the study, 95% of observed rates will fall there, whatever prior you chose to start from", False, "Essa é outra ideia (cobertura de longo prazo, frequentista) e nem ela diz isso exatamente.", "That's a different idea (long-run, frequentist coverage), and not even it says exactly that.")]},
         "pistas": [P("Credibilidade fala da posteriori.", "Credibility talks about the posterior."), P("Ela depende da priori escolhida.", "It depends on the chosen prior."),
                    P("Exemplo resolvido: “95% de probabilidade de a taxa estar entre 0,57 e 0,80, com a priori neutra” é a leitura direta, e a priori precisa vir junto.", "Worked example: “95% probability the rate is between 0.57 and 0.80, with the neutral prior” is the direct reading, and the prior must come with it.")],
         "regra": P("Intervalo de credibilidade: probabilidade sobre o parâmetro, sempre informando a priori.", "Credible interval: a probability about the parameter, always stating the prior."),
@@ -824,7 +824,7 @@ sintese = {
 # --------------------------------------------------------------------------------------------------
 EST_C, LO_C, HI_C = 0.4, 0.04, 0.76
 EP_C = (HI_C - LO_C) / (2 * 1.96)
-PIOR_CASO = (60 * 12 + 20 * 8) / 80
+TETO_MEDIA = (60 * 12 + 20 * 8) / 80
 
 relatorio = {
     "id": "o-relatorio-do-mirante", "mundo": "16", "quem": "finch",
@@ -867,17 +867,17 @@ relatorio = {
     "etapas": [
         {
             "quem": "bruma",
-            "pergunta": [P("De **80 ninhos**, **60** foram medidos (diâmetro médio **12 cm**). Os **20** que faltam são os mais altos, onde ninguém conseguiu subir; ninhos altos costumam ser menores, **no máximo 8 cm**. No pior caso, qual seria a média dos 80?",
-                           "Of **80 nests**, **60** were measured (mean diameter **12 cm**). The **20** missing are the highest ones, where nobody could climb; high nests tend to be smaller, **at most 8 cm**. In the worst case, what would the mean of all 80 be?")],
+            "pergunta": [P("De **80 ninhos**, **60** foram medidos (diâmetro médio **12 cm**). Os **20** que faltam são os mais altos, onde ninguém conseguiu subir; ninhos altos costumam ser menores, **no máximo 8 cm**. Quanto pode ser, **no máximo**, a média dos 80?",
+                           "Of **80 nests**, **60** were measured (mean diameter **12 cm**). The **20** missing are the highest ones, where nobody could climb; high nests tend to be smaller, **at most 8 cm**. What is the **highest** the mean of all 80 could be?")],
             "previsao": {"pergunta": P("Analisar só os 60 medidos tende a…", "Analysing only the 60 measured ones tends to…"),
                          "opcoes": [P("acertar a média de todos os ninhos", "get the mean of all the nests right"), P("superestimar a média de todos", "overestimate everyone's mean"), P("subestimar a média de todos", "underestimate everyone's mean")], "certa": 1,
                          "explica": P("Os que faltam são menores; sem eles, a média fica alta demais.", "The missing ones are smaller; without them, the mean is too high.")},
-            "resposta": {"tipo": "numero", "valor": PIOR_CASO, "tol": 0.01, "casas": 1, "unidade": P("cm", "cm"),
+            "resposta": {"tipo": "numero", "valor": TETO_MEDIA, "tol": 0.01, "casas": 1, "unidade": P("cm", "cm"),
                          "erros": [{"valor": 10, "fb": P("10 é a média simples de 12 e 8, mas os grupos têm tamanhos diferentes (60 e 20). Pondere.", "10 is the simple mean of 12 and 8, but the groups have different sizes (60 and 20). Weight them.")},
                                    {"valor": 12, "fb": P("12 ignora os 20 ninhos que faltam: é exatamente o viés.", "12 ignores the 20 missing nests: that's exactly the bias.")}]},
-            "pistas": [P("Soma dos 60: 60 × 12 = 720.", "Sum of the 60: 60 × 12 = 720."), P("Soma dos 20 no pior caso: 20 × 8 = 160.", "Sum of the 20 in the worst case: 20 × 8 = 160."),
-                       P("Exemplo resolvido: (720 + 160) ÷ 80 = **11 cm**. A média verdadeira deve estar entre 11 e 12 cm, não “12 cm” cravados.", "Worked example: (720 + 160) ÷ 80 = **11 cm**. The true mean should be between 11 and 12 cm, not exactly “12 cm”.")],
-            "regra": P("Falta informativa → sensibilidade: refaça a conta no pior e no melhor caso e relate a faixa.", "Informative missingness → sensitivity: redo the calculation in the worst and best case and report the range."),
+            "pistas": [P("Soma dos 60: 60 × 12 = 720.", "Sum of the 60: 60 × 12 = 720."), P("Soma dos 20, no máximo: 20 × 8 = 160.", "Sum of the 20, at most: 20 × 8 = 160."),
+                       P("Exemplo resolvido: (720 + 160) ÷ 80 = **11 cm**. A média dos 80 é de 11 cm ou menos; 12 cm está descartado.", "Worked example: (720 + 160) ÷ 80 = **11 cm**. The mean of all 80 is 11 cm or less; 12 cm is ruled out.")],
+            "regra": P("Falta informativa → sensibilidade: refaça a conta nos casos extremos e relate o limite ou a faixa.", "Informative missingness → sensitivity: redo the calculation in the extreme cases and report the limit or the range."),
         },
         {
             "quem": "atlas",
@@ -898,7 +898,7 @@ relatorio = {
             "pergunta": [P("Hora de escrever a conclusão do relatório. Qual versão é **proporcional à evidência**?", "Time to write the report's conclusion. Which version is **proportional to the evidence**?")],
             "resposta": {"tipo": "escolha", "opcoes": [
                 op("“O manejo funciona (p = 0,03). Recomendamos adotar em toda a reserva.”", "“The management works (p = 0.03). We recommend adopting it across the reserve.”", False, "Esconde o tamanho do efeito, o intervalo, o limiar e as limitações.", "It hides the effect size, the interval, the threshold and the limitations."),
-                op("“Estudo randomizado em 24 parcelas: efeito de 0,4 (IC 95%: 0,04 a 0,76), abaixo do mínimo relevante de 1. Faltam medidas de 20 ninhos altos (pior caso analisado). Recomendamos não mudar agora e testar uma versão mais intensa do manejo.”", "“Randomized study on 24 plots: effect of 0.4 (95% CI: 0.04 to 0.76), below the minimum relevant value of 1. 20 high nests are missing measurements (worst case analysed). We recommend no change for now and testing a more intensive version of the practice.”", True, "Isso: método, efeito com incerteza, relevância, limitações e próximo passo. Pode ser auditado.", "Right: method, effect with uncertainty, relevance, limitations and next step. It can be audited."),
+                op("“Estudo randomizado em 24 parcelas: efeito de 0,4 (IC 95%: 0,04 a 0,76), abaixo do mínimo relevante de 1. Faltam medidas de 20 ninhos altos (limite calculado). Recomendamos não mudar agora e testar uma versão mais intensa do manejo.”", "“Randomized study on 24 plots: effect of 0.4 (95% CI: 0.04 to 0.76), below the minimum relevant value of 1. 20 high nests are missing measurements (limit calculated). We recommend no change for now and testing a more intensive version of the practice.”", True, "Isso: método, efeito com incerteza, relevância, limitações e próximo passo. Pode ser auditado.", "Right: method, effect with uncertainty, relevance, limitations and next step. It can be audited."),
                 op("“Os resultados foram inconclusivos e nada se pode dizer.”", "“The results were inconclusive and nothing can be said.”", False, "Dá para dizer bastante: há sinal de efeito, ele é pequeno e sabemos o que fazer a seguir.", "Quite a lot can be said: there's a sign of an effect, it's small and we know what to do next.")]},
             "pistas": [P("Uma boa conclusão tem: método, efeito + intervalo, relevância, limitações, próximo passo.", "A good conclusion has: method, effect + interval, relevance, limitations, next step."), P("Desconfie de frases que só citam o p.", "Be wary of sentences that only cite p."),
                        P("Exemplo resolvido: a segunda versão diz o que foi feito, quanto se sabe, o que falta e o que fazer. É isso que o conselho consegue auditar.", "Worked example: the second version says what was done, how much is known, what's missing and what to do. That's what the council can audit.")],

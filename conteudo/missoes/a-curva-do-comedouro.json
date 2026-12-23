@@ -293,8 +293,8 @@
     "opcoes": [
      {
       "texto": {
-       "pt": "Nada: espalhados ao acaso, então a hora não importa, e a contagem de visitas é a mesma do amanhecer ao fim da tarde ||+, and the number of visits is the same from dawn to the end of the day",
-       "en": "Nothing: scattered at random, so the hour doesn't matter, e a contagem de visitas é a mesma do amanhecer ao fim da tarde ||+, and the number of visits is the same from dawn to the end of the day"
+       "pt": "Nada: espalhados ao acaso, então a hora não importa, e a contagem de visitas é a mesma do amanhecer ao fim da tarde",
+       "en": "Nothing: scattered at random, so the hour doesn't matter, and the number of visits is the same from dawn to the end of the day"
       },
       "ok": false,
       "fb": {
@@ -304,8 +304,8 @@
      },
      {
       "texto": {
-       "pt": "Um padrão: abaixo da reta nas pontas, acima no meio. A relação é curva (pico no meio da manhã)",
-       "en": "A pattern: below the line at the ends, above in the middle. The relationship is curved (a mid-morning peak)"
+       "pt": "Um padrão: abaixo da reta nas pontas, acima no meio. A relação é curva (pico perto do meio do dia)",
+       "en": "A pattern: below the line at the ends, above in the middle. The relationship is curved (a peak around the middle of the day)"
       },
       "ok": true,
       "fb": {

@@ -330,8 +330,8 @@
    "criterio": "inferencia",
    "pontos": 15,
    "pergunta": {
-    "pt": "Diferença observada: 2,2 espécies; erro padrão da diferença: 0,8; multiplicador t com 20 graus de liberdade: 2,086. Qual é o **limite de baixo** do intervalo de 95%?",
-    "en": "Observed difference: 2.2 species; standard error of the difference: 0.8; t multiplier with 20 degrees of freedom: 2.086. What is the **lower limit** of the 95% interval?"
+    "pt": "Diferença observada: 2,2 espécies; erro padrão da diferença: 0,8; multiplicador t com 19 graus de liberdade (22 parcelas, menos 2 dos grupos e 1 do habitat): 2,093. Qual é o **limite de baixo** do intervalo de 95%?",
+    "en": "Observed difference: 2.2 species; standard error of the difference: 0.8; t multiplier with 19 degrees of freedom (22 plots, minus 2 for the groups and 1 for the habitat): 2.093. What is the **lower limit** of the 95% interval?"
    },
    "resposta": {
     "tipo": "numero",
@@ -342,8 +342,8 @@
      {
       "valor": 0.63,
       "fb": {
-       "pt": "Você usou 1,96. Com 22 parcelas, use o t dado (2,086).",
-       "en": "You used 1.96. With 22 plots, use the given t (2.086)."
+       "pt": "Você usou 1,96. Com 22 parcelas, use o t dado (2,093).",
+       "en": "You used 1.96. With 22 plots, use the given t (2.093)."
       }
      },
      {
@@ -356,8 +356,8 @@
     ]
    },
    "fb": {
-    "pt": "2,2 − 2,086 × 0,8 ≈ 0,53. O intervalo vai de 0,53 a 3,87 espécies.",
-    "en": "2.2 − 2.086 × 0.8 ≈ 0.53. The interval runs from 0.53 to 3.87 species."
+    "pt": "2,2 − 2,093 × 0,8 ≈ 0,53. O intervalo vai de 0,53 a 3,87 espécies.",
+    "en": "2.2 − 2.093 × 0.8 ≈ 0.53. The interval runs from 0.53 to 3.87 species."
    }
   },
   {

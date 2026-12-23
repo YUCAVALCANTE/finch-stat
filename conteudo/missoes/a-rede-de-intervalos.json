@@ -164,8 +164,8 @@
     },
     {
      "texto": {
-      "pt": "a média verdadeira muda e fica nessa faixa 95% do tempo, e no resto do tempo sai dela ||+, and leaves it the rest of the time",
-      "en": "the true mean changes and stays in that range 95% of the time, e no resto do tempo sai dela ||+, and leaves it the rest of the time"
+      "pt": "a média verdadeira muda e fica nessa faixa 95% do tempo, e no resto do tempo sai dela",
+      "en": "the true mean changes and stays in that range 95% of the time, and leaves it the rest of the time"
      },
      "ok": false,
      "fb": {

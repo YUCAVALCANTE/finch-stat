@@ -170,8 +170,8 @@
    "quem": "bruma",
    "pergunta": [
     {
-     "pt": "De **80 ninhos**, **60** foram medidos (diâmetro médio **12 cm**). Os **20** que faltam são os mais altos, onde ninguém conseguiu subir; ninhos altos costumam ser menores, **no máximo 8 cm**. No pior caso, qual seria a média dos 80?",
-     "en": "Of **80 nests**, **60** were measured (mean diameter **12 cm**). The **20** missing are the highest ones, where nobody could climb; high nests tend to be smaller, **at most 8 cm**. In the worst case, what would the mean of all 80 be?"
+     "pt": "De **80 ninhos**, **60** foram medidos (diâmetro médio **12 cm**). Os **20** que faltam são os mais altos, onde ninguém conseguiu subir; ninhos altos costumam ser menores, **no máximo 8 cm**. Quanto pode ser, **no máximo**, a média dos 80?",
+     "en": "Of **80 nests**, **60** were measured (mean diameter **12 cm**). The **20** missing are the highest ones, where nobody could climb; high nests tend to be smaller, **at most 8 cm**. What is the **highest** the mean of all 80 could be?"
     }
    ],
    "previsao": {
@@ -231,17 +231,17 @@
      "en": "Sum of the 60: 60 × 12 = 720."
     },
     {
-     "pt": "Soma dos 20 no pior caso: 20 × 8 = 160.",
-     "en": "Sum of the 20 in the worst case: 20 × 8 = 160."
+     "pt": "Soma dos 20, no máximo: 20 × 8 = 160.",
+     "en": "Sum of the 20, at most: 20 × 8 = 160."
     },
     {
-     "pt": "Exemplo resolvido: (720 + 160) ÷ 80 = **11 cm**. A média verdadeira deve estar entre 11 e 12 cm, não “12 cm” cravados.",
-     "en": "Worked example: (720 + 160) ÷ 80 = **11 cm**. The true mean should be between 11 and 12 cm, not exactly “12 cm”."
+     "pt": "Exemplo resolvido: (720 + 160) ÷ 80 = **11 cm**. A média dos 80 é de 11 cm ou menos; 12 cm está descartado.",
+     "en": "Worked example: (720 + 160) ÷ 80 = **11 cm**. The mean of all 80 is 11 cm or less; 12 cm is ruled out."
     }
    ],
    "regra": {
-    "pt": "Falta informativa → sensibilidade: refaça a conta no pior e no melhor caso e relate a faixa.",
-    "en": "Informative missingness → sensitivity: redo the calculation in the worst and best case and report the range."
+    "pt": "Falta informativa → sensibilidade: refaça a conta nos casos extremos e relate o limite ou a faixa.",
+    "en": "Informative missingness → sensitivity: redo the calculation in the extreme cases and report the limit or the range."
    }
   },
   {
@@ -360,8 +360,8 @@
      },
      {
       "texto": {
-       "pt": "“Estudo randomizado em 24 parcelas: efeito de 0,4 (IC 95%: 0,04 a 0,76), abaixo do mínimo relevante de 1. Faltam medidas de 20 ninhos altos (pior caso analisado). Recomendamos não mudar agora e testar uma versão mais intensa do manejo.”",
-       "en": "“Randomized study on 24 plots: effect of 0.4 (95% CI: 0.04 to 0.76), below the minimum relevant value of 1. 20 high nests are missing measurements (worst case analysed). We recommend no change for now and testing a more intensive version of the practice.”"
+       "pt": "“Estudo randomizado em 24 parcelas: efeito de 0,4 (IC 95%: 0,04 a 0,76), abaixo do mínimo relevante de 1. Faltam medidas de 20 ninhos altos (limite calculado). Recomendamos não mudar agora e testar uma versão mais intensa do manejo.”",
+       "en": "“Randomized study on 24 plots: effect of 0.4 (95% CI: 0.04 to 0.76), below the minimum relevant value of 1. 20 high nests are missing measurements (limit calculated). We recommend no change for now and testing a more intensive version of the practice.”"
       },
       "ok": true,
       "fb": {

@@ -69,7 +69,7 @@ rede = {
             "pergunta": P("Um intervalo de 95% para a altura média foi [1,60; 1,70] m. Isso quer dizer que…", "A 95% interval for average height was [1.60; 1.70] m. That means…"),
             "opcoes": [op("95% das pessoas têm altura entre 1,60 e 1,70 m", "95% of people are between 1.60 and 1.70 m tall", False, "O intervalo é para a **média**, não para cada pessoa. As alturas variam bem mais.", "The interval is for the **mean**, not each person. Heights vary much more."),
                        op("o método usado pega a média verdadeira em cerca de 95% das amostras", "the method used catches the true mean in about 95% of samples", True, "Isso: a confiança é do procedimento.", "Right: the confidence belongs to the procedure."),
-                       op("a média verdadeira muda e fica nessa faixa 95% do tempo, e no resto do tempo sai dela ||+, and leaves it the rest of the time", "the true mean changes and stays in that range 95% of the time, e no resto do tempo sai dela ||+, and leaves it the rest of the time", False, "A média verdadeira é fixa; quem varia de amostra para amostra é o intervalo.", "The true mean is fixed; what varies from sample to sample is the interval.")],
+                       op("a média verdadeira muda e fica nessa faixa 95% do tempo, e no resto do tempo sai dela", "the true mean changes and stays in that range 95% of the time, and leaves it the rest of the time", False, "A média verdadeira é fixa; quem varia de amostra para amostra é o intervalo.", "The true mean is fixed; what varies from sample to sample is the interval.")],
         },
     },
     "etapas": [
@@ -704,7 +704,7 @@ lagoas = {
         "termos": [
             termo("ANOVA", "ANOVA", "Análise de variância: testa se várias médias são iguais comparando a variação entre grupos com a variação dentro deles.", "Analysis of variance: tests whether several means are equal by comparing variation between groups with variation within them.",
                   "Comparar a nota média de cinco escolas de uma vez.", "Comparing five schools' average grades at once.", "Comprimento das rãs nas três lagoas.", "Frog length in the three ponds."),
-            termo("Comparações múltiplas", "Multiple comparisons", "Fazer muitos testes aumenta a chance de pelo menos um alarme falso: 1 − (1 − α)^k.", "Running many tests raises the chance of at least one false alarm: 1 − (1 − α)^k.",
+            termo("Comparações múltiplas", "Multiple comparisons", "Fazer muitos testes aumenta a chance de pelo menos um alarme falso: 1 − (1 − α)^k, se forem independentes.", "Running many tests raises the chance of at least one false alarm: 1 − (1 − α)^k, if they are independent.",
                   "Comprar 20 bilhetes aumenta a chance de ganhar algum prêmio.", "Buying 20 tickets raises the chance of winning some prize.", "3 pares de lagoas = 3 testes.", "3 pairs of ponds = 3 tests."),
             termo("Bonferroni", "Bonferroni", "Usar α ÷ k em cada um de k testes, para manter o total de alarmes falsos perto de α.", "Using α ÷ k in each of k tests, to keep the overall false alarm rate near α.",
                   "Dividir um orçamento de erro entre várias tentativas.", "Splitting an error budget across several tries.", "0,05 ÷ 3 ≈ 0,0167 por comparação.", "0.05 ÷ 3 ≈ 0.0167 per comparison."),
@@ -719,7 +719,7 @@ lagoas = {
             "conclusao": P("Diferença entre médias só significa algo comparada com o ruído dentro dos grupos.", "A difference between means only means something compared with the noise within groups."),
         },
         "confira": {
-            "pergunta": P("Fazer 20 testes com α = 0,05 onde não existe efeito nenhum. A chance de pelo menos um dar “significativo” é…", "Running 20 tests with α = 0.05 where there's no effect at all. The chance of at least one coming out “significant” is…"),
+            "pergunta": P("Fazer 20 testes independentes com α = 0,05 onde não existe efeito nenhum. A chance de pelo menos um dar “significativo” é…", "Running 20 independent tests with α = 0.05 where there's no effect at all. The chance of at least one coming out “significant” is…"),
             "opcoes": [op("0,05", "0.05", False, "0,05 é por teste. Com 20 testes, as chances se acumulam.", "0.05 is per test. With 20 tests, the chances accumulate."),
                        op("cerca de 0,64", "about 0.64", True, "Isso: 1 − 0,95²⁰ ≈ 0,64. É quase certo achar algum alarme falso.", "Right: 1 − 0.95²⁰ ≈ 0.64. Finding some false alarm is nearly certain."),
                        op("1", "1", False, "Não é garantido, mas é mais provável do que não.", "It's not guaranteed, but it's more likely than not.")],
@@ -741,17 +741,17 @@ lagoas = {
         },
         {
             "quem": "finch",
-            "pergunta": [P("Depois da ANOVA, quer-se saber **quais** lagoas diferem: Norte × Central, Norte × Sul e Central × Sul. São **3 testes** com α = 0,05. Se nenhuma diferença fosse real, qual a chance de **pelo menos um** alarme falso?",
-                           "After the ANOVA, you want to know **which** ponds differ: North × Central, North × South and Central × South. That's **3 tests** at α = 0.05. If no difference were real, what's the chance of **at least one** false alarm?")],
+            "pergunta": [P("Depois da ANOVA, quer-se saber **quais** lagoas diferem: Norte × Central, Norte × Sul e Central × Sul. São **3 testes** com α = 0,05. Se nenhuma diferença fosse real, qual a chance de **pelo menos um** alarme falso? Faça a conta como se os testes fossem independentes.",
+                           "After the ANOVA, you want to know **which** ponds differ: North × Central, North × South and Central × South. That's **3 tests** at α = 0.05. If no difference were real, what's the chance of **at least one** false alarm? Work it out as if the tests were independent.")],
             "previsao": {"pergunta": P("Com 3 testes, a chance de algum alarme falso fica…", "With 3 tests, the chance of some false alarm becomes…"),
                          "opcoes": [P("em 0,05", "0.05"), P("perto de 0,14", "about 0.14"), P("em 0,5", "0.5")], "certa": 1,
                          "explica": P("1 − 0,95³ ≈ 0,143: quase o triplo de α.", "1 − 0.95³ ≈ 0.143: almost triple α.")},
             "resposta": {"tipo": "numero", "valor": round(1 - 0.95 ** 3, 3), "tol": 0.003, "casas": 3,
-                         "erros": [{"valor": 0.15, "fb": P("3 × 0,05 = 0,15 é uma aproximação (por cima). A conta exata é 1 − 0,95³.", "3 × 0.05 = 0.15 is an (upper) approximation. The exact calculation is 1 − 0.95³.")},
+                         "erros": [{"valor": 0.15, "fb": P("3 × 0,05 = 0,15 é uma aproximação (por cima). Se os testes fossem independentes, seria 1 − 0,95³ ≈ 0,143; aqui é um pouco menos.", "3 × 0.05 = 0.15 is an (upper) approximation. If the tests were independent, it would be 1 − 0.95³ ≈ 0.143; here it's a little less.")},
                                    {"valor": 0.05, "fb": P("0,05 vale para um teste só.", "0.05 holds for a single test.")}]},
             "pistas": [P("Chance de nenhum alarme falso em 3 testes independentes: 0,95³.", "Chance of no false alarm in 3 independent tests: 0.95³."), P("0,95³ ≈ 0,857.", "0.95³ ≈ 0.857."),
                        P("Exemplo resolvido: 1 − 0,857 = **0,143**.", "Worked example: 1 − 0.857 = **0.143**.")],
-            "regra": P("k testes: P(algum alarme falso) = 1 − (1 − α)^k. Cresce rápido.", "k tests: P(some false alarm) = 1 − (1 − α)^k. It grows fast."),
+            "regra": P("k testes independentes: P(algum alarme falso) = 1 − (1 − α)^k. Cresce rápido. Aqui os pares repetem as lagoas, e a chance real fica um pouco menor, uns 12%.", "k independent tests: P(some false alarm) = 1 − (1 − α)^k. It grows fast. Here the pairs share ponds, so the real chance is a little lower, about 12%."),
         },
         {
             "quem": "finch",
@@ -786,7 +786,8 @@ lagoas = {
 }
 
 # --------------------------------------------------------------------------------------------------
-ANTES = [4.2, 3.8, 5.1, 4.6, 3.9, 4.4, 5.0, 4.1]
+# Aves bem diferentes entre si: sem parear, a permutação de dois grupos dá p ≈ 0,53; com os pares, 0,016.
+ANTES = [4.2, 2.8, 7.1, 5.6, 2.4, 3.9, 6.5, 3.1]
 DIFS = [0.6, 0.9, -0.2, 0.5, 1.1, 0.3, 0.7, 0.4]
 DEPOIS = [round(a + d, 1) for a, d in zip(ANTES, DIFS)]
 P_PAR = p_sinais(DIFS)
@@ -858,13 +859,13 @@ pares = {
         },
         {
             "quem": "finch",
-            "pergunta": [P("Por que o teste pareado achou evidência com só 8 aves, quando um teste de grupos independentes com os mesmos números provavelmente não acharia?", "Why did the paired test find evidence with only 8 birds, when an independent-groups test on the same numbers probably wouldn't?")],
+            "pergunta": [P("Por que o teste pareado achou evidência com só 8 aves, quando um teste de grupos independentes com os mesmos números não acharia (p ≈ 0,53)?", "Why did the paired test find evidence with only 8 birds, when an independent-groups test on the same numbers wouldn't (p ≈ 0.53)?")],
             "resposta": {"tipo": "escolha", "opcoes": [
                 op("Porque o teste pareado sempre dá um valor-p menor, quaisquer que sejam os dados e o tamanho da amostra", "Because the paired test always gives a smaller p-value, whatever the data and the sample size used in the whole study", False, "Não é sempre: se o pareamento for falso (aves diferentes), ele nem deveria ser usado.", "Not always: if the pairing is false (different birds), it shouldn't even be used."),
-                op("Porque a diferença dentro de cada ave tira a variação entre aves, que é bem maior que o efeito", "Because the difference within each bird removes the variation between birds, which is much larger than the effect", True, "Isso: as aves variam de 3,8 a 5,1 cantos/min; o efeito é de uns 0,5. Sem parear, o efeito se perde nesse ruído.", "Right: birds range from 3.8 to 5.1 songs/min; the effect is about 0.5. Without pairing, the effect gets lost in that noise."),
+                op("Porque a diferença dentro de cada ave tira a variação entre aves, que é bem maior que o efeito", "Because the difference within each bird removes the variation between birds, which is much larger than the effect", True, "Isso: as aves variam de 2,4 a 7,1 cantos/min; o efeito é de uns 0,5. Sem parear, o efeito se perde nesse ruído.", "Right: birds range from 2.4 to 7.1 songs/min; the effect is about 0.5. Without pairing, the effect gets lost in that noise."),
                 op("Porque 8 é um número grande", "Because 8 is a large number", False, "8 é pouco. O ganho veio do desenho, não do tamanho.", "8 is small. The gain came from the design, not the size.")]},
             "pistas": [P("Compare a variação entre aves (coluna “antes”) com o tamanho das diferenças.", "Compare the variation between birds (the “before” column) with the size of the differences."), P("No teste independente, o ruído é a variação entre aves.", "In the independent test, the noise is the between-bird variation."),
-                       P("Exemplo resolvido: entre aves, ±0,5; efeito, +0,5. Parear zera a primeira parte e deixa o efeito à vista.", "Worked example: between birds, ±0.5; effect, +0.5. Pairing zeroes the first part and leaves the effect in sight.")],
+                       P("Exemplo resolvido: entre aves, ±1,8; efeito, +0,5. Parear zera a primeira parte e deixa o efeito à vista.", "Worked example: between birds, ±1.8; effect, +0.5. Pairing zeroes the first part and leaves the effect in sight.")],
             "regra": P("Parear (cada unidade como o próprio controle) aumenta o poder ao tirar a variação entre unidades.", "Pairing (each unit as its own control) raises power by removing between-unit variation."),
         },
     ],

@@ -108,7 +108,7 @@
       <h2 id="t-termos">Palavras desta aula</h2>
       <dl class="termos">
         <div class="termo"><dt>ANOVA</dt><dd><p>Análise de variância: testa se várias médias são iguais comparando a variação entre grupos com a variação dentro deles.</p><p class="ex"><span>No dia a dia:</span> Comparar a nota média de cinco escolas de uma vez.</p><p class="ex"><span>Na reserva:</span> Comprimento das rãs nas três lagoas.</p></dd></div>
-        <div class="termo"><dt>Comparações múltiplas</dt><dd><p>Fazer muitos testes aumenta a chance de pelo menos um alarme falso: 1 − (1 − α)^k.</p><p class="ex"><span>No dia a dia:</span> Comprar 20 bilhetes aumenta a chance de ganhar algum prêmio.</p><p class="ex"><span>Na reserva:</span> 3 pares de lagoas = 3 testes.</p></dd></div>
+        <div class="termo"><dt>Comparações múltiplas</dt><dd><p>Fazer muitos testes aumenta a chance de pelo menos um alarme falso: 1 − (1 − α)^k, se forem independentes.</p><p class="ex"><span>No dia a dia:</span> Comprar 20 bilhetes aumenta a chance de ganhar algum prêmio.</p><p class="ex"><span>Na reserva:</span> 3 pares de lagoas = 3 testes.</p></dd></div>
         <div class="termo"><dt>Bonferroni</dt><dd><p>Usar α ÷ k em cada um de k testes, para manter o total de alarmes falsos perto de α.</p><p class="ex"><span>No dia a dia:</span> Dividir um orçamento de erro entre várias tentativas.</p><p class="ex"><span>Na reserva:</span> 0,05 ÷ 3 ≈ 0,0167 por comparação.</p></dd></div>
         <div class="termo"><dt>Qui-quadrado</dt><dd><p>Teste para tabelas de contagens: soma (observado − esperado)² ÷ esperado. Esperado = total da linha × total da coluna ÷ total geral.</p><p class="ex"><span>No dia a dia:</span> Preferência de sabor por idade.</p><p class="ex"><span>Na reserva:</span> Espécie avistada por habitat.</p></dd></div>
       </dl>
@@ -130,7 +130,7 @@
       <p class="regra">Vários grupos: ANOVA compara variação entre médias com variação dentro (F). Muitos testes inflam o erro I: 1 − (1 − α)^k; Bonferroni usa α ÷ k. Contagens em tabela: qui-quadrado, com esperado = linha × coluna ÷ total. Relate todos os testes feitos.</p>
       <ul>
         <li>ANOVA: compare a variação entre médias com a variação dentro dos grupos (F = entre ÷ dentro).</li>
-        <li>k testes: P(algum alarme falso) = 1 − (1 − α)^k. Cresce rápido.</li>
+        <li>k testes independentes: P(algum alarme falso) = 1 − (1 − α)^k. Cresce rápido. Aqui os pares repetem as lagoas, e a chance real fica um pouco menor, uns 12%.</li>
         <li>Bonferroni: cada um dos k testes usa α ÷ k. Simples e conservador.</li>
         <li>Qui-quadrado: esperado = total da linha × total da coluna ÷ total geral; compare com o observado.</li>
       </ul>
