@@ -4,7 +4,8 @@
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, s, anunciar, limpar, retrato, rico, retorno } from './ui.js';
 import { finchAnimado, retratoVivo } from './mascote.js';
-import { cenaFloresta, vinhetaAto, trilhaAto, folhaPrensada } from './floresta.js';
+import { cenaFloresta, folhaPrensada } from './floresta.js';
+import { mapaDaReserva, carregarMapa, icone } from './mapa.js';
 import { abrirFoco, fecharFoco } from './foco.js';
 import { xpTotal, nivelAtual, sequencia, liberada, proxima, feita } from './jornada.js';
 import * as E from './estado.js';
@@ -27,7 +28,8 @@ async function carregarConteudo() {
   const ids = j.mundos.flatMap(m => m.missoes);
   const missoes = Object.fromEntries(await Promise.all(ids.map(async id => [id, await (await fetch(new URL(`missoes/${id}.json`, base))).json()])));
   const projeto = await carregarProjeto().catch(() => null);
-  return { mundos: j.mundos, missoes, ordem: ids, atos: j.atos, futuros: j.futuros, projeto };
+  const mapa = await carregarMapa();
+  return { mapa, mundos: j.mundos, missoes, ordem: ids, atos: j.atos, futuros: j.futuros, projeto };
 }
 
 function aplicarAjustes() {
@@ -102,7 +104,6 @@ function abrirAjustes() {
 
 // ---------- telas ----------
 const EMENTA = new URL('../../ementa/', import.meta.url).href;
-const GLIFOS = new URL('../../img/glifos.svg', import.meta.url).href;
 
 function destinoMissao(id) {
   const st = E.estado();
@@ -114,7 +115,7 @@ function statusMissao(id) {
   const r = st.missoes[id];
   const total = C.missoes[id].etapas.length;
   if (r?.concluida) return { classe: 'concluida', texto: `${t('concluida')} · ${t(`nivel${nivel(r, total) || 1}`)}`, icone: '✓' };
-  if (!liberada(C, st, id)) return { classe: 'travada', texto: L('Conclua a missão anterior', 'Finish the previous mission'), icone: '🔒' };
+  if (!liberada(C, st, id)) return { classe: 'travada', texto: L('Conclua a missão anterior', 'Finish the previous mission'), icone: icone('cadeado') };
   if (r?.pulada && !(r.passo > 0)) return { classe: 'pulada', texto: L('Você já sabe · pode jogar quando quiser', 'You already know it · play any time'), icone: '✓' };
   if (r && (r.passo > 0 || Object.keys(r.etapas || {}).length)) return { classe: 'andamento', texto: t('emAndamento'), icone: '▶' };
   return { classe: 'nova', texto: t('nova'), icone: '▶' };
@@ -164,7 +165,7 @@ function telaInicio() {
     h('p', { class: 'placar' },
       nv.prox ? L(`${total}/${nv.prox} XP · próximo: ${nv.proxNome}`, `${total}/${nv.prox} XP · next: ${nv.proxNome}`) : `${total} XP`,
       ` · ${L(`${concluidas}/${C.ordem.length} missões`, `${concluidas}/${C.ordem.length} missions`)} · `,
-      h('span', { class: 'sequencia' }, h('span', { 'aria-hidden': 'true' }, '🔥 '), seq === 1 ? L('1 dia seguido', '1 day in a row') : L(`${seq} dias seguidos`, `${seq} days in a row`))),
+      h('span', { class: 'sequencia' }, icone('sol'), ' ', seq === 1 ? L('1 dia seguido', '1 day in a row') : L(`${seq} dias seguidos`, `${seq} days in a row`))),
     h('div', { class: 'jornada-botoes' },
       def ? h('a', { class: 'btn alt', href: '#/diagnostico' }, L('Já sei um pouco: diagnóstico', 'I know a bit: diagnostic')) : null,
       h('a', { class: 'btn alt', href: '#/diario' }, t('diario')),
@@ -181,34 +182,19 @@ function telaInicio() {
   const jogaveis = Object.fromEntries(C.mundos.map(m => [m.numero, m]));
   const futuros = Object.fromEntries((C.futuros || []).map(m => [m.numero, m]));
   const mundoAtual = id ? C.mundos.find(m => m.missoes.includes(id))?.numero : null;
-  const carimbo = (numero, classe) => h('span', { class: `mundo-num ${classe}`, 'aria-hidden': 'true' },
-    s('svg', { viewBox: '0 0 30 30', class: 'mundo-glifo' }, s('use', { href: `${GLIFOS}#g${numero}` })),
-    h('span', { class: 'mundo-n-txt' }, numero),
-    numero === mundoAtual ? h('span', { class: 'aqui' }) : null);
-  const blocoMundo = numero => {
+  const listaMissoes = m => h('ol', { class: 'trilha-missoes' }, m.missoes.map(x => {
+    const sm = statusMissao(x);
+    const atual = x === id;
+    const conteudo = [h('span', { class: 'no-icone', 'aria-hidden': 'true' }, sm.icone), h('span', { class: 'no-texto' }, h('b', {}, tx(C.missoes[x].titulo)), h('span', { class: 'ml-status' }, atual ? L('Próxima da jornada', 'Next on the journey') : sm.texto))];
+    return h('li', {}, sm.classe === 'travada'
+      ? h('span', { class: `missao-link ${sm.classe}`, 'aria-disabled': 'true' }, ...conteudo)
+      : h('a', { class: `missao-link ${sm.classe}${atual ? ' atual' : ''}`, href: destinoMissao(x), 'aria-current': atual ? 'step' : null }, ...conteudo));
+  }));
+  const mundoNoMapa = numero => {
     const m = jogaveis[numero];
-    if (!m) {
-      const f = futuros[numero];
-      return h('li', { class: 'mundo mundo-futuro' },
-        h('div', { class: 'mundo-cab' }, carimbo(numero, ''),
-          h('div', {}, h('h3', {}, h('span', { class: 'visualmente-oculto' }, `${t('mundo', { n: numero })}: `), h('span', { lang: 'en' }, f.nome)),
-            h('p', { class: 'mundo-tema' }, tx(f.tema)), h('p', { class: 'em-breve' }, h('span', { 'aria-hidden': 'true' }, '🔒 '), t('emBreve')))));
-    }
-    const feitos = m.missoes.filter(x => st.missoes[x]?.concluida).length;
-    const completo = feitos === m.missoes.length;
-    return h('li', { class: `mundo${completo ? ' mundo-completo' : ''}${numero === mundoAtual ? ' mundo-atual' : ''}` },
-      h('div', { class: 'mundo-cab' },
-        carimbo(numero, completo ? 'completo' : ''),
-        completo ? h('span', { class: 'visto', 'aria-hidden': 'true' }, L('visto!', 'done!')) : null,
-        h('div', {}, h('h3', {}, h('span', { class: 'visualmente-oculto' }, `${t('mundo', { n: numero })}: `), h('span', { lang: 'en' }, m.nome)), h('p', { class: 'mundo-tema' }, `${tx(m.tema)} · ${feitos}/${m.missoes.length}`))),
-      h('ol', { class: 'trilha-missoes' }, m.missoes.map(x => {
-        const sm = statusMissao(x);
-        const atual = x === id;
-        const conteudo = [h('span', { class: 'no-icone', 'aria-hidden': 'true' }, sm.icone), h('span', { class: 'no-texto' }, h('b', {}, tx(C.missoes[x].titulo)), h('span', { class: 'ml-status' }, atual ? L('Próxima da jornada', 'Next on the journey') : sm.texto))];
-        return h('li', {}, sm.classe === 'travada'
-          ? h('span', { class: `missao-link ${sm.classe}`, 'aria-disabled': 'true' }, ...conteudo)
-          : h('a', { class: `missao-link ${sm.classe}${atual ? ' atual' : ''}`, href: destinoMissao(x), 'aria-current': atual ? 'step' : null }, ...conteudo));
-      })));
+    if (!m) return { numero, nome: futuros[numero].nome, tema: tx(futuros[numero].tema), futuro: true };
+    return { numero, nome: m.nome, tema: tx(m.tema), total: m.missoes.length, feitas: m.missoes.filter(x => st.missoes[x]?.concluida).length,
+      atual: numero === mundoAtual, missoes: listaMissoes(m) };
   };
   const LUGARES = [L('Borda da mata', 'Forest edge'), L('Riacho dos ensaios', 'Trial creek'), L('Mata fechada', 'Deep woods'), L('Mirante do conselho', 'Council lookout')];
 
@@ -218,12 +204,8 @@ function telaInicio() {
     cartaoRevisao(C),
     h('section', { class: 'jornada-mapa', 'aria-labelledby': 'mapa-t' },
       h('h2', { id: 'mapa-t' }, L('Os 16 mundos da reserva', 'The reserve\'s 16 worlds')),
-      h('p', { class: 'mapa-lead' }, L('Uma trilha pela Reserva Avelã: cada clareira é um mundo, cada folha é uma missão.', 'A trail through Hazel Reserve: each clearing is a world, each leaf is a mission.')),
-      (C.atos || []).map((a, k) => h('section', { class: `ato ato-${k}` },
-        h('div', { class: 'ato-cab' }, vinhetaAto(k),
-          h('h3', { class: 'ato-tit' }, h('span', { class: 'sobre' }, tx(a.no)), ' ', h('span', { lang: 'en' }, a.nome), h('span', { class: 'ato-sub' }, ` · ${tx(a.sub)}`)),
-          h('p', { class: 'ato-lugar' }, LUGARES[k] || '', h('span', { class: 'ato-conta' }, ` · ${L(`${a.mundos.filter(n => jogaveis[n]?.missoes.every(x => st.missoes[x]?.concluida)).length} de ${a.mundos.length} clareiras`, `${a.mundos.filter(n => jogaveis[n]?.missoes.every(x => st.missoes[x]?.concluida)).length} of ${a.mundos.length} clearings`)}`))),
-        h('div', { class: 'mundos-trilha' }, trilhaAto(), h('ol', { class: 'mundos' }, a.mundos.map(blocoMundo)))))),
+      h('p', { class: 'mapa-lead' }, L('Uma trilha pela Reserva Avelã: cada lugar é um mundo, cada folha é uma missão. Toque num lugar para abrir a ficha dele.', 'A trail through Hazel Reserve: each place is a world, each leaf is a mission. Tap a place to open its field sheet.')),
+      mapaDaReserva((C.atos || []).map((a, k) => ({ no: tx(a.no), nome: a.nome, sub: tx(a.sub), lugar: LUGARES[k] || '', mundos: a.mundos.map(mundoNoMapa) })), C.mapa)),
     C.projeto ? h('section', { class: `cartao projeto-cartao${projetoOk ? ' feito' : ''}`, 'aria-labelledby': 'projeto-t' },
       h('h2', { id: 'projeto-t' }, L('Projeto final', 'Final project'), ': ', tx(C.projeto.titulo)),
       h('p', {}, projetoOk
@@ -231,7 +213,7 @@ function telaInicio() {
         : L(`Um relatório para o conselho, avaliado numa rubrica de 100 pontos (aprovação com ${C.projeto.minimo}). Abre depois das ${C.ordem.length} missões.`, `A report for the council, marked on a 100-point rubric (pass mark ${C.projeto.minimo}). It opens after the ${C.ordem.length} missions.`)),
       cursoCompleto(C) || C.ordem.every(x => st.missoes[x]?.concluida)
         ? h('div', { class: 'acoes esq' }, h('a', { class: 'btn alt', href: '#/projeto' }, projetoOk ? L('Rever o projeto', 'Review the project') : L('Abrir o projeto final', 'Open the final project')))
-        : h('p', { class: 'em-breve' }, h('span', { 'aria-hidden': 'true' }, '🔒 '), L(`${C.ordem.filter(x => st.missoes[x]?.concluida).length} de ${C.ordem.length} missões concluídas`, `${C.ordem.filter(x => st.missoes[x]?.concluida).length} of ${C.ordem.length} missions complete`))) : null,
+        : h('p', { class: 'em-breve' }, icone('cadeado'), ' ', L(`${C.ordem.filter(x => st.missoes[x]?.concluida).length} de ${C.ordem.length} missões concluídas`, `${C.ordem.filter(x => st.missoes[x]?.concluida).length} of ${C.ordem.length} missions complete`))) : null,
     secaoConquistas(C, st),
     h('details', { class: 'cartao como-funciona' }, h('summary', {}, t('antesComo')),
       h('ol', { class: 'ciclo-lista' }, ['antes1', 'antes2', 'antes3', 'antes4', 'antes5'].map(n => h('li', {}, t(n)))),

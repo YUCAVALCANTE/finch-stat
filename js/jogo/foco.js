@@ -2,8 +2,9 @@
 // topo com "fechar", trilha e contador; barra de progresso; conteúdo no centro; botão principal fixo embaixo.
 import { L } from './i18n.js';
 import { h, limpar } from './ui.js';
+import { imagemLugar } from './mapa.js';
 
-export function abrirFoco(raiz, { trilha, contador, fechar = '#/' }) {
+export function abrirFoco(raiz, { trilha, contador, fechar = '#/', mundo }) {
   document.body.classList.add('em-foco');
   const barra = h('div', { class: 'foco-barra-int' });
   const corpo = h('div', { class: 'foco-corpo' });
@@ -16,7 +17,9 @@ export function abrirFoco(raiz, { trilha, contador, fechar = '#/' }) {
       h('p', { class: 'foco-trilha' }, h('b', {}, 'Finch.stat'), h('span', { 'aria-hidden': 'true' }, ' / '), h('span', { class: 'visualmente-oculto' }, ' · '), trilha || ''),
       cont),
     h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Progresso', 'Progress'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0' }, barra),
-    h('div', { class: 'foco-conteudo' }, corpo),
+    h('div', { class: 'foco-conteudo' }, corpo,
+      // o lugar do mapa onde a pessoa está, como desenho solto entre as páginas
+      mundo ? h('figure', { class: 'foco-lugar', 'aria-hidden': 'true' }, h('img', { src: imagemLugar(mundo.numero), alt: '', width: 440, height: 330 }), h('figcaption', { lang: 'en' }, mundo.nome)) : null),
     h('footer', { class: 'foco-rodape' }, rodape)));
   const caixaBarra = barra.parentElement;
   return {

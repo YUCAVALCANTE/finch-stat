@@ -54,10 +54,11 @@ docs/github/               ruleset sugerido para proteger a main
 jogar/index.html           redireciona o endereço antigo para a raiz (mantém a rota)
                            rotas do jogo: #/ (início), #/diagnostico, #/licao/<id>, #/missao/<id>, #/diario, #/revisao, #/projeto, #/certificado
 js/jogo/                   motor, bancadas (bancadas-exp.js: as dos Atos II a IV), lógica estatística, estado, revisão, conquistas, conta, métricas, certificado;
-                           floresta.js desenha a Reserva Avelã em nanquim e aquarela (cena inicial e regiões do mapa)
+                           floresta.js desenha a Reserva Avelã em nanquim e aquarela (cena inicial); mapa.js monta o mapa dos 16 lugares
 css/jogo.css               visual do jogo
 ferramentas/gerar_missoes.py   FONTE das missões (PT/EN): Ato I no próprio arquivo, Atos II a IV em missoes_ato2.py, missoes_ato3.py e missoes_ato4.py;
                                gera conteudo/mundos.json e conteudo/missoes/*.json
+ferramentas/mapa/              pinta o mapa, os 16 lugares e a mesa das lições (gerar_mapa.py; posições em conteudo/mapa.json)
 ferramentas/gerar_aulas.py     gera as páginas de aula aulas/<slug>/ (SEO) a partir das missões
 supabase/esquema.sql       tabela progresso_stat, certificado FST e métricas 'stat' (rodar no SQL Editor)
 testes/jogo.mjs            joga todas as missões de ponta a ponta no Chromium (com axe, se instalado)

@@ -127,14 +127,7 @@ main:focus, [tabindex="-1"]:focus:not(:focus-visible), h1[tabindex="-1"]:focus, 
 .continuar span { display: flex; flex-direction: column; }
 .cert-cta { border-color: var(--ocre); background: var(--ocre-claro); }
 .retrato { width: 48px; height: 48px; flex: none; }
-.mundos { list-style: none; padding: 0; margin: 22px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.mundo { background: var(--papel); border: 1px solid var(--linha); border-radius: 14px; padding: 20px 22px; box-shadow: var(--sombra); }
-.mundo-cab { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
-.mundo-glifo { width: 44px; height: 44px; color: var(--verde); flex: none; padding: 6px; background: var(--verde-palido); border-radius: 10px; }
-.mundo h2 { font-size: 1.35rem; margin: 0; }
-.mundo-n { font: 500 .8rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ocre-txt); vertical-align: middle; }
 .mundo-tema { margin: 2px 0 0; color: var(--grafite-2); font-size: .95rem; }
-.mundo-missoes { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
 .missao-link { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--linha); text-decoration: none; color: var(--grafite); background: #fff; }
 .missao-link:hover { border-color: var(--verde); }
 .missao-link .retrato { width: 42px; height: 42px; }
@@ -586,6 +579,7 @@ html.sem-movimento .m-pupila { transform: none !important; }
 .barra-nivel-int { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--verde), #4F8F75); border-radius: 999px; transition: width .8s ease; }
 .placar { margin: 0; color: var(--grafite-2); font-size: .95rem; }
 .sequencia { white-space: nowrap; }
+.sequencia .icone-tinta { display: inline-block; }
 .jornada-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
 .jornada-botoes .btn { min-height: 42px; padding: 8px 14px; font-size: .95rem; border-radius: 12px; box-shadow: 0 3px 0 var(--linha-forte); }
 .no-texto { display: flex; flex-direction: column; }
@@ -662,7 +656,7 @@ details[open] > summary::before { transform: rotate(90deg); }
    Nanquim + aquarela: a cena é um desenho colado na página com fita, o painel é uma ficha de campo pautada,
    o mapa é uma trilha pela reserva (cada clareira é um mundo, cada folha uma missão). */
 @font-face { font-family: "Caveat"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../fontes/caveat-latin-wght-normal.woff2) format("woff2"); }
-:root { --mao: "Caveat", "Segoe Print", "Comic Sans MS", cursive; --fita: rgba(214, 186, 128, .62); }
+:root { --mapa-l: 1200 / 1800; --mapa-e: 390 / 2756; --mao: "Caveat", "Segoe Print", "Comic Sans MS", cursive; --fita: rgba(214, 186, 128, .62); }
 .filtros-ocultos { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 .inicio-topo { position: relative; }
@@ -670,7 +664,7 @@ details[open] > summary::before { transform: rotate(90deg); }
 .folha-topo { right: -18px; bottom: -34px; transform: rotate(28deg); z-index: 2; }
 
 /* a cena: desenho colado com fita adesiva */
-.cena-reserva { position: relative; margin: 0; padding: 14px 14px 10px; background: #FFFDF7; border: 1px solid var(--linha); border-radius: 4px 6px 5px 3px; box-shadow: 0 1px 0 rgba(38, 59, 56, .05), 0 18px 34px -24px rgba(38, 59, 56, .55); transform: rotate(-.6deg); display: flex; flex-direction: column; justify-content: center; }
+.cena-reserva { position: relative; margin: 0; padding: 14px 14px 10px; background: #FFFDF7; border: 1px solid var(--linha); border-radius: 4px 6px 5px 3px; box-shadow: 0 1px 0 rgba(38, 59, 56, .05), 0 18px 34px -24px rgba(38, 59, 56, .55); transform: rotate(-.6deg); display: flex; flex-direction: column; }
 .cena-reserva::before, .cena-reserva::after, .painel-jornada::before, .revisao-cartao::before {
   content: ""; position: absolute; width: 92px; height: 26px; background: var(--fita); z-index: 3;
   clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 0, 82% 4%, 88% 0, 94% 8%, 100% 2%, 100% 92%, 94% 100%, 88% 90%, 82% 100%, 18% 96%, 12% 100%, 6% 92%, 0 100%);
@@ -682,7 +676,7 @@ details[open] > summary::before { transform: rotate(90deg); }
 .floresta .nota-tit { font-size: 30px; font-weight: 700; }
 .floresta .nota { font-size: 20px; font-weight: 500; }
 .floresta .nota.pequena { font-size: 16px; }
-.cena-reserva figcaption { font-family: var(--mao); font-size: 1.3rem; text-align: center; color: var(--grafite-2); margin-top: 4px; }
+.cena-reserva figcaption { font-family: var(--mao); font-size: 1.6rem; line-height: 1.2; text-align: center; color: var(--grafite-2); margin: auto 0; }
 .cena-reserva figcaption b { font-weight: 700; color: var(--grafite); }
 .voo { animation: voo 16s linear infinite; }
 @keyframes voo { 0% { transform: translate(-60px, 10px); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translate(180px, -26px); opacity: 0; } }
@@ -709,42 +703,66 @@ details[open] > summary::before { transform: rotate(90deg); }
 .revisao-cartao { position: relative; background-color: #FFFEF9; background-image: repeating-linear-gradient(transparent 0 31px, rgba(85, 125, 155, .12) 31px 32px); border-radius: 3px; border-left: 1px solid var(--linha); box-shadow: 0 16px 30px -24px rgba(38, 59, 56, .55); transform: rotate(.3deg); }
 .revisao-cartao::before { top: -12px; left: 34px; transform: rotate(-4deg); width: 80px; }
 
-/* =========== mapa: a trilha pela reserva =========== */
+/* =========== mapa: a trilha pela reserva ===========
+   O papel é a imagem de ferramentas/mapa/gerar_mapa.py. Cada lugar fica na posição de conteudo/mapa.json:
+   --xl/--yl no mapa largo, --xe/--ye no estreito. */
 .jornada-mapa { margin-top: 44px; }
 .jornada-mapa > h2 { font-size: 1.9rem; margin-bottom: 2px; }
-.mapa-lead { margin: 0 0 14px; font: 600 1.35rem var(--mao); color: var(--grafite-2); }
-.ato { position: relative; margin: 26px 0 0; padding: 0 22px 26px; border-radius: 34px 46px 30px 40px / 40px 30px 46px 34px; }
-.ato-0 { background: #EEF3E8; } .ato-1 { background: #E9F0F3; } .ato-2 { background: #E3ECE2; } .ato-3 { background: #F4ECDD; }
-.ato-cab { position: relative; padding: 70px 0 6px; }
-.vinheta { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 96px; border-radius: 34px 46px 0 0; opacity: .95; }
-.ato-tit { position: relative; display: inline-block; margin: 0; font-size: 1.35rem; background: #FFFDF6; border: 1.5px solid var(--grafite); border-radius: 6px 9px 7px 8px; padding: 6px 14px; box-shadow: 3px 3px 0 rgba(38, 59, 56, .18); transform: rotate(-1.2deg); }
-.ato-tit .sobre { font-size: .76rem; margin-right: 4px; }
-.ato-sub { font: 400 .95rem var(--texto); color: var(--grafite-2); }
-.ato-lugar { margin: 8px 0 0 6px; font: 600 1.35rem var(--mao); color: var(--verde-esc); }
+.mapa-lead { margin: 0 0 16px; font: 600 1.35rem/1.25 var(--mao); color: var(--grafite-2); }
+.mapa-folha { position: relative; container-type: inline-size; max-width: 520px; margin: 0 auto; aspect-ratio: var(--mapa-e); background: #F9F4E4 url(../img/mapa-estreito.webp) 0 0 / 100% 100% no-repeat; box-shadow: 0 1px 0 rgba(38, 59, 56, .08), 0 26px 44px -30px rgba(38, 59, 56, .7); }
+.ato, .mundos { display: contents; }
+.ato-cab { position: absolute; left: var(--xe); top: var(--ye); }
+.ato-tit { margin: 0; font: 700 1.05rem/1.2 var(--serifa); color: var(--grafite); }
+.ato-lugar { margin: 0; font: 700 2rem/1 var(--mao); color: var(--ato, var(--verde-esc)); }
+.ato-sub { display: block; font: 400 .85rem/1.3 var(--texto); color: var(--grafite); }
+.ato-1 { --ato: #2F5876; } .ato-2 { --ato: #24493B; } .ato-3 { --ato: #7A4520; }
 
-.mundos-trilha { position: relative; }
-.trilha-fundo { display: none; }
-.ato .mundos { position: relative; margin: 10px 0 0; gap: 18px 16px; }
-.mundo { position: relative; background: transparent; border: 0; box-shadow: none; padding: 16px 16px 14px; }
-.mundo::before { content: ""; position: absolute; inset: 0; z-index: 0; background: rgba(255, 253, 246, .9); border: 1.5px solid rgba(38, 59, 56, .5); border-radius: 30px 38px 26px 42px / 36px 28px 40px 30px; box-shadow: 0 10px 24px -20px rgba(38, 59, 56, .6); }
-.mundo > * { position: relative; z-index: 1; }
-.mundo-cab { display: flex; gap: 14px; align-items: center; margin-bottom: 6px; }
-.mundo h3 { font-size: 1.3rem; margin: 0; }
-.mundo-num { position: relative; flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #FFFDF6; color: var(--grafite); border: 2px solid var(--grafite); box-shadow: inset 0 0 0 4px #FFFDF6, inset 0 0 0 5px rgba(38, 59, 56, .35); }
-.mundo-glifo { width: 30px; height: 30px; padding: 0; background: none; border-radius: 0; color: inherit; }
-.mundo-n-txt { position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%); font: 500 .72rem var(--mono); background: var(--grafite); color: var(--marfim); border-radius: 999px; padding: 0 7px; line-height: 1.5; }
-.mundo-num.completo { background: var(--verde); color: var(--marfim); box-shadow: inset 0 0 0 4px var(--verde), inset 0 0 0 5px rgba(247, 244, 234, .6); }
-.visto { position: absolute; left: -6px; top: -18px; font: 700 1.3rem var(--mao); color: var(--ocre-txt); transform: rotate(-12deg); z-index: 2; }
-.mundo-atual::before { border-color: var(--ocre); border-width: 2px; }
-.aqui { position: absolute; inset: -9px; border-radius: 50%; border: 3px solid var(--ocre); animation: aqui 2.2s ease-out infinite; }
-.mundo-tema { font-size: .92rem; }
+.mundo { position: absolute; left: var(--xe); top: var(--ye); width: 41cqw; margin: -16cqw 0 0 -20.5cqw; list-style: none; text-align: center; }
+.mundo .lugar { display: block; width: 41cqw; height: auto; margin: 0 auto; transition: transform .25s; }
+.mundo:hover .lugar { transform: translateY(-4px) rotate(-1deg); }
+.mundo-nome { position: relative; margin: -2px 0 0; font: 600 1.03rem/1.15 var(--serifa); color: var(--grafite); }
+.mundo-n { font: 700 1.35rem/1 var(--mao); color: #9A4322; margin-right: .18em; }
+.abrir-lugar { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(38, 59, 56, .4); text-underline-offset: 3px; }
+.abrir-lugar::after { content: ""; position: absolute; left: 0; right: 0; top: -30cqw; bottom: -58px; }
+.abrir-lugar:focus-visible { outline: 2px solid var(--verde-esc); outline-offset: 2px; }
+.abrir-lugar:focus-visible::after { outline: 3px solid var(--verde-esc); outline-offset: 0; border-radius: 14px; }
+.mundo-tema { margin: 2px auto 0; max-width: 35cqw; font-size: .8rem; line-height: 1.25; color: var(--grafite); }
+.folhinhas { display: flex; justify-content: center; gap: 4px; margin-top: 3px; }
+.folhinha { width: 18px; height: 18px; fill: rgba(255, 253, 246, .8); stroke: var(--grafite); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.folhinha.feita { fill: #6FA585; }
+.finch-mapa { position: absolute; right: -11cqw; bottom: calc(100% - 7px); width: 15cqw; max-width: none; height: auto; pointer-events: none; filter: drop-shadow(0 0 2px #FFFDF6) drop-shadow(0 0 2px #FFFDF6); }
+.mundo-atual .mundo-nome { width: fit-content; margin-inline: auto; padding: 2px 10px; background: #FFF6DC; border: 1.5px solid var(--grafite); border-radius: 12px 15px 11px 14px / 13px 11px 15px 12px; }
+.visto { position: absolute; left: 1cqw; top: 1cqw; padding: 0 7px; font: 700 1.3rem/1.2 var(--mao); color: #9A4322; border: 2px solid currentColor; border-radius: 8px 10px 7px 9px; transform: rotate(-12deg); background: rgba(255, 253, 246, .75); }
+.mundo-futuro .lugar { filter: grayscale(1); opacity: .55; }
+.em-breve { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; font: 600 1.2rem var(--mao); color: var(--ocre-txt); }
+.mundo .em-breve { justify-content: center; }
+.icone-tinta { width: 1.15em; height: 1.15em; flex: none; vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icone-sol { fill: #F0CE8A; color: var(--ocre-txt); }
+@media (min-width: 900px) {
+  .mapa-folha { max-width: none; aspect-ratio: var(--mapa-l); background-image: url(../img/mapa-largo.webp); }
+  .ato-cab { left: var(--xl); top: var(--yl); }
+  .ato-lugar { font-size: 2.5rem; display: flex; align-items: baseline; gap: 14px; }
+  .ato-sub { font-size: .98rem; }
+  .mundo { left: var(--xl); top: var(--yl); width: 22cqw; margin: -7.6cqw 0 0 -11cqw; }
+  .mundo .lugar { width: 21cqw; }
+  .mundo-nome { font-size: 1.32rem; }
+  .mundo-n { font-size: 1.65rem; }
+  .mundo-tema { max-width: 19cqw; font-size: .92rem; }
+  .abrir-lugar::after { top: -14cqw; }
+  .finch-mapa { right: -5cqw; width: 6.6cqw; }
+  .visto { left: 1.5cqw; top: 1cqw; }
+}
 
-/* clareiras futuras: rascunho a lápis */
-.mundo-futuro::before { background: repeating-linear-gradient(-35deg, rgba(255, 253, 246, .75) 0 7px, rgba(38, 59, 56, .045) 7px 8px); border: 1.5px dashed rgba(38, 59, 56, .38); box-shadow: none; }
-.mundo-futuro .mundo-num { background: transparent; border-style: dashed; border-color: rgba(38, 59, 56, .5); box-shadow: none; color: rgba(38, 59, 56, .55); }
-.mundo-futuro .mundo-n-txt { background: var(--grafite-2); color: #fff; }
-.mundo-futuro h3 { color: var(--grafite-2); }
-.em-breve { margin: 4px 0 0; font: 600 1.2rem var(--mao); color: var(--ocre-txt); }
+/* a ficha do lugar */
+.ficha-lugar { width: min(440px, 94vw); max-height: 94vh; padding: 20px 24px 24px; text-align: left; color: var(--grafite); background: #FFFEF9 repeating-linear-gradient(transparent 0 31px, rgba(85, 125, 155, .12) 31px 32px); border: 1.5px solid var(--grafite); border-radius: 6px 10px 8px 12px; box-shadow: 0 30px 80px -30px rgba(38, 59, 56, .7); }
+.ficha-lugar[open] { animation: ficha-abre .28s cubic-bezier(.2, .8, .3, 1.15); }
+@keyframes ficha-abre { from { transform: translateY(22px) rotate(-2deg); opacity: 0; } }
+html.sem-movimento .ficha-lugar[open] { animation: none; }
+.ficha-lugar img { display: block; width: min(300px, 78%); height: auto; margin: -4px auto 2px; }
+.ficha-fechar { position: absolute; right: 12px; top: 12px; }
+.ficha-lugar-n { margin: 0; font: 700 1.35rem/1.1 var(--mao); color: #9A4322; }
+.ficha-lugar h2 { margin: 0; font-size: 1.7rem; }
+.ficha-tema { margin: 0 0 4px; color: var(--grafite-2); }
 
 /* missões: folhas na trilha */
 .trilha-missoes { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
@@ -758,16 +776,7 @@ details[open] > summary::before { transform: rotate(90deg); }
 .missao-link.travada { background: transparent; color: var(--grafite-2); cursor: not-allowed; border-style: dashed; }
 .missao-link.travada .no-icone { border-style: dashed; border-color: var(--grafite-2); color: var(--grafite-2); background: transparent; }
 
-/* telas largas: as quatro clareiras em fila, ligadas pela trilha tracejada */
-@media (min-width: 1000px) {
-  .ato .mundos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .ato .mundo:nth-child(even) { margin-top: 50px; }
-  .trilha-fundo { display: block; position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 150px; }
-  .mundo-cab { flex-direction: column; align-items: flex-start; }
-  .visto { left: 56px; }
-}
 @media (max-width: 640px) {
-  .ato { padding: 0 12px 20px; }
   .cena-reserva { transform: none; }
   .folha-topo { display: none; }
   .painel-jornada { padding-left: 32px; }
@@ -793,9 +802,9 @@ details[open] > summary::before { transform: rotate(90deg); }
 .foco-trilha { font-family: var(--texto); }
 .foco-contador { font: 700 1.3rem/1 var(--mao); color: #fff; }
 
-.foco-barra { height: 12px; background: var(--marfim); border-bottom: 1px solid var(--linha); }
-.foco-barra::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; border-top: 2px dashed rgba(38, 59, 56, .25); }
-.foco-barra-int { position: relative; height: 4px; margin-top: 4px; border-radius: 3px; background: var(--ocre); }
+.foco-barra { height: 20px; background: var(--marfim); border-bottom: 1px solid var(--linha); }
+.foco-barra::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; border-top: 2px dashed rgba(38, 59, 56, .25); }
+.foco-barra-int { position: relative; min-width: 12px; height: 4px; margin-top: 8px; border-radius: 3px; background: var(--ocre); }
 .foco-barra-int::after { content: ""; position: absolute; right: -9px; top: -6px; width: 16px; height: 16px; border-radius: 0 60% 0 60%; background: var(--verde); border: 1.5px solid var(--grafite); transform: rotate(-20deg); }
 
 .foco-conteudo { position: relative; max-width: 900px; margin: 26px auto 34px; padding: 30px 34px 34px 70px;
@@ -809,6 +818,21 @@ details[open] > summary::before { transform: rotate(90deg); }
 .foco-conteudo .cartao { background: transparent; border: 0; box-shadow: none; padding: 0; }
 .kicker-foco { background: transparent; color: var(--ocre-txt); font: 700 1.35rem/1.1 var(--mao); letter-spacing: 0; text-transform: none; padding: 0 2px 2px; border-radius: 0;
   background-image: linear-gradient(transparent 82%, rgba(183, 122, 64, .35) 82%, rgba(183, 122, 64, .35) 94%, transparent 94%); }
+
+/* a mesa de trabalho: o relevo da reserva por baixo do caderno, e o lugar da vez solto na margem */
+body.em-foco { background: #F3EDDA url(../img/relevo.webp) 50% 0 / 1100px auto; }
+body.em-foco::before { display: none; }
+.foco-lugar { margin: 26px auto 0; width: 210px; text-align: center; }
+.foco-lugar img { display: block; width: 100%; height: auto; }
+.foco-lugar figcaption { font: 700 1.35rem/1 var(--mao); color: var(--grafite-2); }
+@media (min-width: 1330px) {
+  .foco-lugar { position: absolute; left: calc(100% - 14px); top: 74px; margin: 0; width: 206px; padding: 10px 10px 12px; background: #FFFDF7; border: 1px solid var(--linha); border-radius: 4px 6px 5px 3px; transform: rotate(3deg); box-shadow: 0 18px 34px -22px rgba(38, 59, 56, .6); }
+}
+
+/* pena, lápis e folha na mesa, só onde sobra espaço em volta do caderno */
+@media (min-width: 1240px) and (min-height: 700px) {
+  .foco::before { content: ""; position: fixed; left: max(6px, calc(50vw - 690px)); bottom: 96px; width: 260px; height: 200px; background: url(../img/mesa.webp) 0 0 / 100% 100% no-repeat; }
+}
 
 /* falas: balão desenhado a tinta, nome escrito à mão */
 .fala-balao { background: #fff; border: 1.5px solid var(--grafite); border-radius: 6px 18px 16px 18px / 6px 16px 18px 16px; box-shadow: 3px 4px 0 rgba(38, 59, 56, .1); }

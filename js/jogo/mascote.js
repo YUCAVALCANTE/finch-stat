@@ -47,7 +47,7 @@ function desenho() {
   const cauda = s('g', { class: 'm-cauda' },
     s('path', { d: 'M296 256L394 318L388 332L374 328L382 342L366 341L288 284Z', fill: '#34463F' }),
     s('path', { d: 'M300 268L384 326M296 276L372 334', fill: 'none', stroke: '#6C8279', 'stroke-width': 1.1, 'stroke-linecap': 'round' }));
-  const pernas = s('path', { d: 'M214 286l-7 30M238 290l-2 28M197 318c3-4 10-4 14 0M207 316l4 6M226 320c3-4 10-4 14 0M236 318l4 6', fill: 'none', stroke: '#6B5440', 'stroke-width': 3.4, 'stroke-linecap': 'round' });
+  const pernas = s('path', { d: 'M214 286l-7 30M238 290l-2 28M197 318c3-4 10-4 14 0M207 316l4 6M226 320c3-4 10-4 14 0M236 318l4 6', fill: 'none', stroke: '#59412E', 'stroke-width': 4.8, 'stroke-linecap': 'round' });
   const sombra = s('ellipse', { class: 'm-sombra', cx: 222, cy: 334, rx: 70, ry: 7, fill: '#263B38', opacity: '.12', stroke: 'none' });
   const ave = s('g', { class: 'm-ave' }, s('g', { class: 'm-pulo' }, s('g', TRACO, cauda, pernas, corpo)));
   return { nos: [sombra, ave], pupila };
