@@ -730,7 +730,7 @@ details[open] > summary::before { transform: rotate(90deg); }
 .folhinhas { display: flex; justify-content: center; gap: 4px; margin-top: 3px; }
 .folhinha { width: 18px; height: 18px; fill: rgba(255, 253, 246, .8); stroke: var(--grafite); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .folhinha.feita { fill: #6FA585; }
-.finch-mapa { position: absolute; right: -11cqw; bottom: calc(100% - 7px); width: 15cqw; max-width: none; height: auto; pointer-events: none; filter: drop-shadow(0 0 2px #FFFDF6) drop-shadow(0 0 2px #FFFDF6); }
+.mundo-nome .marco-anda { position: absolute; right: -11cqw; bottom: calc(100% - 7px); width: 15cqw; max-width: none; height: auto; pointer-events: none; filter: drop-shadow(0 0 2px #FFFDF6) drop-shadow(0 0 2px #FFFDF6); }
 .mundo-atual .mundo-nome { width: fit-content; margin-inline: auto; padding: 2px 10px; background: #FFF6DC; border: 1.5px solid var(--grafite); border-radius: 12px 15px 11px 14px / 13px 11px 15px 12px; }
 .visto { position: absolute; left: 1cqw; top: 1cqw; padding: 0 7px; font: 700 1.3rem/1.2 var(--mao); color: #9A4322; border: 2px solid currentColor; border-radius: 8px 10px 7px 9px; transform: rotate(-12deg); background: rgba(255, 253, 246, .75); }
 .mundo-futuro .lugar { filter: grayscale(1); opacity: .55; }
@@ -749,7 +749,7 @@ details[open] > summary::before { transform: rotate(90deg); }
   .mundo-n { font-size: 1.65rem; }
   .mundo-tema { max-width: 19cqw; font-size: .92rem; }
   .abrir-lugar::after { top: -14cqw; }
-  .finch-mapa { right: -5cqw; width: 6.6cqw; }
+  .mundo-nome .marco-anda { right: -5cqw; width: 6.6cqw; }
   .visto { left: 1.5cqw; top: 1cqw; }
 }
 
@@ -961,3 +961,8 @@ body.em-foco::before { display: none; }
   .cena-reserva { padding: 10px 10px 4px; overflow: hidden; } .floresta { margin: -9% 0 -13%; clip-path: inset(14% 0 20%); } .cena-reserva figcaption { font-size: 1.2rem; }
 }
 @media (max-width: 640px) { .jornada-balao .jornada-tempo { font-size: .8rem; } }
+
+/* o Finch voa de um lugar do mapa para o outro */
+.mundo-atual { z-index: 4; }
+.foco .finch-vivo, .inicio-topo .finch-vivo { cursor: pointer; }
+.mundo-nome .finch-mapa { display: block; width: 100%; height: auto; }
