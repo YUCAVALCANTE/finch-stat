@@ -60,7 +60,7 @@ export function mapaDaReserva(atos, layout) {
         const li = h('li', { class: `mundo${completo ? ' mundo-completo' : ''}${m.atual ? ' mundo-atual' : ''}${m.futuro ? ' mundo-futuro' : ''}` },
           h('img', { class: 'lugar', src: imagemLugar(m.numero), alt: '', width: 440, height: 330, loading: 'lazy' }),
           completo ? h('span', { class: 'visto', 'aria-hidden': 'true' }, L('visto!', 'done!')) : null,
-          h('h4', { class: 'mundo-nome' }, h('span', { class: 'mundo-n' }, m.numero), ' ', m.atual ? finchAnimado({ tamanho: 'mapa' }).el : null,
+          h('h4', { class: 'mundo-nome' }, h('span', { class: 'mundo-n' }, m.numero), ' ', m.atual ? h('span', { class: 'marco-anda', 'aria-hidden': 'true' }, finchAnimado({ tamanho: 'mapa' }).el) : null,
             m.futuro ? nomeDoMundo(m.nome)
               : h('button', { type: 'button', class: 'abrir-lugar', 'aria-haspopup': 'dialog', onclick: () => ficha.showModal() }, nomeDoMundo(m.nome), h('span', { class: 'visualmente-oculto' }, ` · ${conta}`))),
           h('p', { class: 'mundo-tema' }, m.tema),
