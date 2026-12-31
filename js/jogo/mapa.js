@@ -1,5 +1,6 @@
 // Finch.stat: o mapa da Reserva Avelã. O papel (relevo, riacho, mata e trilha) é a imagem pintada por
 // ferramentas/mapa/gerar_mapa.py; aqui entram os 16 lugares, na posição de conteudo/mapa.json, e a ficha de cada um.
+import { nomeDoMundo, nomeDoAto } from './nomes.js';
 import { t, tx, L } from './i18n.js';
 import { h, s } from './ui.js';
 import { finchAnimado } from './mascote.js';
@@ -32,7 +33,7 @@ function fichaLugar({ numero, nome, tema, missoes, lugar }) {
     h('button', { class: 'botao-icone ficha-fechar', type: 'button', 'aria-label': t('fechar'), onclick: () => dlg.close() }, '✕'),
     h('img', { src: imagemLugar(numero), alt: '', width: 440, height: 330, loading: 'lazy' }),
     h('p', { class: 'ficha-lugar-n' }, `${t('mundo', { n: numero })} · ${lugar}`),
-    h('h2', { id: `ficha-${numero}`, lang: 'en' }, nome),
+    h('h2', { id: `ficha-${numero}` }, nomeDoMundo(nome)),
     h('p', { class: 'ficha-tema' }, tema),
     missoes);
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); // clique fora da ficha
@@ -47,8 +48,8 @@ export function mapaDaReserva(atos, layout) {
   let i = -1;
   return h('div', { class: 'mapa-folha' }, atos.map((a, k) => {
     const cab = h('div', { class: 'ato-cab' },
-      h('h3', { class: 'ato-tit' }, `${a.no} · `, h('span', { lang: 'en' }, a.nome)),
-      h('p', { class: 'ato-lugar' }, a.lugar, h('span', { class: 'ato-sub' }, a.sub)));
+      h('h3', { class: 'ato-tit' }, `${a.no} · `, nomeDoAto(a.nome, a.sub).nome),
+      h('p', { class: 'ato-lugar' }, a.lugar, h('span', { class: 'ato-sub' }, nomeDoAto(a.nome, a.sub).sub)));
     return h('section', { class: `ato ato-${k}` }, posicionar(cab, layout, l => l.titulos[k]),
       h('ol', { class: 'mundos' }, a.mundos.map(m => {
         i += 1;
@@ -60,8 +61,8 @@ export function mapaDaReserva(atos, layout) {
           h('img', { class: 'lugar', src: imagemLugar(m.numero), alt: '', width: 440, height: 330, loading: 'lazy' }),
           completo ? h('span', { class: 'visto', 'aria-hidden': 'true' }, L('visto!', 'done!')) : null,
           h('h4', { class: 'mundo-nome' }, h('span', { class: 'mundo-n' }, m.numero), ' ', m.atual ? finchAnimado({ tamanho: 'mapa' }).el : null,
-            m.futuro ? h('span', { lang: 'en' }, m.nome)
-              : h('button', { type: 'button', class: 'abrir-lugar', 'aria-haspopup': 'dialog', onclick: () => ficha.showModal() }, h('span', { lang: 'en' }, m.nome), h('span', { class: 'visualmente-oculto' }, ` · ${conta}`))),
+            m.futuro ? nomeDoMundo(m.nome)
+              : h('button', { type: 'button', class: 'abrir-lugar', 'aria-haspopup': 'dialog', onclick: () => ficha.showModal() }, nomeDoMundo(m.nome), h('span', { class: 'visualmente-oculto' }, ` · ${conta}`))),
           h('p', { class: 'mundo-tema' }, m.tema),
           m.futuro ? h('p', { class: 'em-breve' }, icone('cadeado'), conta)
             : h('span', { class: 'folhinhas', 'aria-hidden': 'true' }, Array.from({ length: m.total }, (_, j) => folha(j < m.feitas))),
