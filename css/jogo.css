@@ -938,3 +938,26 @@ body.em-foco::before { display: none; }
 .projeto-cartao { border-left: 6px solid var(--ocre); }
 .projeto-cartao.feito { border-left-color: var(--verde); }
 .projeto-cartao h2 { margin-top: 0; }
+
+/* nomes dos mundos: o português em destaque, o original em inglês pequeno ao lado */
+.nome-en { font-size: max(.68em, .75rem); font-weight: 500; margin-left: .3em; letter-spacing: 0; text-transform: none; }
+.jornada-balao .jornada-tempo { margin: 0 0 6px; font-size: .88rem; }
+
+/* o gesto de quem espera (js/jogo/espera.js): um oi curto do bicho, sem som, só para quem está parado */
+.oi { position: absolute; z-index: 3; left: var(--oi-x, 50%); top: var(--oi-y, -12px); padding: 4px 12px; border-radius: 14px 14px 14px 3px; font-weight: 700; font-size: 1rem; line-height: 1.3; background: var(--oi-fundo); color: var(--oi-cor); border: 1.5px solid currentColor; pointer-events: none; animation: oi 2.6s ease both; }
+@keyframes oi { 0%, 100% { opacity: 0; transform: translateY(6px); } 14%, 84% { opacity: 1; transform: none; } }
+
+/* o Finch pousado na foto do lugar */
+.lugar-finch { position: absolute; right: 4px; top: -46px; width: 74px; --oi-fundo: #FFFDF7; --oi-cor: var(--grafite); --oi-x: -34px; --oi-y: -16px; }
+.lugar-finch svg { display: block; width: 100%; height: auto; }
+.foco-lugar { position: relative; margin-top: 72px; } @media (min-width: 1330px) { .foco-lugar { position: absolute; margin-top: 0; } }
+
+/* celular: o botão de começar cabe na primeira tela; só a arte cede altura */
+@media (max-width: 640px) {
+  .painel-jornada { gap: 10px; padding-top: 14px; } .jornada-fala { grid-template-columns: 1fr; } .jornada-fala > .retrato { display: none; } .jornada-balao::before { display: none; }
+  .jornada-balao { padding: 10px 12px; }
+}
+@media (max-width: 640px) {
+  .cena-reserva { padding: 10px 10px 4px; overflow: hidden; } .floresta { margin: -9% 0 -13%; clip-path: inset(14% 0 20%); } .cena-reserva figcaption { font-size: 1.2rem; }
+}
+@media (max-width: 640px) { .jornada-balao .jornada-tempo { font-size: .8rem; } }
