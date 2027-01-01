@@ -966,3 +966,11 @@ body.em-foco::before { display: none; }
 .mundo-atual { z-index: 4; }
 .foco .finch-vivo, .inicio-topo .finch-vivo { cursor: pointer; }
 .mundo-nome .finch-mapa { display: block; width: 100%; height: auto; }
+
+/* conquista nova: a estampa da gravura é puxada da prensa por uma ponta e deitada na mesa; uma vez só */
+.conq-nova-item > :first-child { animation: gravura-puxa 0.95s ease-out 0.35s both; transform-origin: 50% 0; }
+.conq-nova-item:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.conq-nova-item:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes gravura-puxa { 0% { opacity: 0; transform: perspective(360px) rotateX(-85deg); } 55% { opacity: 1; transform: perspective(360px) rotateX(16deg); } 78% { transform: perspective(360px) rotateX(-7deg); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .conq-nova-item > :first-child { animation: none; } }
+.sem-movimento .conq-nova-item > :first-child { animation: none; }
